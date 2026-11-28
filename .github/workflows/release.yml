@@ -55,6 +55,7 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || 'https://itythivrujbfcucbxbxa.supabase.co' }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_KlX6o77F8h9fS8Q8i_b8-g_fbYWKN1f' }}
           VITE_ROOMS_URL: ${{ vars.VITE_ROOMS_URL || secrets.VITE_ROOMS_URL }}
+          VITE_APP_VERSION: ${{ github.sha }} # shown with player feedback, so a bug report names its build
       - name: Check the site (download page, deep links, assets)
         run: |
           npx playwright install --with-deps chromium

@@ -1407,5 +1407,40 @@
       "bridge_small": "Jambatan kecil"
     },
     "heroInTheWay": "Ke tepi dahulu: ia akan jatuh atas anda!"
+  },
+  "feedback": {
+    "title": "Hantar maklum balas",
+    "intro": "Bantu kami jadikan EDUVENTURE lebih baik. Kami baca setiap mesej.",
+    "what": "Tentang apa?",
+    "bug": "Ada yang rosak",
+    "idea": "Saya ada idea",
+    "like": "Saya suka sesuatu",
+    "other": "Lain-lain",
+    "rating": "Sejauh mana anda seronok bermain?",
+    "star": "Penilaian {{n}} daripada 5",
+    "pick": "Atau pilih satu ayat",
+    "more": "Ceritakan lagi (pilihan)",
+    "hint": "Jangan tulis nama, nombor telefon atau e-mel anda.",
+    "send": "Hantar",
+    "thanks": "Terima kasih! Kami baca setiap mesej.",
+    "again": "Hantar lagi",
+    "tooMany": "Anda sudah hantar banyak maklum balas dalam sejam ini. Cuba lagi nanti.",
+    "notAllowed": "Sila buang nombor telefon atau alamat e-mel.",
+    "generic": "Tidak dapat dihantar. Semak sambungan anda dan cuba lagi.",
+    "privacy": "Privasi",
+    "presets": {
+      "f01": "Saya suka permainan ini!",
+      "f02": "Belajar di sini seronok.",
+      "f03": "Soalannya terlalu susah.",
+      "f04": "Soalannya terlalu senang.",
+      "f05": "Ada sesuatu yang tidak berfungsi.",
+      "f06": "Permainan ini perlahan pada peranti saya.",
+      "f07": "Saya tersekat dan tidak tahu apa nak buat.",
+      "f08": "Tolong tambah lebih banyak raksasa.",
+      "f09": "Tolong tambah lebih banyak subjek.",
+      "f10": "Pet saya bahagian kegemaran saya.",
+      "f11": "Skrin tidak muat pada peranti saya.",
+      "f12": "Tolong tambah lebih banyak pulau."
+    }
   }
 }

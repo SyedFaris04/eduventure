@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, MoreHorizontal, PawPrint, Pencil, Save, ShoppingBag, Target, Volume2, VolumeX } from 'lucide-react'
+import { BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, MessageSquareHeart, MoreHorizontal, PawPrint, Pencil, Save, ShoppingBag, Target, Volume2, VolumeX } from 'lucide-react'
 import { Button, buttonClasses, FitToScreen, Modal, Panel, ProgressBar } from '../../components/ui'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
@@ -15,6 +15,9 @@ import { ClassesSlot } from '../teacher/MyClassesCard'
 import { setAcademyOrigin } from '../academy/origin'
 import type { Appearance } from '../character/appearance'
 import { GuestUpgrade } from './GuestUpgrade'
+import { FeedbackForm } from '../feedback/FeedbackForm'
+import { useCanTypeFeedback } from '../feedback/FeedbackButton'
+import { PrivacyLink } from '../privacy/PrivacyLink'
 
 export type LobbyProps = {
   uid: string | undefined
@@ -33,7 +36,7 @@ export type LobbyProps = {
   onSignOut: () => void
 }
 
-type Sheet = 'missions' | 'more' | 'guest' | null
+type Sheet = 'missions' | 'more' | 'guest' | 'feedback' | null
 
 /** A menu tile: an icon and a short label, at least 44 px tall. */
 const tile = 'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl border-[3px] border-wood bg-cream/95 px-1 py-1 text-center font-display text-xs leading-tight font-semibold text-wood-dark shadow-[0_3px_0_var(--color-wood)] active:translate-y-0.5 tiny:min-h-11'
@@ -47,6 +50,7 @@ export function HomeLobby(p: LobbyProps) {
   const [sheet, setSheet] = useState<Sheet>(null)
   const lp = levelProgress(p.xp ?? 0)
   const close = () => setSheet(null)
+  const canType = useCanTypeFeedback()
 
   return (
     <main className="relative h-dvh overflow-hidden">
@@ -142,7 +146,8 @@ export function HomeLobby(p: LobbyProps) {
       <Modal open={sheet === 'missions'} onClose={close} title={t('missions.title')}>
         {p.uid && sheet === 'missions' && <MissionsPanel uid={p.uid} />}
       </Modal>
-      <Modal open={sheet === 'more'} onClose={close} title={t('home.more')}>
+      {/* Closing More to open Send feedback fires its close event late: it must not clear the new sheet. */}
+      <Modal open={sheet === 'more'} onClose={() => setSheet((s) => (s === 'more' ? null : s))} title={t('home.more')}>
         {sheet === 'more' && (
           <div className="flex flex-col gap-4">
             {p.uid && <AdventureSlot uid={p.uid} />}
@@ -154,8 +159,18 @@ export function HomeLobby(p: LobbyProps) {
               </Panel>
             )}
             {p.uid && <ClassesSlot uid={p.uid} />}
+            {/* Its own sheet: a dialog inside this one would close both (React passes the close event up). */}
+            <div className="flex flex-wrap items-center gap-3">
+              <Button variant="secondary" onClick={() => setSheet('feedback')}>
+                <MessageSquareHeart size={18} aria-hidden /> {t('feedback.title')}
+              </Button>
+              <PrivacyLink />
+            </div>
           </div>
         )}
+      </Modal>
+      <Modal open={sheet === 'feedback'} onClose={close} title={t('feedback.title')}>
+        {sheet === 'feedback' && <FeedbackForm canType={canType} screen="/home" />}
       </Modal>
       <Modal open={sheet === 'guest'} onClose={close} title={t('home.guestTitle')}>
         {sheet === 'guest' && <GuestUpgrade under13={p.under13} />}

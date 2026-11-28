@@ -72,6 +72,17 @@ test.describe('phone fit', () => {
         await page.goto(path)
         await expectFits(page, `${tag} ${path}`)
       }
+      // The privacy notice shows one part at a time: every part fits, and Next walks through them all.
+      await page.goto('/welcome')
+      await page.getByRole('link', { name: 'Privacy' }).click()
+      await expect(page.getByRole('heading', { level: 1, name: 'Privacy' })).toBeVisible()
+      for (let part = 1; ; part++) {
+        await expectFits(page, `${tag} privacy part ${part}`)
+        const next = page.getByRole('button', { name: 'Next page' })
+        if (await next.isDisabled()) break
+        await next.click()
+      }
+      await expect(page.getByText(/being set up before the public launch/)).toBeVisible()
       // The sign-in forms use the width of the phone, not a narrow column in the middle.
       await page.goto('/login')
       const form = (await page.locator('form').boundingBox())!
@@ -175,6 +186,15 @@ test.describe('phone fit', () => {
       await expect(page).toHaveURL(/\/home$/)
       await expectFits(page, `${tag} home`)
       await expectInView(page, `${tag} home enter world`, page.getByRole('link', { name: /Enter the World/ }))
+      // Send feedback (an adult here, so with the text box: the tallest version) fits without scrolling its sheet.
+      await page.getByRole('button', { name: 'More', exact: true }).click()
+      await page.getByRole('button', { name: 'Send feedback' }).click()
+      const sheet = page.getByRole('dialog', { name: 'Send feedback' })
+      await expect(sheet.getByRole('textbox')).toBeVisible()
+      await expectInView(page, `${tag} feedback send`, sheet.getByRole('button', { name: 'Send', exact: true }))
+      const spill = await sheet.evaluate((d) => { const body = d.lastElementChild as HTMLElement; return body.scrollHeight - body.clientHeight })
+      expect.soft(spill, `${tag} feedback sheet scrolls by ${spill}px`).toBeLessThanOrEqual(2)
+      await page.keyboard.press('Escape')
 
       for (const path of ['/shop', '/pet', '/library', '/academy', '/academy/python-basics', '/hall', '/settings/academic']) {
         await page.goto(path)

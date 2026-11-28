@@ -1407,5 +1407,40 @@
       "bridge_small": "Petit pont"
     },
     "heroInTheWay": "Pousse-toi d’abord : ça tomberait sur toi !"
+  },
+  "feedback": {
+    "title": "Envoyer un avis",
+    "intro": "Aide-nous à améliorer EDUVENTURE. Nous lisons chaque message.",
+    "what": "C'est à propos de quoi ?",
+    "bug": "Quelque chose ne marche pas",
+    "idea": "J'ai une idée",
+    "like": "J'aime quelque chose",
+    "other": "Autre chose",
+    "rating": "Combien aimes-tu le jeu ?",
+    "star": "Note {{n}} sur 5",
+    "pick": "Ou choisis une phrase",
+    "more": "Dis-nous en plus (facultatif)",
+    "hint": "N'écris pas ton nom, ton numéro de téléphone ni ton e-mail.",
+    "send": "Envoyer",
+    "thanks": "Merci ! Nous lisons chaque message.",
+    "again": "Envoyer un autre",
+    "tooMany": "Tu as envoyé beaucoup d'avis cette heure-ci. Réessaie plus tard.",
+    "notAllowed": "Retire les numéros de téléphone ou adresses e-mail.",
+    "generic": "Impossible d'envoyer. Vérifie ta connexion et réessaie.",
+    "privacy": "Confidentialité",
+    "presets": {
+      "f01": "J'adore ce jeu !",
+      "f02": "Apprendre ici est amusant.",
+      "f03": "Les questions sont trop difficiles.",
+      "f04": "Les questions sont trop faciles.",
+      "f05": "Quelque chose n'a pas marché.",
+      "f06": "Le jeu est lent sur mon appareil.",
+      "f07": "J'étais bloqué et je ne savais pas quoi faire.",
+      "f08": "Ajoutez plus de monstres, svp.",
+      "f09": "Ajoutez plus de matières, svp.",
+      "f10": "Mon compagnon est ma partie préférée.",
+      "f11": "L'écran ne tient pas sur mon appareil.",
+      "f12": "Ajoutez plus d'îles, svp."
+    }
   }
 }

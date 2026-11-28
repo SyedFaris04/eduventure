@@ -6,44 +6,81 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
 ## Session 29 Nov 2026
 
-**1. Current phase:** Phase 0.5, beta readiness.
+**1. Current phase:** Phase 0.5, beta readiness (branch `beta-basics`, not merged yet: waiting for the owner's approval
+to push the feedback migration).
 
 **2. Implemented this session**
 - **Beta tag:** unreviewed lessons show "Beta" (with a "still being checked" tooltip) in all 7 languages; the owner
   chose to keep showing them.
+- **Send feedback** (decision #58): a form with a type, 1 to 5 stars and 12 ready-made sentences, plus a text box for
+  13 and over. It is on desktop Home, the phone Home "More" sheet and the world's settings, in all 7 languages.
+  Admins and moderators read it in `/admin` ("Player feedback") and mark items done. The server rules are in the
+  migration `20261128163202_feedback.sql`.
+- **Privacy page** (`/privacy`): what the game keeps, never does, who sees it, where it is stored and how long, in
+  English and Malay. It is linked from the welcome screen, sign-up, desktop Home and the More sheet.
+- **Build number:** the Pages build passes the commit as `VITE_APP_VERSION`, so each feedback item names its build.
 
 **3. Tested and passed**
 - **Server tests:** all 26 files pass on a clean run (three batches of 24, 46 and 42 tests, plus the 11 files that
   passed on 28 Nov).
-- **Phone fit:** the 740 × 360 check with the Beta tag.
-- **Unit tests:** 525 passed, 1 skipped.
+- **Unit tests:** 533 passed, 1 skipped (the C++ compile). New: the feedback form (under 13s get no text box; Send
+  waits for a type and something to send; a refusal is explained and the text stays), the inbox, the privacy page
+  (English, Malay, the two kept in step) and the settings button.
+- **Phone fit:** 640 × 300, 740 × 360 and 844 × 390; the owner's 694 × 296 phone; the landscape test (4 passed). New
+  checks: every part of the privacy page fits, and the feedback sheet (the adult version, the tallest) doesn't scroll.
+- **Build:** type-check and production build.
 
-**4. Implemented but not fully tested:** none.
+**4. Implemented but not fully tested**
+- **Feedback server rules:** `tests/rls/feedback.test.ts` (age rules, contact details, 500 characters, 5 an hour,
+  players can't read the table, the inbox hides who sent it) can't run until the migration is pushed.
+- **Privacy wording:** not checked by a lawyer, and the privacy-request address is empty (the page says it is being
+  set up).
 
-**5. Existing features modified:** the lesson list now loads each lesson's status.
+**5. Existing features modified**
+- **Screens:** Home (desktop and phone), world settings, welcome, sign-up and `/admin`.
+- **Lessons:** the lesson list now loads each lesson's status.
+- **Release workflow:** `release.yml` passes the build number.
 
-**6. Bugs discovered:** none.
+**6. Bugs discovered**
+- **Home "More" sheet:** opening another sheet from it closed both, because the dialog's late close event cleared the
+  new sheet. The phone test caught it with Send feedback.
+- **Smallest phones:** the feedback sheet scrolled by 12 to 14 px at 640 × 300.
+- **Stuck tests:** a browser test waits its full 15 minutes when the hourly guest sign-in limit refuses "Start Your
+  Adventure", because clicks have no time limit of their own.
 
-**7. Bugs fixed:** none. The teacher-class and pet-dressing failures from 28 Nov were not bugs: they were the hourly
-guest sign-in limit.
+**7. Bugs fixed:** the first two in item 6. The teacher-class and pet-dressing failures from 28 Nov were not bugs:
+they were the hourly guest sign-in limit.
 
 **8. Remaining blockers**
+- **Owner approval:** pushing the feedback migration (then the server test, then merging).
+- **Owner choice:** an address for privacy requests, and a lawyer's check of the privacy page.
 - **Test project:** a separate Supabase test project (the owner sets it up in the other account); until then, tests
   use the live database in small batches.
 - **Owner setup:** custom SMTP, and deploying the room server.
 
 **9. Files modified**
-- **Code:** `src/features/academy/{AcademyPages,academyApi,language.test}.tsx?`, `src/i18n/locales/*`.
-- **Docs:** this tracker, and the audit's status table.
+- **New:** `src/features/feedback/*`, `src/features/privacy/*`, `src/features/admin/FeedbackInbox.tsx`,
+  `supabase/migrations/20261128163202_feedback.sql`, `tests/rls/feedback.test.ts`.
+- **Changed:**
+  - `src/app/App.tsx`, `src/features/home/{HomePage,HomeLobby}.tsx`, `src/features/world/WorldSettings(.test).tsx`;
+  - `src/features/landing/WelcomePage.tsx`, `src/features/authentication/SignupPage.tsx`;
+  - `src/features/admin/AdminPage.tsx`, `src/features/academy/{AcademyPages,academyApi,language.test}.tsx?`;
+  - `src/i18n/locales/*`, `tests/e2e/phone-fit.spec.ts`, `.github/workflows/release.yml`.
+- **Docs:** `docs/decisions.md` (#58), the audit's status lines, this tracker.
 
-**10. Database and security changes:** none.
+**10. Database and security changes**
+- **Feedback migration (written, not pushed):** a `feedback` table closed to players (RLS on, no grants); three
+  `security definer` functions. `send_feedback` checks the age band on the server, blocks phone numbers and emails,
+  caps text at 500 characters and allows 5 an hour. `feedback_inbox` and `close_feedback` are for admins and
+  moderators only and never return who sent an item.
+- **Device detail:** feedback stores only the system name and screen size.
 
-**11. Performance observations:** none new.
+**11. Performance observations:** none new. The new pages load on demand (their own chunks).
 
 **12. Next three tasks**
-1. **Browser tests:** run the ones not run this week (islands, hall, pet, parents, harvest, board, island, first-run,
-   offline), in small batches.
-2. **Beta basics:** a privacy page, and an in-game "Send feedback / report a bug" button.
+1. **Feedback, server side:** push the migration (with approval), run the feedback server test, merge `beta-basics`.
+2. **Browser tests:** run the ones not run this week (parents, harvest, board, island, first-run, offline), in small
+   batches; give the shared helpers a time limit, so a refused guest sign-in fails in seconds instead of 15 minutes.
 3. **Guided first adventure:** design it with the owner (Phase 1).
 
 ## Session 26–28 Nov 2026

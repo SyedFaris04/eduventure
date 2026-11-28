@@ -5,6 +5,17 @@ import { initI18n } from '../../i18n'
 import { useCamera } from '../../world3d/cameraStore'
 import { useQuality } from '../../world3d/qualityStore'
 import { WorldSettings } from './WorldSettings'
+import { MemoryRouter } from 'react-router'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+
+const show = () =>
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter>
+        <WorldSettings onClose={() => undefined} />
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
 
 describe('WorldSettings', () => {
   beforeAll(async () => {
@@ -16,7 +27,7 @@ describe('WorldSettings', () => {
   })
 
   it('presets change the camera and show which one is on', () => {
-    render(<WorldSettings onClose={() => undefined} />)
+    show()
     expect(screen.getByRole('button', { name: 'Balanced' }).getAttribute('aria-pressed')).toBe('true')
     fireEvent.click(screen.getByRole('button', { name: 'Close-up' }))
     expect(useCamera.getState()).toMatchObject({ tilt: 28, distance: 10 })
@@ -24,7 +35,7 @@ describe('WorldSettings', () => {
   })
 
   it('sliders, rotation and reset', () => {
-    render(<WorldSettings onClose={() => undefined} />)
+    show()
     fireEvent.change(screen.getByRole('slider', { name: 'Camera height' }), { target: { value: '60' } })
     expect(useCamera.getState().tilt).toBe(60)
     fireEvent.change(screen.getByRole('slider', { name: 'Zoom' }), { target: { value: '25' } })
@@ -40,7 +51,7 @@ describe('WorldSettings', () => {
 
   it('sound: on/off, music and effects volumes', () => {
     useAudioSettings.getState().set({ muted: true, music: 0.35, effects: 0.7 })
-    render(<WorldSettings onClose={() => undefined} />)
+    show()
     fireEvent.click(screen.getByRole('button', { name: 'Off' }))
     expect(useAudioSettings.getState().muted).toBe(false)
     fireEvent.change(screen.getByRole('slider', { name: 'Music' }), { target: { value: '20' } })
@@ -48,8 +59,13 @@ describe('WorldSettings', () => {
     expect(useAudioSettings.getState()).toMatchObject({ music: 0.2, effects: 0.9 })
   })
 
+  it('feedback can be sent from here, without leaving the world', () => {
+    show()
+    expect(screen.getByRole('button', { name: 'Send feedback' })).toBeTruthy()
+  })
+
   it('graphics quality lives here too: Auto, High, Normal and Low', () => {
-    render(<WorldSettings onClose={() => undefined} />)
+    show()
     for (const [name, choice] of [['Low', 'low'], ['Normal', 'normal'], ['High', 'high'], ['Auto', 'auto']] as const) {
       fireEvent.click(screen.getByRole('button', { name }))
       expect(useQuality.getState().choice).toBe(choice)

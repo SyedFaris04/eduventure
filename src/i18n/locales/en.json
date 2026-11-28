@@ -1407,5 +1407,40 @@
       "bridge_small": "Little bridge"
     },
     "heroInTheWay": "Step aside first: it would land on you!"
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "intro": "Help us make EDUVENTURE better. We read every message.",
+    "what": "What is it about?",
+    "bug": "Something is broken",
+    "idea": "I have an idea",
+    "like": "I like something",
+    "other": "Something else",
+    "rating": "How much do you enjoy the game?",
+    "star": "Rating {{n}} of 5",
+    "pick": "Or pick a sentence",
+    "more": "Tell us more (optional)",
+    "hint": "Please don't write your name, phone number or email.",
+    "send": "Send",
+    "thanks": "Thank you! We read every message.",
+    "again": "Send another",
+    "tooMany": "You've sent a lot of feedback this hour. Please try again later.",
+    "notAllowed": "Please remove phone numbers or email addresses.",
+    "generic": "Couldn't send. Check your connection and try again.",
+    "privacy": "Privacy",
+    "presets": {
+      "f01": "I love this game!",
+      "f02": "Learning here is fun.",
+      "f03": "The questions are too hard.",
+      "f04": "The questions are too easy.",
+      "f05": "Something didn't work.",
+      "f06": "The game is slow on my device.",
+      "f07": "I got stuck and didn't know what to do.",
+      "f08": "Please add more monsters.",
+      "f09": "Please add more subjects.",
+      "f10": "My pet is my favourite part.",
+      "f11": "The screen doesn't fit my device.",
+      "f12": "Please add more islands."
+    }
   }
 }

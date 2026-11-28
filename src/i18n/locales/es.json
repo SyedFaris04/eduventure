@@ -1407,5 +1407,40 @@
       "bridge_small": "Puentecito"
     },
     "heroInTheWay": "¡Apártate primero: caería encima de ti!"
+  },
+  "feedback": {
+    "title": "Enviar comentarios",
+    "intro": "Ayúdanos a mejorar EDUVENTURE. Leemos cada mensaje.",
+    "what": "¿De qué se trata?",
+    "bug": "Algo no funciona",
+    "idea": "Tengo una idea",
+    "like": "Me gusta algo",
+    "other": "Otra cosa",
+    "rating": "¿Cuánto te gusta el juego?",
+    "star": "Puntuación {{n}} de 5",
+    "pick": "O elige una frase",
+    "more": "Cuéntanos más (opcional)",
+    "hint": "No escribas tu nombre, teléfono ni correo.",
+    "send": "Enviar",
+    "thanks": "¡Gracias! Leemos cada mensaje.",
+    "again": "Enviar otro",
+    "tooMany": "Has enviado muchos comentarios esta hora. Inténtalo más tarde.",
+    "notAllowed": "Quita los números de teléfono o correos electrónicos.",
+    "generic": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.",
+    "privacy": "Privacidad",
+    "presets": {
+      "f01": "¡Me encanta este juego!",
+      "f02": "Aprender aquí es divertido.",
+      "f03": "Las preguntas son demasiado difíciles.",
+      "f04": "Las preguntas son demasiado fáciles.",
+      "f05": "Algo no funcionó.",
+      "f06": "El juego va lento en mi dispositivo.",
+      "f07": "Me quedé atascado y no sabía qué hacer.",
+      "f08": "Añadid más monstruos, por favor.",
+      "f09": "Añadid más asignaturas, por favor.",
+      "f10": "Mi mascota es lo que más me gusta.",
+      "f11": "La pantalla no cabe en mi dispositivo.",
+      "f12": "Añadid más islas, por favor."
+    }
   }
 }

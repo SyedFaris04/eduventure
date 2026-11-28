@@ -112,6 +112,7 @@ const router = createBrowserRouter([
   { path: '/hall/:course', ...page(async () => (await import('../features/academy/AcademyPages')).CoursePage, true) },
   { path: '/hall/:course/:lesson', ...page(async () => (await import('../features/academy/AcademyPages')).LessonPage, true) },
   { path: '/admin', ...page(async () => (await import('../features/admin/AdminPage')).AdminPage) },
+  { path: '/privacy', ...page(async () => (await import('../features/privacy/PrivacyPage')).PrivacyPage) },
   { path: '/styleguide', ...page(async () => (await import('../features/styleguide/StyleguidePage')).StyleguidePage) },
   ...(import.meta.env.DEV
     ? [
