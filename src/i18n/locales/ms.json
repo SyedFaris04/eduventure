@@ -856,7 +856,9 @@
     "play": "Dengar",
     "answerLine": "Ayat anda",
     "tray": "Perkataan",
-    "matchHint": "Ketik satu perkataan, kemudian maksudnya. Ketik pasangan sekali lagi untuk membatalkannya."
+    "matchHint": "Ketik satu perkataan, kemudian maksudnya. Ketik pasangan sekali lagi untuk membatalkannya.",
+    "beta": "Beta",
+    "betaNote": "Masih disemak. Beritahu kami jika anda nampak kesilapan!"
   },
   "hall": {
     "title": "Dewan Bahasa",

@@ -856,7 +856,9 @@
     "play": "Listen",
     "answerLine": "Your sentence",
     "tray": "Words",
-    "matchHint": "Tap a word, then its meaning. Tap a pair again to undo it."
+    "matchHint": "Tap a word, then its meaning. Tap a pair again to undo it.",
+    "beta": "Beta",
+    "betaNote": "Still being checked. Tell us if you spot a mistake!"
   },
   "hall": {
     "title": "Language Hall",

@@ -4,6 +4,48 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026
+
+**1. Current phase:** Phase 0.5, beta readiness.
+
+**2. Implemented this session**
+- **Beta tag:** unreviewed lessons show "Beta" (with a "still being checked" tooltip) in all 7 languages; the owner
+  chose to keep showing them.
+
+**3. Tested and passed**
+- **Server tests:** all 26 files pass on a clean run (three batches of 24, 46 and 42 tests, plus the 11 files that
+  passed on 28 Nov).
+- **Phone fit:** the 740 × 360 check with the Beta tag.
+- **Unit tests:** 525 passed, 1 skipped.
+
+**4. Implemented but not fully tested:** none.
+
+**5. Existing features modified:** the lesson list now loads each lesson's status.
+
+**6. Bugs discovered:** none.
+
+**7. Bugs fixed:** none. The teacher-class and pet-dressing failures from 28 Nov were not bugs: they were the hourly
+guest sign-in limit.
+
+**8. Remaining blockers**
+- **Test project:** a separate Supabase test project (the owner sets it up in the other account); until then, tests
+  use the live database in small batches.
+- **Owner setup:** custom SMTP, and deploying the room server.
+
+**9. Files modified**
+- **Code:** `src/features/academy/{AcademyPages,academyApi,language.test}.tsx?`, `src/i18n/locales/*`.
+- **Docs:** this tracker, and the audit's status table.
+
+**10. Database and security changes:** none.
+
+**11. Performance observations:** none new.
+
+**12. Next three tasks**
+1. **Browser tests:** run the ones not run this week (islands, hall, pet, parents, harvest, board, island, first-run,
+   offline), in small batches.
+2. **Beta basics:** a privacy page, and an in-game "Send feedback / report a bug" button.
+3. **Guided first adventure:** design it with the owner (Phase 1).
+
 ## Session 26–28 Nov 2026
 
 **1. Current phase:** Phase 0 (audit) of the improvement roadmap in `docs/AUDIT-2026-11-28.md`; next is Phase 0.5,

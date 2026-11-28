@@ -65,7 +65,8 @@ export const noteWriteAttempt = (attempt: string, step: string) => call<void>('n
 export const lessonSolution = (attempt: string, step: string) => call<string>('lesson_solution', { p_attempt: attempt, p_step: step })
 export const completeLesson = (attempt: string) => call<LessonDone>('complete_lesson', { p_attempt: attempt })
 
-export type CatalogueLesson = { id: string; course_id: string; unit_index: number; unit_title: string; lesson_index: number; title: string }
+/** status: lessons not yet published are shown with a Beta tag while the owner reviews them (allow_draft_questions). */
+export type CatalogueLesson = { id: string; course_id: string; unit_index: number; unit_title: string; lesson_index: number; title: string; status: string }
 export type Catalogue = { courses: { id: string; kind: CourseKind; language: CourseLang; title: string; units: { index: number; title: string; lessons: CatalogueLesson[] }[] }[] }
 
 /** Every visible course with its units and lessons, in order. */
@@ -75,7 +76,7 @@ export function useCatalogue() {
     queryFn: async (): Promise<Catalogue> => {
       const [c, l] = await Promise.all([
         supabase!.from('courses').select('id, kind, language, title, sort').order('sort'),
-        supabase!.from('lessons').select('id, course_id, unit_index, unit_title, lesson_index, title').order('unit_index').order('lesson_index'),
+        supabase!.from('lessons').select('id, course_id, unit_index, unit_title, lesson_index, title, status').order('unit_index').order('lesson_index'),
       ])
       if (c.error) throw c.error
       if (l.error) throw l.error
