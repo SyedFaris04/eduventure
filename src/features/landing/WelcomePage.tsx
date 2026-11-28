@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { PrivacyLink } from '../privacy/PrivacyLink'
 import { useTranslation } from 'react-i18next'
 import { CircleAlert, Compass, LogIn, Sparkles, UserPlus, WifiOff } from 'lucide-react'
 import { Button, buttonClasses, FitToScreen } from '../../components/ui'
@@ -90,6 +91,7 @@ export function WelcomePage() {
             <Compass size={18} aria-hidden /> {t('welcome.explore')}
           </Link>
         </div>
+        <PrivacyLink className="self-center short:text-xs" />
       </nav>
     </div>
   )

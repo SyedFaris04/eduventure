@@ -273,3 +273,16 @@ word-count spam filter, a perceptron), because numpy or scikit-learn would be te
   Pyodide. The owner's PC has no g++ (those tests are skipped there and say so); the "Lessons" GitHub workflow
   (`.github/workflows/content.yml`) runs on every push that touches a lesson, where g++ is required (`REQUIRE_GPP`).
 - The editor highlights C++ with `@codemirror/lang-cpp`; C++ has its own tap-to-insert key row.
+
+## 58. In-game feedback and a plain-language privacy page (2026-11-29)
+The owner chose feedback "inside the game": a form (what it is about, 1 to 5 stars, a ready-made sentence, and for 13 and
+over a text box) saved in a `feedback` table and read in `/admin`. Supabase was already the only place player data goes,
+and nothing outside the game (a form service, email) should see children's messages.
+- **Same rules as the camp board:** `send_feedback` checks the age band on the server; under 13s (and anyone without a
+  birth year) send presets only; typed text is at most 500 characters with no phone numbers or emails; 5 an hour.
+- **No identity in the inbox:** the row keeps `user_id` (so a deleted account deletes its feedback) but `feedback_inbox`
+  never returns it; admins see the age band, the screen, a coarse device (system and screen size, nothing that singles a
+  device out) and the build (`VITE_APP_VERSION`, the commit).
+- **Privacy page:** `/privacy` lists what the game really keeps (checked against the tables, `localStorage` keys and
+  outside hosts on 29 Nov) in English and Malay; other languages show English until a lawyer has checked the wording.
+  The address for privacy requests is empty until the owner chooses one, and the page says so.

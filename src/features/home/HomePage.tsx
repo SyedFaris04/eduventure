@@ -13,6 +13,8 @@ import { setAcademyOrigin } from '../academy/origin'
 import { Button, buttonClasses, Modal, Panel } from '../../components/ui'
 import { GuestUpgrade } from './GuestUpgrade'
 import { HomeLobby } from './HomeLobby'
+import { FeedbackButton } from '../feedback/FeedbackButton'
+import { PrivacyLink } from '../privacy/PrivacyLink'
 import { useShortScreen } from '../../app/useShortScreen'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
@@ -123,6 +125,7 @@ export function HomePage() {
             {t('common.appName').toUpperCase()}
           </p>
           <div className="flex flex-wrap items-center gap-2">
+            <FeedbackButton />
             <LanguagePicker />
             <Button
               variant="secondary"
@@ -201,6 +204,7 @@ export function HomePage() {
             {uid && <MissionsPanel uid={uid} />}
 
             {isGuest && <GuestUpgrade under13={under13} />}
+            <PrivacyLink className="self-center" />
           </div>
         </div>
       </div>

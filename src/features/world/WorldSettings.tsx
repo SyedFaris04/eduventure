@@ -2,6 +2,7 @@ import { useAudioSettings } from '../../audio/settings'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { RotateCcw, RotateCw, Settings, Undo2, X } from 'lucide-react'
+import { FeedbackButton } from '../feedback/FeedbackButton'
 import { Button, FitToScreen } from '../../components/ui'
 import { useCamera } from '../../world3d/cameraStore'
 import { PRESETS, type PresetId } from '../../world3d/projection'
@@ -101,6 +102,7 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
           </div>
         </div>
         {import.meta.env.VITE_ROOMS_URL && <VisibilitySetting />}
+        <FeedbackButton className="self-start short:min-h-8 short:text-xs" />
         </div>
         </FitToScreen>
       </section>

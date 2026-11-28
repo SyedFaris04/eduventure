@@ -8,6 +8,7 @@ import { MailCheck, ShieldCheck } from 'lucide-react'
 import { Button, Field, Select } from '../../components/ui'
 import { AuthLayout, FormMessage, ShowPasswordToggle } from './AuthLayout'
 import { AuthMessageError, signUp } from './authActions'
+import { PrivacyLink } from '../privacy/PrivacyLink'
 import { ageBandFromBirthYear } from './ageBand'
 import { BIRTH_YEAR_SPAN, makeSignupSchema, type SignupValues } from './schemas'
 import { useSessionStore } from './useSession'
@@ -127,6 +128,7 @@ export function SignupPage() {
         <Link to="/login" className="text-center text-sm font-semibold text-water-dark underline short:self-center">
           {t('auth.haveAccount')}
         </Link>
+        <PrivacyLink className="text-center short:self-center short:text-xs" />
       </form>
     </AuthLayout>
   )
