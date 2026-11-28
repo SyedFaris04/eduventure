@@ -6,8 +6,7 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
 ## Session 29 Nov 2026
 
-**1. Current phase:** Phase 0.5, beta readiness (branch `beta-basics`, not merged yet: waiting for the owner's approval
-to push the feedback migration).
+**1. Current phase:** Phase 0.5, beta readiness (branch `beta-basics`, merged).
 
 **2. Implemented this session**
 - **Beta tag:** unreviewed lessons show "Beta" (with a "still being checked" tooltip) in all 7 languages; the owner
@@ -29,10 +28,12 @@ to push the feedback migration).
 - **Phone fit:** 640 × 300, 740 × 360 and 844 × 390; the owner's 694 × 296 phone; the landscape test (4 passed). New
   checks: every part of the privacy page fits, and the feedback sheet (the adult version, the tallest) doesn't scroll.
 - **Build:** type-check and production build.
+- **Feedback on the server:** `tests/rls/feedback.test.ts`, 4 passed on the live project after the push (age rules,
+  contact details, 500 characters, 5 an hour, players can't read the table, the inbox hides who sent it). The
+  database linter and security advisors report no issues.
 
 **4. Implemented but not fully tested**
-- **Feedback server rules:** `tests/rls/feedback.test.ts` (age rules, contact details, 500 characters, 5 an hour,
-  players can't read the table, the inbox hides who sent it) can't run until the migration is pushed.
+- **A real phone:** sending feedback hasn't been tried on the owner's phone.
 - **Privacy wording:** not checked by a lawyer, and the privacy-request address is empty (the page says it is being
   set up).
 
@@ -52,8 +53,8 @@ to push the feedback migration).
 they were the hourly guest sign-in limit.
 
 **8. Remaining blockers**
-- **Owner approval:** pushing the feedback migration (then the server test, then merging).
-- **Owner choice:** an address for privacy requests, and a lawyer's check of the privacy page.
+- **Owner choice:** an address for privacy requests (the owner chose to leave it for now), and a lawyer's check of the
+  privacy page.
 - **Test project:** a separate Supabase test project (the owner sets it up in the other account); until then, tests
   use the live database in small batches.
 - **Owner setup:** custom SMTP, and deploying the room server.
@@ -69,7 +70,7 @@ they were the hourly guest sign-in limit.
 - **Docs:** `docs/decisions.md` (#58), the audit's status lines, this tracker.
 
 **10. Database and security changes**
-- **Feedback migration (written, not pushed):** a `feedback` table closed to players (RLS on, no grants); three
+- **Feedback migration (pushed 29 Nov, with the owner's approval):** a `feedback` table closed to players (RLS on, no grants); three
   `security definer` functions. `send_feedback` checks the age band on the server, blocks phone numbers and emails,
   caps text at 500 characters and allows 5 an hour. `feedback_inbox` and `close_feedback` are for admins and
   moderators only and never return who sent an item.
@@ -78,9 +79,10 @@ they were the hourly guest sign-in limit.
 **11. Performance observations:** none new. The new pages load on demand (their own chunks).
 
 **12. Next three tasks**
-1. **Feedback, server side:** push the migration (with approval), run the feedback server test, merge `beta-basics`.
-2. **Browser tests:** run the ones not run this week (parents, harvest, board, island, first-run, offline), in small
+1. **Browser tests:** run the ones not run this week (parents, harvest, board, island, first-run, offline), in small
    batches; give the shared helpers a time limit, so a refused guest sign-in fails in seconds instead of 15 minutes.
+2. **Test database:** the separate Supabase test project, once the owner has made it; then point the server and
+   browser tests at it.
 3. **Guided first adventure:** design it with the owner (Phase 1).
 
 ## Session 26–28 Nov 2026
