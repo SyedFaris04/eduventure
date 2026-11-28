@@ -856,7 +856,9 @@
     "play": "Escuchar",
     "answerLine": "Tu frase",
     "tray": "Palabras",
-    "matchHint": "Toca una palabra y luego su significado. Toca una pareja otra vez para deshacerla."
+    "matchHint": "Toca una palabra y luego su significado. Toca una pareja otra vez para deshacerla.",
+    "beta": "Beta",
+    "betaNote": "Todavía en revisión. ¡Avísanos si ves un error!"
   },
   "hall": {
     "title": "Salón de Idiomas",

@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { initI18n } from '../../i18n'
 
 const api = vi.hoisted(() => ({ startLesson: vi.fn(), answerStep: vi.fn(), noteWriteAttempt: vi.fn(), lessonSolution: vi.fn(), completeLesson: vi.fn(), useCatalogue: vi.fn(), useCourseProgress: vi.fn() }))
@@ -11,7 +11,7 @@ vi.mock('../authentication/useSession', () => ({ useSession: () => ({ session: {
 vi.mock('../character/useCharacter', () => ({ useProgression: () => ({ data: { xp: 0, level: 1, gold: 0 } }) }))
 
 const { LessonPlayer } = await import('./LessonPlayer')
-const { AcademyPage } = await import('./AcademyPages')
+const { AcademyPage, CoursePage } = await import('./AcademyPages')
 
 const wrap = (ui: React.ReactNode) => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter>{ui}</MemoryRouter></QueryClientProvider>)
 const lesson = (steps: unknown[]) => ({ attempt_id: 't', lesson: { id: 'en-u1-l1', title: 'Greetings', course_id: 'english-basics', unit_index: 1, lesson_index: 1 }, steps, results: [] })
@@ -148,5 +148,22 @@ describe('academies are separate', () => {
     unmount()
     wrap(<AcademyPage kind="language" />)
     expect(screen.getByText('English for Malaysian students').querySelector('svg')?.getAttribute('class')).toContain('lucide-languages')
+  })
+
+  it('lessons still in review carry a Beta tag; published lessons do not', () => {
+    const lessonRow = (id: string, n: number, status: string) => ({ id, course_id: 'english-basics', unit_index: 1, unit_title: 'Hello', lesson_index: n, title: `Lesson ${n}`, status })
+    api.useCatalogue.mockReturnValue({ data: { courses: [{ id: 'english-basics', kind: 'language', language: 'english', title: 'English', units: [{ index: 1, title: 'Hello', lessons: [lessonRow('en-u1-l1', 1, 'published'), lessonRow('en-u1-l2', 2, 'in_review')] }] }] } })
+    api.useCourseProgress.mockReturnValue({ data: new Set() })
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <MemoryRouter initialEntries={['/hall/english-basics']}>
+          <Routes>
+            <Route path="/hall/:course" element={<CoursePage />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
+    expect(screen.getByText('1.1 Lesson 1').closest('li')?.textContent).not.toMatch(/Beta/)
+    expect(screen.getByText('1.2 Lesson 2').closest('li')?.textContent).toMatch(/Beta/)
   })
 })

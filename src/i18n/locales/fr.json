@@ -856,7 +856,9 @@
     "play": "Écouter",
     "answerLine": "Ta phrase",
     "tray": "Mots",
-    "matchHint": "Touche un mot, puis son sens. Touche une paire à nouveau pour l'annuler."
+    "matchHint": "Touche un mot, puis son sens. Touche une paire à nouveau pour l'annuler.",
+    "beta": "Bêta",
+    "betaNote": "Encore en vérification. Dis-nous si tu vois une erreur !"
   },
   "hall": {
     "title": "Salle des langues",

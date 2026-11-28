@@ -111,6 +111,11 @@ export function CoursePage() {
                     <span className="font-semibold">
                       {u.index}.{l.lesson_index} {l.title}
                     </span>
+                    {l.status !== 'published' && (
+                      <span title={t('academy.betaNote')} className="ms-auto shrink-0 rounded-full bg-path/40 px-2 text-xs font-bold text-wood-dark">
+                        {t('academy.beta')}
+                      </span>
+                    )}
                   </>
                 )
                 return (
