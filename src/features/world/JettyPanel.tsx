@@ -4,6 +4,7 @@ import { Anchor, Clock, MapPin, Sailboat, X } from 'lucide-react'
 import { Button } from '../../components/ui'
 import { useGame } from '../../game/store'
 import { PLACES, type PlaceId } from '../../game/places'
+import { VisitByCode } from '../visits/VisitByCode'
 import { usePlace } from '../../game/placeStore'
 
 /** The boatman's list of places: sail to any built island; the next projects' islands say "Coming soon". */
@@ -21,7 +22,11 @@ export function JettyPanel({ returning = {} }: { returning?: Record<string, numb
   }, [open])
 
   if (!open) return null
-  const sail = (to: PlaceId) => useGame.setState({ jetty: false, travel: { to } })
+  // Sailing anywhere ends a visit to a friend's island.
+  const sail = (to: PlaceId) => {
+    usePlace.setState({ visiting: null })
+    useGame.setState({ jetty: false, travel: { to } })
+  }
 
   return (
     <div className="pointer-events-auto absolute inset-0 z-30 grid place-items-center overflow-y-auto bg-ink/45 p-3 short:p-1">
@@ -59,6 +64,9 @@ export function JettyPanel({ returning = {} }: { returning?: Record<string, numb
             )
           })}
         </ul>
+        <div className="mt-3 short:mt-2">
+          <VisitByCode />
+        </div>
       </section>
     </div>
   )

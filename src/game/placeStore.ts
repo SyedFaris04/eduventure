@@ -1,6 +1,10 @@
 import { create } from 'zustand'
 import type { Point } from './iso'
 import { PLACES, type PlaceId } from './places'
+import type { Placed } from '../features/island/rules'
+
+/** Someone else's My island being visited (decision #67): read-only, gone on reload or when leaving. */
+export type Visit = { code: string; name: string | null; items: Placed[] }
 
 const KEY = 'eduventure.place'
 
@@ -16,7 +20,7 @@ export function loadPlace(): PlaceId {
 }
 
 /** Where the player is. `arriving` means they came by boat, so they start on the jetty. */
-export const usePlace = create<{ place: PlaceId; arriving: boolean; resumeAt: Point | null }>(() => ({ place: loadPlace(), arriving: loadPlace() !== 'greenhaven', resumeAt: null }))
+export const usePlace = create<{ place: PlaceId; arriving: boolean; resumeAt: Point | null; visiting: Visit | null }>(() => ({ place: loadPlace(), arriving: loadPlace() !== 'greenhaven', resumeAt: null, visiting: null }))
 
 // Development builds only: lets automated tests see which place is showing.
 if (import.meta.env.DEV) (window as unknown as { __place: typeof usePlace }).__place = usePlace

@@ -1884,5 +1884,43 @@
       "name": "Explorador de idiomas",
       "how": "Lleva 5 temas de idiomas a Mejorando."
     }
+  },
+  "visits": {
+    "open": "Visitas",
+    "title": "Visitas",
+    "openLabel": "Dejar que las visitas vean mi isla",
+    "code": "El código de tu isla",
+    "shareOpen": "Compártelo en persona con amigos que conozcas. Pueden mirar y dejar un cumplido, nunca cambiar nada.",
+    "shareClosed": "Las visitas están cerradas. Actívalas para que amigos con tu código puedan mirar.",
+    "board": "Tablón de visitas (últimos 30 días)",
+    "noCompliments": "Aún no hay cumplidos.",
+    "visitRow": "Visitar la isla de un amigo",
+    "codeLabel": "Código de la isla",
+    "visit": "Visitar",
+    "visiting": "Visitando la isla de {{name}}",
+    "visitingAnon": "Visitando la isla de un amigo",
+    "compliment": "Dejar un cumplido",
+    "sent": "¡Cumplido enviado!",
+    "leave": "Salir",
+    "error": {
+      "notFound": "Ninguna isla tiene ese código. Compruébalo con tu amigo.",
+      "closed": "Esa isla está cerrada a las visitas ahora.",
+      "parent": "Pide primero a un padre o madre que vincule su cuenta.",
+      "parentOff": "Un padre o madre lo ha desactivado.",
+      "banned": "Las visitas no están disponibles.",
+      "off": "Activa primero «Los demás pueden verme» en ajustes.",
+      "already": "Ya dejaste un cumplido aquí hoy.",
+      "generic": "No se pudo hacer. Revisa tu conexión e inténtalo de nuevo."
+    },
+    "phrase": {
+      "c01": "¡Qué isla tan bonita!",
+      "c02": "¡Qué jardín tan bonito!",
+      "c03": "¡Grandes trofeos!",
+      "c04": "¡Qué acogedor!",
+      "c05": "¡Museo increíble!",
+      "c06": "¡Diseño genial!",
+      "c07": "¡Muy creativo!",
+      "c08": "¡Quiero volver!"
+    }
   }
 }

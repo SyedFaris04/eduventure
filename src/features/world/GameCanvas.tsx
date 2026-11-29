@@ -47,8 +47,10 @@ function CurrentPlace({ hero, pet, returning }: { hero: Appearance; pet?: Pet | 
   const camp = useCamp(place, Boolean(uid)).data
   const built = useMemo(() => new Set<string>(camp?.filter((p) => p.built).map((p) => p.project)), [camp])
   const fest = useFestivals(uid).data
-  // My island: the things this player has built there.
-  const island = useIslandItems(isPrivatePlace(place) ? uid : undefined).data
+  // My island: the things this player has built there, or, when visiting a friend's island, theirs (read-only).
+  const visiting = usePlace((s) => s.visiting)
+  const own = useIslandItems(isPrivatePlace(place) && !visiting ? uid : undefined).data
+  const island = visiting && isPrivatePlace(place) ? visiting.items : own
   const festivals = useMemo(() => fest?.festivals.map((f) => f.kind), [fest])
   // Coming back from the Code Academy: start where the player left, not at the jetty. The spot is cleared only
   // once the world has really appeared, because the map download can make React throw the first render away.
@@ -56,7 +58,7 @@ function CurrentPlace({ hero, pet, returning }: { hero: Appearance; pet?: Pet | 
   useEffect(() => {
     if (usePlace.getState().resumeAt) usePlace.setState({ resumeAt: null })
   }, [])
-  return <World3D key={place} hero={hero} pet={pet} returning={returning?.[place] ?? 0} map={map} atArrival={arriving} startAt={resumeAt ?? undefined} regrowing={regrowing} built={built} festivals={festivals} island={island} />
+  return <World3D key={`${place}:${visiting?.code ?? ''}`} hero={hero} pet={pet} returning={returning?.[place] ?? 0} map={map} atArrival={arriving} startAt={resumeAt ?? undefined} regrowing={regrowing} built={built} festivals={festivals} island={island} />
 }
 
 /** The 3D world, or a clear message when this device can't show it or the download failed. */
