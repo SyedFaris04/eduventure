@@ -4,6 +4,67 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 6: Phase 3 (boss phases and trophies)
+
+**1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `boss-rewards`, merged). The
+achievements release passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #64)
+- **Boss phases:** named Warm-up, Harder, Challenge and Final; round 3 serves matching, ordering and multi-select
+  questions first.
+- **Boss trophies:** five exclusive trophies for My island (new "Trophies" category). They're free, but each needs its
+  boss beaten and stands once. The build panel shows "Beat <boss>" or "On your island", and the victory screen says
+  where the trophy is.
+
+**3. Tested and passed**
+- **Server:** `tests/rls/trophies.test.ts`, 2 passed on the live project. The five trophies are in the catalogue
+  for free; a trophy is refused before the win, placed free after it, refused a second time, and another boss's
+  trophy is refused.
+- **Live check:** round 3 served 40 of 40 special-format questions, against 0 of 40 in round 1.
+- **Unit tests:** 575 passed, 1 skipped:
+  - trophy locks in the build panel;
+  - the new error messages;
+  - a 3D model and a name in 7 languages for every trophy.
+- **Browser tests:** island building and landscape (the boss panel) pass.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** the trophy models seen in the world (only checked in unit tests and the
+build panel's thumbnails).
+
+**5. Existing features modified:**
+- **Server functions:** `place_island_item`, `pick_boss_question`; the island catalogue (a `boss` column and the
+  Trophies category).
+- **Island:** the island generator, the build panel.
+- **Battles:** the boss panel's victory text.
+
+**6. Bugs discovered:** none.
+
+**7. Bugs fixed:** none.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified**
+- **New:** `supabase/migrations/20261129170000_boss_rewards.sql`, `20261129170001_island_items.sql` (generated),
+  `tests/rls/trophies.test.ts`.
+- **Changed:**
+  - `content/island-items.json`, `scripts/gen-island-items.mjs`;
+  - `src/features/island/{BuildPanel,islandApi,rules}.ts(x)` and their tests;
+  - `src/world3d/props/islandProps.ts`, `src/features/battle/BossPanel.tsx`, `src/i18n/locales/*`.
+- **Docs:** decision #64, the audit, this tracker.
+
+**10. Database and security changes (pushed):**
+- **Catalogue:** the island catalogue's category check and `boss` column.
+- **Functions:** `place_island_item` (trophy checks), `pick_boss_question` (round-3 order).
+- **Advisors:** no new grants; they reported no issues at the last check (part 5).
+
+**11. Performance observations:** none new.
+
+**12. Next three tasks**
+1. **Phase 3, pet:** personalities, play and learning hints (brief, part 7).
+2. **The other three island chapters** (the Mathematics Mountains first).
+3. **Phase 5, polish:** code lessons that fit a phone without scrolling, and an animation pass on battles (damage
+   numbers, combo feedback).
+
 ## Session 29 Nov 2026, part 5: Phase 3 (achievements and journal)
 
 **1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `achievements`, merged). Chapter

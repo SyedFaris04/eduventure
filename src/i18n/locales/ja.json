@@ -658,9 +658,9 @@
       "science": "理科",
       "wisdom": "ことばと知恵",
       "final": "決勝",
-      "r1": "ラウンド1",
-      "r2": "ラウンド2",
-      "r3": "ラウンド3"
+      "r1": "ウォームアップ",
+      "r2": "むずかしく",
+      "r3": "チャレンジ"
     },
     "intro": {
       "maths": "ラウンド1：守り神が数の力をためすぞ。3問正解でクリア。",
@@ -672,7 +672,8 @@
     "victoryText": "4つのラウンドをすべてクリア。グリーンヘイブンのほこりだ！",
     "lostText": "守り神はあなたの帰りを気長に待っています。手に入れたものはそのまま。解説を読んで、もう一度挑戦しよう。",
     "alreadyToday": "今日の守り神の報酬はもう受け取りました。また明日来てね！",
-    "locked": "{{name}}に挑むにはレベル{{level}}が必要です。"
+    "locked": "{{name}}に挑むにはレベル{{level}}が必要です。",
+    "trophyHint": "このボスのトロフィーは、マイアイランドの「つくる」メニューの「トロフィー」にあるよ。"
   },
   "shop": {
     "title": "ショップ",
@@ -1361,7 +1362,8 @@
       "lights": "あかり",
       "furniture": "家具",
       "malaysian": "マレーシア",
-      "water": "水"
+      "water": "水",
+      "trophies": "トロフィー"
     },
     "item": {
       "house_pondok": "ポンドック小屋",
@@ -1413,9 +1415,18 @@
       "pond": "池",
       "fountain": "噴水",
       "well": "井戸",
-      "bridge_small": "小さな橋"
+      "bridge_small": "小さな橋",
+      "trophy_guardian": "守護獣トロフィー",
+      "trophy_rafflesia": "ラフレシアトロフィー",
+      "trophy_abacus": "そろばんトロフィー",
+      "trophy_glitch": "グリッチトロフィー",
+      "trophy_lexicon": "レキシコントロフィー"
     },
-    "heroInTheWay": "先によけてね。きみの上に置かれちゃう！"
+    "heroInTheWay": "先によけてね。きみの上に置かれちゃう！",
+    "needBoss": "{{name}}をたおす",
+    "needBossError": "まずボスをたおすとこのトロフィーがもらえるよ。",
+    "alreadyPlaced": "そのトロフィーはもう島にあるよ。",
+    "onIsland": "島にあるよ"
   },
   "feedback": {
     "title": "ご意見を送る",

@@ -57,6 +57,12 @@
     { "id": "pond", "category": "water", "cost": { "stone": 10, "herbs": 4 }, "level": 1, "w": 2, "h": 2, "blocks": true },
     { "id": "fountain", "category": "water", "cost": { "stone": 24, "crystal": 4 }, "level": 6, "w": 2, "h": 2, "blocks": true },
     { "id": "well", "category": "water", "cost": { "stone": 14, "wood": 4 }, "level": 1, "w": 1, "h": 1, "blocks": true },
-    { "id": "bridge_small", "category": "water", "cost": { "wood": 10 }, "level": 2, "w": 2, "h": 1, "blocks": false }
+    { "id": "bridge_small", "category": "water", "cost": { "wood": 10 }, "level": 2, "w": 2, "h": 1, "blocks": false },
+
+    { "id": "trophy_guardian", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "guardian" },
+    { "id": "trophy_rafflesia", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "raja_rafflesia" },
+    { "id": "trophy_abacus", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "abacus_titan" },
+    { "id": "trophy_glitch", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "glitch_golem" },
+    { "id": "trophy_lexicon", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "lexicon_dragon" }
   ]
 }

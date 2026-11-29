@@ -658,9 +658,9 @@
       "science": "Sains",
       "wisdom": "Hikmah",
       "final": "Akhir",
-      "r1": "Pusingan 1",
-      "r2": "Pusingan 2",
-      "r3": "Pusingan 3"
+      "r1": "Memanaskan badan",
+      "r2": "Lebih susah",
+      "r3": "Cabaran"
     },
     "intro": {
       "maths": "Pusingan 1: Penjaga menguji nombor anda. Tiga jawapan betul untuk lepas pusingan.",
@@ -672,7 +672,8 @@
     "victoryText": "Anda melepasi keempat-empat pusingan. Greenhaven bangga dengan anda!",
     "lostText": "Penjaga menunggu anda kembali dengan sabar. Semua yang anda peroleh selamat; baca penjelasan dan cuba lagi.",
     "alreadyToday": "Anda sudah menuntut ganjaran Penjaga hari ini. Kembali esok untuk ganjaran lagi!",
-    "locked": "Capai tahap {{level}} untuk mencabar {{name}}."
+    "locked": "Capai tahap {{level}} untuk mencabar {{name}}.",
+    "trophyHint": "Trofi bos ini menanti dalam menu Bina di Pulau saya, di bawah Trofi."
   },
   "shop": {
     "title": "Kedai",
@@ -1361,7 +1362,8 @@
       "lights": "Lampu",
       "furniture": "Perabot",
       "malaysian": "Malaysia",
-      "water": "Air"
+      "water": "Air",
+      "trophies": "Trofi"
     },
     "item": {
       "house_pondok": "Pondok",
@@ -1413,9 +1415,18 @@
       "pond": "Kolam",
       "fountain": "Air pancut",
       "well": "Perigi",
-      "bridge_small": "Jambatan kecil"
+      "bridge_small": "Jambatan kecil",
+      "trophy_guardian": "Trofi Penjaga",
+      "trophy_rafflesia": "Trofi Rafflesia",
+      "trophy_abacus": "Trofi Abakus",
+      "trophy_glitch": "Trofi Glitch",
+      "trophy_lexicon": "Trofi Leksikon"
     },
-    "heroInTheWay": "Ke tepi dahulu: ia akan jatuh atas anda!"
+    "heroInTheWay": "Ke tepi dahulu: ia akan jatuh atas anda!",
+    "needBoss": "Kalahkan {{name}}",
+    "needBossError": "Kalahkan bosnya dahulu untuk mendapat trofi ini.",
+    "alreadyPlaced": "Trofi itu sudah ada di pulau anda.",
+    "onIsland": "Di pulau anda"
   },
   "feedback": {
     "title": "Hantar maklum balas",

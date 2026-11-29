@@ -658,9 +658,9 @@
       "science": "Sciences",
       "wisdom": "Sagesse",
       "final": "Finale",
-      "r1": "Manche 1",
-      "r2": "Manche 2",
-      "r3": "Manche 3"
+      "r1": "Échauffement",
+      "r2": "Plus dur",
+      "r3": "Défi"
     },
     "intro": {
       "maths": "Manche 1 : le Gardien teste tes calculs. Trois bonnes réponses pour passer la manche.",
@@ -672,7 +672,8 @@
     "victoryText": "Tu as réussi les quatre manches. Greenhaven est fier de toi !",
     "lostText": "Le Gardien attend patiemment ton retour. Tout ce que tu as gagné est conservé ; relis les explications et réessaie.",
     "alreadyToday": "Tu as déjà récupéré la récompense du Gardien aujourd'hui. Reviens demain pour une autre !",
-    "locked": "Atteins le niveau {{level}} pour défier {{name}}."
+    "locked": "Atteins le niveau {{level}} pour défier {{name}}.",
+    "trophyHint": "Le trophée de ce boss t’attend dans le menu Construire de Mon île, dans Trophées."
   },
   "shop": {
     "title": "Boutique",
@@ -1361,7 +1362,8 @@
       "lights": "Lumières",
       "furniture": "Mobilier",
       "malaysian": "Malaisie",
-      "water": "Eau"
+      "water": "Eau",
+      "trophies": "Trophées"
     },
     "item": {
       "house_pondok": "Cabane pondok",
@@ -1413,9 +1415,18 @@
       "pond": "Mare",
       "fountain": "Fontaine",
       "well": "Puits",
-      "bridge_small": "Petit pont"
+      "bridge_small": "Petit pont",
+      "trophy_guardian": "Trophée du Gardien",
+      "trophy_rafflesia": "Trophée Rafflesia",
+      "trophy_abacus": "Trophée du Boulier",
+      "trophy_glitch": "Trophée Glitch",
+      "trophy_lexicon": "Trophée Lexique"
     },
-    "heroInTheWay": "Pousse-toi d’abord : ça tomberait sur toi !"
+    "heroInTheWay": "Pousse-toi d’abord : ça tomberait sur toi !",
+    "needBoss": "Bats {{name}}",
+    "needBossError": "Bats d’abord son boss pour gagner ce trophée.",
+    "alreadyPlaced": "Ce trophée est déjà sur ton île.",
+    "onIsland": "Sur ton île"
   },
   "feedback": {
     "title": "Envoyer un avis",

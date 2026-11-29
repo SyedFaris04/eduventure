@@ -24,6 +24,8 @@ const ball = (c: string, at: V3, size: V3): Part => ['sphere', m(c), at, size]
 const leafy = (c: string, at: V3, size: V3): Part => ['sphere', leaf(c), at, size]
 const post = (c: string, x: number, z: number, h: number, r = 0.1): Part => ['cylinder', m(c), [x, h / 2, z], [r, h, r]]
 const flowers = (c: string, pts: [number, number][], y = 0.3, s = 0.12): Part[] => pts.map(([x, z]) => ball(c, [x, y, z], [s, s, s]))
+const GOLD = '#e0b23a'
+const trophyBase = (): Part[] => [box(C.stoneDark, [0, 0.12, 0], [0.8, 0.24, 0.8]), box(C.stone, [0, 0.3, 0], [0.6, 0.12, 0.6]), ['cylinder', m(GOLD), [0, 0.53, 0], [0.12, 0.34, 0.12]]]
 
 const MODELS: Record<string, () => Part[]> = {
   // ---- Houses
@@ -175,6 +177,36 @@ const MODELS: Record<string, () => Part[]> = {
     ...[-0.7, -0.35, 0, 0.35, 0.7].map((x): Part => box(C.light, [x, 0.12 + (0.7 - Math.abs(x)) * 0.25, 0], [0.33, 0.08, 0.8])),
     box(C.dark, [0, 0.45, 0.38], [1.7, 0.06, 0.05]),
     box(C.dark, [0, 0.45, -0.38], [1.7, 0.06, 0.05]),
+  ],
+
+  // ---- Boss trophies (decision #64): a stone plinth, a gold stand and each boss's emblem on top.
+  trophy_guardian: () => [...trophyBase(), ['sphere', glow('#6dbb4a'), [0, 0.95, 0], [0.46, 0.46, 0.46]], ['cone', m(GOLD), [0, 1.3, 0], [0.22, 0.28, 0.22]]],
+  trophy_rafflesia: () => [
+    ...trophyBase(),
+    ...[0, 1, 2, 3, 4].map((i): Part => ball('#c8323a', [Math.cos((i * Math.PI * 2) / 5) * 0.2, 0.92, Math.sin((i * Math.PI * 2) / 5) * 0.2], [0.24, 0.12, 0.24])),
+    ['sphere', glow('#ffd23f'), [0, 0.96, 0], [0.16, 0.16, 0.16]],
+  ],
+  trophy_abacus: () => [
+    ...trophyBase(),
+    box(C.dark, [0, 0.74, 0], [0.62, 0.05, 0.1]),
+    box(C.dark, [0, 1.18, 0], [0.62, 0.05, 0.1]),
+    box(C.dark, [-0.29, 0.96, 0], [0.05, 0.44, 0.1]),
+    box(C.dark, [0.29, 0.96, 0], [0.05, 0.44, 0.1]),
+    ...[0.86, 0.96, 1.06].flatMap((y, r) => [-0.15, 0, 0.15].map((x): Part => ball(['#c8553d', '#3d7fc8', '#e0b23a'][r], [x + (r - 1) * 0.04, y, 0], [0.09, 0.09, 0.09]))),
+  ],
+  trophy_glitch: () => [
+    ...trophyBase(),
+    box('#2a2f45', [0, 0.82, 0], [0.34, 0.3, 0.34]),
+    ['box', glow('#38e0ff'), [0.06, 1.08, 0.04], [0.22, 0.22, 0.22], [0.4, 0.6, 0]],
+    ['box', glow('#b46bff'), [-0.08, 1.3, -0.03], [0.12, 0.12, 0.12], [0.7, 0.2, 0.3]],
+  ],
+  trophy_lexicon: () => [
+    ...trophyBase(),
+    box('#6b3fa0', [0, 0.8, 0], [0.5, 0.1, 0.36]),
+    box(C.cream, [0, 0.87, 0], [0.46, 0.05, 0.32]),
+    ['cone', m('#6b3fa0'), [-0.16, 1.02, 0], [0.12, 0.26, 0.12]],
+    ['cone', m('#6b3fa0'), [0.16, 1.02, 0], [0.12, 0.26, 0.12]],
+    ['sphere', glow('#ffd23f'), [0, 1.12, 0], [0.14, 0.14, 0.14]],
   ],
 }
 
