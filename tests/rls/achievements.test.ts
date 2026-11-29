@@ -45,7 +45,7 @@ describe.skipIf(!url || !key)('achievements (live project)', () => {
     expect(one(list, 'monster_hunter')).toMatchObject({ category: 'combat', goal: 10 })
   })
 
-  it('counts what the server saw, and marks an achievement new only the first time it is earned', async () => {
+  it('counts what the server saw, and marks an achievement new only the first time it is earned', { timeout: 90_000 }, async () => {
     await winBattle(a)
     let list = await mine(a)
     expect(one(list, 'monster_hunter').progress).toBe(1)
@@ -59,7 +59,9 @@ describe.skipIf(!url || !key)('achievements (live project)', () => {
     expect(one(list, 'first_adventure')).toMatchObject({ progress: 1, new: true })
     expect(one(list, 'first_adventure').earned_at).not.toBeNull()
     expect(one(list, 'collector').progress).toBe(1) // the Leaf Crown from that quest
+    const started = Date.now()
     list = await mine(a)
+    expect(Date.now() - started).toBeLessThan(2000) // counting every achievement stays quick
     expect(one(list, 'first_adventure')).toMatchObject({ progress: 1, new: false })
   })
 

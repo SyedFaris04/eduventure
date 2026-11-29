@@ -10,6 +10,8 @@ describe('island errors', () => {
     expect(islandErrorKey("Time's up for today — see you tomorrow!")).toBe('parents.timeUp')
     expect(islandErrorKey('Beat the boss first')).toBe('island.needBossError')
     expect(islandErrorKey('You have already placed this trophy')).toBe('island.alreadyPlaced')
+    expect(islandErrorKey('Reach the milestone first')).toBe('island.needMilestoneError')
+    expect(islandErrorKey('You have already placed this exhibit')).toBe('island.alreadyPlaced')
     expect(islandErrorKey('odd')).toBe('island.generic')
   })
 })

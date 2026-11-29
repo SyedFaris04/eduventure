@@ -1426,7 +1426,8 @@
       "furniture": "Mobilier",
       "malaysian": "Malaisie",
       "water": "Eau",
-      "trophies": "Trophées"
+      "trophies": "Trophées",
+      "museum": "Musée"
     },
     "item": {
       "house_pondok": "Cabane pondok",
@@ -1483,13 +1484,19 @@
       "trophy_rafflesia": "Trophée Rafflesia",
       "trophy_abacus": "Trophée du Boulier",
       "trophy_glitch": "Trophée Glitch",
-      "trophy_lexicon": "Trophée Lexique"
+      "trophy_lexicon": "Trophée Lexique",
+      "golden_abacus": "Boulier d’or",
+      "crystal_microscope": "Microscope de cristal",
+      "mini_robot": "Mini robot",
+      "language_scroll": "Parchemin des langues anciennes"
     },
     "heroInTheWay": "Pousse-toi d’abord : ça tomberait sur toi !",
     "needBoss": "Bats {{name}}",
     "needBossError": "Bats d’abord son boss pour gagner ce trophée.",
-    "alreadyPlaced": "Ce trophée est déjà sur ton île.",
-    "onIsland": "Sur ton île"
+    "alreadyPlaced": "C’est déjà sur ton île.",
+    "onIsland": "Sur ton île",
+    "needAchievement": "Obtiens {{name}}",
+    "needMilestoneError": "Atteins d’abord son objectif d’apprentissage pour gagner cette pièce."
   },
   "feedback": {
     "title": "Envoyer un avis",
@@ -1860,6 +1867,22 @@
     "festival_friend": {
       "name": "Ami des fêtes",
       "how": "Obtiens un objet d'un stand de fête."
+    },
+    "maths_explorer": {
+      "name": "Explorateur des maths",
+      "how": "Amène 5 thèmes de maths à En progrès."
+    },
+    "science_explorer": {
+      "name": "Explorateur des sciences",
+      "how": "Amène 5 thèmes de sciences à En progrès."
+    },
+    "tech_explorer": {
+      "name": "Explorateur techno",
+      "how": "Amène 5 thèmes de technologie à En progrès."
+    },
+    "language_explorer": {
+      "name": "Explorateur des langues",
+      "how": "Amène 5 thèmes de langues à En progrès."
     }
   }
 }

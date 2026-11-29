@@ -1426,7 +1426,8 @@
       "furniture": "Furniture",
       "malaysian": "Malaysian",
       "water": "Water",
-      "trophies": "Trophies"
+      "trophies": "Trophies",
+      "museum": "Museum"
     },
     "item": {
       "house_pondok": "Pondok hut",
@@ -1483,13 +1484,19 @@
       "trophy_rafflesia": "Rafflesia Trophy",
       "trophy_abacus": "Abacus Trophy",
       "trophy_glitch": "Glitch Trophy",
-      "trophy_lexicon": "Lexicon Trophy"
+      "trophy_lexicon": "Lexicon Trophy",
+      "golden_abacus": "Golden Abacus",
+      "crystal_microscope": "Crystal Microscope",
+      "mini_robot": "Mini Robot",
+      "language_scroll": "Ancient Language Scroll"
     },
     "heroInTheWay": "Step aside first: it would land on you!",
     "needBoss": "Beat {{name}}",
     "needBossError": "Beat its boss first to earn this trophy.",
-    "alreadyPlaced": "That trophy is already on your island.",
-    "onIsland": "On your island"
+    "alreadyPlaced": "That is already on your island.",
+    "onIsland": "On your island",
+    "needAchievement": "Earn {{name}}",
+    "needMilestoneError": "Reach its learning milestone first to earn this exhibit."
   },
   "feedback": {
     "title": "Send feedback",
@@ -1860,6 +1867,22 @@
     "festival_friend": {
       "name": "Festival Friend",
       "how": "Get an item from a festival stall."
+    },
+    "maths_explorer": {
+      "name": "Maths Explorer",
+      "how": "Bring 5 maths topics up to Improving."
+    },
+    "science_explorer": {
+      "name": "Science Explorer",
+      "how": "Bring 5 science topics up to Improving."
+    },
+    "tech_explorer": {
+      "name": "Tech Explorer",
+      "how": "Bring 5 technology topics up to Improving."
+    },
+    "language_explorer": {
+      "name": "Language Explorer",
+      "how": "Bring 5 language topics up to Improving."
     }
   }
 }

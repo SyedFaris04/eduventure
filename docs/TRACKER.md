@@ -4,6 +4,63 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 8: Phase 3 (the Knowledge Museum)
+
+**1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `museum`, merged). The pet release
+passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #66)
+- **The Knowledge Museum:** four exhibits on My island, each earned by a new field achievement (5 topics at
+  Improving), free and placed once.
+
+**3. Tested and passed**
+- **Server:** `tests/rls/trophies.test.ts` passed on the live project, with the four exhibits and their milestones,
+  an exhibit refused before its milestone, and the milestone in achievements. `tests/rls/achievements.test.ts`
+  passed (3), and counting every achievement took under 2 seconds.
+- **Unit tests:** 587 passed, 1 skipped:
+  - the build panel's museum lock;
+  - the new error messages;
+  - the achievement list read from both migrations;
+  - a model and a name for every exhibit.
+- **Browser tests:** island building, and phone fit at 740 × 360 (the Journal with 23 achievements).
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** placing an exhibit after earning its milestone (the server path is the same
+as trophies, which is tested; a test player can't reach five Improving topics quickly).
+
+**5. Existing features modified:**
+- **Server functions:** `achievement_progress` (four more counts), `place_island_item` (exhibit checks); the island
+  catalogue (`museum` category, `achievement` column).
+- **Island:** the generator, the build panel.
+- **Achievements:** the achievement list; the "already placed" message is now about any once-only piece.
+
+**6. Bugs discovered:** the first push of the migration failed (a subquery read as a set of arrays). Nothing was
+applied; fixed and pushed.
+
+**7. Bugs fixed:** that one.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified**
+- **New:** `supabase/migrations/20261129180000_museum.sql`, `20261129180001_island_items.sql` (generated).
+- **Changed:**
+  - `content/island-items.json`, `scripts/gen-island-items.mjs`;
+  - `src/features/island/*`, `src/features/journal/{achievements,journal.test}.ts(x)`;
+  - `src/world3d/props/islandProps.ts`, `src/i18n/locales/*`;
+  - `tests/rls/{trophies,achievements}.test.ts`, `tests/e2e/phone-fit.spec.ts`.
+- **Docs:** decision #66, the audit, this tracker.
+
+**10. Database and security changes (pushed):** four achievements, `field_topics_improving` (internal), the
+catalogue column and category, and both functions. No new grants.
+
+**11. Performance observations:** `my_achievements` under 2 seconds in the live test.
+
+**12. Next three tasks**
+1. **Island visits** with a privacy design: owner opt-in, a code to share, predefined compliments, nobody can change
+   another player's island, and rules for under 13s.
+2. **The other three island chapters** (the Mathematics Mountains first).
+3. **Phase 5, polish:** code lessons that fit a phone, battle feedback.
+
 ## Session 29 Nov 2026, part 7: Phase 3 (the pet)
 
 **1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `pet-life`, merged). The boss

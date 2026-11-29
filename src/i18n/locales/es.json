@@ -1426,7 +1426,8 @@
       "furniture": "Muebles",
       "malaysian": "Malasia",
       "water": "Agua",
-      "trophies": "Trofeos"
+      "trophies": "Trofeos",
+      "museum": "Museo"
     },
     "item": {
       "house_pondok": "Choza pondok",
@@ -1483,13 +1484,19 @@
       "trophy_rafflesia": "Trofeo Rafflesia",
       "trophy_abacus": "Trofeo del Ábaco",
       "trophy_glitch": "Trofeo Glitch",
-      "trophy_lexicon": "Trofeo Lexicón"
+      "trophy_lexicon": "Trofeo Lexicón",
+      "golden_abacus": "Ábaco de oro",
+      "crystal_microscope": "Microscopio de cristal",
+      "mini_robot": "Mini robot",
+      "language_scroll": "Pergamino de lenguas antiguas"
     },
     "heroInTheWay": "¡Apártate primero: caería encima de ti!",
     "needBoss": "Vence a {{name}}",
     "needBossError": "Vence primero a su jefe para ganar este trofeo.",
-    "alreadyPlaced": "Ese trofeo ya está en tu isla.",
-    "onIsland": "En tu isla"
+    "alreadyPlaced": "Eso ya está en tu isla.",
+    "onIsland": "En tu isla",
+    "needAchievement": "Consigue {{name}}",
+    "needMilestoneError": "Alcanza primero su meta de aprendizaje para ganar esta pieza."
   },
   "feedback": {
     "title": "Enviar comentarios",
@@ -1860,6 +1867,22 @@
     "festival_friend": {
       "name": "Amigo de las fiestas",
       "how": "Consigue un objeto de un puesto de festival."
+    },
+    "maths_explorer": {
+      "name": "Explorador de mates",
+      "how": "Lleva 5 temas de matemáticas a Mejorando."
+    },
+    "science_explorer": {
+      "name": "Explorador de ciencias",
+      "how": "Lleva 5 temas de ciencias a Mejorando."
+    },
+    "tech_explorer": {
+      "name": "Explorador tecnológico",
+      "how": "Lleva 5 temas de tecnología a Mejorando."
+    },
+    "language_explorer": {
+      "name": "Explorador de idiomas",
+      "how": "Lleva 5 temas de idiomas a Mejorando."
     }
   }
 }

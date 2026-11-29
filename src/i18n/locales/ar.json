@@ -1426,7 +1426,8 @@
       "furniture": "الأثاث",
       "malaysian": "ماليزيا",
       "water": "الماء",
-      "trophies": "الكؤوس"
+      "trophies": "الكؤوس",
+      "museum": "المتحف"
     },
     "item": {
       "house_pondok": "كوخ بوندوك",
@@ -1483,13 +1484,19 @@
       "trophy_rafflesia": "كأس رافليسيا",
       "trophy_abacus": "كأس المعداد",
       "trophy_glitch": "كأس غليتش",
-      "trophy_lexicon": "كأس المعجم"
+      "trophy_lexicon": "كأس المعجم",
+      "golden_abacus": "المعداد الذهبي",
+      "crystal_microscope": "المجهر البلّوري",
+      "mini_robot": "الروبوت الصغير",
+      "language_scroll": "لفافة اللغات القديمة"
     },
     "heroInTheWay": "ابتعد قليلًا أولًا: ستقع عليك!",
     "needBoss": "اهزم {{name}}",
     "needBossError": "اهزم زعيمها أولًا لتربح هذه الكأس.",
-    "alreadyPlaced": "هذه الكأس موجودة في جزيرتك.",
-    "onIsland": "في جزيرتك"
+    "alreadyPlaced": "هذه موجودة في جزيرتك.",
+    "onIsland": "في جزيرتك",
+    "needAchievement": "احصل على {{name}}",
+    "needMilestoneError": "حقّق هدف التعلّم أولًا لتربح هذه القطعة."
   },
   "feedback": {
     "title": "أرسل ملاحظاتك",
@@ -1860,6 +1867,22 @@
     "festival_friend": {
       "name": "صديق المهرجانات",
       "how": "احصل على غرض من كشك مهرجان."
+    },
+    "maths_explorer": {
+      "name": "مستكشف الرياضيات",
+      "how": "أوصل 5 موضوعات رياضيات إلى «يتحسّن»."
+    },
+    "science_explorer": {
+      "name": "مستكشف العلوم",
+      "how": "أوصل 5 موضوعات علوم إلى «يتحسّن»."
+    },
+    "tech_explorer": {
+      "name": "مستكشف التقنية",
+      "how": "أوصل 5 موضوعات تقنية إلى «يتحسّن»."
+    },
+    "language_explorer": {
+      "name": "مستكشف اللغات",
+      "how": "أوصل 5 موضوعات لغة إلى «يتحسّن»."
     }
   }
 }

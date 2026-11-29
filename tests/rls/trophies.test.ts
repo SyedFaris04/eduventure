@@ -7,7 +7,7 @@ const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 // One guest only: Supabase limits guest sign-ins per hour (decision #20).
-describe.skipIf(!url || !key)('boss trophies on My island (live project)', () => {
+describe.skipIf(!url || !key)('boss trophies and the museum on My island (live project)', () => {
   let a: SupabaseClient
   const place = (item: string, x: number, y: number) => a.rpc('place_island_item', { p_item: item, p_x: x, p_y: y, p_rot: 0 })
 
@@ -25,6 +25,16 @@ describe.skipIf(!url || !key)('boss trophies on My island (live project)', () =>
       ['trophy_guardian', 'guardian'], ['trophy_rafflesia', 'raja_rafflesia'], ['trophy_abacus', 'abacus_titan'], ['trophy_glitch', 'glitch_golem'], ['trophy_lexicon', 'lexicon_dragon'],
     ])
     expect(data!.every((r) => Object.keys(r.cost).length === 0)).toBe(true)
+  })
+
+  it('the museum lists an exhibit per field, each needing its learning milestone (an achievement)', async () => {
+    const { data } = await a.from('island_catalog').select('id, achievement, cost').eq('category', 'museum').order('sort')
+    expect(data!.map((r) => [r.id, r.achievement])).toEqual([
+      ['golden_abacus', 'maths_explorer'], ['crystal_microscope', 'science_explorer'], ['mini_robot', 'tech_explorer'], ['language_scroll', 'language_explorer'],
+    ])
+    expect((await place('golden_abacus', 6, 8)).error?.message).toMatch(/Reach the milestone first/)
+    const { data: list } = await a.rpc('my_achievements')
+    expect((list as { id: string; goal: number; progress: number }[]).find((x) => x.id === 'maths_explorer')).toMatchObject({ goal: 5, progress: 0 })
   })
 
   it('a trophy needs its boss beaten, costs nothing, and stands on the island once', { timeout: 150_000 }, async () => {

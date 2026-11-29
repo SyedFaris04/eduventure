@@ -1426,7 +1426,8 @@
       "furniture": "家具",
       "malaysian": "马来西亚",
       "water": "水景",
-      "trophies": "奖杯"
+      "trophies": "奖杯",
+      "museum": "博物馆"
     },
     "item": {
       "house_pondok": "小茅屋",
@@ -1483,13 +1484,19 @@
       "trophy_rafflesia": "大王花奖杯",
       "trophy_abacus": "算盘奖杯",
       "trophy_glitch": "故障奖杯",
-      "trophy_lexicon": "词典奖杯"
+      "trophy_lexicon": "词典奖杯",
+      "golden_abacus": "金算盘",
+      "crystal_microscope": "水晶显微镜",
+      "mini_robot": "迷你机器人",
+      "language_scroll": "古老的语言卷轴"
     },
     "heroInTheWay": "先让开一点：它会压到你！",
     "needBoss": "打败{{name}}",
     "needBossError": "先打败它的首领才能获得这个奖杯。",
-    "alreadyPlaced": "这个奖杯已经在你的岛上了。",
-    "onIsland": "在你的岛上"
+    "alreadyPlaced": "它已经在你的岛上了。",
+    "onIsland": "在你的岛上",
+    "needAchievement": "获得{{name}}",
+    "needMilestoneError": "先达到它的学习里程碑才能获得这件展品。"
   },
   "feedback": {
     "title": "发送反馈",
@@ -1860,6 +1867,22 @@
     "festival_friend": {
       "name": "节日之友",
       "how": "从节日摊位得到一件物品。"
+    },
+    "maths_explorer": {
+      "name": "数学探索者",
+      "how": "让 5 个数学主题达到“进步中”。"
+    },
+    "science_explorer": {
+      "name": "科学探索者",
+      "how": "让 5 个科学主题达到“进步中”。"
+    },
+    "tech_explorer": {
+      "name": "科技探索者",
+      "how": "让 5 个科技主题达到“进步中”。"
+    },
+    "language_explorer": {
+      "name": "语言探索者",
+      "how": "让 5 个语言主题达到“进步中”。"
     }
   }
 }

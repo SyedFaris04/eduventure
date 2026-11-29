@@ -1,6 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import sql from '../../../supabase/migrations/20261129160000_achievements.sql?raw'
+// The achievement rows, from every migration that adds some, in order.
+const sql = Object.values(import.meta.glob<string>('../../../supabase/migrations/*_{achievements,museum}.sql', { eager: true, query: '?raw', import: 'default' })).join('\n')
 import en from '../../i18n/locales/en.json'
 import { initI18n } from '../../i18n'
 import { ACHIEVEMENTS, type Achievement } from './achievements'
@@ -36,7 +37,7 @@ describe('achievements', () => {
     expect(hunter.textContent).toMatch(/3\/10/)
     const first = within(screen.getByRole('list', { name: 'Exploration' })).getByText('First Adventure').closest('li')!
     expect(first.textContent).toMatch(/Earned/)
-    expect(screen.getByText('1 of 19 earned')).toBeTruthy()
+    expect(screen.getByText(`1 of ${ACHIEVEMENTS.length} earned`)).toBeTruthy()
   })
 
   it('a newly earned achievement is celebrated once, then goes away', () => {

@@ -63,6 +63,11 @@
     { "id": "trophy_rafflesia", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "raja_rafflesia" },
     { "id": "trophy_abacus", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "abacus_titan" },
     { "id": "trophy_glitch", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "glitch_golem" },
-    { "id": "trophy_lexicon", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "lexicon_dragon" }
+    { "id": "trophy_lexicon", "category": "trophies", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "boss": "lexicon_dragon" },
+
+    { "id": "golden_abacus", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "maths_explorer" },
+    { "id": "crystal_microscope", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "science_explorer" },
+    { "id": "mini_robot", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "tech_explorer" },
+    { "id": "language_scroll", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "language_explorer" }
   ]
 }
