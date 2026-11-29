@@ -1,3 +1,4 @@
+import { FinisherOverlay } from '../features/battle/FinisherOverlay'
 import { DEFAULT_APPEARANCE } from '../features/character/appearance'
 import { GameCanvas } from '../features/world/GameCanvas'
 import { BUILT_PLACES, type PlaceId } from '../game/places'
@@ -41,7 +42,10 @@ function showcaseItems(): Placed[] {
 const at = new URLSearchParams(location.search).get('at')?.split(',').map(Number)
 if (at?.length === 2) usePlace.setState({ resumeAt: { x: at[0], y: at[1] } })
 
-/** Development-only (/dev/world): the 3D world without signing in, for screenshots and frame-time checks (?fps). */
+/**
+ * Development-only (/dev/world): the 3D world without signing in, for screenshots and frame-time checks (?fps), and
+ * the defeat cutscene's 2D layer (set `finisher` in the store from the console to play it).
+ */
 export default function WorldLab() {
   const queryClient = useQueryClient()
   if (festivals.length && !queryClient.getQueryData(festivalsKey(undefined)))
@@ -53,6 +57,7 @@ export default function WorldLab() {
   return (
     <main className="fixed inset-0 overflow-hidden bg-[#5fb3d9]">
       <GameCanvas hero={DEFAULT_APPEARANCE} />
+      <FinisherOverlay />
     </main>
   )
 }

@@ -34,7 +34,7 @@ test('every world panel fits a sideways phone', async ({ page }) => {
 
   // The HUD, the joystick and the action button never overlap.
   const boxes = await Promise.all(
-    [page.getByRole('region', { name: 'Your hero' }), page.locator('[aria-label="Movement pad"]')].map((l) => l.first().boundingBox()),
+    [page.getByRole('region', { name: 'Your hero' }), page.getByTestId('stick-pad')].map((l) => l.first().boundingBox()),
   )
   if (boxes[0] && boxes[1]) {
     const [a, b] = boxes as { x: number; y: number; width: number; height: number }[]

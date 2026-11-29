@@ -28,6 +28,23 @@ describe('the defeat cutscene overlay', () => {
     expect(screen.queryByText('Victory!')).toBeNull()
   })
 
+  it('a battle won without losing any health is called flawless; otherwise a streak of right answers is named', () => {
+    useGame.setState({ finisher: { monsterId: 'm1', name: 'Sproutling', startedAt: 0, flawless: true, combo: 4 } })
+    const { unmount } = render(<FinisherOverlay />)
+    expect(screen.getByText('Flawless!')).toBeTruthy()
+    unmount()
+    useGame.setState({ finisher: { monsterId: 'm1', name: 'Sproutling', startedAt: 0, flawless: false, combo: 4 } })
+    render(<FinisherOverlay />)
+    expect(screen.queryByText('Flawless!')).toBeNull()
+    expect(screen.getByText('4 right in a row!')).toBeTruthy()
+  })
+
+  it('a single lucky answer gets no tag', () => {
+    useGame.setState({ finisher: { monsterId: 'm1', name: 'Sproutling', startedAt: 0, flawless: false, combo: 1 } })
+    render(<FinisherOverlay />)
+    expect(screen.queryByText(/in a row/)).toBeNull()
+  })
+
   it('a tap skips straight to the rewards', () => {
     render(<FinisherOverlay />)
     fireEvent.pointerDown(screen.getByRole('status'))

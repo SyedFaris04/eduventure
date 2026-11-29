@@ -471,3 +471,37 @@ The brief's parts 11 and 12; the full numbers are in `docs/ECONOMY-REVIEW-2026-1
   tokens would turn badges into something to grind. Gold, festival tokens and materials each keep one purpose.
 - **One thing to watch:** the step to level 5 before chapter two's boss (about 4–6 battles short for a player who
   plays straight through). If players stall there, lower the island-boss gate to level 4.
+
+## 73. Weather on every island (2026-11-30)
+The owner asked for weather effects.
+- **Each island has its own weather, on a shared clock:** a new spell every 6 minutes, the same for everyone on that
+  island. Greenhaven and My island: clear, falling leaves, rain. The rainforest: rain and mist. The mountains: snow
+  and mist. The kingdom: blossom petals, sometimes rain. Tech City: drifting sparks, sometimes rain. Every island has
+  clear spells. It is only for looks: nothing in the game depends on it.
+- **Particles fall in a box round the player and stay put in the world,** so walking through rain looks right.
+  High draws up to 1,000, Normal a third, and Low and reduced motion draw none. Rain and mist also bring the fog in
+  and grey the sky; that costs nothing, so it shows on every setting. Spells fade from one to the next.
+- **`?weather=rain` (or snow, mist, petals, leaves, sparks, clear) on any world page** shows one weather, for checking.
+- **Not measured on a real phone yet:** the owner's phone test should include rain on Normal.
+
+## 74. A more dramatic defeat cutscene (2026-11-30)
+The owner asked for it to be "more engaging and dramatic and cool". It builds on #53 and stays short (3 seconds, a
+tap skips) and off under reduced motion.
+- **The beats:** power spirals in to the hero while the camera swoops in (with speed lines and a rising sound); a
+  glowing arc on the swing; on the blow the world freezes for 140 ms (a hit-stop), the screen flashes, the camera
+  punches in and shakes, and a pillar of light, three shockwaves and sparkles burst from the monster with a deep
+  thump; VICTORY slams in over a turning sunburst, a shine sweeps across it, and confetti falls on the cheer.
+- **A tag that rewards playing well:** "Flawless!" when the player lost no health, otherwise "4 right in a row!" for a
+  streak of 2 or more. It praises answers, not luck.
+- **The timeline is pure (`src/world3d/finisher.ts`)** and unit-tested: the order of beats, the swoop, the punch, the
+  motes, the arc and the pillar.
+
+## 75. One way to move on a touch screen; music stops in the background (2026-11-30)
+The owner found the joystick too rigid, wanted one way to move at a time, and heard music after minimising the game.
+- **A floating joystick:** it appears wherever the thumb lands in the bottom-left corner (42 % of the width, 55 % of
+  the height) and follows a thumb that drags past its edge. Between touches it rests, faint, in the corner.
+- **Settings → Moving: "Joystick" or "Tap to move"** (saved on the device; touch screens only, the joystick by
+  default). With the joystick, tapping the ground no longer walks; with tapping, the joystick is hidden. With a mouse,
+  clicking and the keys both work as before. Building on My island hides the joystick so the corner can be tapped.
+- **Music and effects pause whenever the game is hidden** (minimised, another app or tab, the screen off), from the
+  page's visibility and, in the Android app, its own pause and resume events. They come back on return.

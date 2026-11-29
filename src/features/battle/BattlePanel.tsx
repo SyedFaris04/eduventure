@@ -107,7 +107,7 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
       // The defeat cutscene (decision #53): the last answer shows for a moment, then the world takes the stage.
       const cut = won && !reducedMotion()
       reactToAnswer(r.correct, won && !cut)
-      if (cut) setTimeout(() => useGame.setState({ finisher: { monsterId, name: monsterName, startedAt: performance.now() } }), HIT_MS)
+      if (cut) setTimeout(() => useGame.setState({ finisher: { monsterId, name: monsterName, startedAt: performance.now(), flawless: r.state.player_hp >= 100, combo: r.state.combo } }), HIT_MS)
       else if (won) useGame.setState((s) => ({ defeated: [...s.defeated, monsterId] }))
       if (won) setTimeout(() => playSfx('victory'), cut ? HIT_MS + FINISHER.bannerAt : 350)
       else if (r.state.status === 'lost') setTimeout(() => playSfx('defeat'), 350)

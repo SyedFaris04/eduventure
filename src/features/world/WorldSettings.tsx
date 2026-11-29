@@ -9,9 +9,11 @@ import { PRESETS, type PresetId } from '../../world3d/projection'
 import { useQuality } from '../../world3d/qualityStore'
 import type { QualityChoice } from '../../world3d/quality'
 import { VisibilitySetting } from '../multiplayer/VisibilitySetting'
+import { touchScreen, useMoveMode, type MoveMode } from './moveMode'
 
 const PRESET_IDS = Object.keys(PRESETS) as PresetId[]
 const QUALITIES: QualityChoice[] = ['auto', 'high', 'normal', 'low']
+const MOVES: [MoveMode, string][] = [['stick', 'settings.moveStick'], ['tap', 'settings.moveTap']]
 
 function Slider({ label, value, min, max, step = 1, onChange }: { label: string; value: number; min: number; max: number; step?: number; onChange: (v: number) => void }) {
   return (
@@ -30,6 +32,7 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
   const cam = useCamera()
   const quality = useQuality()
   const sound = useAudioSettings()
+  const move = useMoveMode()
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', key)
@@ -90,6 +93,20 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
           <Slider label={t('settings.music')} value={Math.round(sound.music * 100)} min={0} max={100} onChange={(v) => sound.set({ music: v / 100 })} />
           <Slider label={t('settings.effects')} value={Math.round(sound.effects * 100)} min={0} max={100} onChange={(v) => sound.set({ effects: v / 100 })} />
         </div>
+
+        {/* Touch screens walk one way at a time; with a mouse, clicking and the keys both work. */}
+        {touchScreen() && (
+          <div className="flex flex-col gap-2">
+            <p className="font-display font-semibold">{t('settings.moving')}</p>
+            <div className="flex gap-2">
+              {MOVES.map(([m, label]) => (
+                <Button key={m} variant={move.mode === m ? 'primary' : 'secondary'} aria-pressed={move.mode === m} onClick={() => move.set(m)}>
+                  {t(label)}
+                </Button>
+              ))}
+            </div>
+          </div>
+        )}
 
         <div className="flex flex-col gap-2">
           <p className="font-display font-semibold">{t('settings.graphics')}</p>

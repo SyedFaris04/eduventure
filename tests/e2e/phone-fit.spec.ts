@@ -264,7 +264,7 @@ test.describe('phone fit', () => {
       const box = async (name: string) => (await page.getByLabel(name, { exact: true }).first().boundingBox())!
       const hud = await box('Your hero')
       const map = await box('Enlarge map')
-      const pad = await box('Movement pad')
+      const pad = (await page.getByTestId('stick-pad').boundingBox())! // the pad itself, resting in its corner
       expect.soft(hud.height, `${tag} hero card height`).toBeLessThanOrEqual(56)
       expect.soft(map.width, `${tag} minimap width`).toBeLessThanOrEqual(130)
       expect.soft(map.height, `${tag} minimap height`).toBeLessThanOrEqual(90)

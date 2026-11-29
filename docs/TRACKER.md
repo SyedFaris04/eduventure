@@ -4,6 +4,77 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Nov 2026, part 2: weather, the cutscene, moving and music
+
+**1. Current phase:** the owner's new list (branch `feel-fixes`). This slice is the quick fixes. Next come island
+production buildings, friends and chat, duels with an arena and a weekly season, and rank titles with a leaderboard.
+
+**2. Implemented this session** (decisions #73–#75)
+- **Weather** on every island: rain, snow, mist, petals, leaves and sparks, on a shared clock.
+- **A more dramatic defeat cutscene:** a power-up, a slash arc, a hit-stop, a camera punch, a pillar of light,
+  shockwaves, a VICTORY slam with a sunburst, confetti, and a "Flawless!" or streak tag.
+- **A floating joystick** that appears where the thumb lands in the bottom-left corner.
+- **Settings → Moving:** the joystick or tapping, one at a time.
+- **Music stops while the game is minimised** or hidden, and comes back on return.
+
+**3. Tested and passed**
+- **Unit tests:** 618 passed, 1 skipped. New:
+  - weather spells, particle counts per setting, the falling box;
+  - the cutscene beats;
+  - the overlay's tags;
+  - the floating joystick (two fingers, hidden mid-press) and the move setting;
+  - audio pausing when hidden and on the app's pause.
+- **Browser tests:** `landscape.spec.ts`, `phone-fit.spec.ts` and `world.spec.ts` (9 tests, including a full
+  battle with the cutscene). Three checks were updated for the floating joystick and the new tip.
+- **Build:** type-check and production build.
+- **Seen in a browser** (software WebGL): every weather, the cutscene's 3D beats frozen at set moments, and the
+  overlay.
+
+**4. Implemented but not fully tested:**
+- weather's frame cost on a real phone;
+- the app's pause and resume on a real Android device (unit-tested with stand-ins).
+
+**5. Existing features modified:**
+- the joystick;
+- tapping the ground (only in "Tap to move" on touch screens);
+- the first coach tip's touch text, in 7 languages;
+- the cutscene's timing (2.6 s to 3 s; the monster now goes 140 ms after the blow);
+- the dev world page now shows the cutscene overlay.
+
+**6. Bugs discovered:** music kept playing after the game was minimised on a phone (reported by the owner).
+
+**7. Bugs fixed:** that one.
+
+**8. Remaining blockers:** as before. These need the owner:
+- their phone;
+- a Cloudflare token for multiplayer;
+- a privacy address and a lawyer;
+- SMTP;
+- approval to clear the test accounts.
+
+**9. Files modified:**
+- **New:** `src/world3d/{weather,WeatherFx}.ts(x)`, `src/features/world/moveMode.ts`.
+- **Changed:**
+  - `src/world3d/{finisher,DefeatBurst,World3D,WorldLab}.ts(x)`;
+  - `src/features/battle/{FinisherOverlay,BattlePanel}.tsx`;
+  - `src/features/world/{TouchControls,WorldSettings}.tsx`, `src/features/tutorial/CoachTips.tsx`;
+  - `src/audio/{engine,sfx}.ts`, `src/app/native.ts`, `src/game/store.ts`, `src/styles/index.css`;
+  - the 7 locales;
+  - their tests, three browser tests, decisions #73–#75 and this tracker.
+
+**10. Database and security changes:** none.
+
+**11. Performance observations:**
+- Weather draws up to 1,000 particles on High, a third on Normal, and none on Low.
+- The cutscene adds about 50 small meshes while it plays.
+- Neither has been measured on a phone.
+
+**12. Next three tasks**
+1. **Island production buildings:** a gold mine, lumber camp, stone quarry and herb garden, bought, upgraded and
+   collected on the server.
+2. **Friends:** add by code, filtered chat by age band, and challenges.
+3. **Duels:** an arena with a rating, rank titles and a weekly leaderboard.
+
 ## Session 30 Nov 2026: missions, the economy review
 
 **1. Current phase:** the brief's parts 11 and 12, missions and the reward economy (branch `economy-missions`,

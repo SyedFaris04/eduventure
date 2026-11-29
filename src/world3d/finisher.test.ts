@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FINISHER, facingToward, finisherCamera } from './finisher'
+import { FINISHER, chargeMote, facingToward, finisherCamera, pillar, slashArc } from './finisher'
 
 const view = { tilt: 40, distance: 11 }
 const hero = { x: 0, y: 0 }
@@ -11,7 +11,7 @@ const shot = (t: number, yaw = Math.PI / 4) => finisherCamera(t, view, yaw, hero
 describe('the defeat cutscene', () => {
   it('runs in order: the attack, the impact, the banner, the cheer, the end', () => {
     expect(FINISHER.attackAt).toBeLessThan(FINISHER.impactAt)
-    expect(FINISHER.impactAt).toBeLessThan(FINISHER.bannerAt)
+    expect(FINISHER.impactAt + FINISHER.freezeMs).toBeLessThan(FINISHER.bannerAt)
     expect(FINISHER.bannerAt).toBeLessThan(FINISHER.cheerAt)
     expect(FINISHER.cheerAt).toBeLessThan(FINISHER.duration)
     expect(FINISHER.duration).toBeLessThanOrEqual(3000) // dramatic, but short enough to keep the game moving
@@ -41,7 +41,37 @@ describe('the defeat cutscene', () => {
   it('shakes only for a moment after the impact', () => {
     expect(shot(FINISHER.impactAt - 10).shake).toBe(0)
     expect(shot(FINISHER.impactAt + 20).shake).toBeGreaterThan(0.5)
-    expect(shot(FINISHER.impactAt + 400).shake).toBe(0)
+    expect(shot(FINISHER.impactAt + 500).shake).toBe(0)
+  })
+
+  it('the camera punches in on the blow, then eases back out', () => {
+    const before = shot(FINISHER.impactAt - 10).distance
+    const punch = shot(FINISHER.impactAt + 60).distance
+    expect(punch).toBeLessThan(before - 0.5)
+    expect(shot(FINISHER.impactAt + 600).distance).toBeCloseTo(before, 0)
+  })
+
+  it('power gathers on the hero before the blow: the motes spiral in and meet as the attack starts', () => {
+    const start = Math.hypot(chargeMote(0, 12, 0).x, chargeMote(0, 12, 0).z)
+    const mid = Math.hypot(chargeMote(0, 12, FINISHER.attackAt / 2).x, chargeMote(0, 12, FINISHER.attackAt / 2).z)
+    expect(start).toBeGreaterThan(1)
+    expect(mid).toBeLessThan(start)
+    expect(chargeMote(0, 12, FINISHER.attackAt).visible).toBe(false)
+    expect(chargeMote(3, 12, 0).angle).not.toBeCloseTo(chargeMote(0, 12, 0).angle) // spread round the hero
+  })
+
+  it('the slash arc shows from the swing to just after the blow', () => {
+    expect(slashArc(FINISHER.attackAt - 10).opacity).toBe(0)
+    expect(slashArc((FINISHER.attackAt + FINISHER.impactAt) / 2).opacity).toBeGreaterThan(0.5)
+    expect(slashArc(FINISHER.impactAt + 400).opacity).toBe(0)
+    expect(slashArc(FINISHER.impactAt).sweep).toBeGreaterThan(slashArc(FINISHER.attackAt + 20).sweep)
+  })
+
+  it('a pillar of light rises from the monster and fades within a second', () => {
+    expect(pillar(0).opacity).toBeGreaterThan(0.5)
+    expect(pillar(0.4).opacity).toBeLessThan(pillar(0.1).opacity)
+    expect(pillar(1).opacity).toBe(0)
+    expect(pillar(0.3).width).toBeLessThan(pillar(0).width)
   })
 
   it('the hero turns to face the monster (grid x → world x, grid y → world z)', () => {
