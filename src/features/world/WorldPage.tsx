@@ -36,6 +36,9 @@ import { CraftPanel } from '../harvest/CraftPanel'
 import { BoardPanel } from '../board/BoardPanel'
 import { BuildPanel } from '../island/BuildPanel'
 import { isPrivatePlace } from '../../game/places'
+import { storySync, useStory, useStoryStore } from '../story/storyApi'
+import { QuestTracker } from '../story/QuestTracker'
+import { QuestReward } from '../story/QuestReward'
 
 export function WorldPage() {
   const { t } = useTranslation()
@@ -52,6 +55,13 @@ export function WorldPage() {
   const setSettingsOpen = (open: boolean) => useGame.setState({ settings: open })
   const navigate = useNavigate()
   const academy = useGame((s) => s.academy)
+  useStory(uid)
+
+  // Arriving where the story sends the player (Pak Hamid's boat) finishes that step: the server can't see the trip.
+  const step = useStoryStore((s) => s.state?.quest?.steps[s.state.quest.step - 1])
+  useEffect(() => {
+    if (step?.kind === 'sail' && step.target === place) void storySync('sail', place).catch(() => undefined)
+  }, [step, place])
 
   // Cikgu Byte opens the Code Academy; remember the spot so "Back to the world" returns to the door.
   useEffect(() => {
@@ -71,6 +81,7 @@ export function WorldPage() {
         {/* The player card with the materials stacked under it, so they never overlap whatever the card's height. */}
         <div className="absolute start-3 top-3 z-10 flex flex-col items-start gap-1.5">
           {character.data && <Hud character={character.data} xp={progression.data?.xp ?? 0} gold={progression.data?.gold ?? 0} title={title.data} />}
+          <QuestTracker />
           <MaterialsBar />
           <FestivalChip />
           <RoomStatus />
@@ -109,6 +120,7 @@ export function WorldPage() {
         <CraftPanel />
         <BoardPanel />
         <CoinBurst />
+        <QuestReward />
         <PlayerCard />
         <BreakReminder minutes={sessionMinutes} />
         {settingsOpen && <WorldSettings onClose={() => setSettingsOpen(false)} />}

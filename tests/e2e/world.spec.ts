@@ -2,10 +2,14 @@ import { expect, test } from '@playwright/test'
 
 import { answerCorrectly, answerWrongly, clickGrid, enterWorld, newPlayer, state, type GameState } from './helpers'
 
-test('walk, talk to the Elder, win a battle; Home shows the server totals after a reload', async ({ page }) => {
+test('the first quest: walk, meet the Elder, win a battle, collect the reward; Home shows the server totals after a reload', async ({ page }) => {
   test.setTimeout(240_000)
   await newPlayer(page)
   await enterWorld(page)
+  // The story starts at once: the quest card says where to go, and a gold marker floats over Elder Rowan.
+  const tracker = page.getByRole('button', { name: /Open the quest list/ })
+  await expect(tracker).toContainText('A Guardian Arrives')
+  await expect(tracker).toContainText('Go and see Elder Rowan')
 
   const start = (await state(page)).player
   await page.keyboard.down('ArrowUp')
@@ -20,9 +24,11 @@ test('walk, talk to the Elder, win a battle; Home shows the server totals after 
   }
   await expect(page.getByRole('button', { name: /Talk to Elder Rowan/ })).toBeVisible()
   await page.getByRole('button', { name: /Talk to Elder Rowan/ }).click()
-  await expect(page.getByRole('dialog', { name: 'Elder Rowan' })).toContainText('Welcome to Greenhaven')
-  for (let i = 0; i < 4; i++) await page.getByRole('dialog', { name: 'Elder Rowan' }).getByRole('button', { name: /Next|Close/ }).first().click()
+  // A new player hears the story (three pages) instead of the everyday greeting.
+  await expect(page.getByRole('dialog', { name: 'Elder Rowan' })).toContainText("You've come just in time")
+  for (let i = 0; i < 3; i++) await page.getByRole('dialog', { name: 'Elder Rowan' }).getByRole('button', { name: /Next|Close/ }).first().click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(tracker).toContainText('Calm confused monsters: 0/1')
 
   // Walk to the nearest Sproutling and battle it.
   for (let i = 0; i < 12 && (await state(page)).prompt?.kind !== 'monster'; i++) {
@@ -50,6 +56,22 @@ test('walk, talk to the Elder, win a battle; Home shows the server totals after 
   await expect(battle).toContainText('Victory!')
   await page.getByRole('button', { name: 'Back to the village' }).click()
 
+  // The server saw the win; going back to the Elder finishes the quest and pays the reward, Leaf Crown included.
+  await expect(tracker).toContainText('Go and see Elder Rowan')
+  for (let i = 0; i < 8 && (await state(page)).prompt?.kind !== 'npc'; i++) {
+    await clickGrid(page, { x: 12.5, y: 29.5 })
+    await page.waitForFunction(() => (window as unknown as { __game: { getState: () => GameState } }).__game.getState().prompt?.kind === 'npc', null, { timeout: 25_000 }).catch(() => undefined)
+  }
+  await page.keyboard.press('e')
+  await expect(page.getByRole('dialog', { name: 'Elder Rowan' })).toContainText('You did it!')
+  for (let i = 0; i < 2; i++) await page.getByRole('dialog', { name: 'Elder Rowan' }).getByRole('button', { name: /Next|Close/ }).first().click()
+  const reward = page.getByRole('dialog', { name: 'Quest complete!' })
+  await expect(reward).toContainText('+30 XP')
+  await expect(reward).toContainText('New item: Leaf Crown')
+  await expect(reward).toContainText("Next: Nori's Missing Supplies")
+  await reward.getByRole('button', { name: 'Continue' }).click()
+  await expect(tracker).toContainText('Go and see Nori')
+
   // Home reads totals from the server; a reload must show the same.
   await page.goto('/home')
   const stat = (label: string) => page.locator('dt', { hasText: label }).locator('xpath=following-sibling::dd')
@@ -69,9 +91,11 @@ test('walk, talk to the Elder, win a battle; Home shows the server totals after 
   await expect(page.getByText(`${gold} gold`, { exact: true })).toBeVisible()
   const crown = page.getByTestId('item-leaf_crown')
   await expect(crown.getByRole('img', { name: /wearing the Leaf Crown/ })).toBeVisible()
-  if (gold < 80) {
-    await expect(crown.getByRole('button', { name: 'Buy Leaf Crown' })).toBeDisabled()
-    await expect(crown).toContainText(`${80 - gold} more gold needed`)
+  await expect(crown.getByRole('button', { name: 'Wear Leaf Crown' })).toBeVisible() // the first quest's reward
+  const coat = page.getByTestId('item-scholar_coat')
+  if (gold < 120) {
+    await expect(coat.getByRole('button', { name: /Buy/ })).toBeDisabled()
+    await expect(coat).toContainText(`${120 - gold} more gold needed`)
   }
 })
 

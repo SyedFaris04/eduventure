@@ -730,7 +730,8 @@
     "kampung_hero": "Héroe del Kampung",
     "island_explorer": "Explorador de Islas",
     "scholar_of_the_seas": "Sabio de los Mares",
-    "locked": "{{title}} (nivel {{level}})"
+    "locked": "{{title}} (nivel {{level}})",
+    "knowledge_guardian": "Guardián del Saber"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1441,6 +1442,102 @@
       "f10": "Mi mascota es lo que más me gusta.",
       "f11": "La pantalla no cabe en mi dispositivo.",
       "f12": "Añadid más islas, por favor."
+    }
+  },
+  "story": {
+    "chapter": "Capítulo 1 · El Saber Perdido",
+    "quest": "Misión",
+    "open": "Abrir la lista de misiones",
+    "listTitle": "Misiones",
+    "now": "Ahora",
+    "done": "Hecha",
+    "later": "Más tarde",
+    "complete": "¡Misión completada!",
+    "next": "Siguiente: {{title}}",
+    "chapterDone": "¡Has completado el capítulo uno! Pronto llegarán nuevas aventuras.",
+    "xp": "+{{n}} XP",
+    "gold": "+{{n}} de oro",
+    "item": "Objeto nuevo: {{name}}",
+    "title": "Título nuevo: {{name}}",
+    "levelUp": "¡Subes de nivel!",
+    "onward": "Continuar",
+    "goal": {
+      "talk": "Habla con {{name}}",
+      "win": "Calma a monstruos confundidos: {{done}}/{{n}}",
+      "deliver": "{{material}} para {{name}}: {{done}}/{{n}}",
+      "boss": "Derrota al {{name}}",
+      "sail": "Navega a {{place}} con Pak Hamid"
+    },
+    "quests": {
+      "gh_arrival": {
+        "title": "Llega un Guardián",
+        "done": "Calmaste a tu primer monstruo. ¡Greenhaven tiene un nuevo Guardián del Saber!",
+        "talk": {
+          "1": [
+            "¡Ah, {{name}}! Llegas justo a tiempo. Soy el Anciano Rowan.",
+            "Algo va mal. Una niebla extraña llamada la Corrupción del Saber se extiende, y nuestro Cristal del Saber se apaga.",
+            "Los monstruos del prado están confundidos. Responde a sus preguntas para calmar a uno y luego vuelve conmigo."
+          ],
+          "3": [
+            "¡Lo lograste! Cada respuesta correcta despejó un poco de niebla.",
+            "Eres un verdadero Guardián del Saber. Toma esta Corona de Hojas: todo guardián empieza con una."
+          ]
+        }
+      },
+      "gh_supplies": {
+        "title": "Las provisiones perdidas de Nori",
+        "done": "El puesto de Nori vuelve a estar lleno. ¡Te da las gracias, Guardián!",
+        "talk": {
+          "1": [
+            "¡Ay, no! La niebla esparció mis provisiones por todo el pueblo.",
+            "¿Me traes 3 de madera de los árboles y 2 hierbas de los arbustos? Golpéalos para recogerlas."
+          ],
+          "2": [
+            "¿Encontraste la madera? Necesito 3 trozos. Tala los árboles del pueblo."
+          ],
+          "3": [
+            "¡Qué buena madera! Ahora necesito 2 hierbas. Los arbustos crecen en los campos del este."
+          ]
+        }
+      },
+      "gh_corruption": {
+        "title": "Monstruos confundidos",
+        "done": "Los prados están más tranquilos, y el Anciano Rowan sabe de dónde viene la niebla.",
+        "talk": {
+          "1": [
+            "La niebla se hace más espesa, {{name}}. Hay más monstruos confundidos.",
+            "Calma a tres. Cada respuesta correcta es un hechizo de pensamiento claro."
+          ],
+          "3": [
+            "Los monstruos me contaron algo. La niebla viene del camino del norte, donde está nuestro Guardián.",
+            "El Guardián también está corrompido. Habla conmigo cuando estés listo."
+          ]
+        }
+      },
+      "gh_crystal": {
+        "title": "Restaura el Cristal del Saber",
+        "done": "¡El Cristal del Saber brilla de nuevo! Greenhaven está a salvo.",
+        "talk": {
+          "1": [
+            "El Guardián de Greenhaven, al final del camino del norte, protege nuestro Cristal del Saber.",
+            "La niebla lo ha confundido. Gana sus cuatro rondas de preguntas y el cristal volverá a brillar."
+          ],
+          "3": [
+            "¡Mira! El cristal brilla otra vez. Salvaste Greenhaven, Guardián del Saber.",
+            "Pero la niebla vino del otro lado del mar. Pak Hamid, en el muelle, puede llevarte allí."
+          ]
+        }
+      },
+      "gh_voyage": {
+        "title": "El primer viaje",
+        "done": "Llegaste a la Isla de la Ciencia. ¡Empieza una nueva aventura!",
+        "talk": {
+          "1": [
+            "El Anciano Rowan me lo contó todo. La niebla vino de la Isla de la Ciencia.",
+            "Sube a mi barca cuando quieras, Guardián, y elige la Isla de la Ciencia."
+          ]
+        }
+      }
     }
   }
 }

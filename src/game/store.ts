@@ -18,7 +18,8 @@ type GameState = {
   prompt: Prompt | null
   /** Bumped by the Interact button; Phaser treats each change as one press. */
   interactSeq: number
-  dialogue: { npc: NpcId; page: number } | null
+  /** An NPC conversation; `story` when it is the story's next step (decided when the talk began, see src/features/story). */
+  dialogue: { npc: NpcId; page: number; story?: { quest: string; step: number; kind: 'talk' | 'deliver' } } | null
   battle: { monsterId: string; monster: MonsterKind; returning?: boolean } | null
   boss: BossId | null
   /** Player tile position for the minimap (updated a few times per second). */

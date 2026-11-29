@@ -730,7 +730,8 @@
     "kampung_hero": "Kampung Hero",
     "island_explorer": "Island Explorer",
     "scholar_of_the_seas": "Scholar of the Seas",
-    "locked": "{{title}} (level {{level}})"
+    "locked": "{{title}} (level {{level}})",
+    "knowledge_guardian": "Knowledge Guardian"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1441,6 +1442,102 @@
       "f10": "My pet is my favourite part.",
       "f11": "The screen doesn't fit my device.",
       "f12": "Please add more islands."
+    }
+  },
+  "story": {
+    "chapter": "Chapter 1 · The Lost Knowledge",
+    "quest": "Quest",
+    "open": "Open the quest list",
+    "listTitle": "Quests",
+    "now": "Now",
+    "done": "Done",
+    "later": "Later",
+    "complete": "Quest complete!",
+    "next": "Next: {{title}}",
+    "chapterDone": "Chapter one is complete! New adventures are coming soon.",
+    "xp": "+{{n}} XP",
+    "gold": "+{{n}} gold",
+    "item": "New item: {{name}}",
+    "title": "New title: {{name}}",
+    "levelUp": "Level up!",
+    "onward": "Continue",
+    "goal": {
+      "talk": "Go and see {{name}}",
+      "win": "Calm confused monsters: {{done}}/{{n}}",
+      "deliver": "{{material}} for {{name}}: {{done}}/{{n}}",
+      "boss": "Defeat the {{name}}",
+      "sail": "Sail to {{place}} with Pak Hamid"
+    },
+    "quests": {
+      "gh_arrival": {
+        "title": "A Guardian Arrives",
+        "done": "You calmed your first monster. Greenhaven has a new Knowledge Guardian!",
+        "talk": {
+          "1": [
+            "Ah, {{name}}! You've come just in time. I'm Elder Rowan.",
+            "Something is wrong. A strange fog called the Knowledge Corruption is spreading, and our Knowledge Crystal is fading.",
+            "The monsters in the meadow are confused by it. Answer their questions to calm one, then come back to me."
+          ],
+          "3": [
+            "You did it! Every right answer cleared a little of the fog.",
+            "You are a true Knowledge Guardian. Take this Leaf Crown: every guardian starts with one."
+          ]
+        }
+      },
+      "gh_supplies": {
+        "title": "Nori's Missing Supplies",
+        "done": "Nori's stall is stocked again. She says thank you, Guardian!",
+        "talk": {
+          "1": [
+            "Oh no, oh no! The fog blew my supplies all over the village.",
+            "Could you bring me 3 wood from the trees and 2 herbs from the herb bushes? Swing at them to collect."
+          ],
+          "2": [
+            "Have you found the wood? I need 3 pieces. Chop the trees around the village."
+          ],
+          "3": [
+            "Wonderful wood! Now I need 2 herbs. Herb bushes grow in the fields to the east."
+          ]
+        }
+      },
+      "gh_corruption": {
+        "title": "Confused Monsters",
+        "done": "The meadows are calmer, and Elder Rowan knows where the fog comes from.",
+        "talk": {
+          "1": [
+            "The fog is getting thicker, {{name}}. More monsters are confused.",
+            "Calm three of them. Every right answer is a spell of clear thinking."
+          ],
+          "3": [
+            "The monsters told me something. The fog comes from the north road, where our Guardian stands.",
+            "The Guardian has been corrupted too. Talk to me when you are ready."
+          ]
+        }
+      },
+      "gh_crystal": {
+        "title": "Restore the Knowledge Crystal",
+        "done": "The Knowledge Crystal shines again! Greenhaven is safe.",
+        "talk": {
+          "1": [
+            "The Greenhaven Guardian at the north end of the road protects our Knowledge Crystal.",
+            "The fog has confused it. Win its four rounds of questions and the crystal will shine again."
+          ],
+          "3": [
+            "Look! The crystal is glowing again. You saved Greenhaven, Knowledge Guardian.",
+            "But the fog came from across the sea. Pak Hamid at the jetty can take you there."
+          ]
+        }
+      },
+      "gh_voyage": {
+        "title": "The First Voyage",
+        "done": "You've reached Science Island. A new adventure begins!",
+        "talk": {
+          "1": [
+            "Elder Rowan told me everything. The fog came from Science Island.",
+            "Hop on my boat whenever you're ready, Guardian, and choose Science Island."
+          ]
+        }
+      }
     }
   }
 }

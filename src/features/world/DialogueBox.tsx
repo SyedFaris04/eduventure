@@ -4,6 +4,16 @@ import { ChevronRight, X } from 'lucide-react'
 import { useGame } from '../../game/store'
 import { NPCS } from '../../game/npcs'
 import { Snapshot } from '../../world3d/SnapshotImage'
+import { storySync } from '../story/storyApi'
+
+/** Closes the conversation; a story conversation then tells the server (closing early counts: the story is skippable). */
+function closeDialogue() {
+  const d = useGame.getState().dialogue
+  useGame.setState({ dialogue: null })
+  if (!d?.story) return
+  void storySync(d.story.kind, d.story.kind === 'deliver' ? '*' : d.npc).catch(() => undefined)
+  if (d.npc === 'boatman') useGame.setState({ jetty: true }) // Pak Hamid's story ends at his boat list
+}
 
 /** Paged NPC dialogue. Enter / Space / E advance, Escape closes; the world is paused while open. */
 export function DialogueBox({ playerName }: { playerName: string }) {
@@ -15,7 +25,7 @@ export function DialogueBox({ playerName }: { playerName: string }) {
     if (!dialogue) return
     nextRef.current?.focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') useGame.setState({ dialogue: null })
+      if (e.key === 'Escape') closeDialogue()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -23,9 +33,10 @@ export function DialogueBox({ playerName }: { playerName: string }) {
 
   if (!dialogue) return null
   const npc = NPCS[dialogue.npc]
-  const pages = t(`npc.${dialogue.npc}.pages`, { returnObjects: true, name: playerName }) as string[]
+  const key = dialogue.story ? `story.quests.${dialogue.story.quest}.talk.${dialogue.story.step}` : `npc.${dialogue.npc}.pages`
+  const pages = t(key, { returnObjects: true, name: playerName }) as string[]
   const last = dialogue.page >= pages.length - 1
-  const advance = () => useGame.setState({ dialogue: last ? null : { ...dialogue, page: dialogue.page + 1 } })
+  const advance = () => (last ? closeDialogue() : useGame.setState({ dialogue: { ...dialogue, page: dialogue.page + 1 } }))
 
   return (
     <div className="pointer-events-auto absolute inset-x-3 bottom-3 z-20 mx-auto max-w-2xl">
@@ -54,7 +65,7 @@ export function DialogueBox({ playerName }: { playerName: string }) {
             </button>
           </div>
         </div>
-        <button type="button" onClick={() => useGame.setState({ dialogue: null })} aria-label={t('common.close')} className="absolute end-2 top-2 rounded-lg p-1 hover:bg-wood/10">
+        <button type="button" onClick={closeDialogue} aria-label={t('common.close')} className="absolute end-2 top-2 rounded-lg p-1 hover:bg-wood/10">
           <X size={18} aria-hidden />
         </button>
       </section>

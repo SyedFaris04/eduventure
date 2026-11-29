@@ -730,7 +730,8 @@
     "kampung_hero": "Wira Kampung",
     "island_explorer": "Penjelajah Pulau",
     "scholar_of_the_seas": "Cendekiawan Lautan",
-    "locked": "{{title}} (tahap {{level}})"
+    "locked": "{{title}} (tahap {{level}})",
+    "knowledge_guardian": "Penjaga Ilmu"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1441,6 +1442,102 @@
       "f10": "Pet saya bahagian kegemaran saya.",
       "f11": "Skrin tidak muat pada peranti saya.",
       "f12": "Tolong tambah lebih banyak pulau."
+    }
+  },
+  "story": {
+    "chapter": "Bab 1 · Ilmu yang Hilang",
+    "quest": "Misi",
+    "open": "Buka senarai misi",
+    "listTitle": "Misi",
+    "now": "Sekarang",
+    "done": "Selesai",
+    "later": "Nanti",
+    "complete": "Misi selesai!",
+    "next": "Seterusnya: {{title}}",
+    "chapterDone": "Bab satu selesai! Pengembaraan baharu akan datang tidak lama lagi.",
+    "xp": "+{{n}} XP",
+    "gold": "+{{n}} emas",
+    "item": "Barang baharu: {{name}}",
+    "title": "Gelaran baharu: {{name}}",
+    "levelUp": "Naik tahap!",
+    "onward": "Teruskan",
+    "goal": {
+      "talk": "Bercakap dengan {{name}}",
+      "win": "Tenangkan raksasa yang keliru: {{done}}/{{n}}",
+      "deliver": "{{material}} untuk {{name}}: {{done}}/{{n}}",
+      "boss": "Kalahkan {{name}}",
+      "sail": "Belayar ke {{place}} bersama Pak Hamid"
+    },
+    "quests": {
+      "gh_arrival": {
+        "title": "Penjaga Telah Tiba",
+        "done": "Anda menenangkan raksasa pertama anda. Greenhaven ada Penjaga Ilmu baharu!",
+        "talk": {
+          "1": [
+            "Ah, {{name}}! Anda datang tepat pada masanya. Saya Tok Rowan.",
+            "Ada sesuatu yang tidak kena. Kabus aneh bernama Kerosakan Ilmu sedang merebak, dan Kristal Ilmu kita semakin malap.",
+            "Raksasa di padang menjadi keliru kerananya. Jawab soalan mereka untuk menenangkan seekor, kemudian kembali kepada saya."
+          ],
+          "3": [
+            "Anda berjaya! Setiap jawapan betul menghilangkan sedikit kabus.",
+            "Anda Penjaga Ilmu yang sebenar. Ambil Mahkota Daun ini: setiap penjaga bermula dengannya."
+          ]
+        }
+      },
+      "gh_supplies": {
+        "title": "Barang Nori yang Hilang",
+        "done": "Gerai Nori penuh semula. Dia ucapkan terima kasih, Penjaga!",
+        "talk": {
+          "1": [
+            "Alamak! Kabus itu menerbangkan barang saya ke seluruh kampung.",
+            "Boleh bawakan saya 3 kayu dari pokok dan 2 herba dari pokok herba? Tetak untuk mengumpulnya."
+          ],
+          "2": [
+            "Sudah jumpa kayu? Saya perlukan 3 batang. Tebang pokok di sekitar kampung."
+          ],
+          "3": [
+            "Kayu yang bagus! Sekarang saya perlukan 2 herba. Pokok herba tumbuh di padang sebelah timur."
+          ]
+        }
+      },
+      "gh_corruption": {
+        "title": "Raksasa yang Keliru",
+        "done": "Padang semakin tenang, dan Tok Rowan tahu dari mana kabus itu datang.",
+        "talk": {
+          "1": [
+            "Kabus semakin tebal, {{name}}. Lebih banyak raksasa menjadi keliru.",
+            "Tenangkan tiga daripada mereka. Setiap jawapan betul ialah jampi fikiran yang jelas."
+          ],
+          "3": [
+            "Raksasa memberitahu saya sesuatu. Kabus datang dari jalan utara, tempat Penjaga kita berdiri.",
+            "Penjaga itu juga telah rosak. Bercakaplah dengan saya apabila anda sudah bersedia."
+          ]
+        }
+      },
+      "gh_crystal": {
+        "title": "Pulihkan Kristal Ilmu",
+        "done": "Kristal Ilmu bersinar semula! Greenhaven selamat.",
+        "talk": {
+          "1": [
+            "Penjaga Greenhaven di hujung utara jalan melindungi Kristal Ilmu kita.",
+            "Kabus telah mengelirukannya. Menangi empat pusingan soalannya dan kristal itu akan bersinar semula."
+          ],
+          "3": [
+            "Lihat! Kristal itu bercahaya semula. Anda menyelamatkan Greenhaven, Penjaga Ilmu.",
+            "Tetapi kabus itu datang dari seberang laut. Pak Hamid di jeti boleh membawa anda ke sana."
+          ]
+        }
+      },
+      "gh_voyage": {
+        "title": "Pelayaran Pertama",
+        "done": "Anda sudah tiba di Pulau Sains. Pengembaraan baharu bermula!",
+        "talk": {
+          "1": [
+            "Tok Rowan sudah ceritakan semuanya. Kabus itu datang dari Pulau Sains.",
+            "Naiklah bot saya bila-bila masa anda bersedia, Penjaga, dan pilih Pulau Sains."
+          ]
+        }
+      }
     }
   }
 }
