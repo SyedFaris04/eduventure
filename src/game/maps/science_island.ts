@@ -44,6 +44,7 @@ export const SCIENCE_ISLAND: MapSource = {
     B: { tile: 'sand', npc: 'boatman', blocks: true },
     A: { tile: 'mud', arrival: true, spawn: 'player' },
     X: { tile: 'flowers', boss: 'raja_rafflesia', blocks: true },
+    D: { tile: 'flowers', npc: 'scientist', blocks: true }, // Dr. Aisyah's research station by the town path (story chapter two)
     '4': { tile: 'grass', zone: 'hornbill' },
     '5': { tile: 'grass', zone: 'tapir' },
     '6': { tile: 'grass', zone: 'pangolin' },
@@ -100,7 +101,7 @@ export const SCIENCE_ISLAND: MapSource = {
     'T..T.F...FF..T.R.Mb..-F..TbF.G555555555.sssT..555555555555.T',
     'T...T.b.FF.TT.....T..-...F.R...FFGGG.FFGsGsT..555555555555.T',
     'T...R.T..bM...,Fb,,,,-,,,,,,,.bGTGF.....sssT..555555555555.T',
-    'T.bM...b...Rb.,,,,,,,-,,,,,,,M.M.T....R.sGsT..555555555555.T',
+    'T.bM...b...Rb.,,,,,,,-,,D,,,,M.M.T....R.sGsT..555555555555.T',
     'T....T.M..MT..b,,,,F,-,,,b,,,.b...F.....sGsT..555555555555.T',
     'T.............,-------------,b.......R..sGsT.........,.....T',
     'T.bT..........,,F,,,,-,,,,,,,b...RM..bFFsGsTTTTTTTTTTTTTTTTT',

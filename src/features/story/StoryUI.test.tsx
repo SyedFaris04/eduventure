@@ -3,7 +3,7 @@ import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { initI18n } from '../../i18n'
 import { useGame } from '../../game/store'
-import { CHAPTER_ONE } from './chapters'
+import { ALL_QUESTS, CHAPTER_ONE } from './chapters'
 import type { StoryState } from './storyRules'
 
 const rpc = vi.hoisted(() => vi.fn(async () => ({ data: { quest: null, done: [] } as unknown, error: null })))
@@ -16,7 +16,7 @@ const { NextQuest } = await import('./NextQuest')
 const { DialogueBox } = await import('../world/DialogueBox')
 
 const at = (id: string, step: number, progress = 0, done: string[] = []): StoryState => {
-  const q = CHAPTER_ONE.find((x) => x.id === id)!
+  const q = ALL_QUESTS.find((x) => x.id === id)!
   return { quest: { id, chapter: 'greenhaven', giver: q.giver, step, steps: q.steps, progress }, done }
 }
 const wrap = (ui: React.ReactNode) => render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>)
@@ -48,6 +48,17 @@ describe('story in the world', () => {
     expect(list.textContent).toMatch(/Restore the Knowledge Crystal.*Later/)
   })
 
+  it('the quest list shows the chapter under way', () => {
+    useStoryStore.setState({ state: at('sc_samples', 2, 1, CHAPTER_ONE.map((q) => q.id).concat('sc_station')) })
+    wrap(<QuestTracker />)
+    expect(screen.getByText('Herbs for Dr. Aisyah: 1/3')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: /Open the quest list/ }))
+    expect(screen.getByText('Chapter 2 · The Withering Forest')).toBeTruthy()
+    const list = screen.getByRole('list', { name: 'Quests' })
+    expect(list.textContent).toMatch(/The Research Station.*Done.*Collect Samples.*Now.*Raja Rafflesia.*Later/)
+    expect(list.textContent).not.toMatch(/A Guardian Arrives/)
+  })
+
   it('talking to the person the story needs tells that part of the story, then tells the server', async () => {
     useStoryStore.setState({ state: at('gh_arrival', 1) })
     useGame.setState({ dialogue: { npc: 'elder', page: 0, story: { quest: 'gh_arrival', step: 1, kind: 'talk' } } })
@@ -70,15 +81,15 @@ describe('story in the world', () => {
     await waitFor(() => expect(useGame.getState().jetty).toBe(true))
   })
 
-  it('Home shows the next quest, and says so when the chapter is done', () => {
+  it('Home shows the next quest, and says so when every chapter is done', () => {
     useStoryStore.setState({ state: at('gh_corruption', 2, 2, ['gh_arrival', 'gh_supplies']) })
     const { unmount } = wrap(<NextQuest />)
     expect(screen.getByText('Confused Monsters')).toBeTruthy()
     expect(screen.getByText('Calm confused monsters in Greenhaven Kampung: 2/3')).toBeTruthy()
     unmount()
-    useStoryStore.setState({ state: { quest: null, done: CHAPTER_ONE.map((q) => q.id) } })
+    useStoryStore.setState({ state: { quest: null, done: ALL_QUESTS.map((q) => q.id) } })
     wrap(<NextQuest />)
-    expect(screen.getByText(/Chapter one is complete/)).toBeTruthy()
+    expect(screen.getByText(/finished every chapter so far/)).toBeTruthy()
   })
 
   it("another player signing in on this device clears the last one's story at once", () => {

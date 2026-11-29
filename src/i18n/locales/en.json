@@ -486,6 +486,13 @@
       "pages": [
         "Selamat datang to the Language Hall! Come in and learn a new language with me."
       ]
+    },
+    "scientist": {
+      "name": "Dr. Aisyah",
+      "pages": [
+        "Selamat datang to the research station, {{name}}! I study how the rainforest stays healthy.",
+        "Every plant and animal here depends on the others. Science helps us understand how."
+      ]
     }
   },
   "monsters": {
@@ -731,7 +738,8 @@
     "island_explorer": "Island Explorer",
     "scholar_of_the_seas": "Scholar of the Seas",
     "locked": "{{title}} (level {{level}})",
-    "knowledge_guardian": "Knowledge Guardian"
+    "knowledge_guardian": "Knowledge Guardian",
+    "forest_guardian": "Forest Guardian"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1445,7 +1453,6 @@
     }
   },
   "story": {
-    "chapter": "Chapter 1 · The Lost Knowledge",
     "quest": "Quest",
     "open": "Open the quest list",
     "listTitle": "Quests",
@@ -1454,7 +1461,7 @@
     "later": "Later",
     "complete": "Quest complete!",
     "next": "Next: {{title}}",
-    "chapterDone": "Chapter one is complete! New adventures are coming soon.",
+    "chapterDone": "You've finished every chapter so far! New adventures are coming soon.",
     "xp": "+{{n}} XP",
     "gold": "+{{n}} gold",
     "item": "New item: {{name}}",
@@ -1537,7 +1544,80 @@
             "Hop on my boat whenever you're ready, Guardian, and choose Science Island."
           ]
         }
+      },
+      "sc_station": {
+        "title": "The Research Station",
+        "done": "Dr. Aisyah has her first clues about the withering forest.",
+        "talk": {
+          "1": [
+            "You must be the Knowledge Guardian from Greenhaven! I'm Dr. Aisyah.",
+            "The forest is withering: leaves are turning grey and the animals are confused.",
+            "Calm two monsters here so I can watch how they behave. Science starts with careful observation!"
+          ],
+          "3": [
+            "Interesting! When you answered correctly, the grey on their fur faded.",
+            "Knowledge really is the cure. Now I need samples to test my idea."
+          ]
+        }
+      },
+      "sc_samples": {
+        "title": "Collect Samples",
+        "done": "The samples are in. The experiment can begin!",
+        "talk": {
+          "1": [
+            "A good scientist tests an idea with evidence.",
+            "Please bring me 3 herbs and 2 stone. I will compare healthy and withered samples."
+          ],
+          "2": [
+            "Herbs first, please: I need 3. Herb bushes grow in the meadow to the east."
+          ],
+          "3": [
+            "Lovely herbs! Now 2 stone from the rocks, so I can test the soil minerals."
+          ]
+        }
+      },
+      "sc_experiment": {
+        "title": "The Strange Experiment",
+        "done": "The experiment worked: right answers clear the fog from the forest.",
+        "talk": {
+          "1": [
+            "My test shows the fog is strongest where monsters are most confused.",
+            "If you calm four more, we can see whether the plants recover. That is our experiment!"
+          ],
+          "3": [
+            "It worked! The plants near the calmed monsters are green again.",
+            "But the source of the fog is in the north-east clearing: Raja Rafflesia, the giant flower."
+          ]
+        }
+      },
+      "sc_rafflesia": {
+        "title": "Raja Rafflesia",
+        "done": "Raja Rafflesia blooms again, and the forest is healthy. You're a Forest Guardian!",
+        "talk": {
+          "1": [
+            "Raja Rafflesia, the biggest flower in the world, has been corrupted by the fog.",
+            "Win its rounds of science questions to heal it. It is strong: heroes need to be level 5 to face it."
+          ],
+          "3": [
+            "The forest is breathing again! Look at the colours coming back.",
+            "My readings show more fog drifting from the Mathematics Mountains. Pak Hamid can take you there."
+          ]
+        }
+      },
+      "sc_voyage": {
+        "title": "Into the Mountains",
+        "done": "You've reached the Mathematics Mountains. A new chapter awaits!",
+        "talk": {
+          "1": [
+            "Dr. Aisyah says the fog is heading for the Mathematics Mountains.",
+            "Climb aboard when you are ready, Guardian, and choose the Mathematics Mountains."
+          ]
+        }
       }
+    },
+    "chapters": {
+      "greenhaven": "Chapter 1 · The Lost Knowledge",
+      "science_island": "Chapter 2 · The Withering Forest"
     }
   },
   "tutorial": {

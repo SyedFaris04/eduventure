@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Lock, ScrollText } from 'lucide-react'
 import { Modal } from '../../components/ui'
-import { CHAPTER_ONE } from './chapters'
+import { CHAPTERS } from './chapters'
 import { useStoryStore } from './storyApi'
 import type { StoryState } from './storyRules'
 import { goalText } from './storyText'
@@ -34,13 +34,15 @@ export function QuestTracker() {
   )
 }
 
+/** The quests of the chapter under way (the last chapter once every quest is done). */
 function QuestList({ state }: { state: StoryState }) {
   const { t } = useTranslation()
+  const chapter = CHAPTERS.find((c) => c.quests.some((q) => q.id === state.quest?.id)) ?? CHAPTERS[CHAPTERS.length - 1]
   return (
     <div className="flex flex-col gap-2">
-      <p className="font-display font-bold text-wood-dark short:text-sm">{t('story.chapter')}</p>
+      <p className="font-display font-bold text-wood-dark short:text-sm">{t(`story.chapters.${chapter.id}`)}</p>
       <ul aria-label={t('story.listTitle')} className="flex flex-col gap-1.5">
-        {CHAPTER_ONE.map((q) => {
+        {chapter.quests.map((q) => {
           const done = state.done.includes(q.id)
           const now = state.quest?.id === q.id
           return (
