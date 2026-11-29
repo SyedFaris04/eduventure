@@ -4,6 +4,62 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 11: Phase 5 (code lessons on phones, battle feedback)
+
+**1. Current phase:** Phase 5 of the improvement roadmap, polish (branch `phone-lessons`, merged). The chapters
+release passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #69)
+- **Code lessons fit a sideways phone:** editor on the left, output and buttons on the right, no page scroll.
+- **Battle feedback:** damage numbers float off the monster or you, and a growing combo pulses.
+
+**3. Tested and passed**
+- **Unit tests:** 592 passed, 1 skipped (new: right and wrong answers pop the right number in the right place).
+- **Browser tests:**
+  - a whole Python lesson at 740 × 360, every step;
+  - phone fit at 740 × 360, 640 × 300 and 844 × 390, with a code lesson added;
+  - the desktop Python and C++ lessons;
+  - the English Hall lesson;
+  - the battle buttons for every question type at 740 × 360 and 667 × 320;
+  - the first-quest world test.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** the damage animation seen by eye.
+
+**5. Existing features modified:**
+- **Lessons:** the lesson player's layout, the code editor, the terminal.
+- **Battles:** the battle panel's header.
+- **Tests:** the shared test helper (misses multi-select and ordering questions too), the academy and phone-fit
+  tests.
+
+**6. Bugs discovered**
+- **Code lessons on phones:** they were 432 px tall on a 360 px phone.
+- **Damage pop:** my first version broke when an answer came back without its state (seen only with a test's stand-in
+  server answer), and is now robust.
+- **Flaky world test:** it failed when the server served no question type its helper could answer wrongly.
+
+**7. Bugs fixed:** all three.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified**
+- **Code:**
+  - `src/features/academy/{LessonPlayer,CodeEditor,Terminal}.tsx`;
+  - `src/features/battle/BattlePanel.tsx` (and a new feedback test);
+  - `src/styles/index.css`.
+- **Tests:** `tests/e2e/{academy,phone-fit}.spec.ts`, `tests/e2e/helpers.ts`.
+- **Docs:** decision #69, the audit, this tracker.
+
+**10. Database and security changes:** none.
+
+**11. Performance observations:** none new.
+
+**12. Next three tasks**
+1. **Phase 6, accessibility:** keyboard paths through the world panels, screen-reader names, colour contrast.
+2. **Phase 6, performance:** a measured run on a low-end Android phone (needs the owner's phone) and a check of the
+   main bundle sizes.
+3. **Phase 4, multiplayer:** a co-op boss once the room server is deployed (needs the owner's Cloudflare account).
+
 ## Session 29 Nov 2026, part 10: Phase 2 (chapters three to five)
 
 **1. Current phase:** Phase 2 of the improvement roadmap, learning quests on each island: done (branch

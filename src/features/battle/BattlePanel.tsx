@@ -57,6 +57,7 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
   const { setTotals, refreshAll } = useProgressRefresh()
   const [enc, setEnc] = useState<EncounterState | null>(null)
   const [question, setQuestion] = useState<PublicQuestion | null>(null)
+  const [pop, setPop] = useState<{ seq: number; monster: number; player: number } | null>(null)
   const [result, setResult] = useState<AnswerResult | null>(null)
   const [earned, setEarned] = useState({ xp: 0, gold: 0, leveledTo: 0 })
   const [error, setError] = useState<string | null>(null)
@@ -95,6 +96,8 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
       guessShown.current = enc.pet_guess ?? null
       const r = await answerQuestion(enc.encounter_id, answer)
       setResult(r)
+      // What the answer cost each side, popped over them (brief, part 6.2).
+      if (r.state) setPop((p) => ({ seq: (p?.seq ?? 0) + 1, monster: enc.monster_hp - r.state.monster_hp, player: enc.player_hp - r.state.player_hp }))
       setEnc(r.state)
       setTotals(r.totals)
       setEarned((e) => ({ xp: e.xp + r.xp_gained, gold: e.gold + r.gold_gained, leveledTo: r.leveled_up ? r.totals.level : e.leveledTo }))
@@ -164,7 +167,14 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
     <div className="pointer-events-auto absolute inset-0 z-30 grid place-items-center overflow-y-auto bg-ink/45 p-3 short:p-1">
       <section role="dialog" aria-modal="true" aria-label={t('battle.title', { name: monsterName })} className="w-full max-w-xl rounded-3xl border-4 border-wood bg-cream shadow-[0_0_0_3px_var(--color-wood-dark),0_16px_40px_rgb(0_0_0/0.4)] short:flex short:max-h-full short:max-w-4xl short:overflow-hidden">
         <header className="flex items-center gap-3 rounded-t-[20px] bg-gradient-to-b from-[#a6d672] to-grass p-3 short:w-52 short:shrink-0 short:flex-col short:justify-center short:rounded-se-none short:rounded-s-[20px]">
-          <Snapshot subject={{ kind: 'monster', monster }} px={160} alt="" className={`size-20 shrink-0 sm:size-24 short:size-28 ${result?.correct ? 'battle-hit' : 'hero-bob'}`} />
+          <span className="relative shrink-0">
+            <Snapshot subject={{ kind: 'monster', monster }} px={160} alt="" className={`size-20 shrink-0 sm:size-24 short:size-28 ${result?.correct ? 'battle-hit' : 'hero-bob'}`} />
+            {pop && pop.monster > 0 && (
+              <span key={pop.seq} data-testid="pop-monster" aria-hidden className="damage-pop absolute start-1/2 top-0 -translate-x-1/2 font-display text-2xl font-bold text-danger rtl:translate-x-1/2">
+                -{pop.monster}
+              </span>
+            )}
+          </span>
           <div className="min-w-0 flex-1 space-y-2">
             {enc?.returning && (
               <span className="inline-flex items-center gap-1 rounded-full border-2 border-wood-dark bg-gold px-2 text-xs font-bold">
@@ -172,10 +182,17 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
               </span>
             )}
             <HpBar label={t('battle.monsterHp', { name: monsterName })} name={monsterName} value={enc?.monster_hp ?? 0} max={enc?.monster_max_hp ?? 1} colour="from-[#ff8a80] to-danger" />
-            <HpBar label={t('battle.playerHp')} name={t('battle.you')} value={enc?.player_hp ?? 100} max={100} colour="from-[#c5e1a5] to-grass-dark" />
+            <div className="relative">
+              <HpBar label={t('battle.playerHp')} name={t('battle.you')} value={enc?.player_hp ?? 100} max={100} colour="from-[#c5e1a5] to-grass-dark" />
+              {pop && pop.player > 0 && (
+                <span key={pop.seq} data-testid="pop-player" aria-hidden className="damage-pop absolute end-1 -top-3 font-display text-lg font-bold text-danger">
+                  -{pop.player}
+                </span>
+              )}
+            </div>
           </div>
           {enc && enc.combo > 1 && (
-            <span className="flex shrink-0 items-center gap-1 rounded-full border-2 border-wood-dark bg-gold px-2 py-0.5 font-display text-sm font-bold">
+            <span key={enc.combo} className="combo-pulse flex shrink-0 items-center gap-1 rounded-full border-2 border-wood-dark bg-gold px-2 py-0.5 font-display text-sm font-bold">
               <Zap size={14} aria-hidden /> {t('battle.combo', { n: enc.combo })}
             </span>
           )}
