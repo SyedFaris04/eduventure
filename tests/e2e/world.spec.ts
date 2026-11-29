@@ -10,6 +10,7 @@ test('the first quest: walk, meet the Elder, win a battle, collect the reward; H
   const tracker = page.getByRole('button', { name: /Open the quest list/ })
   await expect(tracker).toContainText('A Guardian Arrives')
   await expect(tracker).toContainText('Go and see Elder Rowan')
+  await expect(page.getByRole('status').filter({ hasText: 'W A S D' })).toBeVisible()
 
   const start = (await state(page)).player
   await page.keyboard.down('ArrowUp')
@@ -23,12 +24,15 @@ test('the first quest: walk, meet the Elder, win a battle, collect the reward; H
     await page.waitForFunction(() => (window as unknown as { __game: { getState: () => GameState } }).__game.getState().prompt?.kind === 'npc', null, { timeout: 30_000 }).catch(() => undefined)
   }
   await expect(page.getByRole('button', { name: /Talk to Elder Rowan/ })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'Press E, or click the gold button, to talk.' })).toBeVisible()
   await page.getByRole('button', { name: /Talk to Elder Rowan/ }).click()
   // A new player hears the story (three pages) instead of the everyday greeting.
   await expect(page.getByRole('dialog', { name: 'Elder Rowan' })).toContainText("You've come just in time")
   for (let i = 0; i < 3; i++) await page.getByRole('dialog', { name: 'Elder Rowan' }).getByRole('button', { name: /Next|Close/ }).first().click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(tracker).toContainText('Calm confused monsters: 0/1')
+  // The walk to the Elder taught walking, and talking is done: the camera tip is next.
+  await expect(page.getByRole('status').filter({ hasText: 'Hold the right mouse button' })).toBeVisible()
 
   // Walk to the nearest Sproutling and battle it.
   for (let i = 0; i < 12 && (await state(page)).prompt?.kind !== 'monster'; i++) {
@@ -117,5 +121,13 @@ test.describe('phone (plays sideways, decision #46)', () => {
     const overlap = hud.x < pad.x + pad.width && pad.x < hud.x + hud.width && hud.y < pad.y + pad.height && pad.y < hud.y + hud.height
     expect(overlap).toBe(false)
     expect(pad.y + pad.height).toBeLessThanOrEqual(360)
+    // A new player's first tip (touch controls on a phone) sits clear of the hero card and the round buttons.
+    const tipBox = page.getByRole('status').filter({ has: page.getByRole('button', { name: 'Skip tips' }) })
+    await expect(tipBox).toContainText('joystick')
+    const tip = (await tipBox.boundingBox())!
+    const home = (await page.getByRole('link', { name: 'Home' }).boundingBox())!
+    const apart = (a: typeof tip, b: typeof tip) => a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y
+    expect(apart(tip, hud)).toBe(true)
+    expect(apart(tip, home)).toBe(true)
   })
 })

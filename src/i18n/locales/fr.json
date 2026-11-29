@@ -1539,5 +1539,29 @@
         }
       }
     }
+  },
+  "tutorial": {
+    "gotIt": "J'ai compris",
+    "skip": "Passer les conseils",
+    "move": {
+      "keys": "Marche avec W A S D ou les flèches, ou clique sur le sol où tu veux aller.",
+      "touch": "Fais glisser le joystick, ou touche le sol où tu veux aller."
+    },
+    "camera": {
+      "keys": "Maintiens le bouton droit de la souris et fais glisser pour tourner la caméra. Utilise la molette pour zoomer.",
+      "touch": "Tourne deux doigts pour tourner la caméra. Pince pour zoomer."
+    },
+    "talk": {
+      "keys": "Appuie sur E, ou clique sur le bouton doré, pour parler.",
+      "touch": "Touche le bouton doré pour parler."
+    },
+    "fight": {
+      "keys": "Un monstre ! Appuie sur E pour l'affronter. Chaque bonne réponse est une attaque, et une mauvaise t'explique pourquoi.",
+      "touch": "Un monstre ! Touche le bouton doré pour l'affronter. Chaque bonne réponse est une attaque, et une mauvaise t'explique pourquoi."
+    },
+    "harvest": {
+      "keys": "Appuie sur E pour récolter, plusieurs fois si besoin.",
+      "touch": "Touche le bouton doré pour récolter, plusieurs fois si besoin."
+    }
   }
 }

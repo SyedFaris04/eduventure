@@ -39,6 +39,7 @@ import { isPrivatePlace } from '../../game/places'
 import { storySync, useStory, useStoryStore } from '../story/storyApi'
 import { QuestTracker } from '../story/QuestTracker'
 import { QuestReward } from '../story/QuestReward'
+import { CoachTips } from '../tutorial/CoachTips'
 
 export function WorldPage() {
   const { t } = useTranslation()
@@ -111,6 +112,7 @@ export function WorldPage() {
         <InteractButton />
         <DialogueBox playerName={character.data?.name ?? ''} />
         <AreaBanner />
+        <CoachTips />
         <JettyPanel returning={returning.data} />
         <BattlePanel />
         <FinisherOverlay />

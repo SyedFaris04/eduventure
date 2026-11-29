@@ -1539,5 +1539,29 @@
         }
       }
     }
+  },
+  "tutorial": {
+    "gotIt": "Got it",
+    "skip": "Skip tips",
+    "move": {
+      "keys": "Walk with W A S D or the arrow keys, or click the ground where you want to go.",
+      "touch": "Drag the joystick, or tap the ground where you want to go."
+    },
+    "camera": {
+      "keys": "Hold the right mouse button and drag to turn the camera. Scroll to zoom.",
+      "touch": "Twist two fingers to turn the camera. Pinch to zoom."
+    },
+    "talk": {
+      "keys": "Press E, or click the gold button, to talk.",
+      "touch": "Tap the gold button to talk."
+    },
+    "fight": {
+      "keys": "A monster! Press E to battle it. Every right answer is an attack, and a wrong one shows you why.",
+      "touch": "A monster! Tap the gold button to battle it. Every right answer is an attack, and a wrong one shows you why."
+    },
+    "harvest": {
+      "keys": "Press E to collect from it, a few times if it takes a while.",
+      "touch": "Tap the gold button to collect from it, a few times if it takes a while."
+    }
   }
 }

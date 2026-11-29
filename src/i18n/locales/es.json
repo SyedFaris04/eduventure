@@ -1539,5 +1539,29 @@
         }
       }
     }
+  },
+  "tutorial": {
+    "gotIt": "Entendido",
+    "skip": "Saltar consejos",
+    "move": {
+      "keys": "Camina con W A S D o las flechas, o haz clic en el suelo adonde quieras ir.",
+      "touch": "Arrastra el joystick o toca el suelo adonde quieras ir."
+    },
+    "camera": {
+      "keys": "Mantén pulsado el botón derecho del ratón y arrastra para girar la cámara. Usa la rueda para acercar.",
+      "touch": "Gira dos dedos para girar la cámara. Pellizca para acercar."
+    },
+    "talk": {
+      "keys": "Pulsa E, o haz clic en el botón dorado, para hablar.",
+      "touch": "Toca el botón dorado para hablar."
+    },
+    "fight": {
+      "keys": "¡Un monstruo! Pulsa E para luchar. Cada respuesta correcta es un ataque, y una incorrecta te explica por qué.",
+      "touch": "¡Un monstruo! Toca el botón dorado para luchar. Cada respuesta correcta es un ataque, y una incorrecta te explica por qué."
+    },
+    "harvest": {
+      "keys": "Pulsa E para recoger, varias veces si hace falta.",
+      "touch": "Toca el botón dorado para recoger, varias veces si hace falta."
+    }
   }
 }

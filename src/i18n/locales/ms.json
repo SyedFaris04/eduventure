@@ -1539,5 +1539,29 @@
         }
       }
     }
+  },
+  "tutorial": {
+    "gotIt": "Faham",
+    "skip": "Langkau petua",
+    "move": {
+      "keys": "Berjalan dengan W A S D atau kekunci anak panah, atau klik tanah yang ingin dituju.",
+      "touch": "Seret kayu bedik, atau ketik tanah yang ingin dituju."
+    },
+    "camera": {
+      "keys": "Tahan butang kanan tetikus dan seret untuk memusingkan kamera. Tatal untuk zum.",
+      "touch": "Pusingkan dua jari untuk memusingkan kamera. Cubit untuk zum."
+    },
+    "talk": {
+      "keys": "Tekan E, atau klik butang emas, untuk bercakap.",
+      "touch": "Ketik butang emas untuk bercakap."
+    },
+    "fight": {
+      "keys": "Raksasa! Tekan E untuk berlawan. Setiap jawapan betul ialah serangan, dan jawapan salah akan diterangkan.",
+      "touch": "Raksasa! Ketik butang emas untuk berlawan. Setiap jawapan betul ialah serangan, dan jawapan salah akan diterangkan."
+    },
+    "harvest": {
+      "keys": "Tekan E untuk mengumpul, beberapa kali jika perlu.",
+      "touch": "Ketik butang emas untuk mengumpul, beberapa kali jika perlu."
+    }
   }
 }
