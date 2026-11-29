@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import sql from '../../../supabase/migrations/20261129100000_story.sql?raw'
 import en from '../../i18n/locales/en.json'
-import { CHAPTER_ONE } from './chapters'
+import { CHAPTER_ONE, STORY_TITLES } from './chapters'
 import { goal, markerFor, storyDialogue, storyNpc, type StoryState } from './storyRules'
 
 const at = (id: string, step: number, progress = 0): StoryState => ({
@@ -46,6 +46,11 @@ describe('chapter one', () => {
     expect(CHAPTER_ONE.map(({ id, giver }) => ({ id, giver }))).toEqual(quests)
     const steps = [...sql.matchAll(/\('(gh_\w+)', (\d+), '(\w+)', '(\w+)', (\d+)\)/g)].map((m) => `${m[1]} ${m[2]} ${m[3]} ${m[4]} ${m[5]}`)
     expect(CHAPTER_ONE.flatMap((q) => q.steps.map((s, i) => `${q.id} ${i + 1} ${s.kind} ${s.target} ${s.amount}`))).toEqual(steps)
+  })
+
+  it('story titles match the quests that award them in the database', () => {
+    const titles = [...sql.matchAll(/\('(gh_\w+)', 'greenhaven', \d+, '\w+', \d+, \d+, (?:'\w+'|null), '(\w+)'\)/g)].map((m) => ({ key: m[2], quest: m[1] }))
+    expect(STORY_TITLES).toEqual(titles)
   })
 
   it('every quest starts with a conversation (a quest is never only things the server cannot check)', () => {

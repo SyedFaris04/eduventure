@@ -12,6 +12,7 @@ vi.mock('../../services/supabase', () => ({ supabase: { rpc }, isSupabaseConfigu
 const { useStoryStore } = await import('./storyApi')
 const { QuestTracker } = await import('./QuestTracker')
 const { QuestReward } = await import('./QuestReward')
+const { NextQuest } = await import('./NextQuest')
 const { DialogueBox } = await import('../world/DialogueBox')
 
 const at = (id: string, step: number, progress = 0, done: string[] = []): StoryState => {
@@ -67,6 +68,17 @@ describe('story in the world', () => {
     wrap(<DialogueBox playerName="Aina" />)
     fireEvent.click(screen.getAllByRole('button', { name: 'Close' }).at(-1)!)
     await waitFor(() => expect(useGame.getState().jetty).toBe(true))
+  })
+
+  it('Home shows the next quest, and says so when the chapter is done', () => {
+    useStoryStore.setState({ state: at('gh_corruption', 2, 2, ['gh_arrival', 'gh_supplies']) })
+    const { unmount } = wrap(<NextQuest />)
+    expect(screen.getByText('Confused Monsters')).toBeTruthy()
+    expect(screen.getByText('Calm confused monsters: 2/3')).toBeTruthy()
+    unmount()
+    useStoryStore.setState({ state: { quest: null, done: CHAPTER_ONE.map((q) => q.id) } })
+    wrap(<NextQuest />)
+    expect(screen.getByText(/Chapter one is complete/)).toBeTruthy()
   })
 
   it('a finished quest shows its rewards and the next quest, once', () => {

@@ -53,3 +53,6 @@ export const CHAPTER_ONE: { id: string; giver: NpcId; steps: Step[] }[] = [
     ],
   },
 ]
+
+/** Titles the story awards, and the quest that awards each (public.story_quests.title; a test checks they match). */
+export const STORY_TITLES = [{ key: 'knowledge_guardian', quest: 'gh_crystal' }]

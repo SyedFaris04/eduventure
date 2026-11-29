@@ -15,6 +15,8 @@ import { GuestUpgrade } from './GuestUpgrade'
 import { HomeLobby } from './HomeLobby'
 import { FeedbackButton } from '../feedback/FeedbackButton'
 import { PrivacyLink } from '../privacy/PrivacyLink'
+import { NextQuest } from '../story/NextQuest'
+import { useStory } from '../story/storyApi'
 import { useShortScreen } from '../../app/useShortScreen'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
@@ -42,6 +44,7 @@ export function HomePage() {
   const [soundOn, setSoundOn] = useState(getSoundEnabled)
   const [confirmSignOut, setConfirmSignOut] = useState(false)
   const short = useShortScreen()
+  useStory(uid) // the next quest on Home, and story titles in the title picker
 
   const isGuest = session?.user.is_anonymous ?? false
   const under13 = profile.data?.birth_year != null && ageBandFromBirthYear(profile.data.birth_year) === 'under13'
@@ -196,6 +199,7 @@ export function HomePage() {
               </dl>
             </Panel>
 
+            <NextQuest />
             {learningProfile}
 
             {uid && <AdventureSlot uid={uid} />}

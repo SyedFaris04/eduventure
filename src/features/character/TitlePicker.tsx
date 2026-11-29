@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../../services/supabase'
 import { isUnlocked, TITLES } from '../../game/unlocks'
+import { STORY_TITLES } from '../story/chapters'
+import { useStoryStore } from '../story/storyApi'
 
 export const titleKey = (uid: string | undefined) => ['title', uid]
 
@@ -19,11 +21,13 @@ export function useMyTitle(uid: string | undefined) {
   })
 }
 
-/** Lists every title; ones above the player's level are shown but cannot be picked. */
+/** Lists every level title (ones above the player's level are shown but cannot be picked) and the story titles earned. */
 export function TitlePicker({ uid, level, current, onPick }: { uid: string; level: number; current: string | null; onPick?: (key: string | null) => Promise<void> }) {
   const { t } = useTranslation()
   const queryClient = useQueryClient()
   const [error, setError] = useState(false)
+  const done = useStoryStore((s) => s.state?.done)
+  const storyTitles = STORY_TITLES.filter((s) => done?.includes(s.quest))
   const pick =
     onPick ??
     (async (key: string | null) => {
@@ -49,6 +53,11 @@ export function TitlePicker({ uid, level, current, onPick }: { uid: string; leve
         {TITLES.map((u) => (
           <option key={u.key} value={u.key} disabled={!isUnlocked(level, 'title', u.key)}>
             {isUnlocked(level, 'title', u.key) ? t(`titles.${u.key}`) : t('titles.locked', { title: t(`titles.${u.key}`), level: u.level })}
+          </option>
+        ))}
+        {storyTitles.map((s) => (
+          <option key={s.key} value={s.key}>
+            {t(`titles.${s.key}`)}
           </option>
         ))}
       </select>

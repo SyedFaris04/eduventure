@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { initI18n } from '../../i18n'
 import { TitlePicker } from './TitlePicker'
+import { useStoryStore } from '../story/storyApi'
 
 const wrap = (ui: React.ReactNode) => render(<QueryClientProvider client={new QueryClient()}>{ui}</QueryClientProvider>)
 
@@ -18,6 +19,17 @@ describe('TitlePicker', () => {
     expect(byValue['kampung_hero'].disabled).toBe(false)
     expect(byValue['island_explorer'].disabled).toBe(true)
     expect(byValue['island_explorer'].textContent).toMatch(/10/)
+  })
+
+  it('a title earned in the story appears once earned (no spoilers before)', () => {
+    useStoryStore.setState({ state: { quest: null, done: ['gh_arrival'] } })
+    const { unmount } = wrap(<TitlePicker uid="u" level={1} current={null} onPick={vi.fn()} />)
+    expect(screen.queryByRole('option', { name: 'Knowledge Guardian' })).toBeNull()
+    unmount()
+    useStoryStore.setState({ state: { quest: null, done: ['gh_arrival', 'gh_crystal'] } })
+    wrap(<TitlePicker uid="u" level={1} current={null} onPick={vi.fn()} />)
+    expect((screen.getByRole('option', { name: 'Knowledge Guardian' }) as HTMLOptionElement).disabled).toBe(false)
+    useStoryStore.setState({ state: null })
   })
 
   it('sends the pick, and "No title" sends null', async () => {

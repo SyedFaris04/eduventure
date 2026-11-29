@@ -18,6 +18,7 @@ import { GuestUpgrade } from './GuestUpgrade'
 import { FeedbackForm } from '../feedback/FeedbackForm'
 import { useCanTypeFeedback } from '../feedback/FeedbackButton'
 import { PrivacyLink } from '../privacy/PrivacyLink'
+import { NextQuest } from '../story/NextQuest'
 
 export type LobbyProps = {
   uid: string | undefined
@@ -122,6 +123,7 @@ export function HomeLobby(p: LobbyProps) {
 
           <FitToScreen center>
           <div className="flex flex-col gap-2">
+            <NextQuest />
             <Link to="/world" className={buttonClasses('primary', 'lg', 'min-h-16! w-full text-lg! tiny:min-h-14!')}>
               <Globe2 size={22} aria-hidden /> {t('home.enterWorld')}
             </Link>
