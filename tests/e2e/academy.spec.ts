@@ -16,7 +16,7 @@ async function setCode(page: Page, code: string) {
 }
 
 /** Plays every step of a lesson like a learner who knows the answers. C++ has no runner: outputs are shown instead. */
-async function playLesson(page: Page, steps: Step[], { runs = true } = {}) {
+async function playLesson(page: Page, steps: Step[], { runs = true, check }: { runs?: boolean; check?: (step: number) => Promise<void> } = {}) {
   for (const [i, s] of steps.entries()) {
     await expect(page.getByText(s.text)).toBeVisible({ timeout: 20_000 })
     const next = i === steps.length - 1 ? 'Finish lesson' : 'Continue'
@@ -48,6 +48,7 @@ async function playLesson(page: Page, steps: Step[], { runs = true } = {}) {
       await page.getByRole('button', { name: 'Check' }).click()
       await expect(page.getByLabel('Terminal')).toContainText(s.expected_output!.split('\n')[0], { timeout: 60_000 })
     }
+    if (check) await check(i)
     await page.getByRole('button', { name: next }).click()
   }
 }
@@ -124,4 +125,21 @@ test('a C++ lesson plays to the end with no runner', async ({ page }) => {
   await page.getByRole('link', { name: /1\.1 Your first program/ }).click()
   await playLesson(page, cpp.units[0].lessons[0].steps, { runs: false })
   await expect(page.getByText(/\+\d+ XP/)).toBeVisible()
+})
+
+// Phones held sideways (decision #46): every step of a code lesson fits, with its next button on screen.
+test('a whole python lesson fits a sideways phone, step by step', async ({ page }) => {
+  test.setTimeout(300_000)
+  await newPlayer(page)
+  await page.setViewportSize({ width: 740, height: 360 })
+  await page.goto('/academy/python-basics/py-u1-l1')
+  await playLesson(page, lesson1.steps, {
+    check: async (i) => {
+      const tall = await page.evaluate(() => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight))
+      expect.soft(tall, `step ${i + 1}: page height`).toBeLessThanOrEqual(361)
+      const next = page.getByRole('button', { name: i === lesson1.steps.length - 1 ? 'Finish lesson' : 'Continue' })
+      const box = (await next.boundingBox())!
+      expect.soft(box.y + box.height, `step ${i + 1}: next button`).toBeLessThanOrEqual(361)
+    },
+  })
 })

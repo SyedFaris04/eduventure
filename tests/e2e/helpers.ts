@@ -105,6 +105,13 @@ export async function answerWrongly(page: Page): Promise<boolean> {
   else if (q.type === 'numeric' || q.type === 'short_answer' || q.type === 'fill_blank') {
     await page.getByLabel('Your answer').fill('987654321')
     await page.getByRole('button', { name: 'Answer', exact: true }).click()
+  } else if (q.type === 'multi_select' && list.some((o) => !(q.answer as string[]).includes(o.id))) {
+    // Only a wrong choice ticked: always wrong. (Battles served random types, so the miss sometimes never came.)
+    const dialog = page.locator('section[role=dialog]')
+    await dialog.getByRole('button', { name: list.find((o) => !(q.answer as string[]).includes(o.id))!.text, exact: true }).click()
+    await dialog.getByRole('button', { name: 'Answer', exact: true }).click()
+  } else if (q.type === 'ordering' && list.map((o) => o.id).join() !== (q.answer as string[]).join()) {
+    await page.locator('section[role=dialog]').getByRole('button', { name: 'Answer', exact: true }).click() // as shown, which isn't the answer
   } else return false
   await expect(page.getByText('Why not?')).toBeVisible({ timeout: 15_000 })
   return true

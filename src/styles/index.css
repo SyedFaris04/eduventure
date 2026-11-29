@@ -129,3 +129,10 @@
 .evolve-flash { animation: evolve-flash 450ms ease-out forwards; }
 @keyframes evolve-flash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .evolve-glow, .evolve-flash { animation: none; } }
+
+/* Battle feedback (src/features/battle/BattlePanel.tsx): the damage floats up off whoever took it; a growing combo pulses. */
+.damage-pop { animation: damage-pop 900ms ease-out forwards; }
+@keyframes damage-pop { 0% { opacity: 0; translate: 0 6px; scale: 0.7; } 20% { opacity: 1; scale: 1.2; } 100% { opacity: 0; translate: 0 -28px; scale: 1; } }
+.combo-pulse { animation: combo-pulse 420ms ease-out; }
+@keyframes combo-pulse { 0% { scale: 1; } 40% { scale: 1.25; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .damage-pop { animation: none; } .combo-pulse { animation: none; } }

@@ -77,13 +77,14 @@ export function LessonPlayer({ courseId, lessonId, language, onExit, onNext }: P
   const last = index === data.steps.length - 1
   const solved = data.results.some((r) => r.step_id === step.id && r.correct)
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 p-3">
-      <header className="flex items-center gap-3">
+    // Phones held sideways: a code lesson takes one screen, its steps side by side (editor | output and buttons).
+    <div className={`mx-auto flex w-full max-w-5xl flex-col gap-3 p-3 short:gap-1.5 short:p-2 ${isCode(language) ? 'short:h-dvh' : ''}`}>
+      <header className="flex items-center gap-3 short:gap-2">
         <button type="button" onClick={onExit} aria-label={t('academy.backToCourse')} className="rounded-xl p-2 hover:bg-wood/10">
           <X aria-hidden />
         </button>
         <div className="flex-1">
-          <p className="font-display text-lg font-bold text-wood-dark">{data.lesson.title}</p>
+          <p className="font-display text-lg font-bold text-wood-dark short:text-sm">{data.lesson.title}</p>
           <ProgressBar thin value={index / data.steps.length} label={t('academy.step', { n: index + 1, total: data.steps.length })} className="h-3!" />
         </div>
       </header>
@@ -218,16 +219,16 @@ function StepView({ step, attempt, language, alreadySolved, last, finishing, onE
   }
 
   return (
-    <div className="grid gap-3 lg:grid-cols-2">
-      <div className="flex flex-col gap-3">
-        <p className="rounded-2xl border-[3px] border-wood bg-cream p-3 text-lg font-semibold">{step.text}</p>
+    <div className="grid gap-3 lg:grid-cols-2 short:min-h-0 short:flex-1 short:grid-cols-2 short:gap-2">
+      <div className="flex flex-col gap-3 short:min-h-0 short:gap-1.5">
+        <p className="rounded-2xl border-[3px] border-wood bg-cream p-3 text-lg font-semibold short:p-2 short:text-sm">{step.text}</p>
         <Suspense fallback={<div className="min-h-24 rounded-[14px] bg-[#1f2433]" />}>
           <CodeEditor key={`${step.id}-${editable}`} value={code} onChange={editable ? setCode : undefined} language={language} readOnly={!editable} label={editable ? t('academy.yourCode') : t('academy.code')} apiRef={editor} />
         </Suspense>
         {editable && <KeyRow language={language} onKey={(k) => (editor.current ? editor.current.insert(k) : setCode((c) => c + k))} disabled={passed} />}
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 short:min-h-0 short:gap-1.5">
         {step.kind === 'predict' && step.options && (
           <div className="grid gap-2 sm:grid-cols-2">
             {step.options.map((o) => (

@@ -429,3 +429,15 @@ The other islands' chapters, on the quest system of #60 (new rows only, like cha
 - **Each chapter has five quests,** with the same pattern and checks: the island's own monsters, real hand-overs, the
   boss (level 5, as every island boss), a voyage. Text is in all 7 languages, and the NPCs mirror Malaysia's
   communities.
+
+## 69. Code lessons fit a phone; battles show what each answer did (2026-11-29)
+Phase 5 (polish) of the improvement roadmap.
+- **Code lessons on a phone held sideways** take one screen. The step and editor sit on the left, and the output and
+  buttons on the right. The editor and the output scroll inside their own boxes, so the page never does. A browser
+  test plays a whole Python lesson at 740 × 360 and checks every step's page height and next button. Language Hall
+  lessons keep their own layout, which already fit.
+- **Battle feedback (brief, part 6.2):** the damage floats up off whoever took it (the monster on a right answer, you
+  on a wrong one), worked out from the server's health before and after. A growing combo pulses. Both are still with
+  reduced motion. Health bars, the combo badge, difficulty stars and the hit animation were already there.
+- **Not done:** a preview of a monster's attack, because the server's damage rule isn't sent to the client. Saying
+  a number the server might not use would mislead.

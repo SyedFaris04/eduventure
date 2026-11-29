@@ -238,6 +238,12 @@ test.describe('phone fit', () => {
         await next.click()
       }
 
+      // A code lesson (the editor, its output and the buttons) fits without scrolling.
+      await page.goto('/academy/python-basics/py-u1-l1')
+      await expect(page.getByRole('button', { name: /Run/ })).toBeVisible({ timeout: 30_000 })
+      await expectFits(page, `${tag} code lesson`, { boxes: false })
+      await expectInView(page, `${tag} code lesson Continue`, page.getByRole('button', { name: /Continue|Next/ }).last())
+
       // A language lesson's word card leaves its Continue button on screen.
       await page.goto('/hall/japanese-basics')
       await page.getByRole('link', { name: /Greetings/ }).first().click()

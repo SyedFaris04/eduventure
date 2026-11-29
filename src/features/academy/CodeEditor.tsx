@@ -62,5 +62,6 @@ export default function CodeEditor({ value, onChange, language, readOnly = false
     if (v && v.state.doc.toString() !== value) v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: value } })
   }, [value])
 
-  return <div ref={host} className="min-h-24 overflow-hidden rounded-[14px] border-[3px] border-wood-dark" />
+  // Phones held sideways: the editor scrolls inside itself, so the page never does.
+  return <div ref={host} className="min-h-24 overflow-hidden rounded-[14px] border-[3px] border-wood-dark short:min-h-16 short:[&_.cm-editor]:max-h-[42dvh]" />
 }

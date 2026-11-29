@@ -8,11 +8,11 @@ export type RunStatus = 'idle' | 'loading' | 'running' | 'unavailable'
 export function Terminal({ result, status, onRetry }: { result: RunResult | null; status: RunStatus; onRetry: () => void }) {
   const { t } = useTranslation()
   return (
-    <section aria-label={t('academy.terminal')} className="rounded-[14px] border-[3px] border-wood-dark bg-[#0f131c] p-3 font-mono text-sm text-[#d7f5d0]">
+    <section aria-label={t('academy.terminal')} className="rounded-[14px] border-[3px] border-wood-dark bg-[#0f131c] p-3 font-mono text-sm text-[#d7f5d0] short:p-2 short:text-xs">
       <p className="mb-1 flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#8a8fa3] uppercase">
         <TerminalSquare size={14} aria-hidden /> {t('academy.terminal')}
       </p>
-      <div aria-live="polite" className="max-h-56 min-h-12 overflow-auto whitespace-pre-wrap break-words">
+      <div aria-live="polite" className="max-h-56 min-h-12 overflow-auto whitespace-pre-wrap break-words short:max-h-[24dvh] short:min-h-8">
         {status === 'loading' && <p className="text-gold">{t('academy.pythonLoading')}</p>}
         {status === 'running' && <p className="text-[#8a8fa3]">{t('academy.running')}</p>}
         {status === 'unavailable' && (
