@@ -38,6 +38,10 @@ import { IslandItems } from './IslandItems'
 import { blockedTiles, type Placed } from '../features/island/rules'
 import { BuildGhost } from './BuildGhost'
 import { isBuildTap } from './buildTap'
+import { QuestMarker } from './QuestMarker'
+import { KnowledgeCrystal } from './KnowledgeCrystal'
+import { useStoryStore } from '../features/story/storyApi'
+import { storyDialogue } from '../features/story/storyRules'
 import { DefeatBurst } from './DefeatBurst'
 import { defeatBurst, facingToward, FINISHER, finisherCamera } from './finisher'
 
@@ -75,8 +79,11 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
     const interact = () => {
       if (worldPaused() || performance.now() - panelClosedAt.current < 300) return
       const prompt = useGame.getState().prompt
-      // The boatman opens the list of places to sail to; other villagers talk.
-      if (prompt?.kind === 'npc') useGame.setState(prompt.id === 'boatman' ? { jetty: true } : prompt.id === 'teacher' ? { academy: 'code' } : prompt.id === 'linguist' ? { academy: 'language' } : { dialogue: { npc: prompt.id, page: 0 } })
+      // The story's next conversation comes first; otherwise the boatman opens the list of places to sail to, the
+      // teachers open their schools and other villagers talk.
+      const story = prompt?.kind === 'npc' ? storyDialogue(useStoryStore.getState().state, prompt.id) : undefined
+      if (prompt?.kind === 'npc' && story) useGame.setState({ dialogue: { npc: prompt.id, page: 0, story } })
+      else if (prompt?.kind === 'npc') useGame.setState(prompt.id === 'boatman' ? { jetty: true } : prompt.id === 'teacher' ? { academy: 'code' } : prompt.id === 'linguist' ? { academy: 'language' } : { dialogue: { npc: prompt.id, page: 0 } })
       if (prompt?.kind === 'monster') useGame.setState({ battle: { monsterId: prompt.id, monster: prompt.monster, returning: prompt.returning } })
       if (prompt?.kind === 'boss') useGame.setState({ boss: prompt.id })
       if (prompt?.kind === 'harvest') useGame.setState((s) => ({ slashReq: { x: prompt.x, y: prompt.y, material: prompt.material, seq: (s.slashReq?.seq ?? 0) + 1 } }))
@@ -378,6 +385,8 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, bu
       <Npcs sim={sim} reduced={reduced} />
       <Monsters sim={sim} reduced={reduced} />
       <Bosses sim={sim} reduced={reduced} />
+      <QuestMarker sim={sim} reduced={reduced} />
+      <KnowledgeCrystal map={map} reduced={reduced} />
       <Hero sim={sim} appearance={hero} reduced={reduced} />
       <PetFollower leader={sim} pet={pet} reduced={reduced} />
       <OtherPlayers sim={sim} client={room} reduced={reduced} lowQuality={level === 'low'} />

@@ -730,7 +730,8 @@
     "kampung_hero": "Héros du Kampung",
     "island_explorer": "Explorateur des îles",
     "scholar_of_the_seas": "Savant des mers",
-    "locked": "{{title}} (niveau {{level}})"
+    "locked": "{{title}} (niveau {{level}})",
+    "knowledge_guardian": "Gardien du Savoir"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1441,6 +1442,126 @@
       "f10": "Mon compagnon est ma partie préférée.",
       "f11": "L'écran ne tient pas sur mon appareil.",
       "f12": "Ajoutez plus d'îles, svp."
+    }
+  },
+  "story": {
+    "chapter": "Chapitre 1 · Le Savoir perdu",
+    "quest": "Quête",
+    "open": "Ouvrir la liste des quêtes",
+    "listTitle": "Quêtes",
+    "now": "En cours",
+    "done": "Finie",
+    "later": "Plus tard",
+    "complete": "Quête terminée !",
+    "next": "Ensuite : {{title}}",
+    "chapterDone": "Le chapitre un est terminé ! De nouvelles aventures arrivent bientôt.",
+    "xp": "+{{n}} XP",
+    "gold": "+{{n}} pièces d'or",
+    "item": "Nouvel objet : {{name}}",
+    "title": "Nouveau titre : {{name}}",
+    "levelUp": "Niveau supérieur !",
+    "onward": "Continuer",
+    "goal": {
+      "talk": "Parle à {{name}}",
+      "win": "Calme des monstres confus à {{place}} : {{done}}/{{n}}",
+      "deliver": "{{material}} pour {{name}} : {{done}}/{{n}}",
+      "boss": "Bats le {{name}}",
+      "sail": "Navigue vers {{place}} avec Pak Hamid"
+    },
+    "quests": {
+      "gh_arrival": {
+        "title": "L'arrivée d'un Gardien",
+        "done": "Tu as calmé ton premier monstre. Greenhaven a un nouveau Gardien du Savoir !",
+        "talk": {
+          "1": [
+            "Ah, {{name}} ! Tu arrives juste à temps. Je suis l'Ancien Rowan.",
+            "Quelque chose ne va pas. Une brume étrange, la Corruption du Savoir, se répand, et notre Cristal du Savoir s'éteint.",
+            "Les monstres de la prairie sont tout confus. Réponds à leurs questions pour en calmer un, puis reviens me voir."
+          ],
+          "3": [
+            "Tu as réussi ! Chaque bonne réponse a dissipé un peu de brume.",
+            "Tu es un vrai Gardien du Savoir. Prends cette Couronne de feuilles : chaque gardien commence avec une."
+          ]
+        }
+      },
+      "gh_supplies": {
+        "title": "Les provisions perdues de Nori",
+        "done": "Le stand de Nori est de nouveau rempli. Elle te remercie, Gardien !",
+        "talk": {
+          "1": [
+            "Oh non ! La brume a éparpillé mes provisions dans tout le village.",
+            "Peux-tu m'apporter 3 bois des arbres et 2 herbes des buissons ? Frappe-les pour les ramasser."
+          ],
+          "2": [
+            "As-tu trouvé le bois ? Il m'en faut 3 morceaux. Coupe les arbres du village."
+          ],
+          "3": [
+            "Super, du bois ! Maintenant il me faut 2 herbes. Les buissons d'herbes poussent dans les champs à l'est."
+          ]
+        }
+      },
+      "gh_corruption": {
+        "title": "Des monstres confus",
+        "done": "Les prairies sont plus calmes, et l'Ancien Rowan sait d'où vient la brume.",
+        "talk": {
+          "1": [
+            "La brume s'épaissit, {{name}}. Encore plus de monstres sont confus.",
+            "Calmes-en trois. Chaque bonne réponse est un sort de pensée claire."
+          ],
+          "3": [
+            "Les monstres m'ont dit quelque chose. La brume vient de la route du nord, là où se tient notre Gardien.",
+            "Le Gardien a été corrompu lui aussi. Parle-moi quand tu seras prêt."
+          ]
+        }
+      },
+      "gh_crystal": {
+        "title": "Rallume le Cristal du Savoir",
+        "done": "Le Cristal du Savoir brille à nouveau ! Greenhaven est sauvé.",
+        "talk": {
+          "1": [
+            "Le Gardien de Greenhaven, au bout de la route du nord, protège notre Cristal du Savoir.",
+            "La brume l’a rendu confus. Gagne ses quatre manches de questions et le cristal brillera à nouveau."
+          ],
+          "3": [
+            "Regarde ! Le cristal brille de nouveau. Tu as sauvé Greenhaven, Gardien du Savoir.",
+            "Mais la brume est venue d'au-delà de la mer. Pak Hamid, à la jetée, peut t'y emmener."
+          ]
+        }
+      },
+      "gh_voyage": {
+        "title": "Le premier voyage",
+        "done": "Tu es arrivé sur l'Île des Sciences. Une nouvelle aventure commence !",
+        "talk": {
+          "1": [
+            "L'Ancien Rowan m'a tout raconté. La brume vient de l'Île des Sciences.",
+            "Monte dans mon bateau quand tu veux, Gardien, et choisis l'Île des Sciences."
+          ]
+        }
+      }
+    }
+  },
+  "tutorial": {
+    "gotIt": "J'ai compris",
+    "skip": "Passer les conseils",
+    "move": {
+      "keys": "Marche avec W A S D ou les flèches, ou clique sur le sol où tu veux aller.",
+      "touch": "Fais glisser le joystick, ou touche le sol où tu veux aller."
+    },
+    "camera": {
+      "keys": "Maintiens le bouton droit de la souris et fais glisser pour tourner la caméra. Utilise la molette pour zoomer.",
+      "touch": "Tourne deux doigts pour tourner la caméra. Pince pour zoomer."
+    },
+    "talk": {
+      "keys": "Appuie sur E, ou clique sur le bouton doré, pour parler.",
+      "touch": "Touche le bouton doré pour parler."
+    },
+    "fight": {
+      "keys": "Un monstre ! Appuie sur E pour l'affronter. Chaque bonne réponse est une attaque, et une mauvaise t'explique pourquoi.",
+      "touch": "Un monstre ! Touche le bouton doré pour l'affronter. Chaque bonne réponse est une attaque, et une mauvaise t'explique pourquoi."
+    },
+    "harvest": {
+      "keys": "Appuie sur E pour récolter, plusieurs fois si besoin.",
+      "touch": "Touche le bouton doré pour récolter, plusieurs fois si besoin."
     }
   }
 }

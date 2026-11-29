@@ -50,6 +50,7 @@ export const GREENHAVEN: MapSource = {
     E: { tile: 'path', npc: 'elder', blocks: true },
     S: { tile: 'path', npc: 'shopkeeper', blocks: true },
     G: { tile: 'path', boss: 'guardian', blocks: true }, // Greenhaven Guardian, at the north end of the road
+    Q: { tile: 'grass', prop: 'knowledge_crystal', blocks: true }, // the village's Knowledge Crystal (the story restores it)
     '1': { tile: 'grass', zone: 'sproutling' },
     '2': { tile: 'grass', zone: 'pebblewing' },
     '3': { tile: 'flowers', zone: 'dinobud' },
@@ -86,7 +87,7 @@ export const GREENHAVEN: MapSource = {
     'T........b.p.....========1111111T1TT...............T',
     'T..p........E....=.................T..,......v.....T',
     'T...........======.................T..vv.......v...T',
-    'TT...............=...Hh=...........T....,.......,..T',
+    'TT............Q..=...Hh=...........T....,.......,..T',
     'T.........b......=...hhSK..........T...............T',
     'T..sssssss....,=====,..............T....,.......,..T',
     'T..s~~~~~s.....=====.....b.........=======.........T',
