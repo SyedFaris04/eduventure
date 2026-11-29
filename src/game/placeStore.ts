@@ -1,10 +1,11 @@
+import type { BuildingId } from './buildings'
 import { create } from 'zustand'
 import type { Point } from './iso'
 import { PLACES, type PlaceId } from './places'
 import type { Placed } from '../features/island/rules'
 
 /** Someone else's My island being visited (decision #67): read-only, gone on reload or when leaving. */
-export type Visit = { code: string; name: string | null; items: Placed[] }
+export type Visit = { code: string; name: string | null; items: Placed[]; buildings?: { id: BuildingId; level: number }[] }
 
 const KEY = 'eduventure.place'
 

@@ -24,7 +24,7 @@ async function expectFits(page: Page, name: string) {
   expect.soft(r.page, `${name}: the page does not scroll`).toBeLessThanOrEqual(1)
 }
 
-const close = (page: Page) => set(page, { battle: null, boss: null, workbench: false, board: false, jetty: false, dialogue: null, settings: false })
+const close = (page: Page) => set(page, { battle: null, boss: null, workbench: false, board: false, building: null, jetty: false, dialogue: null, settings: false })
 
 test('every world panel fits a sideways phone', async ({ page }) => {
   test.setTimeout(300_000)
@@ -58,6 +58,12 @@ test('every world panel fits a sideways phone', async ({ page }) => {
 
   await set(page, { board: true })
   await expectFits(page, 'camp board')
+  await close(page)
+
+  // A production building's panel (My island, decision #76): a new player sees the lumber camp's plot.
+  await set(page, { building: 'lumber_camp' })
+  await page.getByRole('dialog', { name: 'Lumber camp' }).getByText('Opens at level 2').waitFor()
+  await expectFits(page, 'production building')
   await close(page)
 
   await set(page, { jetty: true })

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Axe, ClipboardList, Crown, Gift, Hammer, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
+import { BUILDING_ICON } from '../production/buildingIcons'
 import { pressInteract, useGame } from '../../game/store'
 import { touchScreen, useMoveMode } from './moveMode'
 
@@ -103,13 +104,14 @@ export function Joystick() {
 export function InteractButton() {
   const { t } = useTranslation()
   const prompt = useGame((s) => s.prompt)
-  const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.workbench || s.board))
+  const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.workbench || s.board || s.building))
   if (!prompt || busy) return null
   const label =
     prompt.kind === 'npc' ? t('world.talkTo', { name: t(`npc.${prompt.id}.name`) })
     : prompt.kind === 'boss' ? t('world.challenge', { name: t('boss.name') })
     : prompt.kind === 'monster' ? t('world.battle', { name: t(`monsters.${prompt.monster}.name`) })
     : prompt.kind === 'chest' ? t('treasure.open')
+    : prompt.kind === 'building' ? t(`production.name.${prompt.id}`)
     : prompt.kind === 'harvest' ? t(`harvest.action.${prompt.material}`)
     : prompt.kind === 'board' ? t('board.prompt')
     : t('harvest.useWorkbench')
@@ -120,6 +122,7 @@ export function InteractButton() {
     : prompt.kind === 'workbench' ? Hammer
     : prompt.kind === 'board' ? ClipboardList
     : prompt.kind === 'chest' ? Gift
+    : prompt.kind === 'building' ? BUILDING_ICON[prompt.id]
     : prompt.material === 'wood' ? Axe
     : prompt.material === 'herbs' ? Leaf
     : Pickaxe

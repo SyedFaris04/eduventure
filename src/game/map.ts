@@ -12,6 +12,8 @@ export type PropKind =
   | 'knowledge_crystal'
   // Hidden treasure chests (src/world3d/TreasureChests: open once each, decision #71)
   | 'treasure_chest'
+  // Production plots on My island (src/world3d/ProductionBuildings, decision #76)
+  | 'lumber_camp' | 'stone_quarry' | 'herb_garden' | 'gold_mine'
 export type MonsterKind = 'sproutling' | 'pebblewing' | 'dinobud' | 'hornbill' | 'tapir' | 'pangolin' | 'cubelet' | 'hexowl' | 'pisnake' | 'bugsy' | 'bytebot' | 'loopy' | 'wordworm' | 'alphabat' | 'commaleon'
 export type NpcId = 'elder' | 'shopkeeper' | 'boatman' | 'teacher' | 'linguist' | 'scientist' | 'mathematician' | 'engineer' | 'poet'
 

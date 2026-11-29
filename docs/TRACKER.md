@@ -4,6 +4,80 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Nov 2026, part 3: production buildings on My island
+
+**1. Current phase:** the owner's new list (branch `island-production`). The quick-fixes release (`feel-fixes`)
+passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #76)
+- **Four production buildings on My island,** one plot in each sand corner:
+  - a lumber camp (wood), a stone quarry (stone), a herb garden (herbs) and a gold mine (gold);
+  - bought with gold, upgraded through five levels, producing every hour up to a storage cap, then stopping until
+    collected;
+  - a "ready" bubble from a quarter full;
+  - in the level-up list of unlocks;
+  - shown read-only to visitors.
+
+**3. Tested and passed**
+- **Server:** on the live project, 17 passed:
+  - `tests/rls/production.test.ts` (new): the catalogue, buying once at the right level, refusals, no direct writes,
+    and the production sum;
+  - `tests/rls/visits.test.ts`: the visit now lists the owner's buildings;
+  - `tests/rls/unlocks.test.ts`: the server list matches the client's, buildings included.
+- **Unit tests:** 633 passed, 1 skipped. New:
+  - the catalogue matches the migration;
+  - the plots sit outside the build area, block their own tiles, can be reached, and walking up offers them;
+  - the models fit their plot and grow each level;
+  - the panel: build, locked, collect, full, refused, upgrade cost, visiting;
+  - Android back closes the panel.
+- **Browser tests:** `landscape.spec.ts` (the panel fits 740 × 360), `island.spec.ts`, `visits.spec.ts`.
+- **Build:** type-check and production build.
+- **Seen in a browser:** every building at levels 1 and 5, the empty plot, the bubbles.
+
+**4. Implemented but not fully tested:**
+- collecting after real time has passed (the sum is tested on the server, and the panel's count-up in unit tests);
+- a full upgrade on the live project (needs gold and materials a test guest doesn't have; the refusals are tested).
+
+**5. Existing features modified:**
+- the My island map (its four sand corners);
+- the level-up unlock list;
+- `visit_island` (adds the buildings);
+- the world's gold button, Android back and the world pause;
+- the dev world page (`?plots=`).
+
+**6. Bugs discovered:** none.
+
+**7. Bugs fixed:** none.
+
+**8. Remaining blockers:** as before. These need the owner:
+- their phone;
+- a Cloudflare token for multiplayer;
+- a privacy address and a lawyer;
+- SMTP;
+- approval to clear the test accounts.
+
+**9. Files modified:**
+- **New:**
+  - `supabase/migrations/20261130120000_island_production.sql`, `20261130120001_production_unlocks_visits.sql`;
+  - `src/game/buildings.ts`, `src/features/production/*`;
+  - `src/world3d/ProductionBuildings.tsx`, `src/world3d/props/productionModels.ts`;
+  - their tests, `tests/rls/production.test.ts`.
+- **Changed:** the map, sim, store, unlocks, back button, GameCanvas, World3D, WorldLab, TouchControls, WorldPage, the
+  7 locales, the landscape and visits tests, decision #76, the economy review and this tracker.
+
+**10. Database and security changes (pushed):**
+- **New tables:** `production_buildings`, `production_levels` and `player_buildings`, readable only (own rows);
+- **New functions:** `my_buildings`, `buy_building`, `upgrade_building`, `collect_building` and
+  `production_pending`, plus two internal ones the client can't call;
+- **Changed:** a new `level_unlocks` kind, and `visit_island` re-created.
+
+**11. Performance observations:** each building is 10–40 small meshes; four at most, on My island only.
+
+**12. Next three tasks**
+1. **Friends:** add by code, filtered chat by age band, and challenges.
+2. **Duels:** the same question for both players; the first right answer takes a life.
+3. **An arena with a rating,** rank titles (Common to Legend) and a weekly leaderboard.
+
 ## Session 30 Nov 2026, part 2: weather, the cutscene, moving and music
 
 **1. Current phase:** the owner's new list (branch `feel-fixes`). This slice is the quick fixes. Next come island

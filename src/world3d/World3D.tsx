@@ -23,6 +23,7 @@ import { cameraOffset, DEFAULT_YAW, lookHeight, worldToGrid } from './projection
 import { useCamera } from './cameraStore'
 import { clearProps, preloadProps, Props } from './Props'
 import { WeatherFx } from './WeatherFx'
+import { ProductionBuildings, type PlotLook } from './ProductionBuildings'
 import { qualityLevel, sampleAutoQuality, useQuality } from './qualityStore'
 import { Water } from './Water'
 import { Decor } from './Decor'
@@ -92,6 +93,7 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       if (prompt?.kind === 'harvest') useGame.setState((s) => ({ slashReq: { x: prompt.x, y: prompt.y, material: prompt.material, seq: (s.slashReq?.seq ?? 0) + 1 } }))
       if (prompt?.kind === 'chest') useGame.setState((s) => ({ chestReq: { x: prompt.x, y: prompt.y, seq: (s.chestReq?.seq ?? 0) + 1 } }))
       if (prompt?.kind === 'workbench') useGame.setState({ workbench: true })
+      if (prompt?.kind === 'building') useGame.setState({ building: prompt.id })
       if (prompt?.kind === 'board') useGame.setState({ board: true })
     }
     const keys = listenKeys(interact)
@@ -333,13 +335,14 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
 const NONE = new Set<string>()
 let buildTaps = 0
 const NO_ITEMS: Placed[] = []
+const NO_PLOTS: PlotLook[] = []
 
 /** Identity of a prompt, so the store only changes when the thing nearby changes. */
 const promptKey = (p: Prompt | null) => (!p ? '' : p.kind === 'harvest' || p.kind === 'chest' ? `${p.kind}:${p.x},${p.y}` : p.kind === 'workbench' || p.kind === 'board' ? p.kind : `${p.kind}:${p.id}`)
 
 const NO_FESTIVALS: FestivalKind[] = []
 
-export default function World3D({ hero, pet, returning = 0, regrowing = NONE, opened = NONE, built = NONE, festivals = NO_FESTIVALS, map, atArrival = false, startAt, island = NO_ITEMS }: { hero: Appearance; pet?: Pet | null; returning?: number; regrowing?: Set<string>; opened?: Set<string>; built?: Set<string>; festivals?: FestivalKind[]; map: GameMap; atArrival?: boolean; startAt?: { x: number; y: number }; island?: Placed[] }) {
+export default function World3D({ hero, pet, returning = 0, regrowing = NONE, opened = NONE, built = NONE, festivals = NO_FESTIVALS, map, atArrival = false, startAt, island = NO_ITEMS, plots = NO_PLOTS }: { hero: Appearance; pet?: Pet | null; returning?: number; regrowing?: Set<string>; opened?: Set<string>; built?: Set<string>; festivals?: FestivalKind[]; map: GameMap; atArrival?: boolean; startAt?: { x: number; y: number }; island?: Placed[]; plots?: PlotLook[] }) {
   const sim = useMemo(() => {
     const s = new WorldSim(map, Math.random, { atArrival, start: startAt })
     // Development only: /dev/world?at=x,y starts the hero on that tile (for screenshots).
@@ -395,6 +398,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       <HarvestNodes map={map} regrowing={regrowing} built={built} shadows={level !== 'low'} />
       {island.length > 0 && <IslandItems items={island} shadows={level !== 'low'} />}
       {isPrivatePlace(map.id) && <BuildGhost items={island} />}
+      <ProductionBuildings map={map} plots={plots} reduced={reduced} />
       {!reduced && <SlashChips />}
       {!reduced && <DefeatBurst />}
       <Decor map={map} fancy={level !== 'low' && !reduced} />

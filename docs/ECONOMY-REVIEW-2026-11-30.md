@@ -15,6 +15,7 @@ The brief's part 12. Figures were read from the live database on 30 Nov; every r
 | Weekly missions (3, with the new story one) | 300 | 150 | Per week |
 | The story (25 quests) | 1,630 in all | 1,240 in all | Once |
 | Treasure chests (15) | 150 in all | 300 in all | Once each |
+| The gold mine on My island (decision #76, added later the same day) | — | 4–12 an hour | Stops at 40–160 until collected |
 
 ## What XP and gold are for
 
@@ -32,7 +33,8 @@ Levels open helpers (level 3, 8), the pet (2, 5, 10), island bosses (5), rare it
 - **Epic items:** 900–2,200 gold (4 items, from level 10).
 - **Pet evolution fees:** 50 and 150 gold.
 
-Island building and crafting cost harvested materials, not gold.
+Island building and crafting cost harvested materials, not gold. The production buildings (decision #76) cost
+150–400 gold to build and up to 1,300 gold an upgrade.
 
 ## Findings
 

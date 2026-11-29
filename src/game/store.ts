@@ -1,3 +1,4 @@
+import type { BuildingId } from './buildings'
 import { create } from 'zustand'
 import type { Point } from './iso'
 import type { BossId, MonsterKind, NpcId, Material } from './map'
@@ -11,6 +12,7 @@ export type Prompt =
   | { kind: 'workbench' }
   | { kind: 'board' }
   | { kind: 'chest'; x: number; y: number }
+  | { kind: 'building'; id: BuildingId }
 
 type GameState = {
   /** Joystick vector in screen space (−1..1); keyboard is read inside Phaser. */
@@ -55,6 +57,8 @@ type GameState = {
   workbench: boolean
   /** A chest the player asked to open (src/features/treasure/ChestOpener). */
   chestReq: { x: number; y: number; seq: number } | null
+  /** A production building's panel is open (My island, decision #76). */
+  building: BuildingId | null
   /** The island's camp board is open. */
   board: boolean
   /** The settings panel is open. */
@@ -93,6 +97,7 @@ export const useGame = create<GameState>(() => ({
   workbench: false,
   board: false,
   chestReq: null,
+  building: null,
   settings: false,
   travel: null,
   area: null,
@@ -106,7 +111,7 @@ if (import.meta.env.DEV) (window as unknown as { __game: typeof useGame }).__gam
 /** True while a panel owns the input (dialogue, battle, boss, jetty or settings) or the phone is upright: the world pauses movement. */
 export const worldPaused = () => {
   const s = useGame.getState()
-  return Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.settings || s.workbench || s.board || s.upright)
+  return Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.settings || s.workbench || s.board || s.building || s.upright)
 }
 
 /** Hero reaction after an answer: a flinch for a wrong one, a cheer for a win. */

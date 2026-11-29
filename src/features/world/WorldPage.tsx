@@ -33,6 +33,7 @@ import { PlayerCard } from '../multiplayer/PlayerCard'
 import { RoomStatus } from '../multiplayer/RoomStatus'
 import { sendEmote } from '../multiplayer/useRoom'
 import { CraftPanel } from '../harvest/CraftPanel'
+import { ProductionPanel } from '../production/ProductionPanel'
 import { BoardPanel } from '../board/BoardPanel'
 import { BuildPanel } from '../island/BuildPanel'
 import { isPrivatePlace } from '../../game/places'
@@ -129,6 +130,7 @@ export function WorldPage() {
         <VisitBanner />
         <ChestOpener />
         <CraftPanel />
+        <ProductionPanel />
         <BoardPanel />
         <CoinBurst />
         <QuestReward />

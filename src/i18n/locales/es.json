@@ -754,7 +754,11 @@
     "sampan": "Barca sampán para tu isla",
     "kampung_gate": "Puerta kampung para tu isla",
     "fountain": "Fuente para tu isla",
-    "bridge_small": "Puentecito para tu isla"
+    "bridge_small": "Puentecito para tu isla",
+    "lumber_camp": "Campamento maderero para tu isla: produce madera",
+    "stone_quarry": "Cantera para tu isla: produce piedra",
+    "herb_garden": "Huerto de hierbas para tu isla: cultiva hierbas",
+    "gold_mine": "Mina de oro para tu isla: extrae oro"
   },
   "titles": {
     "label": "Título",
@@ -2164,5 +2168,50 @@
     "found": "¡Tesoro! +{{gold}} de oro, +{{xp}} XP",
     "already": "Ya abriste este cofre.",
     "generic": "No se pudo abrir. Inténtalo de nuevo."
+  },
+  "production": {
+    "name": {
+      "lumber_camp": "Campamento maderero",
+      "stone_quarry": "Cantera",
+      "herb_garden": "Huerto de hierbas",
+      "gold_mine": "Mina de oro"
+    },
+    "makes": {
+      "lumber_camp": "Produce madera mientras no estás.",
+      "stone_quarry": "Produce piedra mientras no estás.",
+      "herb_garden": "Cultiva hierbas mientras no estás.",
+      "gold_mine": "Extrae oro mientras no estás."
+    },
+    "resource": {
+      "gold": "oro",
+      "wood": "madera",
+      "stone": "piedra",
+      "herbs": "hierbas"
+    },
+    "build": "Construir por {{gold}} de oro",
+    "opensAt": "Se abre en el nivel {{level}}",
+    "level": "Nivel {{level}} de {{max}}",
+    "rate": "{{n}} de {{what}} por hora · caben {{cap}}",
+    "stored": "{{n}} de {{cap}} listos",
+    "collect": "Recoger {{n}}",
+    "full": "¡Lleno! Se detiene hasta que recojas.",
+    "next": "Nivel {{level}}: {{n}} por hora, caben {{cap}}",
+    "upgrade": "Mejorar",
+    "top": "¡Nivel máximo!",
+    "collected": "+{{n}} de {{what}}",
+    "builtNow": "¡Construido! Empieza a producir {{what}} ahora.",
+    "upgraded": "¡Mejorado al nivel {{level}}!",
+    "upgradedAndCollected": "Mejorado al nivel {{level}}, tras recoger {{n}} de {{what}}.",
+    "visitBuilt": "Nivel {{level}}. Solo el dueño de la isla puede recoger lo que produce.",
+    "visitEmpty": "Aquí aún no hay nada construido.",
+    "errors": {
+      "gold": "No tienes suficiente oro.",
+      "wood": "No tienes suficiente madera.",
+      "stone": "No tienes suficiente piedra.",
+      "nothing": "Aún no hay nada que recoger.",
+      "level": "Aún no está abierto en tu nivel.",
+      "built": "Ya está construido.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    }
   }
 }

@@ -754,7 +754,11 @@
     "sampan": "島のサンパン（小舟）",
     "kampung_gate": "島のカンポンの門",
     "fountain": "島の噴水",
-    "bridge_small": "島の小さな橋"
+    "bridge_small": "島の小さな橋",
+    "lumber_camp": "島の木こりキャンプ：木材を作る",
+    "stone_quarry": "島の石切り場：石を作る",
+    "herb_garden": "島のハーブ園：ハーブを育てる",
+    "gold_mine": "島の金鉱：金を掘る"
   },
   "titles": {
     "label": "称号",
@@ -2164,5 +2168,50 @@
     "found": "宝物！+{{gold}} ゴールド、+{{xp}} XP",
     "already": "この宝箱はもうあけたよ。",
     "generic": "あけられなかったよ。もう一度ためしてね。"
+  },
+  "production": {
+    "name": {
+      "lumber_camp": "木こりキャンプ",
+      "stone_quarry": "石切り場",
+      "herb_garden": "ハーブ園",
+      "gold_mine": "金鉱"
+    },
+    "makes": {
+      "lumber_camp": "留守の間も木材を作るよ。",
+      "stone_quarry": "留守の間も石を作るよ。",
+      "herb_garden": "留守の間もハーブを育てるよ。",
+      "gold_mine": "留守の間も金を掘るよ。"
+    },
+    "resource": {
+      "gold": "ゴールド",
+      "wood": "木材",
+      "stone": "石",
+      "herbs": "ハーブ"
+    },
+    "build": "{{gold}}ゴールドで建てる",
+    "opensAt": "レベル{{level}}で解放",
+    "level": "レベル{{level}} / {{max}}",
+    "rate": "1時間に{{what}}{{n}}個 · {{cap}}個までためられる",
+    "stored": "{{cap}}個中{{n}}個たまっている",
+    "collect": "{{n}}個受け取る",
+    "full": "いっぱい！受け取るまで止まっているよ。",
+    "next": "レベル{{level}}：1時間に{{n}}個、{{cap}}個までためられる",
+    "upgrade": "強化する",
+    "top": "最高レベル！",
+    "collected": "+{{n}} {{what}}",
+    "builtNow": "完成！今から{{what}}を作り始めるよ。",
+    "upgraded": "レベル{{level}}になった！",
+    "upgradedAndCollected": "先に{{what}}を{{n}}個受け取って、レベル{{level}}になった！",
+    "visitBuilt": "レベル{{level}}。受け取れるのは島の持ち主だけだよ。",
+    "visitEmpty": "ここにはまだ何も建っていないよ。",
+    "errors": {
+      "gold": "ゴールドが足りないよ。",
+      "wood": "木材が足りないよ。",
+      "stone": "石が足りないよ。",
+      "nothing": "まだ受け取れるものがないよ。",
+      "level": "まだこのレベルでは開放されていないよ。",
+      "built": "もう建っているよ。",
+      "generic": "うまくいかなかったよ。もう一度ためしてね。"
+    }
   }
 }
