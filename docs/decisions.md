@@ -286,3 +286,9 @@ and nothing outside the game (a form service, email) should see children's messa
 - **Privacy page:** `/privacy` lists what the game really keeps (checked against the tables, `localStorage` keys and
   outside hosts on 29 Nov) in English and Malay; other languages show English until a lawyer has checked the wording.
   The address for privacy requests is empty until the owner chooses one, and the page says so.
+
+## 59. No separate test project: tests use the live project (2026-11-29)
+The owner decided against a second Supabase project: nobody plays yet, so the automated tests keep using the live
+project. Test accounts are guests with no personal data. Two costs remain: test rows build up (clear them before the
+public beta), and test runs share the hourly guest sign-in limit, so server and browser tests still run in small
+batches. The owner also approved pushing this improvement's migrations to it without asking each time.
