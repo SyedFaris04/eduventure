@@ -441,3 +441,13 @@ Phase 5 (polish) of the improvement roadmap.
   reduced motion. Health bars, the combo badge, difficulty stars and the hit animation were already there.
 - **Not done:** a preview of a monster's attack, because the server's damage rule isn't sent to the client. Saying
   a number the server might not use would mislead.
+
+## 70. An automated accessibility check on every main page (2026-11-29)
+Phase 6 of the improvement roadmap (brief, part 17).
+- **A test, not a one-off review:** `tests/e2e/a11y.spec.ts` runs axe (WCAG 2.1 A and AA rules) on every main page,
+  signed out and signed in, and on the world's HUD and controls (not the 3D canvas, since everything a player needs is
+  in the HTML around it). Any serious or critical problem fails it. `@axe-core/playwright` is a test-only dependency,
+  version 4.14.0, chosen for being six weeks old rather than the five-day-old latest.
+- **The first run found one problem in four places:** the link blue (`#4fa3c7` on cream, about 2.7:1). The token is
+  now `#1f6f99` (5.2:1 on cream, 5.5:1 on white). Every page then passed.
+- **Still to do by hand:** a screen-reader walk-through on a real phone, and keyboard play through a whole quest.

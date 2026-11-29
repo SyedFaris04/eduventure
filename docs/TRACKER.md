@@ -4,6 +4,51 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 12: Phase 6 (accessibility, bundle sizes)
+
+**1. Current phase:** Phase 6 of the improvement roadmap, security and performance (branch `a11y`, merged).
+
+**2. Implemented this session** (decision #70)
+- **Accessibility test:** axe runs on every main page and the world HUD.
+- **Link colour:** fixed to pass contrast.
+
+**3. Tested and passed**
+- **Accessibility:** the new test passes, with no serious or critical WCAG 2.1 A or AA problems on:
+  - welcome, login, sign-up, explore and privacy;
+  - home, library, my learning, journal, academy, hall, shop, pet and academic settings;
+  - the world's HUD.
+- **Unit tests:** 592 passed, 1 skipped.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** a real screen reader on a phone; keyboard-only play through a quest.
+
+**5. Existing features modified:** the link-blue colour token (links, focus outlines and blue icons are darker).
+
+**6. Bugs discovered:** the link blue failed contrast (about 2.7:1) on four pages.
+
+**7. Bugs fixed:** that one.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified:** `src/styles/index.css`, `tests/e2e/a11y.spec.ts` (new), `playwright.config.ts`,
+`package.json` and `package-lock.json` (`@axe-core/playwright` 4.14.0, test only; `npm audit`: 0), decision #70,
+this tracker.
+
+**10. Database and security changes:** none.
+
+**11. Performance observations (production build, gzipped):**
+- **First load:** about 110 KB of app code plus 55 KB for Supabase.
+- **On demand:** the 3D engine (about 239 KB) loads only for the world, and the code editor (about 216 KB) only in
+  lessons.
+- **Not measured:** frame rates on a real low-end phone (needs the owner's phone).
+
+**12. Next three tasks**
+1. **Owner's phone:** frame rates in the world on Low, Normal and High, and the new tips, crystal and pet motion seen
+   on a real device.
+2. **Phase 4, multiplayer:** deploy the room server (the owner's Cloudflare token), then a co-op boss.
+3. **Phase 7, public beta:** a contact address for privacy requests, a lawyer's check, custom SMTP, and clearing the
+   test accounts from the live database.
+
 ## Session 29 Nov 2026, part 11: Phase 5 (code lessons on phones, battle feedback)
 
 **1. Current phase:** Phase 5 of the improvement roadmap, polish (branch `phone-lessons`, merged). The chapters
