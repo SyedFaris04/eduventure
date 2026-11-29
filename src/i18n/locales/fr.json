@@ -465,8 +465,8 @@
     "shopkeeper": {
       "name": "Nori",
       "pages": [
-        "Salut, {{name}} ! Je suis Nori. Bientôt, ma boutique sera pleine de vêtements, d'équipement et de décorations pour les héros.",
-        "Elle n'est pas encore ouverte, mais continue à gagner de l'or en combat. Tu auras de quoi dépenser quand j'ouvrirai !"
+        "Salut, {{name}} ! Je suis Nori. Ma boutique a des vêtements, de l'équipement et des tenues pour compagnons : ouvre-la depuis l'Accueil et dépense l'or que tu gagnes.",
+        "Tu veux fabriquer toi-même ? Coupe des arbres et cueille des herbes, puis utilise l'établi du camp pour fabriquer outils et équipement."
       ]
     },
     "boatman": {

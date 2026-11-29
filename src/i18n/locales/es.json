@@ -465,8 +465,8 @@
     "shopkeeper": {
       "name": "Nori",
       "pages": [
-        "¡Hola, {{name}}! Soy Nori. Pronto mi tienda estará llena de ropa, equipo y decoraciones para héroes.",
-        "Todavía no está abierta, pero sigue ganando oro en las batallas. ¡Tendrás mucho para gastar cuando abra!"
+        "¡Hola, {{name}}! Soy Nori. Mi tienda tiene ropa, equipo y trajes para mascotas: ábrela desde Inicio y gasta el oro que ganes.",
+        "¿Quieres hacer cosas tú mismo? Tala árboles y recoge hierbas, y luego usa el banco de trabajo del campamento para fabricar herramientas y equipo."
       ]
     },
     "boatman": {
