@@ -505,3 +505,25 @@ The owner found the joystick too rigid, wanted one way to move at a time, and he
   clicking and the keys both work as before. Building on My island hides the joystick so the corner can be tapped.
 - **Music and effects pause whenever the game is hidden** (minimised, another app or tab, the screen off), from the
   page's visibility and, in the Android app, its own pause and resume events. They come back on return.
+
+## 76. Production buildings on My island (2026-11-30)
+The owner asked for a gold mine "and others things similar", bought first and levelled up. They chose four buildings.
+- **Four plots, one in each sand corner of My island,** outside the grass build area, so they never clash with
+  furniture. The empty plot is roped off with a sign; walk up and use the gold button.
+  - **Lumber camp** (wood): opens at level 2, costs 150 gold.
+  - **Stone quarry** (stone): opens at level 3, costs 200 gold.
+  - **Herb garden** (herbs): opens at level 4, costs 200 gold.
+  - **Gold mine** (gold): opens at level 5, costs 400 gold.
+  - Crystal stays harvest-only.
+- **Five levels each.** An upgrade costs gold, and wood or stone from the other buildings or from harvesting. It
+  raises the hourly rate and the storage: for example, the gold mine goes from 4 an hour holding 40, up to 12 an hour
+  holding 160.
+- **Production stops when storage is full,** so there's no reason to check in often; a bubble shows from a quarter full.
+  Collecting moves the clock on by exactly what was paid, so nothing part-made is lost. Upgrading collects first.
+- **All on the server:** `buy_building`, `upgrade_building` and `collect_building`. Players can read their own rows and
+  never write them. The rates are in `production_levels`, so they can be tuned without code.
+  - The buildings join the level-up list of unlocks.
+  - A visitor sees the owner's buildings, but has nothing to buy or collect.
+- **Economy:** the gold mine is the only new gold. At the top level it gives at most about 160 gold per full
+  storage, and reaching that level costs about 3,500 gold and 270 wood and stone. One collect a day is worth about
+  half a session of battles, so learning stays the main way to earn. Watch it with the level-5 step (#72).

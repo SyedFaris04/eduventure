@@ -1,3 +1,4 @@
+import { isBuilding, type BuildingId } from './buildings'
 import type { Point } from './iso'
 import { HARVEST, type GameMap, type MonsterKind } from './map'
 import { followPath, INTERACT_RANGE, screenDirToGrid, SPEED, step, tapGoal } from './movement'
@@ -170,6 +171,9 @@ export class WorldSim {
     // A closed chest comes before the trees and rocks around it (they hide it).
     const chest = near((q) => q.kind === 'treasure_chest' && !this.opened.has(`${q.x},${q.y}`))
     if (chest) return { kind: 'chest', x: chest.x, y: chest.y }
+    // A production plot is 2 × 2 tiles: measured from its middle, it can be reached from any side.
+    const plot = this.map.props.find((q) => isBuilding(q.kind) && dist({ x: q.x + 1, y: q.y + 1 }) <= INTERACT_RANGE + 0.7)
+    if (plot) return { kind: 'building', id: plot.kind as BuildingId }
     const camp = near((q) => q.kind === 'workbench' || q.kind === 'whiteboard')
     if (camp) return { kind: camp.kind === 'workbench' ? 'workbench' : 'board' }
     const node = near((q) => q.kind in HARVEST && !this.regrowing.has(`${q.x},${q.y}`))

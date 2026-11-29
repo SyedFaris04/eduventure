@@ -754,7 +754,11 @@
     "sampan": "Sampan untuk pulau anda",
     "kampung_gate": "Gerbang kampung untuk pulau anda",
     "fountain": "Air pancut untuk pulau anda",
-    "bridge_small": "Jambatan kecil untuk pulau anda"
+    "bridge_small": "Jambatan kecil untuk pulau anda",
+    "lumber_camp": "Kem balak untuk pulau anda: menghasilkan kayu",
+    "stone_quarry": "Kuari batu untuk pulau anda: menghasilkan batu",
+    "herb_garden": "Kebun herba untuk pulau anda: menanam herba",
+    "gold_mine": "Lombong emas untuk pulau anda: menggali emas"
   },
   "titles": {
     "label": "Gelaran",
@@ -2164,5 +2168,50 @@
     "found": "Harta karun! +{{gold}} emas, +{{xp}} XP",
     "already": "Anda sudah membuka peti ini.",
     "generic": "Tidak dapat dibuka. Cuba lagi."
+  },
+  "production": {
+    "name": {
+      "lumber_camp": "Kem balak",
+      "stone_quarry": "Kuari batu",
+      "herb_garden": "Kebun herba",
+      "gold_mine": "Lombong emas"
+    },
+    "makes": {
+      "lumber_camp": "Menghasilkan kayu semasa anda tiada.",
+      "stone_quarry": "Menghasilkan batu semasa anda tiada.",
+      "herb_garden": "Menanam herba semasa anda tiada.",
+      "gold_mine": "Menggali emas semasa anda tiada."
+    },
+    "resource": {
+      "gold": "emas",
+      "wood": "kayu",
+      "stone": "batu",
+      "herbs": "herba"
+    },
+    "build": "Bina dengan {{gold}} emas",
+    "opensAt": "Dibuka pada tahap {{level}}",
+    "level": "Tahap {{level}} daripada {{max}}",
+    "rate": "{{n}} {{what}} sejam · muat {{cap}}",
+    "stored": "{{n}} daripada {{cap}} sedia",
+    "collect": "Kutip {{n}}",
+    "full": "Penuh! Ia berhenti sehingga anda kutip.",
+    "next": "Tahap {{level}}: {{n}} sejam, muat {{cap}}",
+    "upgrade": "Naik taraf",
+    "top": "Tahap tertinggi dicapai!",
+    "collected": "+{{n}} {{what}}",
+    "builtNow": "Siap dibina! Ia mula menghasilkan {{what}} sekarang.",
+    "upgraded": "Dinaik taraf ke tahap {{level}}!",
+    "upgradedAndCollected": "Dinaik taraf ke tahap {{level}}, selepas mengutip {{n}} {{what}}.",
+    "visitBuilt": "Tahap {{level}}. Hanya pemilik pulau boleh mengutip hasilnya.",
+    "visitEmpty": "Belum ada binaan di sini.",
+    "errors": {
+      "gold": "Emas tidak cukup.",
+      "wood": "Kayu tidak cukup.",
+      "stone": "Batu tidak cukup.",
+      "nothing": "Belum ada apa-apa untuk dikutip.",
+      "level": "Belum dibuka pada tahap anda.",
+      "built": "Sudah dibina.",
+      "generic": "Ada masalah. Cuba lagi."
+    }
   }
 }

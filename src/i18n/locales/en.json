@@ -754,7 +754,11 @@
     "sampan": "Sampan boat for your island",
     "kampung_gate": "Kampung gate for your island",
     "fountain": "Fountain for your island",
-    "bridge_small": "Little bridge for your island"
+    "bridge_small": "Little bridge for your island",
+    "lumber_camp": "Lumber camp for your island: makes wood",
+    "stone_quarry": "Stone quarry for your island: makes stone",
+    "herb_garden": "Herb garden for your island: grows herbs",
+    "gold_mine": "Gold mine for your island: digs gold"
   },
   "titles": {
     "label": "Title",
@@ -2164,5 +2168,50 @@
     "found": "Treasure! +{{gold}} gold, +{{xp}} XP",
     "already": "You already opened this chest.",
     "generic": "Couldn't open it. Try again."
+  },
+  "production": {
+    "name": {
+      "lumber_camp": "Lumber camp",
+      "stone_quarry": "Stone quarry",
+      "herb_garden": "Herb garden",
+      "gold_mine": "Gold mine"
+    },
+    "makes": {
+      "lumber_camp": "Makes wood while you're away.",
+      "stone_quarry": "Makes stone while you're away.",
+      "herb_garden": "Grows herbs while you're away.",
+      "gold_mine": "Digs gold while you're away."
+    },
+    "resource": {
+      "gold": "gold",
+      "wood": "wood",
+      "stone": "stone",
+      "herbs": "herbs"
+    },
+    "build": "Build for {{gold}} gold",
+    "opensAt": "Opens at level {{level}}",
+    "level": "Level {{level}} of {{max}}",
+    "rate": "{{n}} {{what}} an hour · holds {{cap}}",
+    "stored": "{{n}} of {{cap}} ready",
+    "collect": "Collect {{n}}",
+    "full": "Full! It has stopped until you collect.",
+    "next": "Level {{level}}: {{n}} an hour, holds {{cap}}",
+    "upgrade": "Upgrade",
+    "top": "Top level reached!",
+    "collected": "+{{n}} {{what}}",
+    "builtNow": "Built! It starts making {{what}} now.",
+    "upgraded": "Upgraded to level {{level}}!",
+    "upgradedAndCollected": "Upgraded to level {{level}}, after collecting {{n}} {{what}}.",
+    "visitBuilt": "Level {{level}}. Only the island's owner can collect from it.",
+    "visitEmpty": "Nothing built here yet.",
+    "errors": {
+      "gold": "Not enough gold.",
+      "wood": "Not enough wood.",
+      "stone": "Not enough stone.",
+      "nothing": "Nothing to collect yet.",
+      "level": "Not open at your level yet.",
+      "built": "Already built.",
+      "generic": "Something went wrong. Try again."
+    }
   }
 }

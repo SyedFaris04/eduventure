@@ -754,7 +754,11 @@
     "sampan": "岛上的舢板船",
     "kampung_gate": "岛上的甘榜大门",
     "fountain": "岛上的喷泉",
-    "bridge_small": "岛上的小桥"
+    "bridge_small": "岛上的小桥",
+    "lumber_camp": "你岛上的伐木场：产出木材",
+    "stone_quarry": "你岛上的采石场：产出石头",
+    "herb_garden": "你岛上的草药园：种出草药",
+    "gold_mine": "你岛上的金矿：挖出金币"
   },
   "titles": {
     "label": "称号",
@@ -2164,5 +2168,50 @@
     "found": "宝藏！+{{gold}} 金币，+{{xp}} 经验",
     "already": "你已经打开过这个宝箱了。",
     "generic": "打不开，请再试一次。"
+  },
+  "production": {
+    "name": {
+      "lumber_camp": "伐木场",
+      "stone_quarry": "采石场",
+      "herb_garden": "草药园",
+      "gold_mine": "金矿"
+    },
+    "makes": {
+      "lumber_camp": "你不在时也会产出木材。",
+      "stone_quarry": "你不在时也会产出石头。",
+      "herb_garden": "你不在时也会种出草药。",
+      "gold_mine": "你不在时也会挖出金币。"
+    },
+    "resource": {
+      "gold": "金币",
+      "wood": "木材",
+      "stone": "石头",
+      "herbs": "草药"
+    },
+    "build": "花 {{gold}} 金币建造",
+    "opensAt": "{{level}} 级开放",
+    "level": "等级 {{level}} / {{max}}",
+    "rate": "每小时 {{n}} {{what}} · 可存 {{cap}}",
+    "stored": "已有 {{n}} / {{cap}}",
+    "collect": "收取 {{n}}",
+    "full": "满了！收取之前会暂停生产。",
+    "next": "{{level}} 级：每小时 {{n}}，可存 {{cap}}",
+    "upgrade": "升级",
+    "top": "已经是最高级！",
+    "collected": "+{{n}} {{what}}",
+    "builtNow": "建好了！现在开始产出{{what}}。",
+    "upgraded": "升到 {{level}} 级！",
+    "upgradedAndCollected": "先收取了 {{n}} {{what}}，然后升到 {{level}} 级。",
+    "visitBuilt": "{{level}} 级。只有岛主才能收取。",
+    "visitEmpty": "这里还没有建造任何东西。",
+    "errors": {
+      "gold": "金币不够。",
+      "wood": "木材不够。",
+      "stone": "石头不够。",
+      "nothing": "还没有可收取的。",
+      "level": "你的等级还没开放。",
+      "built": "已经建好了。",
+      "generic": "出错了，请再试一次。"
+    }
   }
 }

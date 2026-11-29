@@ -1,3 +1,5 @@
+import { buildingsKey } from '../features/production/productionApi'
+import { BUILDINGS } from '../game/buildings'
 import { FinisherOverlay } from '../features/battle/FinisherOverlay'
 import { DEFAULT_APPEARANCE } from '../features/character/appearance'
 import { GameCanvas } from '../features/world/GameCanvas'
@@ -39,6 +41,8 @@ function showcaseItems(): Placed[] {
   }
   return out
 }
+// ?place=my_island&plots=lumber_camp:3,gold_mine:5 shows those production buildings at those levels (ready to collect).
+const plots = (new URLSearchParams(location.search).get('plots') ?? '').split(',').filter(Boolean).map((p) => p.split(':'))
 const at = new URLSearchParams(location.search).get('at')?.split(',').map(Number)
 if (at?.length === 2) usePlace.setState({ resumeAt: { x: at[0], y: at[1] } })
 
@@ -52,6 +56,11 @@ export default function WorldLab() {
     queryClient.setQueryData(festivalsKey(undefined), { tokens: 0, festivals: festivals.map((kind) => ({ id: kind, kind, starts_on: '', ends_on: '', preview: true })) })
   const place = usePlace((s) => s.place)
   if (showcase && !queryClient.getQueryData(islandKey(undefined))) queryClient.setQueryData(islandKey(undefined), showcaseItems())
+  if (plots.length && !queryClient.getQueryData(buildingsKey(undefined)))
+    queryClient.setQueryData(buildingsKey(undefined), {
+      at: Date.now(),
+      list: BUILDINGS.map((b) => ({ id: b.id, resource: b.resource, unlock_level: b.unlockLevel, level: Number(plots.find(([id]) => id === b.id)?.[1] ?? 0), per_hour: 6, capacity: 40, stored: 40, next: null })),
+    })
   if (camp && !queryClient.getQueryData(campKey(place)))
     queryClient.setQueryData(campKey(place), ['camp_bench', 'camp_lantern', 'camp_flag', 'whiteboard'].map((project) => ({ project, cost: {}, built: true, given: {}, mine: 0 })))
   return (

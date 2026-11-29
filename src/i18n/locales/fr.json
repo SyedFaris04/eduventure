@@ -754,7 +754,11 @@
     "sampan": "Barque sampan pour ton île",
     "kampung_gate": "Portail kampung pour ton île",
     "fountain": "Fontaine pour ton île",
-    "bridge_small": "Petit pont pour ton île"
+    "bridge_small": "Petit pont pour ton île",
+    "lumber_camp": "Camp de bûcherons pour ton île : produit du bois",
+    "stone_quarry": "Carrière pour ton île : produit de la pierre",
+    "herb_garden": "Jardin d'herbes pour ton île : fait pousser des herbes",
+    "gold_mine": "Mine d'or pour ton île : extrait de l'or"
   },
   "titles": {
     "label": "Titre",
@@ -2164,5 +2168,50 @@
     "found": "Trésor ! +{{gold}} pièces d'or, +{{xp}} XP",
     "already": "Tu as déjà ouvert ce coffre.",
     "generic": "Impossible de l'ouvrir. Réessaie."
+  },
+  "production": {
+    "name": {
+      "lumber_camp": "Camp de bûcherons",
+      "stone_quarry": "Carrière",
+      "herb_garden": "Jardin d'herbes",
+      "gold_mine": "Mine d'or"
+    },
+    "makes": {
+      "lumber_camp": "Produit du bois pendant ton absence.",
+      "stone_quarry": "Produit de la pierre pendant ton absence.",
+      "herb_garden": "Fait pousser des herbes pendant ton absence.",
+      "gold_mine": "Extrait de l'or pendant ton absence."
+    },
+    "resource": {
+      "gold": "or",
+      "wood": "bois",
+      "stone": "pierre",
+      "herbs": "herbes"
+    },
+    "build": "Construire pour {{gold}} pièces d'or",
+    "opensAt": "S'ouvre au niveau {{level}}",
+    "level": "Niveau {{level}} sur {{max}}",
+    "rate": "{{n}} {{what}} par heure · contient {{cap}}",
+    "stored": "{{n}} sur {{cap}} prêts",
+    "collect": "Récolter {{n}}",
+    "full": "Plein ! Il s'arrête jusqu'à ce que tu récoltes.",
+    "next": "Niveau {{level}} : {{n}} par heure, contient {{cap}}",
+    "upgrade": "Améliorer",
+    "top": "Niveau maximum atteint !",
+    "collected": "+{{n}} {{what}}",
+    "builtNow": "Construit ! Il commence à produire : {{what}}.",
+    "upgraded": "Amélioré au niveau {{level}} !",
+    "upgradedAndCollected": "Amélioré au niveau {{level}}, après avoir récolté {{n}} {{what}}.",
+    "visitBuilt": "Niveau {{level}}. Seul le propriétaire de l'île peut récolter.",
+    "visitEmpty": "Rien n'est construit ici pour l'instant.",
+    "errors": {
+      "gold": "Pas assez d'or.",
+      "wood": "Pas assez de bois.",
+      "stone": "Pas assez de pierre.",
+      "nothing": "Rien à récolter pour l'instant.",
+      "level": "Pas encore ouvert à ton niveau.",
+      "built": "Déjà construit.",
+      "generic": "Un problème est survenu. Réessaie."
+    }
   }
 }

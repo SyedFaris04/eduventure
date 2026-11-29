@@ -1,6 +1,7 @@
 import islandItems from '../../content/island-items.json'
+import { BUILDINGS } from './buildings'
 
-export type UnlockKind = 'helper' | 'boss' | 'shop_tier' | 'boat' | 'title' | 'pet' | 'island_item'
+export type UnlockKind = 'helper' | 'boss' | 'shop_tier' | 'boat' | 'title' | 'pet' | 'island_item' | 'building'
 export type Unlock = { level: number; kind: UnlockKind; key: string }
 
 /** Copy of public.level_unlocks (tests/rls/unlocks.test.ts checks they match). The server enforces every gate. */
@@ -19,6 +20,8 @@ export const UNLOCKS: Unlock[] = [
   { level: 15, kind: 'title', key: 'scholar_of_the_seas' },
   // Island items above level 1 (from content/island-items.json, like the server's rows).
   ...islandItems.items.filter((i) => i.level > 1).map((i) => ({ level: i.level, kind: 'island_item' as const, key: i.id })),
+  // Production buildings on My island (decision #76).
+  ...BUILDINGS.map((b) => ({ level: b.unlockLevel, kind: 'building' as const, key: b.id })),
 ]
 
 /** Level an unlock arrives at; common shop items are always open; unknown keys never unlock. */

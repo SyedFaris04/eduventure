@@ -40,7 +40,7 @@ describe.skipIf(!url || !key)('island visits (live project)', () => {
     expect(await err(owner.rpc('set_island_visits', { p_open: true }))).toBeNull()
     const { data, error } = await visitor.rpc('visit_island', { p_code: code })
     expect(error).toBeNull()
-    expect(data).toMatchObject({ items: [] }) // a hero name too, once the owner has made a hero
+    expect(data).toMatchObject({ items: [], buildings: [] }) // a hero name too, once the owner has made a hero
     expect(await err(visitor.rpc('compliment_island', { p_code: code, p_phrase: 'c01' }))).toBeNull()
     expect(await err(visitor.rpc('compliment_island', { p_code: code, p_phrase: 'c02' }))).toMatch(/Already complimented today/)
     expect(await err(visitor.rpc('compliment_island', { p_code: code, p_phrase: 'you are great, call me' }))).toMatch(/Unknown compliment/)
