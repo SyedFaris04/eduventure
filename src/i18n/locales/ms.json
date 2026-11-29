@@ -620,7 +620,9 @@
       "fiftyNeedsOptions": "Perlukan soalan dengan sekurang-kurangnya dua pilihan salah",
       "fiftyFailed": "50/50 tidak boleh digunakan untuk soalan ini."
     },
-    "finisher": "{{name}} tewas!"
+    "finisher": "{{name}} tewas!",
+    "flawless": "Sempurna!",
+    "inARow": "{{count}} betul berturut-turut!"
   },
   "library": {
     "title": "Perpustakaan Akademik",
@@ -1133,7 +1135,10 @@
     "soundOff": "Mati",
     "music": "Muzik",
     "effects": "Kesan bunyi",
-    "rotation": "Putaran"
+    "rotation": "Putaran",
+    "moving": "Bergerak",
+    "moveStick": "Kayu bedik",
+    "moveTap": "Ketik untuk bergerak"
   },
   "teacher": {
     "title": "Halaman guru",
@@ -1932,7 +1937,8 @@
     "skip": "Langkau petua",
     "move": {
       "keys": "Berjalan dengan W A S D atau kekunci anak panah, atau klik tanah yang ingin dituju.",
-      "touch": "Seret kayu bedik, atau ketik tanah yang ingin dituju."
+      "touch": "Letakkan ibu jari di mana-mana di sudut kiri bawah dan seret untuk berjalan. Mahu ketik sahaja? Tukar dalam Tetapan.",
+      "touchTap": "Ketik tanah yang ingin dituju."
     },
     "camera": {
       "keys": "Tahan butang kanan tetikus dan seret untuk memusingkan kamera. Tatal untuk zum.",

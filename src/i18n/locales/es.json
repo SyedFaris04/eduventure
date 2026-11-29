@@ -620,7 +620,9 @@
       "fiftyNeedsOptions": "Necesita una pregunta con al menos dos opciones incorrectas",
       "fiftyFailed": "El 50/50 no se puede usar en esta pregunta."
     },
-    "finisher": "¡{{name}} derrotado!"
+    "finisher": "¡{{name}} derrotado!",
+    "flawless": "¡Impecable!",
+    "inARow": "¡{{count}} aciertos seguidos!"
   },
   "library": {
     "title": "Biblioteca académica",
@@ -1133,7 +1135,10 @@
     "soundOff": "Desactivado",
     "music": "Música",
     "effects": "Efectos de sonido",
-    "rotation": "Rotación"
+    "rotation": "Rotación",
+    "moving": "Moverse",
+    "moveStick": "Joystick",
+    "moveTap": "Tocar para moverse"
   },
   "teacher": {
     "title": "Página del docente",
@@ -1932,7 +1937,8 @@
     "skip": "Saltar consejos",
     "move": {
       "keys": "Camina con W A S D o las flechas, o haz clic en el suelo adonde quieras ir.",
-      "touch": "Arrastra el joystick o toca el suelo adonde quieras ir."
+      "touch": "Pon el pulgar en cualquier parte de la esquina inferior izquierda y arrastra para caminar. ¿Prefieres tocar? Cámbialo en Ajustes.",
+      "touchTap": "Toca el suelo adonde quieras ir."
     },
     "camera": {
       "keys": "Mantén pulsado el botón derecho del ratón y arrastra para girar la cámara. Usa la rueda para acercar.",

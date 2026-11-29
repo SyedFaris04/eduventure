@@ -5,10 +5,10 @@ import { useGame } from '../../game/store'
 import type { Point } from '../../game/iso'
 import { useCamera } from '../../world3d/cameraStore'
 import { useStoryStore } from '../story/storyApi'
+import { touchScreen, useMoveMode } from '../world/moveMode'
 import { nextTip, seeTip, skipTips, useTips, type TipId } from './tips'
 
 const ICON: Record<TipId, typeof Lightbulb> = { move: Footprints, camera: RotateCw, talk: Hand, fight: Swords, harvest: TreePine }
-const touchScreen = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 
 /**
  * One short tip at a time for a new player, with the controls of this device. Doing the thing finishes the tip;
@@ -19,6 +19,7 @@ export function CoachTips() {
   const seen = useTips((s) => s.seen)
   const story = useStoryStore((s) => s.state)
   const prompt = useGame((s) => s.prompt?.kind ?? null)
+  const moveMode = useMoveMode((s) => s.mode)
   const paused = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.settings || s.workbench || s.board || s.travel))
   const player = useGame((s) => s.player)
   const tip = nextTip({ seen, tutorial: Boolean(story) && !story!.done.includes('gh_arrival'), supplies: story?.quest?.id === 'gh_supplies', prompt, paused })
@@ -60,7 +61,7 @@ export function CoachTips() {
       <div role="status" className="flex items-start gap-2 rounded-2xl border-[3px] border-wood-dark bg-cream/95 p-2.5 shadow-[0_4px_0_var(--color-wood-dark)] short:p-1.5">
         <Icon size={22} className="mt-0.5 shrink-0 text-wood-dark short:size-5" aria-hidden />
         <div className="flex min-w-0 flex-1 flex-col gap-1.5 short:gap-1">
-          <p className="text-sm leading-snug font-semibold short:text-xs">{t(`tutorial.${tip}.${touchScreen() ? 'touch' : 'keys'}`)}</p>
+          <p className="text-sm leading-snug font-semibold short:text-xs">{t(`tutorial.${tip}.${!touchScreen() ? 'keys' : tip === 'move' && moveMode === 'tap' ? 'touchTap' : 'touch'}`)}</p>
           <div className="flex items-center justify-end gap-2">
             <button type="button" onClick={skipTips} className="text-xs font-bold text-wood-dark underline">
               {t('tutorial.skip')}

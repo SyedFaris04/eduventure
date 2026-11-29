@@ -30,7 +30,7 @@ type GameState = {
   /** Set by the battle panel when a defeated monster's sprite should be removed. */
   defeated: string[]
   /** The defeat cutscene is playing (the battle panel steps aside until it ends); see src/world3d/finisher.ts. */
-  finisher: { monsterId: string; name: string; startedAt: number } | null
+  finisher: { monsterId: string; name: string; startedAt: number; flawless?: boolean; combo?: number } | null
   /** A phone is held upright and the "turn your phone" screen covers the game: the world pauses (src/app/RotatePrompt). */
   upright: boolean
   /** Bumped on a wrong answer / a won battle; the hero flinches or cheers once the panel closes. */

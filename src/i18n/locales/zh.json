@@ -620,7 +620,9 @@
       "fiftyNeedsOptions": "需要至少有两个错误选项的题目",
       "fiftyFailed": "这道题不能使用 50/50。"
     },
-    "finisher": "{{name}} 被打败了！"
+    "finisher": "{{name}} 被打败了！",
+    "flawless": "完美无伤！",
+    "inARow": "连对 {{count}} 题！"
   },
   "library": {
     "title": "学术图书馆",
@@ -1133,7 +1135,10 @@
     "soundOff": "关",
     "music": "音乐",
     "effects": "音效",
-    "rotation": "旋转"
+    "rotation": "旋转",
+    "moving": "移动方式",
+    "moveStick": "摇杆",
+    "moveTap": "点地移动"
   },
   "teacher": {
     "title": "教师页面",
@@ -1932,7 +1937,8 @@
     "skip": "跳过提示",
     "move": {
       "keys": "用 W A S D 或方向键走路，也可以点击想去的地面。",
-      "touch": "拖动摇杆，或点一下想去的地面。"
+      "touch": "把拇指放在左下角任意位置，拖动就能走。想点地走？去设置里切换。",
+      "touchTap": "点一下想去的地面。"
     },
     "camera": {
       "keys": "按住鼠标右键拖动来转动镜头，滚动滚轮来缩放。",

@@ -620,7 +620,9 @@
       "fiftyNeedsOptions": "Needs a question with at least two wrong options",
       "fiftyFailed": "50/50 can't be used on this question."
     },
-    "finisher": "{{name}} defeated!"
+    "finisher": "{{name}} defeated!",
+    "flawless": "Flawless!",
+    "inARow": "{{count}} right in a row!"
   },
   "library": {
     "title": "Academic Library",
@@ -1133,7 +1135,10 @@
     "soundOff": "Off",
     "music": "Music",
     "effects": "Sound effects",
-    "rotation": "Rotation"
+    "rotation": "Rotation",
+    "moving": "Moving",
+    "moveStick": "Joystick",
+    "moveTap": "Tap to move"
   },
   "teacher": {
     "title": "Teacher page",
@@ -1932,7 +1937,8 @@
     "skip": "Skip tips",
     "move": {
       "keys": "Walk with W A S D or the arrow keys, or click the ground where you want to go.",
-      "touch": "Drag the joystick, or tap the ground where you want to go."
+      "touch": "Put your thumb anywhere in the bottom-left corner and drag to walk. Rather tap? Switch in Settings.",
+      "touchTap": "Tap the ground where you want to go."
     },
     "camera": {
       "keys": "Hold the right mouse button and drag to turn the camera. Scroll to zoom.",

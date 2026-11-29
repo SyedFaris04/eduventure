@@ -1,10 +1,11 @@
 import { useAudioSettings } from '../../audio/settings'
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { initI18n } from '../../i18n'
 import { useCamera } from '../../world3d/cameraStore'
 import { useQuality } from '../../world3d/qualityStore'
 import { WorldSettings } from './WorldSettings'
+import { useMoveMode } from './moveMode'
 import { MemoryRouter } from 'react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
@@ -24,6 +25,23 @@ describe('WorldSettings', () => {
   beforeEach(() => {
     localStorage.clear()
     useCamera.getState().reset()
+  })
+
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('on a touch screen, the player picks one way to move: the joystick or tapping', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('coarse'), addEventListener() {}, removeEventListener() {} }))
+    useMoveMode.setState({ mode: 'stick' })
+    show()
+    expect(screen.getByRole('button', { name: 'Joystick' }).getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: 'Tap to move' }))
+    expect(useMoveMode.getState().mode).toBe('tap')
+    expect(screen.getByRole('button', { name: 'Tap to move' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  it('with a mouse there is nothing to choose: clicking and the keys both work', () => {
+    show()
+    expect(screen.queryByRole('button', { name: 'Tap to move' })).toBeNull()
   })
 
   it('presets change the camera and show which one is on', () => {

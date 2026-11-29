@@ -119,13 +119,13 @@ test.describe('phone (plays sideways, decision #46)', () => {
     await page.waitForTimeout(400)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(740)
     const hud = (await page.getByRole('region', { name: 'Your hero' }).boundingBox())!
-    const pad = (await page.getByLabel('Movement pad').boundingBox())!
+    const pad = (await page.getByTestId('stick-pad').boundingBox())!
     const overlap = hud.x < pad.x + pad.width && pad.x < hud.x + hud.width && hud.y < pad.y + pad.height && pad.y < hud.y + hud.height
     expect(overlap).toBe(false)
     expect(pad.y + pad.height).toBeLessThanOrEqual(360)
     // A new player's first tip (touch controls on a phone) sits clear of the hero card and the round buttons.
     const tipBox = page.getByRole('status').filter({ has: page.getByRole('button', { name: 'Skip tips' }) })
-    await expect(tipBox).toContainText('joystick')
+    await expect(tipBox).toContainText('bottom-left corner')
     const tip = (await tipBox.boundingBox())!
     const home = (await page.getByRole('link', { name: 'Home' }).boundingBox())!
     const apart = (a: typeof tip, b: typeof tip) => a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y

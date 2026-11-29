@@ -10,6 +10,9 @@ vi.mock('@capacitor/status-bar', () => ({
   StatusBar: { setStyle: vi.fn(async (s: unknown) => void calls.style.push(s)), setBackgroundColor: vi.fn(async () => {}) },
 }))
 
+const away = vi.hoisted(() => [] as boolean[])
+vi.mock('../audio/engine', () => ({ setAway: (h: boolean) => void away.push(h) }))
+
 const config = JSON.parse(readFileSync('capacitor.config.json', 'utf8'))
 
 describe('Android app shell', () => {
@@ -32,5 +35,13 @@ describe('Android app shell', () => {
     expect(calls.hidden).toBe(1)
     calls.listeners.resume?.() // back from the home screen or a notification: the bars came back
     expect(calls.hidden).toBe(2)
+  })
+  it('the music stops while the app is in the background and comes back with it', async () => {
+    const { startNative } = await import('./native')
+    away.length = 0
+    startNative({ state: { location: { pathname: '/world' } } })
+    calls.listeners.pause?.()
+    calls.listeners.resume?.()
+    expect(away).toEqual([true, false])
   })
 })

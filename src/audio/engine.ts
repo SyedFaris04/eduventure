@@ -86,11 +86,28 @@ function applyVolumes() {
 
 /** Call from a tap or key press: browsers only start audio after one. */
 export function unlockAudio() {
+  if (away) return
   void audio()?.resume().catch(() => undefined)
 }
 
+// The game in the background (minimised, another app or tab, the screen off): everything goes quiet until it returns.
+// Phones keep a page's audio playing otherwise. The Android app also calls this from its pause and resume events.
+let away = false
+export function setAway(hidden: boolean) {
+  away = hidden
+  if (!ctx) return
+  if (hidden) {
+    void ctx.suspend().catch(() => undefined)
+    current?.file?.pause()
+  } else {
+    void ctx.resume().catch(() => undefined)
+    void current?.file?.play().catch(() => undefined)
+  }
+}
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => setAway(document.hidden))
+
 export function playSfx(name: SfxName) {
-  if (useAudioSettings.getState().muted) return
+  if (useAudioSettings.getState().muted || away) return
   const c = audio()
   if (!c) return
   void c.resume().catch(() => undefined)
@@ -208,7 +225,7 @@ function startPlayer(c: AudioContext, mood: Mood, file: boolean): Player {
       current = startPlayer(c, mood, false)
     }
     el.addEventListener('error', fallback)
-    void el.play().catch(fallback)
+    if (!away) void el.play().catch(fallback)
     p.file = el
     return p
   }

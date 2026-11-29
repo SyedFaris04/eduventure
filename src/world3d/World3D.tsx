@@ -12,6 +12,7 @@ import type { Appearance } from '../features/character/appearance'
 import { areaAt, type GameMap } from '../game/map'
 import { clearPlaceMaps } from '../game/placeMaps'
 import { WorldSim } from '../game/sim'
+import { tapWalks } from '../features/world/moveMode'
 import { useGame, worldPaused, type Prompt } from '../game/store'
 import { screenOf } from '../game/screen'
 import { Bosses, Hero, Monsters, Npcs } from './Actors'
@@ -21,6 +22,7 @@ import { listenKeys } from './input'
 import { cameraOffset, DEFAULT_YAW, lookHeight, worldToGrid } from './projection'
 import { useCamera } from './cameraStore'
 import { clearProps, preloadProps, Props } from './Props'
+import { WeatherFx } from './WeatherFx'
 import { qualityLevel, sampleAutoQuality, useQuality } from './qualityStore'
 import { Water } from './Water'
 import { Decor } from './Decor'
@@ -44,7 +46,7 @@ import { TreasureChests } from './TreasureChests'
 import { useStoryStore } from '../features/story/storyApi'
 import { storyDialogue } from '../features/story/storyRules'
 import { DefeatBurst } from './DefeatBurst'
-import { defeatBurst, facingToward, FINISHER, finisherCamera } from './finisher'
+import { defeatBurst, facingToward, FINISHER, finisherCamera, finisherFx } from './finisher'
 
 const reducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
 
@@ -71,7 +73,7 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
   const lastEmit = useRef(0)
   const lastStep = useRef(0)
   const panelClosedAt = useRef(-Infinity)
-  const beats = useRef({ startedAt: -1, attack: false, impact: false, cheer: false }) // cutscene moments already played
+  const beats = useRef({ startedAt: -1, charge: false, attack: false, impact: false, defeat: false, cheer: false }) // cutscene moments already played
   const level = useQuality(qualityLevel)
 
   useEffect(() => setDpr(level === 'low' ? Math.min(1.5, window.devicePixelRatio) : Math.min(2, window.devicePixelRatio)), [level, setDpr])
@@ -207,10 +209,15 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
     const foe = fin && sim.monsters.find((m) => m.id === fin.monsterId)
     if (fin && foe) {
       const t = now - fin.startedAt
-      if (beats.current.startedAt !== fin.startedAt) beats.current = { startedAt: fin.startedAt, attack: false, impact: false, cheer: false }
+      if (beats.current.startedAt !== fin.startedAt) beats.current = { startedAt: fin.startedAt, charge: false, attack: false, impact: false, defeat: false, cheer: false }
       const b = beats.current
       sim.hero.facing = facingToward(sim.hero.pos, foe.pos)
       if (foe.alive) foe.facing = facingToward(foe.pos, sim.hero.pos)
+      Object.assign(finisherFx, { startedAt: fin.startedAt, hx: sim.hero.pos.x, hz: sim.hero.pos.y, fx: foe.pos.x, fz: foe.pos.y })
+      if (!b.charge) {
+        b.charge = true
+        playSfx('charge')
+      }
       if (!b.attack && t >= FINISHER.attackAt) {
         b.attack = true
         useGame.setState((s) => ({ slashSeq: s.slashSeq + 1 }))
@@ -218,9 +225,14 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       }
       if (!b.impact && t >= FINISHER.impactAt) {
         b.impact = true
-        sim.defeat(foe.id, now)
         Object.assign(defeatBurst, { at: now, x: foe.pos.x, z: foe.pos.y })
+        playSfx('boom')
         playSfx('sparkle')
+      }
+      // A hit-stop: the monster holds for a beat on the blow, then goes.
+      if (!b.defeat && t >= FINISHER.impactAt + FINISHER.freezeMs) {
+        b.defeat = true
+        sim.defeat(foe.id, now)
       }
       if (!b.cheer && t >= FINISHER.cheerAt) {
         b.cheer = true
@@ -229,7 +241,7 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       const c = finisherCamera(t, view, yaw, sim.hero.pos, foe.pos)
       Object.assign(shot, { distance: c.distance, tilt: c.tilt, yaw: c.yaw, shake: c.shake })
       goal.set((sim.hero.pos.x + foe.pos.x) / 2, lookHeight(c.tilt), (sim.hero.pos.y + foe.pos.y) / 2)
-    }
+    } else finisherFx.startedAt = -1
 
     // Camera eases after the hero (instantly under reduced motion), frame-rate independent.
     target.current.lerp(goal, reduced ? 1 : 1 - Math.pow(1 - 0.12, dt * 60))
@@ -298,6 +310,7 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       buildDown.current = { x: e.nativeEvent.clientX, y: e.nativeEvent.clientY, multi: false }
       return
     }
+    if (!tapWalks()) return // the player chose the joystick
     sim.tap(g)
     ringAt.current = performance.now()
     ring.current?.position.set(Math.floor(g.x) + 0.5, 0.02, Math.floor(g.y) + 0.5)
@@ -386,6 +399,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       {!reduced && <DefeatBurst />}
       <Decor map={map} fancy={level !== 'low' && !reduced} />
       {level === 'high' && !reduced && <Lively map={map} />}
+      <WeatherFx sim={sim} theme={map.theme} level={level} reduced={reduced} />
       <FestivalDecor map={map} kinds={festive} fancy={level !== 'low' && !reduced} shadows={level !== 'low'} />
       <Npcs sim={sim} reduced={reduced} />
       <Monsters sim={sim} reduced={reduced} />

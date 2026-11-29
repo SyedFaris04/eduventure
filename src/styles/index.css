@@ -98,16 +98,53 @@
 
 
 /* The defeat cutscene's 2D layer (src/features/battle/FinisherOverlay.tsx); times match FINISHER in world3d/finisher.ts:
-   bars slide in, a white flash on the blow (650 ms), the banner pops at 800 ms, everything fades before 2600 ms. */
-.finisher { animation: finisher-out 2600ms linear forwards; }
+   bars and speed lines while power gathers (0-800 ms), the hit-stop darkens the edges and the white flash lands on the
+   blow (800 ms), VICTORY slams in over a turning sunburst (1050 ms), the tag pops (1400 ms), confetti on the cheer
+   (1800 ms), everything fades before 3000 ms. */
+.finisher { animation: finisher-out 3000ms linear forwards; }
 .finisher-bar { position: absolute; left: 0; right: 0; height: 11%; background: #0b0704; animation: finisher-bar 350ms ease-out both; }
 .finisher-bar.top-0 { transform-origin: top; }
 .finisher-bar.bottom-0 { transform-origin: bottom; }
-.finisher-flash { opacity: 0; animation: finisher-flash 320ms ease-out 650ms forwards; } /* not `both`: that would hold the white frame before the blow */
-.finisher-banner { opacity: 0; animation: finisher-banner 600ms cubic-bezier(0.2, 1.6, 0.4, 1) 800ms both; }
+.finisher-lines {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 5deg, rgb(255 255 255 / 0.5) 5deg 5.5deg);
+  mask-image: radial-gradient(circle at center, transparent 32%, black 78%);
+  opacity: 0; animation: finisher-lines 800ms ease-in both;
+}
+.finisher-freeze { background: radial-gradient(ellipse at center, transparent 40%, rgb(10 6 2 / 0.7) 100%); opacity: 0; animation: finisher-freeze 420ms ease-out 800ms forwards; }
+.finisher-flash { opacity: 0; animation: finisher-flash 360ms ease-out 800ms forwards; } /* not `both`: that would hold the white frame before the blow */
+.finisher-banner { opacity: 0; animation: finisher-banner 650ms cubic-bezier(0.2, 1.6, 0.4, 1) 1050ms both; }
+.finisher-word {
+  /* The gold letters, with a band of light that sweeps across them after the slam (clipped to the letters). */
+  background-image: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.95) 50%, transparent 58%), linear-gradient(to bottom, #fff1a8, var(--color-gold), #ef9b2f);
+  background-size: 300% 100%, 100% 100%; background-repeat: no-repeat; background-position: 120% 0, 0 0;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 0 #5c3a24) drop-shadow(0 -2px 0 #5c3a24) drop-shadow(2px 0 0 #5c3a24) drop-shadow(-2px 0 0 #5c3a24) drop-shadow(0 10px 12px rgb(0 0 0 / 0.3));
+  animation: finisher-shake 260ms linear 1180ms both, finisher-shine 700ms ease-in-out 1450ms both;
+}
+.finisher-sunburst {
+  position: absolute; left: 50%; top: 40%; width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem; border-radius: 9999px;
+  background: repeating-conic-gradient(from 0deg, rgb(255 213 79 / 0.55) 0deg 9deg, transparent 9deg 22deg);
+  mask-image: radial-gradient(circle, black 18%, transparent 68%);
+  opacity: 0; animation: finisher-sun-in 500ms ease-out 1050ms forwards, finisher-spin 9s linear 1050ms infinite;
+}
+.finisher-sub { animation: finisher-up 400ms ease-out 1250ms both; }
+.finisher-tag { animation: finisher-pop 450ms cubic-bezier(0.2, 1.8, 0.4, 1) 1400ms both; }
+.finisher-confetti {
+  position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; opacity: 0;
+  animation: finisher-confetti 1200ms cubic-bezier(0.3, 0.6, 0.6, 1) both;
+}
 @keyframes finisher-bar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes finisher-flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
-@keyframes finisher-banner { 0% { opacity: 0; transform: scale(2.2) rotate(-6deg); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1) rotate(-2deg); } }
+@keyframes finisher-lines { 0% { opacity: 0; transform: scale(1.25) rotate(0deg); } 40% { opacity: 0.8; } 90% { opacity: 0.8; transform: scale(1) rotate(4deg); } 100% { opacity: 0; transform: scale(1) rotate(4deg); } }
+@keyframes finisher-freeze { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes finisher-flash { 0% { opacity: 0.9; } 100% { opacity: 0; } }
+@keyframes finisher-banner { 0% { opacity: 0; transform: scale(3) rotate(-8deg); } 55% { opacity: 1; transform: scale(0.92) rotate(-1deg); } 100% { opacity: 1; transform: scale(1) rotate(-2deg); } }
+@keyframes finisher-shake { 0%, 100% { translate: 0 0; } 25% { translate: -5px 2px; } 50% { translate: 4px -3px; } 75% { translate: -2px 3px; } }
+@keyframes finisher-shine { from { background-position: 120% 0, 0 0; } to { background-position: -20% 0, 0 0; } }
+@keyframes finisher-sun-in { from { opacity: 0; scale: 0.4; } to { opacity: 1; scale: 1; } }
+@keyframes finisher-spin { to { rotate: 360deg; } }
+@keyframes finisher-up { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes finisher-pop { 0% { opacity: 0; scale: 0.3; } 100% { opacity: 1; scale: 1; } }
+@keyframes finisher-confetti { 0% { opacity: 1; transform: translate(0, 0) rotate(0deg); } 100% { opacity: 0.9; transform: translate(var(--drift), 70dvh) rotate(540deg); } }
 @keyframes finisher-out { 0%, 88% { opacity: 1; } 100% { opacity: 0; } }
 
 /* High graphics (decision #54): a soft lens vignette over the 3D world. */

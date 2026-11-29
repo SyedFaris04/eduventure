@@ -620,7 +620,9 @@
       "fiftyNeedsOptions": "Il faut une question avec au moins deux mauvaises réponses",
       "fiftyFailed": "Le 50/50 ne peut pas être utilisé sur cette question."
     },
-    "finisher": "{{name}} vaincu !"
+    "finisher": "{{name}} vaincu !",
+    "flawless": "Parfait !",
+    "inARow": "{{count}} bonnes réponses d'affilée !"
   },
   "library": {
     "title": "Bibliothèque",
@@ -1133,7 +1135,10 @@
     "soundOff": "Désactivé",
     "music": "Musique",
     "effects": "Effets sonores",
-    "rotation": "Rotation"
+    "rotation": "Rotation",
+    "moving": "Se déplacer",
+    "moveStick": "Joystick",
+    "moveTap": "Toucher pour aller"
   },
   "teacher": {
     "title": "Espace enseignant",
@@ -1932,7 +1937,8 @@
     "skip": "Passer les conseils",
     "move": {
       "keys": "Marche avec W A S D ou les flèches, ou clique sur le sol où tu veux aller.",
-      "touch": "Fais glisser le joystick, ou touche le sol où tu veux aller."
+      "touch": "Pose ton pouce n'importe où dans le coin en bas à gauche et fais-le glisser pour marcher. Tu préfères toucher ? Change-le dans Réglages.",
+      "touchTap": "Touche le sol où tu veux aller."
     },
     "camera": {
       "keys": "Maintiens le bouton droit de la souris et fais glisser pour tourner la caméra. Utilise la molette pour zoomer.",
