@@ -1563,5 +1563,51 @@
       "keys": "Appuie sur E pour récolter, plusieurs fois si besoin.",
       "touch": "Touche le bouton doré pour récolter, plusieurs fois si besoin."
     }
+  },
+  "learning": {
+    "title": "Mon apprentissage",
+    "open": "Mon apprentissage",
+    "overview": "Résumé",
+    "tree": "Arbre des compétences",
+    "topics": "Tes thèmes",
+    "week": "Cette semaine",
+    "lastWeek": "La semaine dernière",
+    "answers": "{{right}} sur {{answers}} justes",
+    "noAnswers": "Pas encore de réponses",
+    "due": "Prêts à réviser",
+    "dueNone": "Rien à réviser pour le moment.",
+    "mastered": "Thèmes maîtrisés : {{n}}",
+    "subjects": "Matières, de la plus forte à la plus faible",
+    "next": "À faire ensuite : {{topic}}",
+    "nextHow": "Affronte des monstres ou ouvre la Bibliothèque pour t’entraîner.",
+    "empty": "Réponds à quelques questions en combat et tes progrès apparaîtront ici.",
+    "subject": "Matière",
+    "locked": "S’ouvre quand {{topic}} atteint En progrès",
+    "levelHelp": "Les thèmes montent avec beaucoup d’essais et en s’en souvenant des jours plus tard, jamais grâce à une seule réponse chanceuse.",
+    "level": {
+      "not_started": "Pas commencé",
+      "exploring": "Découverte",
+      "learning": "Apprentissage",
+      "improving": "En progrès",
+      "confident": "Assuré",
+      "mastered": "Maîtrisé"
+    },
+    "path": {
+      "number": "Nombres",
+      "fractions": "Des fractions aux rapports",
+      "algebra": "Algèbre",
+      "geometry": "Géométrie",
+      "data": "Données et hasard",
+      "calculus": "Analyse",
+      "life": "Les êtres vivants",
+      "plants": "Plantes et écosystèmes",
+      "matter": "Matière et matériaux",
+      "forces": "Forces et énergie",
+      "earth": "La Terre et l’espace",
+      "cells": "Cellules",
+      "genes": "Gènes et hérédité",
+      "code": "Programmation",
+      "words": "Mots et écriture"
+    }
   }
 }

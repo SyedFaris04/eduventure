@@ -1563,5 +1563,51 @@
       "keys": "Press E to collect from it, a few times if it takes a while.",
       "touch": "Tap the gold button to collect from it, a few times if it takes a while."
     }
+  },
+  "learning": {
+    "title": "My learning",
+    "open": "My learning",
+    "overview": "Overview",
+    "tree": "Skill tree",
+    "topics": "Your topics",
+    "week": "This week",
+    "lastWeek": "Last week",
+    "answers": "{{right}} of {{answers}} right",
+    "noAnswers": "No answers yet",
+    "due": "Ready to revise",
+    "dueNone": "Nothing to revise right now.",
+    "mastered": "Mastered topics: {{n}}",
+    "subjects": "Subjects, strongest first",
+    "next": "Recommended next: {{topic}}",
+    "nextHow": "Battle monsters or open the Library to practise it.",
+    "empty": "Answer a few questions in battle and your progress appears here.",
+    "subject": "Subject",
+    "locked": "Opens when {{topic}} reaches Improving",
+    "levelHelp": "Topics move up with many tries and by remembering them days later, never from one lucky answer.",
+    "level": {
+      "not_started": "Not started",
+      "exploring": "Exploring",
+      "learning": "Learning",
+      "improving": "Improving",
+      "confident": "Confident",
+      "mastered": "Mastered"
+    },
+    "path": {
+      "number": "Numbers",
+      "fractions": "Fractions to ratios",
+      "algebra": "Algebra",
+      "geometry": "Geometry",
+      "data": "Data and chance",
+      "calculus": "Calculus",
+      "life": "Living things",
+      "plants": "Plants and ecosystems",
+      "matter": "Matter and materials",
+      "forces": "Forces and energy",
+      "earth": "Earth and space",
+      "cells": "Cells",
+      "genes": "Genes and inheritance",
+      "code": "Coding",
+      "words": "Words and writing"
+    }
   }
 }

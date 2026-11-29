@@ -1563,5 +1563,51 @@
       "keys": "E を押して集めよう。何回か押してね。",
       "touch": "金色のボタンをタップして集めよう。何回かタップしてね。"
     }
+  },
+  "learning": {
+    "title": "わたしの学び",
+    "open": "わたしの学び",
+    "overview": "まとめ",
+    "tree": "スキルツリー",
+    "topics": "あなたのトピック",
+    "week": "今週",
+    "lastWeek": "先週",
+    "answers": "{{answers}}問中{{right}}問正解",
+    "noAnswers": "まだ答えていません",
+    "due": "ふくしゅうしよう",
+    "dueNone": "いまふくしゅうするものはありません。",
+    "mastered": "マスターしたトピック：{{n}}",
+    "subjects": "教科（得意な順）",
+    "next": "つぎのおすすめ：{{topic}}",
+    "nextHow": "モンスターとバトルするか、図書館をひらいて練習しよう。",
+    "empty": "バトルで問題にいくつか答えると、ここに進みぐあいが出るよ。",
+    "subject": "教科",
+    "locked": "{{topic}}が「のびてる」になるとひらくよ",
+    "levelHelp": "トピックは何回もためして、何日かあとでもおぼえているとレベルが上がるよ。まぐれの1問では上がらないよ。",
+    "level": {
+      "not_started": "まだ",
+      "exploring": "たんけん中",
+      "learning": "学習中",
+      "improving": "のびてる",
+      "confident": "自信あり",
+      "mastered": "マスター"
+    },
+    "path": {
+      "number": "数",
+      "fractions": "分数から比へ",
+      "algebra": "代数",
+      "geometry": "図形",
+      "data": "データと確率",
+      "calculus": "微分積分",
+      "life": "生き物",
+      "plants": "植物と生態系",
+      "matter": "物質と材料",
+      "forces": "力とエネルギー",
+      "earth": "地球と宇宙",
+      "cells": "細胞",
+      "genes": "遺伝子と遺伝",
+      "code": "プログラミング",
+      "words": "ことばと作文"
+    }
   }
 }

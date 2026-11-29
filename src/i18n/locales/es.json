@@ -1563,5 +1563,51 @@
       "keys": "Pulsa E para recoger, varias veces si hace falta.",
       "touch": "Toca el botón dorado para recoger, varias veces si hace falta."
     }
+  },
+  "learning": {
+    "title": "Mi aprendizaje",
+    "open": "Mi aprendizaje",
+    "overview": "Resumen",
+    "tree": "Árbol de habilidades",
+    "topics": "Tus temas",
+    "week": "Esta semana",
+    "lastWeek": "La semana pasada",
+    "answers": "{{right}} de {{answers}} correctas",
+    "noAnswers": "Aún no hay respuestas",
+    "due": "Listos para repasar",
+    "dueNone": "Nada que repasar por ahora.",
+    "mastered": "Temas dominados: {{n}}",
+    "subjects": "Asignaturas, de la más fuerte a la más débil",
+    "next": "Siguiente recomendado: {{topic}}",
+    "nextHow": "Lucha contra monstruos o abre la Biblioteca para practicarlo.",
+    "empty": "Responde algunas preguntas en batalla y tu progreso aparecerá aquí.",
+    "subject": "Asignatura",
+    "locked": "Se abre cuando {{topic}} llegue a Mejorando",
+    "levelHelp": "Los temas suben con muchos intentos y recordándolos días después, nunca por una respuesta afortunada.",
+    "level": {
+      "not_started": "Sin empezar",
+      "exploring": "Explorando",
+      "learning": "Aprendiendo",
+      "improving": "Mejorando",
+      "confident": "Con confianza",
+      "mastered": "Dominado"
+    },
+    "path": {
+      "number": "Números",
+      "fractions": "De fracciones a razones",
+      "algebra": "Álgebra",
+      "geometry": "Geometría",
+      "data": "Datos y azar",
+      "calculus": "Cálculo",
+      "life": "Seres vivos",
+      "plants": "Plantas y ecosistemas",
+      "matter": "Materia y materiales",
+      "forces": "Fuerzas y energía",
+      "earth": "La Tierra y el espacio",
+      "cells": "Células",
+      "genes": "Genes y herencia",
+      "code": "Programación",
+      "words": "Palabras y escritura"
+    }
   }
 }
