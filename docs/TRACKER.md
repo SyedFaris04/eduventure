@@ -4,6 +4,65 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 7: Phase 3 (the pet)
+
+**1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `pet-life`, merged). The boss
+trophies release passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #65)
+- **The pet's personality:** its lines when you play, and how it idles in the world.
+- **The pet page:** a Play button and a Memories panel.
+- **Learning hints in battle** from the young stage: how to approach the question, never the answer.
+- **The evolution moment:** glow, flash, reveal, plus achievements on the pet page.
+
+**3. Tested and passed**
+- **Unit tests:** 586 passed, 1 skipped:
+  - the personality is stable, and all five turn up across the real species and names;
+  - hints by format and subject, with every text present;
+  - play and memories on the pet page;
+  - the evolution moment, including the adult form;
+  - idle motion, each personality different and gentle.
+- **Browser tests:**
+  - the pet test;
+  - phone fit (your 694 × 296 phone with a hatched pet, and 740 × 360);
+  - landscape: every world panel, and the battle at 740 × 360 and 667 × 320 with a young pet's hint opened.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** the idle motions and the evolution animation seen by eye (tests check
+values and phases, not the look); a real evolution in the browser (needs 100 pet points).
+
+**5. Existing features modified:**
+- **Pet:** the pet page, the pet's data query (hatched and evolved dates), the pet following the hero.
+- **Battles:** the battle helper row (now takes extra helpers).
+- **Tests:** the landscape test.
+
+**6. Bugs discovered:** my text script overwrote three existing pet keys (`pet.souvenirs`, `pet.hatched`,
+`pet.fullyGrown`) in all 7 languages.
+
+**7. Bugs fixed:** all three restored from git, with the new lines under new keys, checked for every language. The
+earlier keys added on the boss-trophy branch were checked too: no clashes.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified**
+- **New:**
+  - `src/features/pet/{personality,PetHint,EvolutionScene}.tsx?` and their tests;
+  - `src/world3d/pet/idle(.test).ts`.
+- **Changed:**
+  - `src/features/pet/{PetPage,petRules,usePet}.ts(x)`, `src/features/battle/{HelperBar,BattlePanel}.tsx`;
+  - `src/world3d/pet/PetFollower.tsx`, `src/styles/index.css`, `src/i18n/locales/*`;
+  - `tests/e2e/landscape.spec.ts`.
+- **Docs:** decision #65, the audit, this tracker.
+
+**10. Database and security changes:** none.
+
+**11. Performance observations:** the idle motion is a few sines per frame for one pet; no measurement needed.
+
+**12. Next three tasks**
+1. **My island museum:** trophies and achievements on display, and visits (brief, part 9).
+2. **The other three island chapters** (the Mathematics Mountains first).
+3. **Phase 5, polish:** code lessons that fit a phone, battle feedback (damage numbers, combo flashes).
+
 ## Session 29 Nov 2026, part 6: Phase 3 (boss phases and trophies)
 
 **1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `boss-rewards`, merged). The

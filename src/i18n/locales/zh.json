@@ -951,7 +951,70 @@
     "souvenirTitle": "{{name}} 从{{place}}带回了这个：",
     "souvenirPoints": "+{{n}} 宠物点数",
     "souvenirs": "纪念品（{{n}}）",
-    "noSouvenirs": "完成三节新课，你的宠物就会去探险，并带回一个有趣的知识。"
+    "noSouvenirs": "完成三节新课，你的宠物就会去探险，并带回一个有趣的知识。",
+    "personalityLabel": "性格：{{p}}",
+    "play": "玩耍",
+    "memories": "回忆",
+    "grew": "长大于 {{date}}",
+    "favourite": "最喜欢的科目：{{branch}}",
+    "askHint": "问问{{name}}",
+    "hintTitle": "{{name}}说：",
+    "evolving": "好像要发生什么了……",
+    "newAbility": "新本领：{{name}}能在战斗中给你提示了！",
+    "personality": {
+      "curious": "好奇",
+      "playful": "爱玩",
+      "brave": "勇敢",
+      "clever": "聪明",
+      "calm": "沉稳"
+    },
+    "voice": {
+      "curious": [
+        "那是什么？我们去看看吧？",
+        "云是怎么飘起来的呢？",
+        "我们去探索下一个岛吧！"
+      ],
+      "playful": [
+        "耶！再来一次！",
+        "来抓我呀！",
+        "今天最开心！"
+      ],
+      "brave": [
+        "没有怪物能吓到我们！",
+        "我会一直站在你身边。",
+        "难题？我们能行！"
+      ],
+      "clever": [
+        "你知道蜗牛有成千上万颗牙齿吗？",
+        "我们一步一步想。",
+        "学习是我最喜欢的游戏。"
+      ],
+      "calm": [
+        "吸气，呼气。没事的。",
+        "慢慢来，比较快。",
+        "我喜欢和你一起坐在这里。"
+      ]
+    },
+    "hint": {
+      "mcq": "读完每个选项，把肯定错的划掉。",
+      "true_false": "找一个能让整句话变错的词。",
+      "numeric": "先估一估，再一步一步算。",
+      "fill_blank": "在心里把整句读一遍：空格里填什么合适？",
+      "multi_select": "可能不止一个对的。每个选项单独检查。",
+      "ordering": "先找出第一个和最后一个，再填中间。",
+      "matching": "从你最有把握的那一对开始。",
+      "short_answer": "先用自己的话说出答案，再输入关键词。"
+    },
+    "hintField": {
+      "maths": "画出来或写下来：数字在纸上更好算。",
+      "science": "想想因果：是什么让它发生的？",
+      "language": "想想这些词的意思和用法。",
+      "technology": "一行一行地跟着走，就像电脑那样。",
+      "general": "回想一下课堂上学过的这个主题。"
+    },
+    "souvenirsFound": "找到的纪念品：{{n}}",
+    "hatchedOn": "孵化于 {{date}}",
+    "grownUpNow": "{{name}}长大成年了！"
   },
   "review": {
     "badge": "回归",

@@ -10,7 +10,7 @@ export function usePet(uid: string | undefined) {
     queryKey: petKey(uid),
     enabled: Boolean(uid),
     queryFn: async () => {
-      const { data, error } = await supabase!.from('player_pets').select('species, name, stage, form, points, branches, look').maybeSingle()
+      const { data, error } = await supabase!.from('player_pets').select('species, name, stage, form, points, branches, look, hatched_at, evolved_at').maybeSingle()
       if (error) throw error
       return (data as Pet | null) ?? null
     },

@@ -951,7 +951,70 @@
     "souvenirTitle": "{{name}} ha traído esto de {{place}}:",
     "souvenirPoints": "+{{n}} puntos de mascota",
     "souvenirs": "Recuerdos ({{n}})",
-    "noSouvenirs": "Termina tres lecciones nuevas y tu mascota saldrá a explorar y traerá un dato curioso."
+    "noSouvenirs": "Termina tres lecciones nuevas y tu mascota saldrá a explorar y traerá un dato curioso.",
+    "personalityLabel": "Personalidad: {{p}}",
+    "play": "Jugar",
+    "memories": "Recuerdos",
+    "grew": "Creció el {{date}}",
+    "favourite": "Asignatura favorita: {{branch}}",
+    "askHint": "Pregunta a {{name}}",
+    "hintTitle": "{{name}} dice:",
+    "evolving": "Algo está pasando…",
+    "newAbility": "Nuevo: ¡{{name}} puede darte pistas en batalla!",
+    "personality": {
+      "curious": "Curioso",
+      "playful": "Juguetón",
+      "brave": "Valiente",
+      "clever": "Listo",
+      "calm": "Tranquilo"
+    },
+    "voice": {
+      "curious": [
+        "¿Qué es eso? ¿Lo averiguamos?",
+        "¿Cómo flotarán las nubes?",
+        "¡Exploremos la siguiente isla!"
+      ],
+      "playful": [
+        "¡Yupi! ¡Otra vez!",
+        "¡Atrápame si puedes!",
+        "¡El mejor día!"
+      ],
+      "brave": [
+        "¡Ningún monstruo nos asusta!",
+        "Estaré justo a tu lado.",
+        "¿Preguntas difíciles? ¡Podemos!"
+      ],
+      "clever": [
+        "¿Sabías que un caracol tiene miles de dientes?",
+        "Pensémoslo paso a paso.",
+        "Aprender es mi juego favorito."
+      ],
+      "calm": [
+        "Respira hondo. Todo va bien.",
+        "Despacio se llega lejos.",
+        "Me gusta estar aquí contigo."
+      ]
+    },
+    "hint": {
+      "mcq": "Lee todas las opciones y tacha las que seguro que están mal.",
+      "true_false": "Busca una palabra que haga falsa toda la frase.",
+      "numeric": "Primero calcula aproximadamente y luego resuélvelo paso a paso.",
+      "fill_blank": "Lee la frase entera en tu cabeza: ¿qué encaja en el hueco?",
+      "multi_select": "Puede haber más de una correcta. Comprueba cada opción por separado.",
+      "ordering": "Busca lo primero y lo último, y luego completa el medio.",
+      "matching": "Empieza por la pareja de la que estés más seguro.",
+      "short_answer": "Di la respuesta con tus palabras y luego escribe la palabra clave."
+    },
+    "hintField": {
+      "maths": "Dibújalo o escríbelo: los números son más fáciles en papel.",
+      "science": "Piensa en causa y efecto: ¿qué hace que ocurra?",
+      "language": "Piensa en qué significan las palabras y cómo se usan.",
+      "technology": "Síguelo línea a línea, como lo haría un ordenador.",
+      "general": "Recuerda lo que aprendiste de este tema en clase."
+    },
+    "souvenirsFound": "Recuerdos encontrados: {{n}}",
+    "hatchedOn": "Nació el {{date}}",
+    "grownUpNow": "¡{{name}} ya es adulto!"
   },
   "review": {
     "badge": "Regresa",

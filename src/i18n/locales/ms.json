@@ -951,7 +951,70 @@
     "souvenirTitle": "{{name}} membawa pulang ini dari {{place}}:",
     "souvenirPoints": "+{{n}} mata peliharaan",
     "souvenirs": "Cenderamata ({{n}})",
-    "noSouvenirs": "Selesaikan tiga pelajaran baharu dan haiwan peliharaan anda akan menjelajah, kemudian membawa pulang fakta menarik."
+    "noSouvenirs": "Selesaikan tiga pelajaran baharu dan haiwan peliharaan anda akan menjelajah, kemudian membawa pulang fakta menarik.",
+    "personalityLabel": "Perwatakan: {{p}}",
+    "play": "Main",
+    "memories": "Kenangan",
+    "grew": "Membesar pada {{date}}",
+    "favourite": "Subjek kegemaran: {{branch}}",
+    "askHint": "Tanya {{name}}",
+    "hintTitle": "{{name}} berkata:",
+    "evolving": "Sesuatu sedang berlaku…",
+    "newAbility": "Baharu: {{name}} boleh memberi petunjuk dalam pertarungan!",
+    "personality": {
+      "curious": "Ingin tahu",
+      "playful": "Suka bermain",
+      "brave": "Berani",
+      "clever": "Bijak",
+      "calm": "Tenang"
+    },
+    "voice": {
+      "curious": [
+        "Apa itu? Jom kita siasat!",
+        "Bagaimana awan boleh terapung?",
+        "Jom teroka pulau seterusnya!"
+      ],
+      "playful": [
+        "Yeay! Lagi, lagi!",
+        "Tangkap saya kalau boleh!",
+        "Hari paling seronok!"
+      ],
+      "brave": [
+        "Tiada raksasa yang menakutkan kita!",
+        "Saya akan sentiasa di sisi anda.",
+        "Soalan besar? Kita boleh!"
+      ],
+      "clever": [
+        "Tahukah anda siput ada beribu-ribu gigi?",
+        "Jom fikir langkah demi langkah.",
+        "Belajar ialah permainan kegemaran saya."
+      ],
+      "calm": [
+        "Tarik nafas, hembus. Kita okey.",
+        "Perlahan-lahan, asalkan sampai.",
+        "Saya suka duduk di sini bersama anda."
+      ]
+    },
+    "hint": {
+      "mcq": "Baca setiap pilihan, dan potong yang anda pasti salah.",
+      "true_false": "Cari satu perkataan yang menjadikan seluruh ayat salah.",
+      "numeric": "Anggarkan dahulu, kemudian kira langkah demi langkah.",
+      "fill_blank": "Baca seluruh ayat dalam hati; apa yang sesuai di ruang kosong?",
+      "multi_select": "Lebih daripada satu jawapan boleh betul. Semak setiap pilihan satu per satu.",
+      "ordering": "Cari yang pertama dan yang terakhir, kemudian isi bahagian tengah.",
+      "matching": "Mulakan dengan pasangan yang paling anda pasti.",
+      "short_answer": "Sebut jawapan dengan perkataan sendiri, kemudian taip kata kuncinya."
+    },
+    "hintField": {
+      "maths": "Lukis atau tulis: nombor lebih mudah di atas kertas.",
+      "science": "Fikirkan sebab dan akibat: apa yang menyebabkannya berlaku?",
+      "language": "Fikirkan maksud perkataan dan cara ia digunakan.",
+      "technology": "Jejak baris demi baris, seperti komputer.",
+      "general": "Ingat apa yang anda belajar tentang topik ini di kelas."
+    },
+    "souvenirsFound": "Cenderamata dijumpai: {{n}}",
+    "hatchedOn": "Menetas pada {{date}}",
+    "grownUpNow": "{{name}} sudah dewasa!"
   },
   "review": {
     "badge": "Kembali",

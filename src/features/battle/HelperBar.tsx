@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Divide, Shield } from 'lucide-react'
 import { isUnlocked, unlockLevel } from '../../game/unlocks'
@@ -8,7 +9,8 @@ import type { PublicQuestion } from './questionSchema'
 const fiftyFits = (q: PublicQuestion | null) => Boolean(q && (q.type === 'mcq' || q.type === 'multi_select') && Array.isArray(q.options) && q.options.length >= 3)
 
 /** Battle helpers: the automatic Second Chance badge and the 50/50 button. */
-export function HelperBar({ level, helpers, question, onFifty, busy }: { level: number; helpers: Helpers; question: PublicQuestion | null; onFifty: () => void; busy?: boolean }) {
+/** `children`: more helpers in the same row (the pet's hint), so the battle keeps its height on a phone. */
+export function HelperBar({ level, helpers, question, onFifty, busy, children }: { level: number; helpers: Helpers; question: PublicQuestion | null; onFifty: () => void; busy?: boolean; children?: ReactNode }) {
   const { t } = useTranslation()
   const secondOpen = isUnlocked(level, 'helper', 'second_chance')
   const fiftyOpen = isUnlocked(level, 'helper', 'fifty')
@@ -32,6 +34,7 @@ export function HelperBar({ level, helpers, question, onFifty, busy }: { level: 
         <Divide size={14} aria-hidden /> 50/50
         {!fiftyOpen && <span>· {t('battle.helpers.levelShort', { level: unlockLevel('helper', 'fifty') })}</span>}
       </button>
+      {children}
     </div>
   )
 }

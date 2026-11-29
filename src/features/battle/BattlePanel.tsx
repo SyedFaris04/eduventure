@@ -1,5 +1,6 @@
 import { MyPetCheer } from '../pet/PetCheer'
 import { BattlePetGuess } from '../pet/BattlePetGuess'
+import { MyPetHint } from '../pet/PetHint'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
@@ -189,7 +190,11 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
           )}
           {!enc && !error && <p className="font-display text-wood-dark">{t('common.loading')}</p>}
 
-          {enc && !finished && !result && <HelperBar level={level} helpers={enc.helpers} question={question} onFifty={() => void fifty()} busy={busy} />}
+          {enc && !finished && !result && (
+            <HelperBar level={level} helpers={enc.helpers} question={question} onFifty={() => void fifty()} busy={busy}>
+              <MyPetHint question={question} />
+            </HelperBar>
+          )}
           {question && (!finished || result) && (
             <>
             <BattlePetGuess question={question} guess={result ? guessShown.current : (enc?.pet_guess ?? null)} result={result?.pet} />

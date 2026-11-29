@@ -378,3 +378,17 @@ Phase 3 of the improvement roadmap (brief, part 6).
   bosses too (#63).
 - **Not done:** exclusive clothing and Knowledge Crystals. The economy review (brief, part 12) decides whether a
   second currency is worth it.
+
+## 65. The pet's personality, play, memories, hints and evolution moment (2026-11-29)
+Phase 3 of the improvement roadmap (brief, part 7). No database change: everything builds on the pet row.
+- **Personality** (curious, playful, brave, clever, calm) is worked out from the pet's species and name, so it
+  never changes and needs nothing stored. It sets the pet's lines when you play, and its idle motion in the world:
+  playful hops, curious looks around, clever tilts its head, brave stands tall, calm breathes slowly.
+- **Play** is just for fun: no points, no timers, nothing lost by not playing. Pets never get sick, sad or lost
+  when a player takes a break (the brief's rule).
+- **Memories:** when it hatched and last grew (`hatched_at`, `evolved_at`), souvenirs found, its favourite subject.
+- **Learning hints in battle** from the first evolution (young): free, once a question. A hint is chosen only from
+  the question's format and subject (for example "estimate first, then work it out step by step" plus "draw it:
+  numbers are easier on paper"), so it can never carry the answer.
+- **The evolution moment:** the old look glows and pulses, a flash, then the new look and what it can now do. It
+  is earned by learning only (#38), never bought; "Pet Master" pops up on the pet page when the pet grows up.

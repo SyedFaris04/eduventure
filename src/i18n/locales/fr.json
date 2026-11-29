@@ -951,7 +951,70 @@
     "souvenirTitle": "{{name}} a rapporté ceci de {{place}} :",
     "souvenirPoints": "+{{n}} points de compagnon",
     "souvenirs": "Souvenirs ({{n}})",
-    "noSouvenirs": "Termine trois nouvelles leçons et ton compagnon partira explorer, puis rapportera une anecdote."
+    "noSouvenirs": "Termine trois nouvelles leçons et ton compagnon partira explorer, puis rapportera une anecdote.",
+    "personalityLabel": "Caractère : {{p}}",
+    "play": "Jouer",
+    "memories": "Souvenirs",
+    "grew": "A grandi le {{date}}",
+    "favourite": "Matière préférée : {{branch}}",
+    "askHint": "Demander à {{name}}",
+    "hintTitle": "{{name}} dit :",
+    "evolving": "Il se passe quelque chose…",
+    "newAbility": "Nouveau : {{name}} peut te donner des indices en combat !",
+    "personality": {
+      "curious": "Curieux",
+      "playful": "Joueur",
+      "brave": "Courageux",
+      "clever": "Malin",
+      "calm": "Calme"
+    },
+    "voice": {
+      "curious": [
+        "Qu'est-ce que c'est ? On va voir ?",
+        "Comment les nuages flottent-ils ?",
+        "Explorons l'île suivante !"
+      ],
+      "playful": [
+        "Youpi ! Encore !",
+        "Attrape-moi si tu peux !",
+        "Meilleure journée !"
+      ],
+      "brave": [
+        "Aucun monstre ne nous fait peur !",
+        "Je reste juste à côté de toi.",
+        "De grandes questions ? On peut le faire !"
+      ],
+      "clever": [
+        "Savais-tu qu’un escargot a des milliers de dents ?",
+        "Réfléchissons étape par étape.",
+        "Apprendre, c’est mon jeu préféré."
+      ],
+      "calm": [
+        "Inspire, expire. Tout va bien.",
+        "Doucement mais sûrement.",
+        "J’aime être ici avec toi."
+      ]
+    },
+    "hint": {
+      "mcq": "Lis chaque choix et barre ceux qui sont sûrement faux.",
+      "true_false": "Cherche un mot qui rend toute la phrase fausse.",
+      "numeric": "Estime d’abord, puis calcule étape par étape.",
+      "fill_blank": "Lis toute la phrase dans ta tête : qu’est-ce qui va dans le trou ?",
+      "multi_select": "Plusieurs réponses peuvent être justes. Vérifie chaque choix un par un.",
+      "ordering": "Trouve le premier et le dernier, puis complète le milieu.",
+      "matching": "Commence par la paire dont tu es le plus sûr.",
+      "short_answer": "Dis la réponse avec tes mots, puis tape le mot clé."
+    },
+    "hintField": {
+      "maths": "Dessine ou écris : les nombres sont plus faciles sur papier.",
+      "science": "Pense cause et effet : qu’est-ce qui le provoque ?",
+      "language": "Pense au sens des mots et à leur emploi.",
+      "technology": "Suis-le ligne par ligne, comme un ordinateur.",
+      "general": "Rappelle-toi ce que tu as appris en classe sur ce thème."
+    },
+    "souvenirsFound": "Souvenirs trouvés : {{n}}",
+    "hatchedOn": "Éclos le {{date}}",
+    "grownUpNow": "{{name}} est adulte !"
   },
   "review": {
     "badge": "De retour",
