@@ -11,6 +11,7 @@ import { useProgression } from '../character/useCharacter'
 import { materialsKey, useMaterials, type Materials, type MyMaterials } from '../harvest/harvestApi'
 import { MATERIAL_ICON } from '../harvest/materialIcons'
 import { IslandError, islandKey, moveItem, placeItem, removeItem, useIslandItems, useWonBosses } from './islandApi'
+import { useAchievements } from '../journal/achievements'
 import { blocksHero, CATEGORIES, centredAt, fits, footprint, ITEM, ITEMS, type Category, type Placed } from './rules'
 
 const CLOSED = { open: false, item: null, rot: 0, mode: 'place' as const, moving: null }
@@ -31,6 +32,7 @@ export function BuildPanel() {
   const items = useIslandItems(uid).data ?? []
   const level = useProgression(uid).data?.level ?? 1
   const won = useWonBosses(uid).data
+  const earned = new Set(useAchievements(uid).data?.filter((a) => a.earned_at).map((a) => a.id))
   const materials = useMaterials(uid).data?.materials
   const [tab, setTab] = useState<Category>('house')
   const [message, setMessage] = useState<{ text: string; ok: boolean } | null>(null)
@@ -136,8 +138,9 @@ export function BuildPanel() {
         {ITEMS.filter((i) => i.category === tab).map((i) => {
           // A trophy needs its boss beaten and stands once (the server checks both, decision #64).
           const needsBoss = i.boss !== undefined && !won?.has(i.boss)
-          const onIsland = i.boss !== undefined && items.some((p) => p.item === i.id)
-          const locked = i.level > level || needsBoss || onIsland
+          const needsMilestone = i.achievement !== undefined && !earned.has(i.achievement)
+          const onIsland = (i.boss !== undefined || i.achievement !== undefined) && items.some((p) => p.item === i.id)
+          const locked = i.level > level || needsBoss || needsMilestone || onIsland
           const chosen = build.mode === 'place' && build.item === i.id
           return (
             <li key={i.id} className="shrink-0">
@@ -152,6 +155,10 @@ export function BuildPanel() {
                 <span className="line-clamp-1 text-xs font-bold short:text-[11px]">{t(`island.item.${i.id}`)}</span>
                 {onIsland ? (
                   <span className="text-[11px] font-bold text-grass-dark">{t('island.onIsland')}</span>
+                ) : needsMilestone ? (
+                  <span className="flex items-center gap-0.5 text-[11px] leading-tight font-bold text-wood-dark">
+                    <Lock size={11} className="shrink-0" aria-hidden /> {t('island.needAchievement', { name: t(`achievements.${i.achievement}.name`) })}
+                  </span>
                 ) : needsBoss ? (
                   <span className="flex items-center gap-0.5 text-[11px] leading-tight font-bold text-wood-dark">
                     <Lock size={11} className="shrink-0" aria-hidden /> {t('island.needBoss', { name: t(i.boss === 'guardian' ? 'boss.name' : `bosses.${i.boss}.name`) })}

@@ -25,6 +25,7 @@ const leafy = (c: string, at: V3, size: V3): Part => ['sphere', leaf(c), at, siz
 const post = (c: string, x: number, z: number, h: number, r = 0.1): Part => ['cylinder', m(c), [x, h / 2, z], [r, h, r]]
 const flowers = (c: string, pts: [number, number][], y = 0.3, s = 0.12): Part[] => pts.map(([x, z]) => ball(c, [x, y, z], [s, s, s]))
 const GOLD = '#e0b23a'
+const museumBase = (): Part[] => [box(C.white, [0, 0.14, 0], [0.78, 0.28, 0.78]), box(C.cream, [0, 0.33, 0], [0.62, 0.1, 0.62]), box(C.white, [0, 0.45, 0], [0.5, 0.14, 0.5])]
 const trophyBase = (): Part[] => [box(C.stoneDark, [0, 0.12, 0], [0.8, 0.24, 0.8]), box(C.stone, [0, 0.3, 0], [0.6, 0.12, 0.6]), ['cylinder', m(GOLD), [0, 0.53, 0], [0.12, 0.34, 0.12]]]
 
 const MODELS: Record<string, () => Part[]> = {
@@ -207,6 +208,38 @@ const MODELS: Record<string, () => Part[]> = {
     ['cone', m('#6b3fa0'), [-0.16, 1.02, 0], [0.12, 0.26, 0.12]],
     ['cone', m('#6b3fa0'), [0.16, 1.02, 0], [0.12, 0.26, 0.12]],
     ['sphere', glow('#ffd23f'), [0, 1.12, 0], [0.14, 0.14, 0.14]],
+  ],
+
+  // ---- The Knowledge Museum (decision #66): each field's exhibit on a white plinth.
+  golden_abacus: () => [
+    ...museumBase(),
+    box(GOLD, [0, 0.62, 0], [0.66, 0.05, 0.12]),
+    box(GOLD, [0, 1.06, 0], [0.66, 0.05, 0.12]),
+    box(GOLD, [-0.3, 0.84, 0], [0.05, 0.44, 0.12]),
+    box(GOLD, [0.3, 0.84, 0], [0.05, 0.44, 0.12]),
+    ...[0.72, 0.84, 0.96].flatMap((y, r) => [-0.18, -0.06, 0.06, 0.18].slice(0, 2 + r).map((x): Part => ball('#fff1a8', [x, y, 0], [0.08, 0.08, 0.08]))),
+  ],
+  crystal_microscope: () => [
+    ...museumBase(),
+    box('#5b6472', [0, 0.56, 0.05], [0.36, 0.06, 0.3]),
+    box('#5b6472', [0, 0.78, -0.08], [0.08, 0.4, 0.08]),
+    ['cylinder', glow('#7fe3ff'), [0, 1.0, 0.02], [0.1, 0.34, 0.1]],
+    ['sphere', glow('#bff4ff'), [0, 1.2, 0.02], [0.12, 0.12, 0.12]],
+  ],
+  mini_robot: () => [
+    ...museumBase(),
+    box('#9aa6b8', [0, 0.72, 0], [0.32, 0.32, 0.24]),
+    box('#c9d3e0', [0, 1.0, 0], [0.24, 0.2, 0.2]),
+    ['sphere', glow('#38e0ff'), [-0.06, 1.02, 0.1], [0.04, 0.04, 0.04]],
+    ['sphere', glow('#38e0ff'), [0.06, 1.02, 0.1], [0.04, 0.04, 0.04]],
+    ['cylinder', m('#5b6472'), [0, 1.17, 0], [0.02, 0.14, 0.02]],
+    ['sphere', glow('#ff6b5a'), [0, 1.26, 0], [0.05, 0.05, 0.05]],
+  ],
+  language_scroll: () => [
+    ...museumBase(),
+    box('#f1e2bd', [0, 0.82, 0], [0.5, 0.42, 0.04], [0.25, 0, 0]),
+    ['cylinder', m(C.wood), [0, 1.04, 0.05], [0.07, 0.6, 0.07], [0, 0, Math.PI / 2]],
+    ['cylinder', m(C.wood), [0, 0.6, -0.05], [0.07, 0.6, 0.07], [0, 0, Math.PI / 2]],
   ],
 }
 

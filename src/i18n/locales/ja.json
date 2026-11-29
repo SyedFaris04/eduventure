@@ -1426,7 +1426,8 @@
       "furniture": "家具",
       "malaysian": "マレーシア",
       "water": "水",
-      "trophies": "トロフィー"
+      "trophies": "トロフィー",
+      "museum": "博物館"
     },
     "item": {
       "house_pondok": "ポンドック小屋",
@@ -1483,13 +1484,19 @@
       "trophy_rafflesia": "ラフレシアトロフィー",
       "trophy_abacus": "そろばんトロフィー",
       "trophy_glitch": "グリッチトロフィー",
-      "trophy_lexicon": "レキシコントロフィー"
+      "trophy_lexicon": "レキシコントロフィー",
+      "golden_abacus": "金のそろばん",
+      "crystal_microscope": "クリスタル顕微鏡",
+      "mini_robot": "ミニロボット",
+      "language_scroll": "古代の言葉の巻物"
     },
     "heroInTheWay": "先によけてね。きみの上に置かれちゃう！",
     "needBoss": "{{name}}をたおす",
     "needBossError": "まずボスをたおすとこのトロフィーがもらえるよ。",
-    "alreadyPlaced": "そのトロフィーはもう島にあるよ。",
-    "onIsland": "島にあるよ"
+    "alreadyPlaced": "それはもう島にあるよ。",
+    "onIsland": "島にあるよ",
+    "needAchievement": "{{name}}をかくとく",
+    "needMilestoneError": "まず学びの目標をたっせいすると、この展示がもらえるよ。"
   },
   "feedback": {
     "title": "ご意見を送る",
@@ -1860,6 +1867,22 @@
     "festival_friend": {
       "name": "おまつり好き",
       "how": "おまつりの屋台でアイテムを手に入れる。"
+    },
+    "maths_explorer": {
+      "name": "数学たんけん家",
+      "how": "数学のトピックを5こ「のびてる」にする。"
+    },
+    "science_explorer": {
+      "name": "理科たんけん家",
+      "how": "理科のトピックを5こ「のびてる」にする。"
+    },
+    "tech_explorer": {
+      "name": "テクノたんけん家",
+      "how": "テクノロジーのトピックを5こ「のびてる」にする。"
+    },
+    "language_explorer": {
+      "name": "ことばたんけん家",
+      "how": "ことばのトピックを5こ「のびてる」にする。"
     }
   }
 }

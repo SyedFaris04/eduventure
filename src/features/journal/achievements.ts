@@ -25,6 +25,10 @@ export const ACHIEVEMENTS: { id: string; category: Category; goal: number }[] = 
   { id: 'island_builder', category: 'collection', goal: 10 },
   { id: 'team_player', category: 'social', goal: 5 },
   { id: 'festival_friend', category: 'events', goal: 1 },
+  { id: 'maths_explorer', category: 'learning', goal: 5 },
+  { id: 'science_explorer', category: 'learning', goal: 5 },
+  { id: 'tech_explorer', category: 'learning', goal: 5 },
+  { id: 'language_explorer', category: 'learning', goal: 5 },
 ]
 
 /** What my_achievements returns for each: progress (capped at the goal), when it was earned, and whether just now. */

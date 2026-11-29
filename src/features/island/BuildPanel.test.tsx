@@ -5,13 +5,14 @@ import { initI18n } from '../../i18n'
 import { useGame } from '../../game/store'
 import type { Placed } from './rules'
 
-const state = vi.hoisted(() => ({ items: [] as Placed[], level: 1, materials: { wood: 0, stone: 0, herbs: 10, crystal: 0 }, won: [] as string[] }))
+const state = vi.hoisted(() => ({ items: [] as Placed[], level: 1, materials: { wood: 0, stone: 0, herbs: 10, crystal: 0 }, won: [] as string[], earned: [] as string[] }))
 const api = vi.hoisted(() => ({ placeItem: vi.fn(), moveItem: vi.fn(), removeItem: vi.fn() }))
 vi.mock('../authentication/useSession', () => ({ useSession: () => ({ session: { user: { id: 'u' } } }) }))
 vi.mock('../character/useCharacter', () => ({ useProgression: () => ({ data: { level: state.level, xp: 0, gold: 0 } }) }))
 vi.mock('../harvest/harvestApi', async (orig) => ({ ...(await orig<object>()), useMaterials: () => ({ data: { materials: state.materials, tools: [] } }) }))
 vi.mock('./islandApi', async (orig) => ({ ...(await orig<object>()), useIslandItems: () => ({ data: state.items }), useWonBosses: () => ({ data: new Set(state.won) }), ...api }))
 vi.mock('../../world3d/SnapshotImage', () => ({ Snapshot: () => null }))
+vi.mock('../journal/achievements', async (orig) => ({ ...(await orig<object>()), useAchievements: () => ({ data: state.earned.map((id) => ({ id, earned_at: '2026-11-29T00:00:00Z' })) }) }))
 
 const { BuildPanel } = await import('./BuildPanel')
 const show = () => render(<QueryClientProvider client={new QueryClient()}><BuildPanel /></QueryClientProvider>)
@@ -71,6 +72,18 @@ describe('BuildPanel', () => {
     expect(rafflesia.disabled).toBe(false)
     expect(rafflesia.querySelector('.text-danger')).toBeNull()
     state.won = []
+  })
+
+  it('a museum exhibit opens with its learning milestone', () => {
+    state.earned = ['maths_explorer']
+    show()
+    fireEvent.click(screen.getByRole('button', { name: 'Build' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Museum' }))
+    expect((screen.getByRole('button', { name: /Golden Abacus/ }) as HTMLButtonElement).disabled).toBe(false)
+    const microscope = screen.getByRole('button', { name: /Crystal Microscope/ }) as HTMLButtonElement
+    expect(microscope.disabled).toBe(true)
+    expect(microscope.textContent).toMatch(/Earn Science Explorer/)
+    state.earned = []
   })
 
   it('a tap on a free spot places the chosen item, turned', async () => {

@@ -12,7 +12,8 @@ export function islandErrorKey(message: string | undefined) {
     : /unlocks at level/i.test(m) ? 'island.locked'
     : /time's up/i.test(m) ? 'parents.timeUp'
     : /beat the boss first/i.test(m) ? 'island.needBossError'
-    : /already placed this trophy/i.test(m) ? 'island.alreadyPlaced'
+    : /already placed this (trophy|exhibit)/i.test(m) ? 'island.alreadyPlaced'
+    : /reach the milestone first/i.test(m) ? 'island.needMilestoneError'
     : 'island.generic'
 }
 

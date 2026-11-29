@@ -1426,7 +1426,8 @@
       "furniture": "Perabot",
       "malaysian": "Malaysia",
       "water": "Air",
-      "trophies": "Trofi"
+      "trophies": "Trofi",
+      "museum": "Muzium"
     },
     "item": {
       "house_pondok": "Pondok",
@@ -1483,13 +1484,19 @@
       "trophy_rafflesia": "Trofi Rafflesia",
       "trophy_abacus": "Trofi Abakus",
       "trophy_glitch": "Trofi Glitch",
-      "trophy_lexicon": "Trofi Leksikon"
+      "trophy_lexicon": "Trofi Leksikon",
+      "golden_abacus": "Abakus Emas",
+      "crystal_microscope": "Mikroskop Kristal",
+      "mini_robot": "Robot Mini",
+      "language_scroll": "Skrol Bahasa Purba"
     },
     "heroInTheWay": "Ke tepi dahulu: ia akan jatuh atas anda!",
     "needBoss": "Kalahkan {{name}}",
     "needBossError": "Kalahkan bosnya dahulu untuk mendapat trofi ini.",
-    "alreadyPlaced": "Trofi itu sudah ada di pulau anda.",
-    "onIsland": "Di pulau anda"
+    "alreadyPlaced": "Itu sudah ada di pulau anda.",
+    "onIsland": "Di pulau anda",
+    "needAchievement": "Capai {{name}}",
+    "needMilestoneError": "Capai pencapaian pembelajarannya dahulu untuk mendapat pameran ini."
   },
   "feedback": {
     "title": "Hantar maklum balas",
@@ -1860,6 +1867,22 @@
     "festival_friend": {
       "name": "Kawan Perayaan",
       "how": "Dapatkan barang dari gerai perayaan."
+    },
+    "maths_explorer": {
+      "name": "Peneroka Matematik",
+      "how": "Bawa 5 topik matematik ke tahap Semakin baik."
+    },
+    "science_explorer": {
+      "name": "Peneroka Sains",
+      "how": "Bawa 5 topik sains ke tahap Semakin baik."
+    },
+    "tech_explorer": {
+      "name": "Peneroka Teknologi",
+      "how": "Bawa 5 topik teknologi ke tahap Semakin baik."
+    },
+    "language_explorer": {
+      "name": "Peneroka Bahasa",
+      "how": "Bawa 5 topik bahasa ke tahap Semakin baik."
     }
   }
 }

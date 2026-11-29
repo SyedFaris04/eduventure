@@ -230,7 +230,7 @@ test.describe('phone fit', () => {
       await page.getByRole('tab', { name: 'Missions' }).click()
       await expectFits(page, `${tag} journal missions`)
       await page.getByRole('tab', { name: 'Achievements' }).click()
-      await expect(page.getByText(/of 19 earned/)).toBeVisible()
+      await expect(page.getByText(/of \d+ earned/)).toBeVisible()
       for (let part = 1; ; part++) {
         await expectFits(page, `${tag} achievements ${part}`)
         const next = page.getByRole('button', { name: 'Next page' })

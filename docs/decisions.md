@@ -392,3 +392,15 @@ Phase 3 of the improvement roadmap (brief, part 7). No database change: everythi
   numbers are easier on paper"), so it can never carry the answer.
 - **The evolution moment:** the old look glows and pulses, a flash, then the new look and what it can now do. It
   is earned by learning only (#38), never bought; "Pet Master" pops up on the pet page when the pet grows up.
+
+## 66. The Knowledge Museum on My island (2026-11-29)
+The brief's part 9.1: each exhibit marks a completed learning milestone.
+- **Four exhibits,** one per field: the Golden Abacus (maths), the Crystal Microscope (science), the Mini Robot
+  (technology) and the Ancient Language Scroll (languages). They sit in a new "Museum" category, are free, and
+  stand once.
+- **Each needs its milestone,** a new achievement: Maths, Science, Tech and Language Explorer, for five of that field's
+  topics at "Improving" or better (3 tries or more and 60% or more, as #61; the fields are the islands' subjects).
+  `place_island_item` refuses an exhibit until its achievement is earned, as it does trophies until their boss is
+  beaten (#64).
+- **Not done yet:** visits to other players' islands. They need a privacy design (who may visit, and the rules for
+  under 13s), which is its own slice.
