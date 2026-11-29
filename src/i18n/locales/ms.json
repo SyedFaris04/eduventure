@@ -666,7 +666,8 @@
       "monsters": "{{festival}}: kalahkan {{target}} raksasa",
       "harvest": "{{festival}}: tuai {{target}} kali",
       "lessons": "{{festival}}: habiskan {{target}} pelajaran"
-    }
+    },
+    "w_story_3": "Selesaikan {{target}} misi cerita"
   },
   "boss": {
     "name": "Penjaga Greenhaven",

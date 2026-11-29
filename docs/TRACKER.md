@@ -4,6 +4,54 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Nov 2026: missions, the economy review
+
+**1. Current phase:** the brief's parts 11 and 12, missions and the reward economy (branch `economy-missions`,
+merged). The treasure release passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #72)
+- **A weekly story mission:** finish 3 story quests, counted on the server.
+- **An economy review** from live numbers (`docs/ECONOMY-REVIEW-2026-11-30.md`): no inflation, no payments, farming
+  closed, and no new currency. One step to watch: level 5 before chapter two's boss.
+
+**3. Tested and passed**
+- **Server:**
+  - `tests/rls/missions.test.ts`, 6 passed: 3 weekly missions now, and a finished story quest counts towards the
+    new one;
+  - `tests/rls/story.test.ts`, 6 passed (`story_sync` was re-created).
+- **Unit tests:** 597 passed, 1 skipped.
+- **Phone fit:** 640 × 300, including the Journal's missions.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** nothing new.
+
+**5. Existing features modified:** `story_sync` (bumps the mission), the mission kinds, mission text in 7 languages.
+
+**6. Bugs discovered:** none.
+
+**7. Bugs fixed:** none.
+
+**8. Remaining blockers:** as before. These need the owner:
+- their phone;
+- a Cloudflare token for multiplayer;
+- a privacy address and a lawyer;
+- SMTP;
+- approval to clear the test accounts.
+
+**9. Files modified:**
+- `supabase/migrations/20261130090000_story_missions.sql`, `tests/rls/missions.test.ts`, `src/i18n/locales/*`;
+- `docs/ECONOMY-REVIEW-2026-11-30.md`, decision #72, this tracker.
+
+**10. Database and security changes (pushed):** the mission kind `story_quest`, the `w_story_3` template, and
+`story_sync` re-created.
+
+**11. Performance observations:** none new.
+
+**12. Next three tasks**
+1. **Owner's phone:** frame rates on Low, Normal and High, and the new world features on a real device.
+2. **Phase 4, multiplayer:** deploy the room server with the owner's Cloudflare token, then a co-op boss.
+3. **Phase 7, public beta:** a privacy address, a lawyer's check, custom SMTP, and clearing the test accounts.
+
 ## Session 29 Nov 2026, part 13: Phase 3 (hidden treasure chests)
 
 **1. Current phase:** the brief's part 13, the game world (branch `treasure`, merged). The polish and accessibility

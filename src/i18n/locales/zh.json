@@ -666,7 +666,8 @@
       "monsters": "{{festival}}：打败 {{target}} 只怪物",
       "harvest": "{{festival}}：采集 {{target}} 次",
       "lessons": "{{festival}}：完成 {{target}} 节课"
-    }
+    },
+    "w_story_3": "完成 {{target}} 个故事任务"
   },
   "boss": {
     "name": "绿港守护者",

@@ -23,10 +23,11 @@ describe.skipIf(!url || !key)('missions and streaks (live project)', () => {
     }
   })
 
-  it('gives every player 3 daily and 2 weekly missions, starting at zero', async () => {
+  it('gives every player 3 daily and 3 weekly missions, starting at zero', async () => {
     const m = (await missions()).filter((x) => !x.festival) // festival missions come and go with the festivals
     expect(m.filter((x) => x.period === 'daily')).toHaveLength(3)
-    expect(m.filter((x) => x.period === 'weekly')).toHaveLength(2)
+    expect(m.filter((x) => x.period === 'weekly')).toHaveLength(3)
+    expect(m.map((x) => x.template_id)).toContain('w_story_3') // finish story quests (decision #72)
     expect(m.every((x) => x.progress === 0 && !x.completed && !x.claimed)).toBe(true)
     expect((await missions()).filter((x) => !x.festival).map((x) => x.id)).toEqual(m.map((x) => x.id)) // asking again does not create more
   })
@@ -72,5 +73,17 @@ describe.skipIf(!url || !key)('missions and streaks (live project)', () => {
   it('rejects an invalid time zone', async () => {
     const { error } = await c.from('user_settings').update({ timezone: 'Mars/Olympus' }).eq('user_id', (await c.auth.getUser()).data.user!.id)
     expect(error?.message).toMatch(/time zone/i)
+  })
+
+  it('finishing a story quest counts towards the weekly story mission', { timeout: 90_000 }, async () => {
+    await c.rpc('story_sync', { p_event: 'talk', p_target: 'elder' }) // the first quest: meet the Elder, win, report back
+    for (let won = false, i = 0; !won && i < 12; i++) {
+      const { data: s } = await c.rpc('start_encounter', { p_monster: 'sproutling' })
+      await wait(1600)
+      const { data } = await c.rpc('answer_question', { p_encounter: s.encounter_id, p_answer: right(s.question.id) })
+      won = data.state.status === 'won'
+    }
+    await c.rpc('story_sync', { p_event: 'talk', p_target: 'elder' })
+    expect((await missions()).find((x) => x.template_id === 'w_story_3')).toMatchObject({ progress: 1, target: 3 })
   })
 })

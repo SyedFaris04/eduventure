@@ -666,7 +666,8 @@
       "monsters": "{{festival}}：モンスターを{{target}}体倒す",
       "harvest": "{{festival}}：{{target}}回収穫する",
       "lessons": "{{festival}}：レッスンを{{target}}回終える"
-    }
+    },
+    "w_story_3": "ストーリーのクエストを{{target}}こ終える"
   },
   "boss": {
     "name": "グリーンヘイブンの守り神",
