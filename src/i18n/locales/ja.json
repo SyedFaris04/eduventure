@@ -1689,5 +1689,103 @@
       "code": "プログラミング",
       "words": "ことばと作文"
     }
+  },
+  "journal": {
+    "title": "冒険日記",
+    "open": "日記",
+    "quests": "ストーリー",
+    "missions": "ミッション",
+    "achievements": "実績",
+    "earned": "{{total}}こ中{{n}}こ達成",
+    "earnedOn": "{{date}}に達成",
+    "progressOf": "{{name}}への進みぐあい",
+    "unlocked": "実績をかくとく！",
+    "noQuest": "いまある章はぜんぶ終わったよ。",
+    "category": {
+      "exploration": "たんけん",
+      "learning": "学び",
+      "combat": "バトル",
+      "collection": "コレクション",
+      "social": "なかま",
+      "events": "特別イベント"
+    }
+  },
+  "achievements": {
+    "first_adventure": {
+      "name": "はじめての冒険",
+      "how": "長老ローワンとさいしょのクエストを終える。"
+    },
+    "chapter_one": {
+      "name": "グリーンヘイブンを守った",
+      "how": "第1章を終えて船出する。"
+    },
+    "island_explorer": {
+      "name": "島の探検家",
+      "how": "すべての島でバトルに勝つ。"
+    },
+    "forest_guardian": {
+      "name": "森の守護者",
+      "how": "サイエンス島のラジャ・ラフレシアをなおす。"
+    },
+    "first_answers": {
+      "name": "はじめての正解",
+      "how": "問題に25回正解する。"
+    },
+    "bookworm": {
+      "name": "本の虫",
+      "how": "アカデミーかホールでレッスンを20こ終える。"
+    },
+    "code_master": {
+      "name": "コードマスター",
+      "how": "Python入門のレッスンをすべて終える。"
+    },
+    "math_genius": {
+      "name": "数学の天才",
+      "how": "数学のトピックを10こマスターする。"
+    },
+    "perfect_scholar": {
+      "name": "かんぺきな学者",
+      "how": "どの教科でもいいのでトピックを10こマスターする。"
+    },
+    "week_streak": {
+      "name": "こつこつ学習",
+      "how": "7日つづけて学ぶ。"
+    },
+    "monster_hunter": {
+      "name": "モンスターハンター",
+      "how": "モンスターを10匹しずめる。"
+    },
+    "monster_master": {
+      "name": "モンスターマスター",
+      "how": "モンスターを100匹しずめる。"
+    },
+    "boss_slayer": {
+      "name": "ボスたおし",
+      "how": "ボスを1体たおす。"
+    },
+    "all_bosses": {
+      "name": "知識のチャンピオン",
+      "how": "5体のボスをすべてたおす。"
+    },
+    "pet_master": {
+      "name": "ペットマスター",
+      "how": "ペットをおとなまで育てる。"
+    },
+    "collector": {
+      "name": "コレクター",
+      "how": "アイテムを10こ持つ。"
+    },
+    "island_builder": {
+      "name": "島づくり名人",
+      "how": "マイアイランドに10こ置く。"
+    },
+    "team_player": {
+      "name": "チームプレイヤー",
+      "how": "ほかのプレイヤーとキャンプの工事を5つ手伝う。"
+    },
+    "festival_friend": {
+      "name": "おまつり好き",
+      "how": "おまつりの屋台でアイテムを手に入れる。"
+    }
   }
 }

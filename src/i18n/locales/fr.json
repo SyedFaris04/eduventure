@@ -1689,5 +1689,103 @@
       "code": "Programmation",
       "words": "Mots et écriture"
     }
+  },
+  "journal": {
+    "title": "Journal d'aventure",
+    "open": "Journal",
+    "quests": "Quêtes de l'histoire",
+    "missions": "Missions",
+    "achievements": "Succès",
+    "earned": "{{n}} sur {{total}} obtenus",
+    "earnedOn": "Obtenu le {{date}}",
+    "progressOf": "Progrès vers {{name}}",
+    "unlocked": "Succès débloqué !",
+    "noQuest": "Tous les chapitres actuels sont terminés.",
+    "category": {
+      "exploration": "Exploration",
+      "learning": "Apprentissage",
+      "combat": "Combat",
+      "collection": "Collection",
+      "social": "Social",
+      "events": "Événements spéciaux"
+    }
+  },
+  "achievements": {
+    "first_adventure": {
+      "name": "Première aventure",
+      "how": "Termine ta première quête avec l'Ancien Rowan."
+    },
+    "chapter_one": {
+      "name": "Greenhaven sauvé",
+      "how": "Termine le chapitre un et prends la mer."
+    },
+    "island_explorer": {
+      "name": "Explorateur des îles",
+      "how": "Gagne un combat sur chaque île."
+    },
+    "forest_guardian": {
+      "name": "Gardien de la Forêt",
+      "how": "Soigne Raja Rafflesia sur l'Île des Sciences."
+    },
+    "first_answers": {
+      "name": "Premières réponses",
+      "how": "Réponds juste à 25 questions."
+    },
+    "bookworm": {
+      "name": "Rat de bibliothèque",
+      "how": "Termine 20 leçons à l'Académie ou à la Salle."
+    },
+    "code_master": {
+      "name": "Maître du code",
+      "how": "Termine toutes les leçons de Python débutant."
+    },
+    "math_genius": {
+      "name": "Génie des maths",
+      "how": "Maîtrise 10 thèmes de maths."
+    },
+    "perfect_scholar": {
+      "name": "Élève modèle",
+      "how": "Maîtrise 10 thèmes dans n'importe quelle matière."
+    },
+    "week_streak": {
+      "name": "Régularité",
+      "how": "Apprends 7 jours de suite."
+    },
+    "monster_hunter": {
+      "name": "Chasseur de monstres",
+      "how": "Calme 10 monstres."
+    },
+    "monster_master": {
+      "name": "Maître des monstres",
+      "how": "Calme 100 monstres."
+    },
+    "boss_slayer": {
+      "name": "Vainqueur de boss",
+      "how": "Bats un boss."
+    },
+    "all_bosses": {
+      "name": "Champion du Savoir",
+      "how": "Bats les cinq boss."
+    },
+    "pet_master": {
+      "name": "Maître des compagnons",
+      "how": "Fais grandir ton compagnon jusqu’à l’âge adulte."
+    },
+    "collector": {
+      "name": "Collectionneur",
+      "how": "Possède 10 objets."
+    },
+    "island_builder": {
+      "name": "Bâtisseur d'île",
+      "how": "Place 10 choses sur Mon île."
+    },
+    "team_player": {
+      "name": "Esprit d'équipe",
+      "how": "Aide à construire 5 projets de camp avec d’autres joueurs."
+    },
+    "festival_friend": {
+      "name": "Ami des fêtes",
+      "how": "Obtiens un objet d'un stand de fête."
+    }
   }
 }

@@ -347,3 +347,20 @@ Phase 2's learning quests, on the quest system of #60 (no new server code; new r
 - **The quest list shows the chapter under way.** "Every chapter is done" now means the last chapter is finished.
 - **Next chapters** (the Mathematics Mountains, Technology City, the Language Kingdom) follow the same pattern: an NPC,
   a migration of quests, story text in 7 languages, and a browser check on the island.
+
+## 63. Achievements and the Adventure Journal (2026-11-29)
+Phase 3 of the improvement roadmap (brief, parts 8 and 11).
+- **19 achievements in the brief's six categories,** each counted by the server from what it already records:
+  - story progress, battles won and bosses beaten;
+  - right answers, lessons and mastered topics (the same "Mastered" rule as decision #61);
+  - the best streak, the pet's stage, items owned, island pieces placed;
+  - camp projects helped, and festival items.
+- **Badges, not rewards:** they pay no XP or gold, so there is nothing to farm, and the brief's warning about
+  grinding holds: the biggest goal is 100 calmed monsters.
+- **Earned once:** `my_achievements()` records an achievement the first time its count reaches the goal and marks it
+  `new` only then. The world and Home celebrate it once ("Achievement unlocked!", a pop that respects reduced motion).
+  Players can read their own rows and never write them.
+- **No hidden achievements yet,** and "Team Player" counts camp projects helped, the cooperative play that exists
+  today. Co-op battles (Phase 4) can be added to it later.
+- **The Adventure Journal** (`/journal`) puts the story's quests, the day's missions and the achievements in one
+  place. On phones the missions sit in three columns, and a fit check now fails any screen shrunk below half size.

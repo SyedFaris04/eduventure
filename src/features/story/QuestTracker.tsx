@@ -35,7 +35,7 @@ export function QuestTracker() {
 }
 
 /** The quests of the chapter under way (the last chapter once every quest is done). */
-function QuestList({ state }: { state: StoryState }) {
+export function QuestList({ state }: { state: StoryState }) {
   const { t } = useTranslation()
   const chapter = CHAPTERS.find((c) => c.quests.some((q) => q.id === state.quest?.id)) ?? CHAPTERS[CHAPTERS.length - 1]
   return (
