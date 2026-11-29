@@ -1563,5 +1563,51 @@
       "keys": "Tekan E untuk mengumpul, beberapa kali jika perlu.",
       "touch": "Ketik butang emas untuk mengumpul, beberapa kali jika perlu."
     }
+  },
+  "learning": {
+    "title": "Pembelajaran saya",
+    "open": "Pembelajaran saya",
+    "overview": "Ringkasan",
+    "tree": "Pohon kemahiran",
+    "topics": "Topik anda",
+    "week": "Minggu ini",
+    "lastWeek": "Minggu lepas",
+    "answers": "{{right}} daripada {{answers}} betul",
+    "noAnswers": "Belum ada jawapan",
+    "due": "Sedia untuk diulang kaji",
+    "dueNone": "Tiada apa-apa untuk diulang kaji sekarang.",
+    "mastered": "Topik yang dikuasai: {{n}}",
+    "subjects": "Subjek, paling kuat dahulu",
+    "next": "Cadangan seterusnya: {{topic}}",
+    "nextHow": "Lawan raksasa atau buka Perpustakaan untuk berlatih.",
+    "empty": "Jawab beberapa soalan dalam pertarungan dan kemajuan anda akan muncul di sini.",
+    "subject": "Subjek",
+    "locked": "Dibuka apabila {{topic}} mencapai Semakin baik",
+    "levelHelp": "Topik naik tahap dengan banyak percubaan dan dengan mengingatinya beberapa hari kemudian, bukan daripada satu jawapan bertuah.",
+    "level": {
+      "not_started": "Belum bermula",
+      "exploring": "Meneroka",
+      "learning": "Belajar",
+      "improving": "Semakin baik",
+      "confident": "Yakin",
+      "mastered": "Dikuasai"
+    },
+    "path": {
+      "number": "Nombor",
+      "fractions": "Pecahan hingga nisbah",
+      "algebra": "Algebra",
+      "geometry": "Geometri",
+      "data": "Data dan kebarangkalian",
+      "calculus": "Kalkulus",
+      "life": "Benda hidup",
+      "plants": "Tumbuhan dan ekosistem",
+      "matter": "Jirim dan bahan",
+      "forces": "Daya dan tenaga",
+      "earth": "Bumi dan angkasa",
+      "cells": "Sel",
+      "genes": "Gen dan pewarisan",
+      "code": "Pengekodan",
+      "words": "Perkataan dan penulisan"
+    }
   }
 }

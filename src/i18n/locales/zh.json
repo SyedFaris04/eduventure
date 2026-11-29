@@ -1563,5 +1563,51 @@
       "keys": "按 E 来收集，需要的话多按几次。",
       "touch": "点金色按钮来收集，需要的话多点几次。"
     }
+  },
+  "learning": {
+    "title": "我的学习",
+    "open": "我的学习",
+    "overview": "概览",
+    "tree": "技能树",
+    "topics": "你的主题",
+    "week": "本周",
+    "lastWeek": "上周",
+    "answers": "{{answers}} 题答对 {{right}} 题",
+    "noAnswers": "还没有答题",
+    "due": "可以复习了",
+    "dueNone": "现在没有需要复习的内容。",
+    "mastered": "已掌握的主题：{{n}}",
+    "subjects": "科目，从强到弱",
+    "next": "推荐下一个：{{topic}}",
+    "nextHow": "去和怪物战斗，或打开图书馆来练习。",
+    "empty": "在战斗中回答几道题，你的进度就会出现在这里。",
+    "subject": "科目",
+    "locked": "当{{topic}}达到\"进步中\"时开放",
+    "levelHelp": "主题要靠多次练习、并在几天后仍记得才能升级，不会因为一次蒙对而升级。",
+    "level": {
+      "not_started": "未开始",
+      "exploring": "探索中",
+      "learning": "学习中",
+      "improving": "进步中",
+      "confident": "有把握",
+      "mastered": "已掌握"
+    },
+    "path": {
+      "number": "数字",
+      "fractions": "从分数到比",
+      "algebra": "代数",
+      "geometry": "几何",
+      "data": "数据与概率",
+      "calculus": "微积分",
+      "life": "生物",
+      "plants": "植物与生态系统",
+      "matter": "物质与材料",
+      "forces": "力与能量",
+      "earth": "地球与太空",
+      "cells": "细胞",
+      "genes": "基因与遗传",
+      "code": "编程",
+      "words": "词语与写作"
+    }
   }
 }

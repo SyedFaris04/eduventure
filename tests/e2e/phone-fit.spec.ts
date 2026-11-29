@@ -202,6 +202,21 @@ test.describe('phone fit', () => {
         await expectFits(page, `${tag} ${path}`)
       }
 
+      // My learning with plenty to show (stand-in rows for the player's topic table): both tabs fit.
+      const topic = (subject_id: string, t: string, attempts: number, mastery: number, strength_days: number, due_at = '2099-01-01T00:00:00Z') =>
+        ({ subject_id, topic: t, attempts, correct: Math.round(attempts * mastery), mastery, strength_days, due_at, last_seen: '2026-11-28T00:00:00Z' })
+      await page.route('**/rest/v1/topic_mastery*', (route) => route.fulfill({ json: [
+        topic('mathematics', 'Fractions', 12, 0.86, 8), topic('mathematics', 'Decimals', 5, 0.43, 1, '2026-01-01T00:00:00Z'), topic('mathematics', 'Place value', 6, 0.7, 2),
+        topic('science', 'Plants', 8, 0.78, 4), topic('science', 'Forces', 2, 0.25, 1, '2026-01-01T00:00:00Z'), topic('english', 'Grammar', 4, 0.66, 1),
+        topic('history', 'Melaka Sultanate', 3, 0.6, 1, '2026-01-02T00:00:00Z'), topic('programming', 'Python basics', 9, 0.8, 5),
+      ] }))
+      await page.goto('/learning')
+      await expect(page.getByRole('tab', { name: 'Overview' })).toBeVisible()
+      await expectFits(page, `${tag} my learning`)
+      await page.getByRole('tab', { name: 'Skill tree' }).click()
+      await expectFits(page, `${tag} skill tree`)
+      await page.unroute('**/rest/v1/topic_mastery*')
+
       // A language lesson's word card leaves its Continue button on screen.
       await page.goto('/hall/japanese-basics')
       await page.getByRole('link', { name: /Greetings/ }).first().click()

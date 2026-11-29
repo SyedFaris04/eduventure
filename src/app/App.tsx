@@ -94,6 +94,7 @@ const router = createBrowserRouter([
   { path: '/home', ...page(async () => (await import('../features/home/HomePage')).HomePage, true) },
   { path: '/world', ...page(async () => (await import('../features/world/WorldPage')).WorldPage, true) },
   { path: '/library', ...page(async () => (await import('../features/library/LibraryPage')).LibraryPage, true) },
+  { path: '/learning', ...page(async () => (await import('../features/learning/LearningPage')).LearningPage, true) },
   { path: '/shop', ...page(async () => (await import('../features/shop/ShopPage')).ShopPage, true) },
   // Parents approve here without making a game character, so it is not behind the onboarding guard.
   { path: '/parent', ...page(async () => (await import('../features/parents/ParentPage')).ParentPage) },

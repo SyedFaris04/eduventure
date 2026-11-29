@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, MessageSquareHeart, MoreHorizontal, PawPrint, Pencil, Save, ShoppingBag, Target, Volume2, VolumeX } from 'lucide-react'
+import { BarChart3, BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, MessageSquareHeart, MoreHorizontal, PawPrint, Pencil, Save, ShoppingBag, Target, Volume2, VolumeX } from 'lucide-react'
 import { Button, buttonClasses, FitToScreen, Modal, Panel, ProgressBar } from '../../components/ui'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
@@ -83,6 +83,9 @@ export function HomeLobby(p: LobbyProps) {
           <nav aria-label={t('home.yourHero')} className="grid grid-cols-2 gap-2">
             <Link to="/library" className={tile}>
               <BookOpen size={20} aria-hidden /> {t('home.library')}
+            </Link>
+            <Link to="/learning" className={tile}>
+              <BarChart3 size={20} aria-hidden /> {t('learning.open')}
             </Link>
             <Link to="/shop" className={tile}>
               <ShoppingBag size={20} aria-hidden /> {t('home.shop')}

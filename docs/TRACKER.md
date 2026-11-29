@@ -4,6 +4,62 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 3: Phase 2 (mastery and skill trees)
+
+**1. Current phase:** Phase 2 of the improvement roadmap, learning (branch `learning-dashboard`, merged). Phase 1
+was released: GitHub's tests, the website and the APK all passed.
+
+**2. Implemented this session** (decision #61)
+- **Six mastery levels**, from tries, accuracy and how long a topic has been remembered.
+- **"My learning" page** (`/learning`, linked from both Home layouts):
+  - topics by level;
+  - this week against last week;
+  - topics due for review;
+  - subjects strongest first;
+  - mastered topics;
+  - a recommended next topic.
+- **Skill trees** for mathematics, science, biology, programming and English (15 paths of real topics); later topics
+  open as earlier ones reach Improving.
+
+**3. Tested and passed**
+- **Unit tests:** 567 passed, 1 skipped:
+  - the level rules (one lucky answer can't reach Confident);
+  - the summary and the weekly comparison;
+  - every skill-tree topic has questions;
+  - the dashboard and tree views.
+- **Phone fit:** My learning and the skill tree at 740 × 360, 640 × 300 and 844 × 390, with a full set of stand-in
+  topics; screenshots checked by eye at 740 × 360.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** the page with a real player's answers on a real phone (the tests use
+stand-in topic rows).
+
+**5. Existing features modified:** Home (a "My learning" tile and link), the router.
+
+**6. Bugs discovered:** none. On phones the skill tree was shrunk to about 75% by its subject picker; the picker
+moved into the tab row.
+
+**7. Bugs fixed:** none needed.
+
+**8. Remaining blockers:** as in part 2 (privacy address, lawyer, SMTP, room server, clearing test accounts).
+
+**9. Files modified**
+- **New:** `src/features/learning/*`.
+- **Changed:** `src/app/App.tsx`, `src/features/home/{HomePage,HomeLobby}.tsx`, `src/i18n/locales/*`,
+  `tests/e2e/phone-fit.spec.ts`.
+- **Docs:** decision #61, the audit, this tracker.
+
+**10. Database and security changes:** none. The page reads only the player's own rows.
+
+**11. Performance observations:** the page loads on demand. The last two weeks of answers are fetched only on this
+page.
+
+**12. Next three tasks**
+1. **Science Island chapter:** a scientist NPC, quests that use the island's monsters and Raja Rafflesia, on the
+   same quest system (Phase 2, learning quests on each island).
+2. **Phase 3:** achievements and an Adventure Journal; boss phases and rewards.
+3. **A browser run of quests 2 to 5,** ending with the voyage into the Science Island chapter.
+
 ## Session 29 Nov 2026, part 2: Phase 1 (story and first adventure)
 
 **1. Current phase:** Phase 1 of the improvement roadmap, core experience (branch `story-ch1`, merged). The owner

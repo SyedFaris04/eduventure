@@ -312,3 +312,23 @@ round, so the calls below are mine.
   because a phone and a laptop teach different controls.
 - **Not done:** age-specific wording (every line is written simply for all ages), and the other islands' chapters
   (Phase 2).
+
+## 61. Six mastery levels, a "My learning" dashboard and skill trees, worked out on the device (2026-11-29)
+Phase 2 of the improvement roadmap (brief, part 5).
+- **Levels from what the server already records** (`topic_mastery`: tries, the right-answer estimate, and the spaced
+  review's `strength_days`):
+  - Exploring under 3 tries;
+  - Learning under 60%;
+  - Confident at 75% after a review survived 3 days or more;
+  - Mastered at 85%, with 6 tries or more and a week remembered;
+  - Improving otherwise.
+  One lucky answer can never reach Confident. Worked out in the app (`src/features/learning/mastery.ts`), because
+  nothing is paid or unlocked on the server from it.
+- **Dashboard:** topics by level, this week against last week (the player's own answers), topics due for review,
+  subjects strongest first, mastered topics, and a recommended next topic.
+- **Skill trees:** chains of real topics for mathematics, science, biology, programming and English (every topic
+  has questions; a test checks). A topic opens when the one before it reaches Improving, and the recommendation
+  finishes a started topic before a new one. **They guide, they don't gate:** battles still ask what the
+  curriculum and the player's level call for, because locking questions would block what a student's school is
+  teaching now.
+- **No database change.** The page reads rows the player could already read (RLS: own rows).
