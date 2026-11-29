@@ -18,6 +18,7 @@ export const MATHEMATICS_MOUNTAINS: MapSource = {
     { name: 'Sundial Terraces', x0: 0, y0: 42, x1: 43, y1: 59 },
   ],
   legend: {
+    '@': { tile: 'grass', npc: 'mathematician', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
     c: { tile: 'grass', prop: 'crystal', blocks: true }, // crystal rock (needs a pickaxe)
@@ -105,7 +106,7 @@ export const MATHEMATICS_MOUNTAINS: MapSource = {
     'T..s~~~~~~~s......R...=..T7777777777777.TR.T..888888888888.P',
     'T.bs~~~~~~~sR....TD...=.DT7777777777777....T..888888888888.P',
     'T.bsssssssssbR....bTTb=...7777777777777....T...............P',
-    'T.......T.......R...T.=...7777777777777....TPPPPPPPPPPPPPPPP',
+    'T.......T.......R...T.=.@.7777777777777....TPPPPPPPPPPPPPPPP',
     'T............b.......b=......b.............T~~~~~~~~~~~~~~~~',
     'Tb......T.T........TsBAss...........R.bT..bT~~~~~~~~~~~~~~~~',
     'T...b.....b..R...b~~~~J~~~~bT..T......b....T~~~~~~~~~~~~~~~~',

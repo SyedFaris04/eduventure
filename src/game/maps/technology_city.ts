@@ -19,6 +19,7 @@ export const TECHNOLOGY_CITY: MapSource = {
     { name: 'Server Gardens', x0: 0, y0: 16, x1: 43, y1: 59 },
   ],
   legend: {
+    '@': { tile: 'metal', npc: 'engineer', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'metal', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'metal', prop: 'harvest_rock', blocks: true }, // rock node (stone)
     c: { tile: 'metal', prop: 'crystal', blocks: true }, // crystal rock (needs a pickaxe)
@@ -99,7 +100,7 @@ export const TECHNOLOGY_CITY: MapSource = {
     'V.ggggggggggggg......========333333333333..V..222222222222.V',
     'V.ggggggHgggggH..H..L=L.....3333333333333..V..222222222222.V',
     'V.ggggggggggggg......=......3333333333333..V..222222222222.V',
-    'V.gggHHgggggggg......=......3333333333333..V..222222222222.V',
+    'V.gggHHgggggggg......=..@...3333333333333..V..222222222222.V',
     'VVgggggggHgggHg......=..V.H.3333333333333..V..222222222222.V',
     'V.ggggggggggggg.....L=L.....3333333333333..V...............V',
     'V.ggHgggggggggg......=......H..........V...VVVVVVVVVVVVVVVVV',

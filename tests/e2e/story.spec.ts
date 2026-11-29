@@ -1,40 +1,45 @@
 import { expect, test } from '@playwright/test'
 import { enterWorld, newPlayer, walkUntil } from './helpers'
 
-// Chapter two needs all of chapter one (the Guardian boss included), so this test stands in a chapter-two story
-// for the server's answer and checks the island side: Dr. Aisyah stands there, tells her part, and the talk is sent.
-const CHAPTER_ONE = ['gh_arrival', 'gh_supplies', 'gh_corruption', 'gh_crystal', 'gh_voyage']
-const station = (step: number) => ({
-  quest: {
-    id: 'sc_station', chapter: 'science_island', giver: 'scientist', step, progress: 0,
-    steps: [{ kind: 'talk', target: 'scientist', amount: 1 }, { kind: 'win', target: 'science_island', amount: 2 }, { kind: 'talk', target: 'scientist', amount: 1 }],
-  },
-  done: CHAPTER_ONE,
-})
+// A later chapter needs every chapter before it (bosses included), so each test stands in that chapter's first quest
+// for the server's answer and checks the island side: the chapter's NPC stands there, tells their part, and the talk
+// reaches the server. The server's own rules are checked in tests/rls/story.test.ts.
+const CHAPTERS = [
+  { place: 'science_island', npc: 'scientist', name: 'Dr. Aisyah', quest: 'sc_station', title: 'The Research Station', at: { x: 24.5, y: 51.5 }, line: 'You must be the Knowledge Guardian', island: 'Science Island' },
+  { place: 'mathematics_mountains', npc: 'mathematician', name: 'Sifu Mei', quest: 'mm_arrival', title: 'The Broken Patterns', at: { x: 24.5, y: 54.5 }, line: 'the Knowledge Guardian', island: 'Mathematics Mountains' },
+  { place: 'technology_city', npc: 'engineer', name: 'Dr. Arjun', quest: 'tc_arrival', title: 'The Glitched City', at: { x: 24.5, y: 51.5 }, line: 'Thank goodness you are here', island: 'Technology City' },
+  { place: 'language_kingdom', npc: 'poet', name: 'Tok Pujangga', quest: 'lk_arrival', title: 'The Lost Words', at: { x: 24.5, y: 52.5 }, line: 'The fog is stealing words', island: 'Language Kingdom' },
+]
 
-test('chapter two: Dr. Aisyah on Science Island starts the Withering Forest', async ({ page }) => {
-  test.setTimeout(180_000)
-  await newPlayer(page)
-  const sent: unknown[] = []
-  await page.route('**/rest/v1/rpc/story_sync', async (route) => {
-    const body = route.request().postDataJSON() as { p_event: string | null; p_target: string | null }
-    sent.push(body)
-    await route.fulfill({ json: station(body.p_event === 'talk' && body.p_target === 'scientist' ? 2 : 1) })
+for (const c of CHAPTERS)
+  test(`${c.title}: ${c.name} on ${c.island} starts the chapter`, async ({ page }) => {
+    test.setTimeout(180_000)
+    await newPlayer(page)
+    const state = (step: number) => ({
+      quest: {
+        id: c.quest, chapter: c.place, giver: c.npc, step, progress: 0,
+        steps: [{ kind: 'talk', target: c.npc, amount: 1 }, { kind: 'win', target: c.place, amount: 2 }, { kind: 'talk', target: c.npc, amount: 1 }],
+      },
+      done: [],
+    })
+    const sent: unknown[] = []
+    await page.route('**/rest/v1/rpc/story_sync', async (route) => {
+      const body = route.request().postDataJSON() as { p_event: string | null; p_target: string | null }
+      sent.push(body)
+      await route.fulfill({ json: state(body.p_event === 'talk' && body.p_target === c.npc ? 2 : 1) })
+    })
+    await page.evaluate((place) => localStorage.setItem('eduventure.place', place), c.place)
+    await page.goto('/home')
+    await enterWorld(page)
+
+    const tracker = page.getByRole('button', { name: /Open the quest list/ })
+    await expect(tracker).toContainText(c.title)
+    await expect(tracker).toContainText(`Go and see ${c.name}`)
+    await walkUntil(page, c.at, 'npc', c.npc)
+    await page.keyboard.press('e')
+    const talk = page.getByRole('dialog', { name: c.name })
+    await expect(talk).toContainText(c.line)
+    await talk.getByRole('button', { name: 'Close' }).last().click()
+    await expect.poll(() => sent).toContainEqual({ p_event: 'talk', p_target: c.npc })
+    await expect(tracker).toContainText(`Calm confused monsters in ${c.island}: 0/2`)
   })
-  await page.evaluate(() => localStorage.setItem('eduventure.place', 'science_island'))
-  await page.goto('/home')
-  await enterWorld(page)
-
-  const tracker = page.getByRole('button', { name: /Open the quest list/ })
-  await expect(tracker).toContainText('The Research Station')
-  await expect(tracker).toContainText('Go and see Dr. Aisyah')
-
-  // Her research station is by the town path, a few steps from the jetty.
-  await walkUntil(page, { x: 24.5, y: 51.5 }, 'npc', 'scientist')
-  await page.keyboard.press('e')
-  const talk = page.getByRole('dialog', { name: 'Dr. Aisyah' })
-  await expect(talk).toContainText('You must be the Knowledge Guardian')
-  await talk.getByRole('button', { name: 'Close' }).last().click()
-  await expect.poll(() => sent).toContainEqual({ p_event: 'talk', p_target: 'scientist' })
-  await expect(tracker).toContainText('Calm confused monsters in Science Island: 0/2')
-})

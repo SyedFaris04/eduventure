@@ -493,6 +493,27 @@
         "¡Bienvenido a la estación de investigación, {{name}}! Estudio cómo se mantiene sana la selva.",
         "Cada planta y animal de aquí depende de los demás. La ciencia nos ayuda a entender cómo."
       ]
+    },
+    "mathematician": {
+      "name": "Sifu Mei",
+      "pages": [
+        "Bienvenido a las Montañas Matemáticas, {{name}}. Llevo sesenta años enseñando el ábaco aquí.",
+        "Cada patrón de esta montaña cuenta una historia, si cuentas con cuidado."
+      ]
+    },
+    "engineer": {
+      "name": "Dr. Arjun",
+      "pages": [
+        "¡Hola, {{name}}! Soy el Dr. Arjun. Construyo las máquinas que mueven la Ciudad Tecnológica.",
+        "Todo programa son pequeños pasos en el orden correcto."
+      ]
+    },
+    "poet": {
+      "name": "Tok Pujangga",
+      "pages": [
+        "Bienvenido, {{name}}. Soy Tok Pujangga, guardián de las historias del Reino de las Lenguas.",
+        "Las palabras son puentes entre las personas. Cada idioma es un tesoro."
+      ]
     }
   },
   "monsters": {
@@ -740,7 +761,10 @@
     "scholar_of_the_seas": "Sabio de los Mares",
     "locked": "{{title}} (nivel {{level}})",
     "knowledge_guardian": "Guardián del Saber",
-    "forest_guardian": "Guardián del Bosque"
+    "forest_guardian": "Guardián del Bosque",
+    "mountain_sage": "Sabio de la Montaña",
+    "code_guardian": "Guardián del Código",
+    "word_keeper": "Guardián de las Palabras"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1694,11 +1718,212 @@
             "Sube cuando estés listo, Guardián, y elige las Montañas Matemáticas."
           ]
         }
+      },
+      "mm_arrival": {
+        "title": "Los patrones rotos",
+        "done": "Sifu Mei ve que la niebla revuelve los patrones de la montaña.",
+        "talk": {
+          "1": [
+            "¡Ah, el Guardián del Saber! La Dra. Aisyah avisó de que vendrías.",
+            "La niebla ha revuelto los patrones de la montaña. Calma a dos monstruos y verás los números ordenarse."
+          ],
+          "3": [
+            "Bien. Cuando respondiste, los números de las rocas se alinearon de nuevo.",
+            "Los patrones sostienen el mundo. Ahora necesito materiales para reconstruir las piedras de contar."
+          ]
+        }
+      },
+      "mm_supplies": {
+        "title": "Reconstruye las piedras de contar",
+        "done": "Las piedras de contar vuelven a estar en pie.",
+        "talk": {
+          "1": [
+            "Las viejas piedras de contar se cayeron. Tráeme 3 de piedra y 2 de madera para reconstruirlas."
+          ],
+          "2": [
+            "Primero la piedra: 3 trozos. ¡Cuéntalos mientras los recoges!"
+          ],
+          "3": [
+            "Ahora 2 de madera para los marcos. Luego las piedras podrán contar otra vez."
+          ]
+        }
+      },
+      "mm_patterns": {
+        "title": "Encuentra los números perdidos",
+        "done": "Las secuencias de la montaña vuelven a estar completas.",
+        "talk": {
+          "1": [
+            "A algunas secuencias todavía les faltan números. Calma a cuatro monstruos: cada respuesta correcta llena un hueco."
+          ],
+          "3": [
+            "¡Todas las secuencias están completas! Pero la niebla se espesa en la cima.",
+            "El Titán del Ábaco la protege, y la niebla también lo ha confundido."
+          ]
+        }
+      },
+      "mm_titan": {
+        "title": "El Titán del Ábaco",
+        "done": "El Titán del Ábaco vuelve a contar tranquilo. ¡Eres Sabio de la Montaña!",
+        "talk": {
+          "1": [
+            "El Titán del Ábaco ayudaba a cada escalador a contar su camino. Ahora la niebla gira sus cuentas.",
+            "Gana sus rondas de preguntas de matemáticas. Hay que ser nivel 5 para enfrentarse a él."
+          ],
+          "3": [
+            "Escucha: las cuentas suenan en orden otra vez. Bien hecho, Sabio de la Montaña.",
+            "El Dr. Arjun dice que las máquinas de la Ciudad Tecnológica fallan. Pak Hamid te llevará."
+          ]
+        }
+      },
+      "mm_voyage": {
+        "title": "Rumbo a la Ciudad Tecnológica",
+        "done": "Llegaste a la Ciudad Tecnológica. ¡Empieza un nuevo capítulo!",
+        "talk": {
+          "1": [
+            "Sifu Mei dice que la niebla ha llegado a la Ciudad Tecnológica.",
+            "Sube cuando estés listo, Guardián, y elige la Ciudad Tecnológica."
+          ]
+        }
+      },
+      "tc_arrival": {
+        "title": "La ciudad con fallos",
+        "done": "El Dr. Arjun ha encontrado dónde empiezan los fallos.",
+        "talk": {
+          "1": [
+            "¡Menos mal que has venido! La niebla se ha metido en nuestras máquinas. Las luces parpadean y los robots giran sin parar.",
+            "Calma a dos monstruos. Yo vigilaré los sistemas de la ciudad mientras tanto."
+          ],
+          "3": [
+            "¡Cuando respondiste bien, los mensajes de error pararon! Tu saber está arreglando los fallos.",
+            "Ahora necesito piezas para reparar el ordenador principal."
+          ]
+        }
+      },
+      "tc_parts": {
+        "title": "Piezas de repuesto",
+        "done": "El ordenador principal ya tiene sus piezas.",
+        "talk": {
+          "1": [
+            "El ordenador principal necesita una carcasa y un marco nuevos. Tráeme 2 de piedra y 3 de madera."
+          ],
+          "2": [
+            "Primero la piedra: 2 trozos, para la carcasa pesada."
+          ],
+          "3": [
+            "Ahora 3 de madera para el marco. ¡Casi está!"
+          ]
+        }
+      },
+      "tc_debug": {
+        "title": "Depura la ciudad",
+        "done": "Los programas de la ciudad vuelven a ir en orden.",
+        "talk": {
+          "1": [
+            "Los programas de la ciudad están llenos de errores. Calma a cuatro monstruos: cada respuesta correcta arregla uno."
+          ],
+          "3": [
+            "¡Las luces ya no parpadean! Pero el mayor error está en la torre de servidores.",
+            "Allí vive el Gólem Glitch, y está corrompido."
+          ]
+        }
+      },
+      "tc_golem": {
+        "title": "El Gólem Glitch",
+        "done": "El Gólem Glitch vuelve a funcionar bien. ¡Eres Guardián del Código!",
+        "talk": {
+          "1": [
+            "El Gólem Glitch protege el código de la ciudad, pero la niebla lo ha revuelto.",
+            "Gana sus rondas de preguntas de tecnología. Hay que ser nivel 5 para enfrentarse a él."
+          ],
+          "3": [
+            "¡Todos los sistemas en verde! Eres un verdadero Guardián del Código.",
+            "Lo que queda de la niebla se fue al Reino de las Lenguas. Tok Pujangga te necesita."
+          ]
+        }
+      },
+      "tc_voyage": {
+        "title": "Rumbo al Reino de las Lenguas",
+        "done": "Llegaste al Reino de las Lenguas. ¡Empieza el último capítulo!",
+        "talk": {
+          "1": [
+            "El Dr. Arjun dice que la niebla se ha ido al Reino de las Lenguas.",
+            "Sube cuando estés listo, Guardián, y elige el Reino de las Lenguas."
+          ]
+        }
+      },
+      "lk_arrival": {
+        "title": "Las palabras perdidas",
+        "done": "Tok Pujangga ha encontrado dónde desaparecen las palabras.",
+        "talk": {
+          "1": [
+            "La niebla está robando palabras, {{name}}. Los carteles se quedan en blanco y las historias pierden su final.",
+            "Calma a dos monstruos y escucha cómo vuelven las palabras."
+          ],
+          "3": [
+            "¿Lo oyes? Los carteles vuelven a hablar.",
+            "Para escribir de nuevo las historias perdidas, necesito tinta y papel."
+          ]
+        }
+      },
+      "lk_ink": {
+        "title": "Tinta y papel",
+        "done": "La pluma de Tok Pujangga vuelve a tener tinta.",
+        "talk": {
+          "1": [
+            "La tinta se hace con hierbas, y el papel con madera. Tráeme 3 hierbas y 2 de madera."
+          ],
+          "2": [
+            "Primero las hierbas: 3 para la tinta."
+          ],
+          "3": [
+            "Ahora 2 de madera para el papel. ¡Luego podremos escribir!"
+          ]
+        }
+      },
+      "lk_words": {
+        "title": "Encuentra las palabras",
+        "done": "Las palabras del reino vuelven a su sitio.",
+        "talk": {
+          "1": [
+            "Las palabras se esconden por todo el reino. Calma a cuatro monstruos: cada respuesta correcta trae una palabra a casa."
+          ],
+          "3": [
+            "Casi todas las palabras están en casa. Pero el Dragón Léxico se ha tragado el resto.",
+            "Protege la gran biblioteca en lo alto de la colina."
+          ]
+        }
+      },
+      "lk_dragon": {
+        "title": "El Dragón Léxico",
+        "done": "El Dragón Léxico devuelve todas las palabras. ¡Eres Guardián de las Palabras!",
+        "talk": {
+          "1": [
+            "El Dragón Léxico ama las palabras más que nada, y la niebla lo volvió codicioso.",
+            "Gana sus rondas de preguntas de lengua. Hay que ser nivel 5 para enfrentarse a él."
+          ],
+          "3": [
+            "¡El dragón ha devuelto todas las palabras! Lo último de la niebla se ha ido.",
+            "Vuelve a Greenhaven, Guardián. El Anciano Rowan querrá oírlo todo."
+          ]
+        }
+      },
+      "lk_voyage": {
+        "title": "De vuelta a Greenhaven",
+        "done": "¡Por fin en casa! Todas las islas están libres de niebla. Gracias, Guardián del Saber.",
+        "talk": {
+          "1": [
+            "Lo lograste, Guardián. Todas las islas vuelven a estar a salvo.",
+            "Sube y elige Greenhaven. Es hora de volver a casa."
+          ]
+        }
       }
     },
     "chapters": {
       "greenhaven": "Capítulo 1 · El Saber Perdido",
-      "science_island": "Capítulo 2 · El Bosque Marchito"
+      "science_island": "Capítulo 2 · El Bosque Marchito",
+      "mathematics_mountains": "Capítulo 3 · Los Patrones Rotos",
+      "technology_city": "Capítulo 4 · La Ciudad con Fallos",
+      "language_kingdom": "Capítulo 5 · Las Palabras Perdidas"
     }
   },
   "tutorial": {

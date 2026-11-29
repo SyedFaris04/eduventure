@@ -493,6 +493,27 @@
         "Selamat datang ke stesen penyelidikan, {{name}}! Saya mengkaji bagaimana hutan hujan kekal sihat.",
         "Setiap tumbuhan dan haiwan di sini bergantung antara satu sama lain. Sains membantu kita memahaminya."
       ]
+    },
+    "mathematician": {
+      "name": "Sifu Mei",
+      "pages": [
+        "Selamat datang ke Pergunungan Matematik, {{name}}. Saya sudah mengajar sempoa di sini selama enam puluh tahun.",
+        "Setiap corak di gunung ini ada ceritanya, jika anda mengira dengan teliti."
+      ]
+    },
+    "engineer": {
+      "name": "Dr. Arjun",
+      "pages": [
+        "Hai, {{name}}! Saya Dr. Arjun. Saya membina mesin yang menggerakkan Bandar Teknologi.",
+        "Setiap aturcara hanyalah langkah kecil dalam susunan yang betul."
+      ]
+    },
+    "poet": {
+      "name": "Tok Pujangga",
+      "pages": [
+        "Selamat datang, {{name}}. Saya Tok Pujangga, penjaga cerita di Kerajaan Bahasa.",
+        "Kata-kata ialah jambatan antara manusia. Setiap bahasa ialah harta."
+      ]
     }
   },
   "monsters": {
@@ -740,7 +761,10 @@
     "scholar_of_the_seas": "Cendekiawan Lautan",
     "locked": "{{title}} (tahap {{level}})",
     "knowledge_guardian": "Penjaga Ilmu",
-    "forest_guardian": "Penjaga Hutan"
+    "forest_guardian": "Penjaga Hutan",
+    "mountain_sage": "Pendeta Gunung",
+    "code_guardian": "Penjaga Kod",
+    "word_keeper": "Penjaga Kata"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1694,11 +1718,212 @@
             "Naiklah bila-bila masa anda bersedia, Penjaga, dan pilih Pergunungan Matematik."
           ]
         }
+      },
+      "mm_arrival": {
+        "title": "Corak yang Rosak",
+        "done": "Sifu Mei nampak kabus mengusutkan corak gunung.",
+        "talk": {
+          "1": [
+            "Ah, Penjaga Ilmu! Dr. Aisyah sudah memberitahu anda akan datang.",
+            "Kabus telah mengusutkan corak gunung. Tenangkan dua raksasa dan lihat nombor-nombornya tersusun semula."
+          ],
+          "3": [
+            "Bagus. Apabila anda menjawab, nombor pada batu tersusun semula.",
+            "Corak menyatukan dunia. Sekarang saya perlukan bahan untuk membina semula batu kiraan."
+          ]
+        }
+      },
+      "mm_supplies": {
+        "title": "Bina Semula Batu Kiraan",
+        "done": "Batu kiraan berdiri teguh semula.",
+        "talk": {
+          "1": [
+            "Batu kiraan lama telah runtuh. Bawakan 3 batu dan 2 kayu untuk membinanya semula."
+          ],
+          "2": [
+            "Batu dahulu: 3 ketul. Kira semasa anda mengumpulnya!"
+          ],
+          "3": [
+            "Sekarang 2 kayu untuk bingkai. Kemudian batu boleh mengira semula."
+          ]
+        }
+      },
+      "mm_patterns": {
+        "title": "Cari Nombor yang Hilang",
+        "done": "Jujukan gunung lengkap semula.",
+        "talk": {
+          "1": [
+            "Ada jujukan yang masih kehilangan nombor. Tenangkan empat raksasa: setiap jawapan betul mengisi ruang kosong."
+          ],
+          "3": [
+            "Semua jujukan lengkap! Tetapi kabus semakin tebal di puncak.",
+            "Gergasi Sempoa menjaganya, dan kabus telah mengelirukannya juga."
+          ]
+        }
+      },
+      "mm_titan": {
+        "title": "Gergasi Sempoa",
+        "done": "Gergasi Sempoa mengira dengan tenang semula. Anda Pendeta Gunung!",
+        "talk": {
+          "1": [
+            "Gergasi Sempoa dulu membantu setiap pendaki mengira jalan naik. Kini kabus memusingkan manik-maniknya.",
+            "Menangi pusingan soalan matematiknya. Wira perlu mencapai tahap 5 untuk menghadapinya."
+          ],
+          "3": [
+            "Dengar: manik-manik berbunyi teratur semula. Syabas, Pendeta Gunung.",
+            "Dr. Arjun di Bandar Teknologi kata mesin di sana rosak. Pak Hamid akan membawa anda."
+          ]
+        }
+      },
+      "mm_voyage": {
+        "title": "Ke Bandar Teknologi",
+        "done": "Anda sudah tiba di Bandar Teknologi. Bab baharu bermula!",
+        "talk": {
+          "1": [
+            "Sifu Mei kata kabus sudah sampai ke Bandar Teknologi.",
+            "Naiklah bila-bila masa anda bersedia, Penjaga, dan pilih Bandar Teknologi."
+          ]
+        }
+      },
+      "tc_arrival": {
+        "title": "Bandar yang Bermasalah",
+        "done": "Dr. Arjun sudah jumpa punca masalah itu.",
+        "talk": {
+          "1": [
+            "Syukur anda datang! Kabus sudah masuk ke dalam mesin kami. Lampu berkelip, robot berpusing.",
+            "Tenangkan dua raksasa. Saya akan memerhati sistem bandar semasa anda berbuat begitu."
+          ],
+          "3": [
+            "Apabila anda menjawab betul, mesej ralat berhenti! Ilmu anda membaiki pepijat.",
+            "Seterusnya saya perlukan alat ganti untuk membaiki komputer utama."
+          ]
+        }
+      },
+      "tc_parts": {
+        "title": "Alat Ganti",
+        "done": "Komputer utama sudah mendapat alat gantinya.",
+        "talk": {
+          "1": [
+            "Komputer utama perlukan sarung dan bingkai baharu. Bawakan 2 batu dan 3 kayu."
+          ],
+          "2": [
+            "Batu dahulu: 2 ketul, untuk sarung yang berat."
+          ],
+          "3": [
+            "Sekarang 3 kayu untuk bingkai. Hampir siap!"
+          ]
+        }
+      },
+      "tc_debug": {
+        "title": "Nyahpepijat Bandar",
+        "done": "Aturcara bandar berjalan mengikut susunan semula.",
+        "talk": {
+          "1": [
+            "Aturcara bandar penuh dengan pepijat. Tenangkan empat raksasa: setiap jawapan betul membaiki satu."
+          ],
+          "3": [
+            "Lampu sudah stabil! Tetapi pepijat terbesar ada di menara pelayan.",
+            "Golem Glitch tinggal di sana, dan ia telah rosak."
+          ]
+        }
+      },
+      "tc_golem": {
+        "title": "Golem Glitch",
+        "done": "Golem Glitch berjalan lancar semula. Anda Penjaga Kod!",
+        "talk": {
+          "1": [
+            "Golem Glitch menjaga kod bandar, tetapi kabus telah mengusutkannya.",
+            "Menangi pusingan soalan teknologinya. Wira perlu mencapai tahap 5 untuk menghadapinya."
+          ],
+          "3": [
+            "Semua sistem hijau! Anda Penjaga Kod yang sebenar.",
+            "Sisa kabus sudah pergi ke Kerajaan Bahasa. Tok Pujangga perlukan anda."
+          ]
+        }
+      },
+      "tc_voyage": {
+        "title": "Ke Kerajaan Bahasa",
+        "done": "Anda sudah tiba di Kerajaan Bahasa. Bab terakhir bermula!",
+        "talk": {
+          "1": [
+            "Dr. Arjun kata kabus sudah hanyut ke Kerajaan Bahasa.",
+            "Naiklah bila-bila masa anda bersedia, Penjaga, dan pilih Kerajaan Bahasa."
+          ]
+        }
+      },
+      "lk_arrival": {
+        "title": "Kata-kata yang Hilang",
+        "done": "Tok Pujangga sudah jumpa di mana kata-kata menghilang.",
+        "talk": {
+          "1": [
+            "Kabus sedang mencuri kata-kata, {{name}}. Papan tanda menjadi kosong, dan cerita kehilangan pengakhirannya.",
+            "Tenangkan dua raksasa, dan dengar kata-kata kembali."
+          ],
+          "3": [
+            "Dengar tak? Papan tanda bersuara semula.",
+            "Untuk menulis semula cerita yang hilang, saya perlukan dakwat dan kertas."
+          ]
+        }
+      },
+      "lk_ink": {
+        "title": "Dakwat dan Kertas",
+        "done": "Pena Tok Pujangga penuh dengan dakwat semula.",
+        "talk": {
+          "1": [
+            "Dakwat dibuat daripada herba, kertas daripada kayu. Bawakan 3 herba dan 2 kayu."
+          ],
+          "2": [
+            "Herba dahulu: 3 untuk dakwat."
+          ],
+          "3": [
+            "Sekarang 2 kayu untuk kertas. Kemudian kita boleh menulis!"
+          ]
+        }
+      },
+      "lk_words": {
+        "title": "Cari Kata-kata",
+        "done": "Kata-kata kerajaan kembali ke tempatnya.",
+        "talk": {
+          "1": [
+            "Kata-kata bersembunyi di seluruh kerajaan. Tenangkan empat raksasa: setiap jawapan betul membawa pulang satu kata."
+          ],
+          "3": [
+            "Hampir semua kata sudah pulang. Tetapi Naga Leksikon telah menelan selebihnya.",
+            "Ia menjaga perpustakaan besar di atas bukit."
+          ]
+        }
+      },
+      "lk_dragon": {
+        "title": "Naga Leksikon",
+        "done": "Naga Leksikon memulangkan setiap kata. Anda Penjaga Kata!",
+        "talk": {
+          "1": [
+            "Naga Leksikon sangat menyayangi kata-kata, dan kabus menjadikannya tamak.",
+            "Menangi pusingan soalan bahasanya. Wira perlu mencapai tahap 5 untuk menghadapinya."
+          ],
+          "3": [
+            "Naga itu memulangkan setiap kata! Sisa kabus sudah hilang.",
+            "Pulanglah ke Greenhaven, Penjaga. Tok Rowan pasti mahu mendengar semuanya."
+          ]
+        }
+      },
+      "lk_voyage": {
+        "title": "Pulang ke Greenhaven",
+        "done": "Akhirnya pulang! Setiap pulau bebas daripada kabus. Terima kasih, Penjaga Ilmu.",
+        "talk": {
+          "1": [
+            "Anda berjaya, Penjaga. Setiap pulau selamat semula.",
+            "Naiklah, dan pilih Greenhaven. Sudah tiba masanya untuk pulang."
+          ]
+        }
       }
     },
     "chapters": {
       "greenhaven": "Bab 1 · Ilmu yang Hilang",
-      "science_island": "Bab 2 · Hutan yang Layu"
+      "science_island": "Bab 2 · Hutan yang Layu",
+      "mathematics_mountains": "Bab 3 · Corak yang Rosak",
+      "technology_city": "Bab 4 · Bandar yang Bermasalah",
+      "language_kingdom": "Bab 5 · Kata-kata yang Hilang"
     }
   },
   "tutorial": {

@@ -493,6 +493,27 @@
         "Bienvenue à la station de recherche, {{name}} ! J’étudie comment la forêt tropicale reste en bonne santé.",
         "Chaque plante et chaque animal d’ici dépend des autres. La science nous aide à comprendre comment."
       ]
+    },
+    "mathematician": {
+      "name": "Sifu Mei",
+      "pages": [
+        "Bienvenue dans les Montagnes des Maths, {{name}}. J’enseigne le boulier ici depuis soixante ans.",
+        "Chaque motif de cette montagne raconte une histoire, si tu comptes bien."
+      ]
+    },
+    "engineer": {
+      "name": "Dr Arjun",
+      "pages": [
+        "Bonjour, {{name}} ! Je suis le Dr Arjun. Je construis les machines qui font tourner la Ville Techno.",
+        "Tout programme n’est qu’une suite de petites étapes dans le bon ordre."
+      ]
+    },
+    "poet": {
+      "name": "Tok Pujangga",
+      "pages": [
+        "Bienvenue, {{name}}. Je suis Tok Pujangga, gardien des histoires du Royaume des Langues.",
+        "Les mots sont des ponts entre les gens. Chaque langue est un trésor."
+      ]
     }
   },
   "monsters": {
@@ -740,7 +761,10 @@
     "scholar_of_the_seas": "Savant des mers",
     "locked": "{{title}} (niveau {{level}})",
     "knowledge_guardian": "Gardien du Savoir",
-    "forest_guardian": "Gardien de la Forêt"
+    "forest_guardian": "Gardien de la Forêt",
+    "mountain_sage": "Sage de la Montagne",
+    "code_guardian": "Gardien du Code",
+    "word_keeper": "Gardien des Mots"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1694,11 +1718,212 @@
             "Monte à bord quand tu es prêt, Gardien, et choisis les Montagnes des Maths."
           ]
         }
+      },
+      "mm_arrival": {
+        "title": "Les motifs brisés",
+        "done": "Sifu Mei voit la brume brouiller les motifs de la montagne.",
+        "talk": {
+          "1": [
+            "Ah, le Gardien du Savoir ! Le Dr Aisyah m’a prévenue de ta venue.",
+            "La brume a brouillé les motifs de la montagne. Calme deux monstres et regarde les nombres se remettre en ordre."
+          ],
+          "3": [
+            "Bien. Quand tu as répondu, les nombres sur les rochers se sont réalignés.",
+            "Les motifs tiennent le monde. Il me faut des matériaux pour reconstruire les pierres à compter."
+          ]
+        }
+      },
+      "mm_supplies": {
+        "title": "Reconstruis les pierres à compter",
+        "done": "Les pierres à compter sont de nouveau debout.",
+        "talk": {
+          "1": [
+            "Les vieilles pierres à compter sont tombées. Apporte-moi 3 pierres et 2 bois pour les reconstruire."
+          ],
+          "2": [
+            "D’abord la pierre : 3 morceaux. Compte-les en les ramassant !"
+          ],
+          "3": [
+            "Maintenant 2 bois pour les cadres. Ensuite les pierres pourront compter à nouveau."
+          ]
+        }
+      },
+      "mm_patterns": {
+        "title": "Trouve les nombres manquants",
+        "done": "Les suites de la montagne sont de nouveau complètes.",
+        "talk": {
+          "1": [
+            "Il manque encore des nombres dans certaines suites. Calme quatre monstres : chaque bonne réponse comble un trou."
+          ],
+          "3": [
+            "Toutes les suites sont complètes ! Mais la brume s’épaissit au sommet.",
+            "Le Titan du Boulier le garde, et la brume l’a lui aussi embrouillé."
+          ]
+        }
+      },
+      "mm_titan": {
+        "title": "Le Titan du Boulier",
+        "done": "Le Titan du Boulier compte de nouveau calmement. Tu es Sage de la Montagne !",
+        "talk": {
+          "1": [
+            "Le Titan du Boulier aidait chaque grimpeur à compter son chemin. Maintenant la brume fait tourner ses perles.",
+            "Gagne ses manches de questions de maths. Il faut être niveau 5 pour l’affronter."
+          ],
+          "3": [
+            "Écoute : les perles cliquent de nouveau dans l’ordre. Bravo, Sage de la Montagne.",
+            "Le Dr Arjun dit que les machines de la Ville Techno se détraquent. Pak Hamid t’y emmènera."
+          ]
+        }
+      },
+      "mm_voyage": {
+        "title": "Vers la Ville Techno",
+        "done": "Tu es arrivé à la Ville Techno. Un nouveau chapitre commence !",
+        "talk": {
+          "1": [
+            "Sifu Mei dit que la brume a atteint la Ville Techno.",
+            "Monte à bord quand tu es prêt, Gardien, et choisis la Ville Techno."
+          ]
+        }
+      },
+      "tc_arrival": {
+        "title": "La ville buguée",
+        "done": "Le Dr Arjun a trouvé où commencent les bugs.",
+        "talk": {
+          "1": [
+            "Heureusement que tu es là ! La brume est entrée dans nos machines. Les lumières clignotent, les robots tournent en rond.",
+            "Calme deux monstres. Je surveille les systèmes de la ville pendant ce temps."
+          ],
+          "3": [
+            "Quand tu as bien répondu, les messages d’erreur se sont arrêtés ! Ton savoir corrige les bugs.",
+            "Il me faut maintenant des pièces pour réparer l’ordinateur central."
+          ]
+        }
+      },
+      "tc_parts": {
+        "title": "Pièces de rechange",
+        "done": "L’ordinateur central a retrouvé ses pièces.",
+        "talk": {
+          "1": [
+            "L’ordinateur central a besoin d’un boîtier et d’un cadre neufs. Apporte-moi 2 pierres et 3 bois."
+          ],
+          "2": [
+            "La pierre d’abord : 2 morceaux, pour le boîtier lourd."
+          ],
+          "3": [
+            "Maintenant 3 bois pour le cadre. On y est presque !"
+          ]
+        }
+      },
+      "tc_debug": {
+        "title": "Débogue la ville",
+        "done": "Les programmes de la ville s’exécutent de nouveau dans l’ordre.",
+        "talk": {
+          "1": [
+            "Les programmes de la ville sont pleins de bugs. Calme quatre monstres : chaque bonne réponse en corrige un."
+          ],
+          "3": [
+            "Les lumières sont stables ! Mais le plus gros bug est dans la tour des serveurs.",
+            "Le Golem Glitch y vit, et il a été corrompu."
+          ]
+        }
+      },
+      "tc_golem": {
+        "title": "Le Golem Glitch",
+        "done": "Le Golem Glitch fonctionne de nouveau. Tu es Gardien du Code !",
+        "talk": {
+          "1": [
+            "Le Golem Glitch protège le code de la ville, mais la brume l’a brouillé.",
+            "Gagne ses manches de questions de technologie. Il faut être niveau 5 pour l’affronter."
+          ],
+          "3": [
+            "Tous les systèmes sont au vert ! Tu es un vrai Gardien du Code.",
+            "Le reste de la brume est parti au Royaume des Langues. Tok Pujangga a besoin de toi."
+          ]
+        }
+      },
+      "tc_voyage": {
+        "title": "Vers le Royaume des Langues",
+        "done": "Tu es arrivé au Royaume des Langues. Le dernier chapitre commence !",
+        "talk": {
+          "1": [
+            "Le Dr Arjun dit que la brume a dérivé vers le Royaume des Langues.",
+            "Monte à bord quand tu es prêt, Gardien, et choisis le Royaume des Langues."
+          ]
+        }
+      },
+      "lk_arrival": {
+        "title": "Les mots perdus",
+        "done": "Tok Pujangga a trouvé où disparaissent les mots.",
+        "talk": {
+          "1": [
+            "La brume vole les mots, {{name}}. Les panneaux deviennent vides et les histoires perdent leur fin.",
+            "Calme deux monstres et écoute les mots revenir."
+          ],
+          "3": [
+            "Tu entends ? Les panneaux parlent de nouveau.",
+            "Pour réécrire les histoires perdues, il me faut de l’encre et du papier."
+          ]
+        }
+      },
+      "lk_ink": {
+        "title": "Encre et papier",
+        "done": "La plume de Tok Pujangga est de nouveau pleine d’encre.",
+        "talk": {
+          "1": [
+            "L’encre se fait avec des herbes, le papier avec du bois. Apporte-moi 3 herbes et 2 bois."
+          ],
+          "2": [
+            "Les herbes d’abord : 3 pour l’encre."
+          ],
+          "3": [
+            "Maintenant 2 bois pour le papier. Ensuite on pourra écrire !"
+          ]
+        }
+      },
+      "lk_words": {
+        "title": "Retrouve les mots",
+        "done": "Les mots du royaume sont revenus à leur place.",
+        "talk": {
+          "1": [
+            "Les mots se cachent dans tout le royaume. Calme quatre monstres : chaque bonne réponse ramène un mot."
+          ],
+          "3": [
+            "Presque tous les mots sont rentrés. Mais le Dragon Lexique a avalé les autres.",
+            "Il garde la grande bibliothèque en haut de la colline."
+          ]
+        }
+      },
+      "lk_dragon": {
+        "title": "Le Dragon Lexique",
+        "done": "Le Dragon Lexique rend tous les mots. Tu es Gardien des Mots !",
+        "talk": {
+          "1": [
+            "Le Dragon Lexique aime les mots plus que tout, et la brume l’a rendu gourmand.",
+            "Gagne ses manches de questions de langue. Il faut être niveau 5 pour l’affronter."
+          ],
+          "3": [
+            "Le dragon a rendu tous les mots ! Le dernier morceau de brume a disparu.",
+            "Rentre à Greenhaven, Gardien. L’Ancien Rowan voudra tout savoir."
+          ]
+        }
+      },
+      "lk_voyage": {
+        "title": "Retour à Greenhaven",
+        "done": "Enfin à la maison ! Toutes les îles sont libérées de la brume. Merci, Gardien du Savoir.",
+        "talk": {
+          "1": [
+            "Tu as réussi, Gardien. Toutes les îles sont de nouveau en sécurité.",
+            "Monte à bord et choisis Greenhaven. Il est temps de rentrer."
+          ]
+        }
       }
     },
     "chapters": {
       "greenhaven": "Chapitre 1 · Le Savoir perdu",
-      "science_island": "Chapitre 2 · La Forêt qui fane"
+      "science_island": "Chapitre 2 · La Forêt qui fane",
+      "mathematics_mountains": "Chapitre 3 · Les Motifs brisés",
+      "technology_city": "Chapitre 4 · La Ville buguée",
+      "language_kingdom": "Chapitre 5 · Les Mots perdus"
     }
   },
   "tutorial": {
