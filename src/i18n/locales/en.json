@@ -465,8 +465,8 @@
     "shopkeeper": {
       "name": "Nori",
       "pages": [
-        "Hi there, {{name}}! I'm Nori. Soon my shop will be full of clothes, gear and decorations for heroes.",
-        "It isn't open yet, but keep earning gold in battles. You'll have plenty to spend when I open my doors!"
+        "Hi there, {{name}}! I'm Nori. My shop has clothes, gear and pet outfits: open it from Home and spend the gold you earn.",
+        "Want to make things yourself? Chop trees and pick herbs, then use the camp workbench to craft tools and gear."
       ]
     },
     "boatman": {

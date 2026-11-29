@@ -465,8 +465,8 @@
     "shopkeeper": {
       "name": "Nori",
       "pages": [
-        "Hai, {{name}}! Saya Nori. Tidak lama lagi kedai saya akan penuh dengan pakaian, kelengkapan dan hiasan untuk wira.",
-        "Kedai belum dibuka, tetapi teruskan mengumpul emas dalam pertarungan. Anda akan ada banyak untuk dibelanjakan nanti!"
+        "Hai, {{name}}! Saya Nori. Kedai saya ada pakaian, kelengkapan dan pakaian pet: bukanya dari Laman Utama dan belanjakan emas anda.",
+        "Mahu buat sendiri? Tebang pokok dan petik herba, kemudian guna meja kerja di kem untuk membuat alatan dan kelengkapan."
       ]
     },
     "boatman": {

@@ -26,6 +26,8 @@ merged). The treasure release passed on GitHub (tests, website, APK).
 **4. Implemented but not fully tested:** nothing new.
 
 **5. Existing features modified:** `story_sync` (bumps the mission), the mission kinds, mission text in 7 languages.
+Also: Nori's everyday lines no longer say her shop "isn't open yet" (it has been open since Phase 4); she now points to
+the shop on Home and introduces crafting at the camp workbench, in all 7 languages (the brief, part 13).
 
 **6. Bugs discovered:** none.
 
