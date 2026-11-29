@@ -4,6 +4,71 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 9: Phase 3 (island visits)
+
+**1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `island-visits`, merged). The
+museum release passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #67)
+- **Island visits by code:**
+  - the owner opens visits ("Visitors" beside Build on My island), shares a 6-character code and sees a visitor
+    board;
+  - visitors enter the code at Pak Hamid's jetty, sail over, look around read-only and leave one ready-made
+    compliment a day;
+  - the multiplayer visibility rules and blocks apply.
+
+**3. Tested and passed**
+- **Server:** `tests/rls/visits.test.ts`, 5 passed on the live project:
+  - closed by default, and the code format;
+  - visiting once open;
+  - one compliment a day, ready-made only, not on your own island;
+  - counts without names;
+  - a child without a linked parent can't open or visit;
+  - a block closes the island;
+  - no direct table access.
+  The security advisors found no issues.
+- **Unit tests:** 590 passed, 1 skipped (the visitors panel, visiting by code, the visit banner).
+- **Browser tests:**
+  - new `visits.spec.ts`: two players in two browsers. The owner opens visits; the visitor sails over by code,
+    can't build, and compliments; the owner's board shows it.
+  - island building, and every world panel on a 740 × 360 phone, pass.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** the Visitors panel on a phone held sideways (it sits in the house modal,
+which may scroll inside itself).
+
+**5. Existing features modified:**
+- **World:** the jetty (a "Visit a friend's island" row; sailing anywhere ends a visit), the world page (visit
+  banner, no build tools while visiting).
+- **Island:** the build panel (the Visitors button), the island items in the 3D canvas, the place store.
+
+**6. Bugs discovered:** the jetty list overflowed a 740 × 360 phone by 3 px with the new row.
+
+**7. Bugs fixed:** the row sits on one line on phones.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified**
+- **New:** `src/features/visits/*`, `supabase/migrations/20261129190000_island_visits.sql`,
+  `tests/rls/visits.test.ts`, `tests/e2e/visits.spec.ts`.
+- **Changed:**
+  - `src/features/world/{WorldPage,GameCanvas,JettyPanel}.tsx`, `src/features/island/BuildPanel.tsx`;
+  - `src/game/placeStore.ts`, `src/i18n/locales/*`, `playwright.config.ts`.
+- **Docs:** decision #67, the audit, this tracker.
+
+**10. Database and security changes (pushed):**
+- **Tables:** `island_visit_settings` and `island_compliments`, closed to direct access.
+- **Functions:** `island_code`, `set_island_visits`, `visit_island`, `compliment_island`, `my_island_compliments`;
+  `visit_refusal` and `island_visit_owner` are internal.
+
+**11. Performance observations:** a visit loads the owner's items once.
+
+**12. Next three tasks**
+1. **The other three island chapters** (the Mathematics Mountains first): more story, the same system.
+2. **Phase 5, polish:** code lessons that fit a phone without scrolling, battle feedback (damage numbers, combo
+   flashes).
+3. **Phase 4, multiplayer:** a co-op boss once the room server is deployed (needs the owner's Cloudflare account).
+
 ## Session 29 Nov 2026, part 8: Phase 3 (the Knowledge Museum)
 
 **1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `museum`, merged). The pet release

@@ -1884,5 +1884,43 @@
       "name": "Peneroka Bahasa",
       "how": "Bawa 5 topik bahasa ke tahap Semakin baik."
     }
+  },
+  "visits": {
+    "open": "Pelawat",
+    "title": "Pelawat",
+    "openLabel": "Benarkan pelawat melihat pulau saya",
+    "code": "Kod pulau anda",
+    "shareOpen": "Kongsikan secara bersemuka dengan kawan yang anda kenali. Mereka boleh melihat-lihat dan meninggalkan pujian, tetapi tidak boleh mengubah apa-apa.",
+    "shareClosed": "Lawatan ditutup. Hidupkan supaya kawan yang ada kod anda boleh melihat-lihat.",
+    "board": "Papan pelawat (30 hari lepas)",
+    "noCompliments": "Belum ada pujian.",
+    "visitRow": "Lawat pulau kawan",
+    "codeLabel": "Kod pulau",
+    "visit": "Lawat",
+    "visiting": "Melawat pulau {{name}}",
+    "visitingAnon": "Melawat pulau kawan",
+    "compliment": "Tinggalkan pujian",
+    "sent": "Pujian dihantar!",
+    "leave": "Keluar",
+    "error": {
+      "notFound": "Tiada pulau dengan kod itu. Semak dengan kawan anda.",
+      "closed": "Pulau itu ditutup kepada pelawat sekarang.",
+      "parent": "Minta ibu bapa memautkan akaun mereka dahulu.",
+      "parentOff": "Ibu bapa telah mematikan ciri ini.",
+      "banned": "Lawatan tidak tersedia.",
+      "off": "Hidupkan \"Orang lain boleh melihat saya\" dalam tetapan dahulu.",
+      "already": "Anda sudah meninggalkan pujian di sini hari ini.",
+      "generic": "Tidak berjaya. Semak sambungan anda dan cuba lagi."
+    },
+    "phrase": {
+      "c01": "Pulau yang cantik!",
+      "c02": "Taman yang indah!",
+      "c03": "Trofi yang hebat!",
+      "c04": "Sungguh selesa!",
+      "c05": "Muzium yang menakjubkan!",
+      "c06": "Reka bentuk yang hebat!",
+      "c07": "Sangat kreatif!",
+      "c08": "Saya mahu datang lagi!"
+    }
   }
 }

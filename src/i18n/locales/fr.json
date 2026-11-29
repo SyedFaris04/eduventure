@@ -1884,5 +1884,43 @@
       "name": "Explorateur des langues",
       "how": "Amène 5 thèmes de langues à En progrès."
     }
+  },
+  "visits": {
+    "open": "Visiteurs",
+    "title": "Visiteurs",
+    "openLabel": "Laisser les visiteurs voir mon île",
+    "code": "Le code de ton île",
+    "shareOpen": "Partage-le en personne avec des amis que tu connais. Ils peuvent regarder et laisser un compliment, jamais rien changer.",
+    "shareClosed": "Les visites sont fermées. Active-les pour que des amis avec ton code puissent regarder.",
+    "board": "Tableau des visiteurs (30 derniers jours)",
+    "noCompliments": "Pas encore de compliments.",
+    "visitRow": "Visiter l'île d'un ami",
+    "codeLabel": "Code de l'île",
+    "visit": "Visiter",
+    "visiting": "Visite de l'île de {{name}}",
+    "visitingAnon": "Visite de l'île d'un ami",
+    "compliment": "Laisser un compliment",
+    "sent": "Compliment envoyé !",
+    "leave": "Partir",
+    "error": {
+      "notFound": "Aucune île n'a ce code. Vérifie avec ton ami.",
+      "closed": "Cette île est fermée aux visiteurs pour le moment.",
+      "parent": "Demande d'abord à un parent de lier son compte.",
+      "parentOff": "Un parent a désactivé cette option.",
+      "banned": "Les visites ne sont pas disponibles.",
+      "off": "Active d'abord « Les autres peuvent me voir » dans les réglages.",
+      "already": "Tu as déjà laissé un compliment ici aujourd'hui.",
+      "generic": "Impossible. Vérifie ta connexion et réessaie."
+    },
+    "phrase": {
+      "c01": "Belle île !",
+      "c02": "Joli jardin !",
+      "c03": "Super trophées !",
+      "c04": "Si douillet !",
+      "c05": "Musée incroyable !",
+      "c06": "Super design !",
+      "c07": "Très créatif !",
+      "c08": "Je veux revenir !"
+    }
   }
 }

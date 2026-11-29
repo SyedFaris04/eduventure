@@ -40,6 +40,7 @@ import { storySync, useStory, useStoryStore } from '../story/storyApi'
 import { QuestTracker } from '../story/QuestTracker'
 import { QuestReward } from '../story/QuestReward'
 import { CoachTips } from '../tutorial/CoachTips'
+import { VisitBanner } from '../visits/VisitBanner'
 import { useAchievements } from '../journal/achievements'
 import { AchievementToast, celebrate } from '../journal/AchievementToast'
 
@@ -48,6 +49,7 @@ export function WorldPage() {
   const { session } = useSession()
   const uid = session?.user.id
   const place = usePlace((s) => s.place)
+  const visiting = usePlace((s) => s.visiting)
   const character = useMyCharacter(uid)
   const progression = useProgression(uid)
   const title = useMyTitle(uid)
@@ -121,7 +123,9 @@ export function WorldPage() {
         <FinisherOverlay />
         <BossPanel />
         <Slasher />
-        {isPrivatePlace(place) && <BuildPanel />}
+        {/* A visitor can't build on a friend's island (decision #67); the server only ever lets players change their own. */}
+        {isPrivatePlace(place) && !visiting && <BuildPanel />}
+        <VisitBanner />
         <CraftPanel />
         <BoardPanel />
         <CoinBurst />

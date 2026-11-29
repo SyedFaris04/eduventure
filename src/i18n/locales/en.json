@@ -1884,5 +1884,43 @@
       "name": "Language Explorer",
       "how": "Bring 5 language topics up to Improving."
     }
+  },
+  "visits": {
+    "open": "Visitors",
+    "title": "Visitors",
+    "openLabel": "Let visitors see my island",
+    "code": "Your island code",
+    "shareOpen": "Share it in person with friends you know. They can look around and leave a compliment, never change anything.",
+    "shareClosed": "Visits are off. Turn them on to let friends with your code look around.",
+    "board": "Visitor board (last 30 days)",
+    "noCompliments": "No compliments yet.",
+    "visitRow": "Visit a friend's island",
+    "codeLabel": "Island code",
+    "visit": "Visit",
+    "visiting": "Visiting {{name}}'s island",
+    "visitingAnon": "Visiting a friend's island",
+    "compliment": "Leave a compliment",
+    "sent": "Compliment sent!",
+    "leave": "Leave",
+    "error": {
+      "notFound": "No island has that code. Check it with your friend.",
+      "closed": "That island is closed to visitors right now.",
+      "parent": "Ask a parent to link their account first.",
+      "parentOff": "A parent has turned this off.",
+      "banned": "Visits are not available.",
+      "off": "Turn on \"Others can see me\" in settings first.",
+      "already": "You've already left a compliment here today.",
+      "generic": "Couldn't do that. Check your connection and try again."
+    },
+    "phrase": {
+      "c01": "Beautiful island!",
+      "c02": "Lovely garden!",
+      "c03": "Great trophies!",
+      "c04": "So cosy!",
+      "c05": "Amazing museum!",
+      "c06": "Cool design!",
+      "c07": "Very creative!",
+      "c08": "I want to visit again!"
+    }
   }
 }

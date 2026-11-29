@@ -404,3 +404,16 @@ The brief's part 9.1: each exhibit marks a completed learning milestone.
   beaten (#64).
 - **Not done yet:** visits to other players' islands. They need a privacy design (who may visit, and the rules for
   under 13s), which is its own slice.
+
+## 67. Visiting friends' islands, safe by design (2026-11-29)
+The brief's part 9.3, with the child-safety rules the project already uses for multiplayer.
+- **Closed until the owner opens it,** and only if the owner could be seen in multiplayer anyway (`visibility_reason`).
+  So an under-13 needs a linked parent who hasn't hidden them, a parent can turn it off, and a ban stops it.
+  Visitors have to pass the same rule.
+- **Found only by the owner's 6-character code,** shared in person. There's no list of islands to browse.
+- **Read-only:** a visitor sees the island, its trophies and museum, and leaves at most one of 8 ready-made
+  compliments a day per island; there's no typing. The build tools are hidden, and the server only ever lets players
+  change their own island anyway.
+- **Blocks work both ways** and look like a closed island. The owner's visitor board shows how many of each compliment
+  came in (30 days), never who sent them.
+- **All through functions:** both tables are closed to direct reads and writes.

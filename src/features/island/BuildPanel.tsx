@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { Check, Hammer, Lock, Move, RotateCw, Trash2 } from 'lucide-react'
+import { Check, Hammer, Lock, Move, RotateCw, Trash2, Users } from 'lucide-react'
+import { VisitorsPanel } from '../visits/VisitorsPanel'
 import { buttonClasses } from '../../components/ui/Button'
+import { Modal } from '../../components/ui/Modal'
 import { useGame } from '../../game/store'
 import type { Material } from '../../game/map'
 import { Snapshot } from '../../world3d/SnapshotImage'
@@ -31,6 +33,7 @@ export function BuildPanel() {
   const tapReq = useGame((s) => s.buildTap)
   const items = useIslandItems(uid).data ?? []
   const level = useProgression(uid).data?.level ?? 1
+  const [visitors, setVisitors] = useState(false)
   const won = useWonBosses(uid).data
   const earned = new Set(useAchievements(uid).data?.filter((a) => a.earned_at).map((a) => a.id))
   const materials = useMaterials(uid).data?.materials
@@ -113,9 +116,18 @@ export function BuildPanel() {
 
   if (!build.open)
     return (
-      <button type="button" onClick={() => useGame.setState({ build: { ...CLOSED, open: true } })} className={buttonClasses('primary', 'md', 'pointer-events-auto absolute end-5 bottom-24 z-20')}>
-        <Hammer size={20} aria-hidden /> {t('island.build')}
-      </button>
+      <div className="pointer-events-auto absolute end-5 bottom-24 z-20 flex gap-2">
+        {/* Who may visit, the code to share and the visitor board (decision #67). */}
+        <button type="button" onClick={() => setVisitors(true)} className={buttonClasses('secondary', 'md', 'px-3!')}>
+          <Users size={20} aria-hidden /> {t('visits.open')}
+        </button>
+        <button type="button" onClick={() => useGame.setState({ build: { ...CLOSED, open: true } })} className={buttonClasses('primary', 'md')}>
+          <Hammer size={20} aria-hidden /> {t('island.build')}
+        </button>
+        <Modal open={visitors} onClose={() => setVisitors(false)} title={t('visits.title')}>
+          {visitors && <VisitorsPanel />}
+        </Modal>
+      </div>
     )
 
   const hint = build.mode === 'remove' ? 'island.removeHint' : build.mode === 'move' ? 'island.moveHint' : 'island.pick'
