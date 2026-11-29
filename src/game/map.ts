@@ -10,6 +10,8 @@ export type PropKind =
   | 'harvest_tree' | 'harvest_rock' | 'crystal' | 'herb' | 'workbench' | 'camp_bench' | 'camp_lantern' | 'camp_flag' | 'whiteboard'
   // The story (src/world3d/KnowledgeCrystal: dim until the chapter's crystal quest is done)
   | 'knowledge_crystal'
+  // Hidden treasure chests (src/world3d/TreasureChests: open once each, decision #71)
+  | 'treasure_chest'
 export type MonsterKind = 'sproutling' | 'pebblewing' | 'dinobud' | 'hornbill' | 'tapir' | 'pangolin' | 'cubelet' | 'hexowl' | 'pisnake' | 'bugsy' | 'bytebot' | 'loopy' | 'wordworm' | 'alphabat' | 'commaleon'
 export type NpcId = 'elder' | 'shopkeeper' | 'boatman' | 'teacher' | 'linguist' | 'scientist' | 'mathematician' | 'engineer' | 'poet'
 

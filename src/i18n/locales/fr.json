@@ -2108,6 +2108,10 @@
     "language_explorer": {
       "name": "Explorateur des langues",
       "how": "Amène 5 thèmes de langues à En progrès."
+    },
+    "treasure_hunter": {
+      "name": "Chasseur de trésors",
+      "how": "Trouve 5 coffres au trésor cachés."
     }
   },
   "visits": {
@@ -2147,5 +2151,11 @@
       "c07": "Très créatif !",
       "c08": "Je veux revenir !"
     }
+  },
+  "treasure": {
+    "open": "Ouvrir le coffre",
+    "found": "Trésor ! +{{gold}} pièces d'or, +{{xp}} XP",
+    "already": "Tu as déjà ouvert ce coffre.",
+    "generic": "Impossible de l'ouvrir. Réessaie."
   }
 }

@@ -41,6 +41,7 @@ import { QuestTracker } from '../story/QuestTracker'
 import { QuestReward } from '../story/QuestReward'
 import { CoachTips } from '../tutorial/CoachTips'
 import { VisitBanner } from '../visits/VisitBanner'
+import { ChestOpener } from '../treasure/ChestOpener'
 import { useAchievements } from '../journal/achievements'
 import { AchievementToast, celebrate } from '../journal/AchievementToast'
 
@@ -126,6 +127,7 @@ export function WorldPage() {
         {/* A visitor can't build on a friend's island (decision #67); the server only ever lets players change their own. */}
         {isPrivatePlace(place) && !visiting && <BuildPanel />}
         <VisitBanner />
+        <ChestOpener />
         <CraftPanel />
         <BoardPanel />
         <CoinBurst />

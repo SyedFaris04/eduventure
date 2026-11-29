@@ -19,6 +19,7 @@ export const GREENHAVEN: MapSource = {
     { name: 'Kampung Greenhaven', x0: 1, y0: 17, x1: 34, y1: 50 },
   ],
   legend: {
+    '!': { tile: 'grass', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
     c: { tile: 'grass', prop: 'crystal', blocks: true }, // crystal rock (needs a pickaxe)
@@ -57,7 +58,7 @@ export const GREENHAVEN: MapSource = {
   },
   rows: [
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'T..........,............,.............,............T',
+    'T!.........,............,.............,............T',
     'T.t.....,.t.tttt.,................,.....oo.........T',
     'T.t..tt.....tttt.........................,oo.,.....T',
     'T.....t..t..t..ttt.......a.....................o.o.T',
@@ -101,11 +102,11 @@ export const GREENHAVEN: MapSource = {
     'T.............b..=======2222222222.T..222222222222.T',
     'T..33333333333...=.....=2222222222.T..222222222222.T',
     'TT.333333333T=====......2222R22222.T..222222222222.T',
-    'TT.33T33333333...=......22222222R2.T...............T',
+    'TT.33T33333333...=......22222222R2.T..............!T',
     'T..33333333333...=......2222222222.TTTTTTTTTTTTTTTTT',
     'T..333333T3333...=......2R22222222.T~~~~~~~~~~~~~~~~',
     'T..3R333333333...A......2222222R22.T~~~~~~~~~~~~~~~~',
-    'T.T3333T333R33.sBJss..............TT~~~~~~~~~~~~~~~~',
+    'T!T3333T333R33.sBJss..............TT~~~~~~~~~~~~~~~~',
     'TTT...T.....T..~~J~~TT.....T.....T.T~~~~~~~~~~~~~~~~',
     'TTTTTTTTTTTTTTT~~J~~TTTTTTTTTTTTTTTT~~~~~~~~~~~~~~~~',
   ],

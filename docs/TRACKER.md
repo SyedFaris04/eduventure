@@ -4,6 +4,68 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 13: Phase 3 (hidden treasure chests)
+
+**1. Current phase:** the brief's part 13, the game world (branch `treasure`, merged). The polish and accessibility
+releases passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #71)
+- **Hidden treasure chests:** 15 in all, three per island; a one-time discovery reward, chests stay open, and a
+  "Treasure Hunter" achievement.
+
+**3. Tested and passed**
+- **Server:** `tests/rls/treasure.test.ts`, 2 passed on the live project:
+  - the reward is paid once;
+  - a second try and a made-up chest are refused;
+  - players can read their opened chests but not write them;
+  - the achievement counts.
+- **Unit tests:** 597 passed, 1 skipped:
+  - the chests on the maps match the server's list, three per island;
+  - every chest is reachable;
+  - the sim offers a closed chest before the tree beside it;
+  - the opener and its messages.
+- **Browser tests:**
+  - new `treasure.spec.ts`: the Greenhaven corner chest opens for +20 gold and +10 XP, then is no longer offered;
+    the screenshot was checked by eye;
+  - harvesting, and every world panel on a phone, still pass.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** chests on islands other than Greenhaven in the browser (the map test and the
+server list cover their places).
+
+**5. Existing features modified:**
+- **Game:** the five island maps, the world sim (chest prompts), the game store.
+- **World:** the Interact button, the 3D world, the canvas, the world page.
+- **Achievements:** the achievement counts.
+
+**6. Bugs discovered:** none in the game. The canvas test needed the new data hook stood in.
+
+**7. Bugs fixed:** that.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified**
+- **New:**
+  - `supabase/migrations/20261129210000_treasure.sql`;
+  - `src/features/treasure/*`, `src/world3d/TreasureChests.tsx`, `src/game/treasure.test.ts`;
+  - `tests/rls/treasure.test.ts`, `tests/e2e/treasure.spec.ts`.
+- **Changed:**
+  - `src/game/{sim,store,map}.ts`, the five maps;
+  - `src/world3d/{World3D,world3d.test}.tsx`, `src/features/world/{GameCanvas,WorldPage,TouchControls}.tsx`;
+  - `src/features/journal/*`, `src/i18n/locales/*`, `playwright.config.ts`.
+- **Docs:** decision #71, the audit, this tracker.
+
+**10. Database and security changes (pushed):**
+- **Tables:** `treasure_chests` (content) and `player_chests` (own rows, read-only).
+- **Functions:** `open_chest`; the Treasure Hunter achievement.
+
+**11. Performance observations:** three small chest groups per island, with one twinkle each.
+
+**12. Next three tasks**
+1. **Owner's phone:** frame rates and a look at the new world features on a real device.
+2. **Phase 4, multiplayer:** deploy the room server (the owner's Cloudflare token), then a co-op boss.
+3. **Phase 7, public beta:** a privacy contact address, a lawyer's check, custom SMTP, and clearing the test accounts.
+
 ## Session 29 Nov 2026, part 12: Phase 6 (accessibility, bundle sizes)
 
 **1. Current phase:** Phase 6 of the improvement roadmap, security and performance (branch `a11y`, merged).

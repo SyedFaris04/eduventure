@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Axe, ClipboardList, Crown, Hammer, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
+import { Axe, ClipboardList, Crown, Gift, Hammer, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
 import { pressInteract, useGame } from '../../game/store'
 
 const coarse = () => window.matchMedia?.('(pointer: coarse)').matches ?? false
@@ -66,6 +66,7 @@ export function InteractButton() {
     prompt.kind === 'npc' ? t('world.talkTo', { name: t(`npc.${prompt.id}.name`) })
     : prompt.kind === 'boss' ? t('world.challenge', { name: t('boss.name') })
     : prompt.kind === 'monster' ? t('world.battle', { name: t(`monsters.${prompt.monster}.name`) })
+    : prompt.kind === 'chest' ? t('treasure.open')
     : prompt.kind === 'harvest' ? t(`harvest.action.${prompt.material}`)
     : prompt.kind === 'board' ? t('board.prompt')
     : t('harvest.useWorkbench')
@@ -75,6 +76,7 @@ export function InteractButton() {
     : prompt.kind === 'monster' ? Swords
     : prompt.kind === 'workbench' ? Hammer
     : prompt.kind === 'board' ? ClipboardList
+    : prompt.kind === 'chest' ? Gift
     : prompt.material === 'wood' ? Axe
     : prompt.material === 'herbs' ? Leaf
     : Pickaxe

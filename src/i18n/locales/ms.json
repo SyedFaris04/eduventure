@@ -2108,6 +2108,10 @@
     "language_explorer": {
       "name": "Peneroka Bahasa",
       "how": "Bawa 5 topik bahasa ke tahap Semakin baik."
+    },
+    "treasure_hunter": {
+      "name": "Pemburu Harta",
+      "how": "Jumpa 5 peti harta karun yang tersembunyi."
     }
   },
   "visits": {
@@ -2147,5 +2151,11 @@
       "c07": "Sangat kreatif!",
       "c08": "Saya mahu datang lagi!"
     }
+  },
+  "treasure": {
+    "open": "Buka peti",
+    "found": "Harta karun! +{{gold}} emas, +{{xp}} XP",
+    "already": "Anda sudah membuka peti ini.",
+    "generic": "Tidak dapat dibuka. Cuba lagi."
   }
 }

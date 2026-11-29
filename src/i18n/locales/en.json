@@ -2108,6 +2108,10 @@
     "language_explorer": {
       "name": "Language Explorer",
       "how": "Bring 5 language topics up to Improving."
+    },
+    "treasure_hunter": {
+      "name": "Treasure Hunter",
+      "how": "Find 5 hidden treasure chests."
     }
   },
   "visits": {
@@ -2147,5 +2151,11 @@
       "c07": "Very creative!",
       "c08": "I want to visit again!"
     }
+  },
+  "treasure": {
+    "open": "Open the chest",
+    "found": "Treasure! +{{gold}} gold, +{{xp}} XP",
+    "already": "You already opened this chest.",
+    "generic": "Couldn't open it. Try again."
   }
 }

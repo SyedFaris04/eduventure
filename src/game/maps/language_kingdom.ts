@@ -19,6 +19,7 @@ export const LANGUAGE_KINGDOM: MapSource = {
     { name: 'Story Gardens', x0: 0, y0: 16, x1: 43, y1: 59 },
   ],
   legend: {
+    '!': { tile: 'grass', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
     '@': { tile: 'grass', npc: 'poet', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
@@ -50,7 +51,7 @@ export const LANGUAGE_KINGDOM: MapSource = {
   },
   rows: [
     'WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW',
-    'W..........................................................W',
+    'W...!......................................................W',
     'W..ttt....tt.tttt.................,.......o..........o,,...W',
     'W....tt.t...t.t.t....................................o.....W',
     'W.t.........tt....t..........a...............o....o,....oo.W',
@@ -102,12 +103,12 @@ export const LANGUAGE_KINGDOM: MapSource = {
     'W.,,,,,,,,,P,,,..K...=......3333333333333..W..222222222222.W',
     'W.,,P,,P,,,,,,,...K.P=......3333333333333..W..222222222222.W',
     'W.,,,,,,,,,,,,,......=..@...3333333333333..W..222222222222.W',
-    'W.,,,,P,,,,,,,,P..P..=....P.3333333333333..W...............W',
+    'W.,,,,P,,,,,,,,P..P..=....P.3333333333333..W..............!W',
     'W.,,,,P,,,,,,,,......=SP.................PKWWWWWWWWWWWWWWWWW',
     'W...............K....=................PPK..W~~~~~~~~~~~~~~~~',
     'W.................P.=BA==..................W~~~~~~~~~~~~~~~~',
     'W...............K.~~~~J~~~~P....P..........W~~~~~~~~~~~~~~~~',
-    'W.........P.......~~~~J~~~~................W~~~~~~~~~~~~~~~~',
+    'W!........P.......~~~~J~~~~................W~~~~~~~~~~~~~~~~',
     'WWWWWWWWWWWWWWWWWW~~~~J~~~~WWWWWWWWWWWWWWWWW~~~~~~~~~~~~~~~~',
   ],
 }

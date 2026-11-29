@@ -12,6 +12,7 @@ import { Travel } from './Travel'
 import { useSession } from '../authentication/useSession'
 import { useCamp, useRegrowing } from '../harvest/harvestApi'
 import { useFestivals } from '../festival/festivalApi'
+import { useMyChests } from '../treasure/treasureApi'
 import { useIslandItems } from '../island/islandApi'
 import { isPrivatePlace } from '../../game/places'
 
@@ -44,6 +45,7 @@ function CurrentPlace({ hero, pet, returning }: { hero: Appearance; pet?: Pet | 
   const map = use(placeMap(place))
   const uid = useSession().session?.user.id
   const regrowing = useRegrowing(uid, place).data
+  const opened = useMyChests(uid, place).data
   const camp = useCamp(place, Boolean(uid)).data
   const built = useMemo(() => new Set<string>(camp?.filter((p) => p.built).map((p) => p.project)), [camp])
   const fest = useFestivals(uid).data
@@ -58,7 +60,7 @@ function CurrentPlace({ hero, pet, returning }: { hero: Appearance; pet?: Pet | 
   useEffect(() => {
     if (usePlace.getState().resumeAt) usePlace.setState({ resumeAt: null })
   }, [])
-  return <World3D key={`${place}:${visiting?.code ?? ''}`} hero={hero} pet={pet} returning={returning?.[place] ?? 0} map={map} atArrival={arriving} startAt={resumeAt ?? undefined} regrowing={regrowing} built={built} festivals={festivals} island={island} />
+  return <World3D key={`${place}:${visiting?.code ?? ''}`} hero={hero} pet={pet} returning={returning?.[place] ?? 0} map={map} atArrival={arriving} startAt={resumeAt ?? undefined} regrowing={regrowing} opened={opened} built={built} festivals={festivals} island={island} />
 }
 
 /** The 3D world, or a clear message when this device can't show it or the download failed. */
