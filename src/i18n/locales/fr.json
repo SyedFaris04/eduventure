@@ -666,7 +666,8 @@
       "monsters": "{{festival}} : bats {{target}} monstres",
       "harvest": "{{festival}} : récolte {{target}} fois",
       "lessons": "{{festival}} : termine {{target}} leçons"
-    }
+    },
+    "w_story_3": "Termine {{target}} quêtes de l'histoire"
   },
   "boss": {
     "name": "Gardien de Greenhaven",

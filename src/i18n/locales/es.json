@@ -666,7 +666,8 @@
       "monsters": "{{festival}}: derrota a {{target}} monstruos",
       "harvest": "{{festival}}: recolecta {{target}} veces",
       "lessons": "{{festival}}: termina {{target}} lecciones"
-    }
+    },
+    "w_story_3": "Termina {{target}} misiones de la historia"
   },
   "boss": {
     "name": "Guardián de Greenhaven",

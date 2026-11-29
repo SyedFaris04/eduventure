@@ -666,7 +666,8 @@
       "monsters": "{{festival}}: defeat {{target}} monsters",
       "harvest": "{{festival}}: harvest {{target}} times",
       "lessons": "{{festival}}: finish {{target}} lessons"
-    }
+    },
+    "w_story_3": "Finish {{target}} story quests"
   },
   "boss": {
     "name": "Greenhaven Guardian",

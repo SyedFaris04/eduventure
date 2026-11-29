@@ -461,3 +461,13 @@ The brief's part 13 (hidden chests, secret places, region discovery rewards).
   anywhere: it would gain 15 small rewards once.
 - **Closed chests twinkle and offer "Open the chest"** before the trees around them.
 - **Not done:** weather. More effects would cost frame rate on low-end phones, and those aren't measured yet.
+
+## 72. Missions meet the story; no new currency (2026-11-30)
+The brief's parts 11 and 12; the full numbers are in `docs/ECONOMY-REVIEW-2026-11-30.md`.
+- **A weekly mission, "finish 3 story quests"** (80 XP, 40 gold), counted by `story_sync` when a quest completes.
+  The daily load stays at three missions; the week has three instead of two. The other examples in the brief are
+  either already there (lessons, harvesting, returning topics) or would need the server to see visits it can't.
+- **No Knowledge Crystals or achievement tokens.** Crystals would duplicate the harvested crystal material, and
+  tokens would turn badges into something to grind. Gold, festival tokens and materials each keep one purpose.
+- **One thing to watch:** the step to level 5 before chapter two's boss (about 4–6 battles short for a player who
+  plays straight through). If players stall there, lower the island-boss gate to level 4.

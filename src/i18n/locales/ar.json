@@ -666,7 +666,8 @@
       "monsters": "{{festival}}: اهزم {{target}} وحوش",
       "harvest": "{{festival}}: احصد {{target}} مرات",
       "lessons": "{{festival}}: أكمل {{target}} دروس"
-    }
+    },
+    "w_story_3": "أنهِ {{target}} مهام من القصة"
   },
   "boss": {
     "name": "حارس غرينهيفن",
