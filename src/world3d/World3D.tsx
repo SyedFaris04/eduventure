@@ -39,6 +39,7 @@ import { blockedTiles, type Placed } from '../features/island/rules'
 import { BuildGhost } from './BuildGhost'
 import { isBuildTap } from './buildTap'
 import { QuestMarker } from './QuestMarker'
+import { KnowledgeCrystal } from './KnowledgeCrystal'
 import { useStoryStore } from '../features/story/storyApi'
 import { storyDialogue } from '../features/story/storyRules'
 import { DefeatBurst } from './DefeatBurst'
@@ -385,6 +386,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, bu
       <Monsters sim={sim} reduced={reduced} />
       <Bosses sim={sim} reduced={reduced} />
       <QuestMarker sim={sim} reduced={reduced} />
+      <KnowledgeCrystal map={map} reduced={reduced} />
       <Hero sim={sim} appearance={hero} reduced={reduced} />
       <PetFollower leader={sim} pet={pet} reduced={reduced} />
       <OtherPlayers sim={sim} client={room} reduced={reduced} lowQuality={level === 'low'} />

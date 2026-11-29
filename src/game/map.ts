@@ -8,6 +8,8 @@ export type PropKind =
   | 'library_tower' | 'signpost' | 'scroll_tree' | 'letter_block' | 'language_hall'
   // Harvesting and camps (bigger islands)
   | 'harvest_tree' | 'harvest_rock' | 'crystal' | 'herb' | 'workbench' | 'camp_bench' | 'camp_lantern' | 'camp_flag' | 'whiteboard'
+  // The story (src/world3d/KnowledgeCrystal: dim until the chapter's crystal quest is done)
+  | 'knowledge_crystal'
 export type MonsterKind = 'sproutling' | 'pebblewing' | 'dinobud' | 'hornbill' | 'tapir' | 'pangolin' | 'cubelet' | 'hexowl' | 'pisnake' | 'bugsy' | 'bytebot' | 'loopy' | 'wordworm' | 'alphabat' | 'commaleon'
 export type NpcId = 'elder' | 'shopkeeper' | 'boatman' | 'teacher' | 'linguist'
 
