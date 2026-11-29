@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router'
 import { initI18n } from '../../i18n'
 import { PetView } from './PetPage'
 import type { Pet } from './petRules'
+import { personalityOf } from './personality'
 
 const pet = (p: Partial<Pet>): Pet => ({ species: 'kancil', name: 'comel', stage: 'baby', form: null, points: 0, branches: { science: 0, maths: 0, technology: 0, language: 0 }, look: {}, ...p })
 const view = (props: Partial<React.ComponentProps<typeof PetView>>) => {
@@ -34,6 +35,26 @@ describe('PetView', () => {
     fireEvent.change(screen.getByRole('combobox', { name: /name/i }), { target: { value: 'mochi' } })
     fireEvent.click(screen.getByRole('button', { name: /hatch/i }))
     expect(v.onHatch).toHaveBeenCalledWith('beruang', 'mochi')
+  })
+
+  it("shows the pet's personality, and playing makes it say something in its own voice", () => {
+    const p = pet({ hatched_at: '2026-11-20T03:00:00Z' })
+    view({ level: 3, pet: p })
+    const personality = personalityOf(p)
+    const label = { curious: 'Curious', playful: 'Playful', brave: 'Brave', clever: 'Clever', calm: 'Calm' }[personality]
+    expect(screen.getByText(new RegExp(label))).toBeTruthy()
+    expect(screen.queryByRole('status')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }))
+    expect(screen.getByRole('status').textContent!.length).toBeGreaterThan(5)
+  })
+
+  it('keeps memories: when it hatched and grew, souvenirs found and its favourite subject', () => {
+    view({ level: 6, souvenirs: [{ id: 1 } as never, { id: 2 } as never], pet: pet({ stage: 'young', hatched_at: '2026-11-20T03:00:00Z', evolved_at: '2026-11-25T03:00:00Z', branches: { science: 5, maths: 40, technology: 0, language: 3 } }) })
+    const memories = screen.getByRole('list', { name: 'Memories' })
+    expect(memories.textContent).toMatch(/Hatched on/)
+    expect(memories.textContent).toMatch(/Grew up on/)
+    expect(memories.textContent).toMatch(/Souvenirs found: 2/)
+    expect(memories.textContent).toMatch(/Favourite subject: Maths/)
   })
 
   it('shows what evolving still needs', () => {

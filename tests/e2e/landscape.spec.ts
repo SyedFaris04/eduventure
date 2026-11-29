@@ -129,11 +129,17 @@ for (const size of [{ width: 740, height: 360 }, { width: 667, height: 320 }])
       await page.route('**/rest/v1/rpc/answer_question', (route) =>
         route.fulfill({ json: { correct: false, correct_answer: [], explanation: q.explanation, wrong_reason: q.explanation, damage: 0, farmed: false, xp_gained: 0, gold_gained: 0, bonus: { xp: 0, gold: 0 }, totals: { xp: 0, level: 1, gold: 0 }, leveled_up: false, second_chance: false, missions_completed: [] } }),
       )
+      // A young pet, so its hint is offered too: opened, it must not push the buttons off the screen.
+      await page.route('**/rest/v1/player_pets*', (route) =>
+        route.fulfill({ json: { species: 'kancil', name: 'comel', stage: 'young', form: null, points: 120, branches: { science: 0, maths: 0, technology: 0, language: 0 }, look: {}, hatched_at: '2026-11-20T00:00:00Z', evolved_at: null } }),
+      )
       const monster = await page.evaluate(() => (window as unknown as { __game: Store }).__game.getState().monsters[0])
       await set(page, { battle: { monsterId: monster.id, monster: monster.kind } })
       const dialog = page.getByRole('dialog')
       const answer = dialog.getByRole('button', { name: 'Answer' })
       await answer.waitFor({ timeout: 30_000 })
+      await dialog.getByRole('button', { name: /Ask Comel/ }).click()
+      await expect(dialog.getByRole('note')).toBeVisible()
       await expectInView(page, `${type}: Answer`, answer)
       if (type === 'multi_select') await dialog.locator('button[aria-pressed]').first().click()
       if (type === 'matching')

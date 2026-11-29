@@ -11,7 +11,7 @@ export type Branches = Record<Branch, number>
 export type PetStage = 'baby' | 'young' | 'adult'
 export type PetForm = Branch | 'seimbang'
 export type PetLook = { hat?: string; neck?: string; dye?: string }
-export type Pet = { species: PetSpecies; name: string; stage: PetStage; form: PetForm | null; points: number; branches: Branches; look: PetLook }
+export type Pet = { species: PetSpecies; name: string; stage: PetStage; form: PetForm | null; points: number; branches: Branches; look: PetLook; hatched_at?: string; evolved_at?: string | null }
 
 export const STEPS = { young: { points: 100, gold: 50 }, adult: { points: 300, gold: 150 } } as const
 export const PET_SLOTS = ['pet_hat', 'pet_neck', 'pet_dye'] as const

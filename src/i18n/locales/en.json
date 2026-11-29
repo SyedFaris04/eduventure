@@ -951,7 +951,70 @@
     "souvenirTitle": "{{name}} brought this back from {{place}}:",
     "souvenirPoints": "+{{n}} pet points",
     "souvenirs": "Souvenirs ({{n}})",
-    "noSouvenirs": "Finish three new lessons and your pet will go exploring, then bring back a fun fact."
+    "noSouvenirs": "Finish three new lessons and your pet will go exploring, then bring back a fun fact.",
+    "personalityLabel": "Personality: {{p}}",
+    "play": "Play",
+    "memories": "Memories",
+    "grew": "Grew up on {{date}}",
+    "favourite": "Favourite subject: {{branch}}",
+    "askHint": "Ask {{name}}",
+    "hintTitle": "{{name}} says:",
+    "evolving": "Something is happening…",
+    "newAbility": "New: {{name}} can give hints in battle!",
+    "personality": {
+      "curious": "Curious",
+      "playful": "Playful",
+      "brave": "Brave",
+      "clever": "Clever",
+      "calm": "Calm"
+    },
+    "voice": {
+      "curious": [
+        "What is that? Can we find out?",
+        "I wonder how clouds float!",
+        "Let us explore the next island!"
+      ],
+      "playful": [
+        "Wheee! Again, again!",
+        "Catch me if you can!",
+        "Best day ever!"
+      ],
+      "brave": [
+        "No monster scares us!",
+        "I will stand right beside you.",
+        "Big questions? We can do it!"
+      ],
+      "clever": [
+        "Did you know a snail has thousands of teeth?",
+        "Let us think it through, step by step.",
+        "Learning is my favourite game."
+      ],
+      "calm": [
+        "Breathe in, breathe out. We are fine.",
+        "Slow and steady wins.",
+        "I like sitting here with you."
+      ]
+    },
+    "hint": {
+      "mcq": "Read every choice, and cross out the ones you are sure are wrong.",
+      "true_false": "Look for one word that makes the whole sentence false.",
+      "numeric": "Estimate first, then work it out one step at a time.",
+      "fill_blank": "Read the whole sentence aloud in your head; what fits the gap?",
+      "multi_select": "More than one answer can be right. Check each choice on its own.",
+      "ordering": "Find what comes first and what comes last, then fill the middle.",
+      "matching": "Start with the pair you are surest about.",
+      "short_answer": "Say the answer in your own words, then type the key word."
+    },
+    "hintField": {
+      "maths": "Draw it or write it down: numbers are easier on paper.",
+      "science": "Think about cause and effect: what makes it happen?",
+      "language": "Think about what the words mean and how they are used.",
+      "technology": "Trace it line by line, like a computer would.",
+      "general": "Remember what you learnt about this topic in class."
+    },
+    "souvenirsFound": "Souvenirs found: {{n}}",
+    "hatchedOn": "Hatched on {{date}}",
+    "grownUpNow": "{{name}} is fully grown!"
   },
   "review": {
     "badge": "Returning",

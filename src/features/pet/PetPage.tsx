@@ -5,7 +5,7 @@ import { Fragment, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, Check, Coins, Egg, PawPrint, Sparkles, X } from 'lucide-react'
+import { ArrowLeft, Check, Coins, Egg, Heart, PawPrint, Sparkles, X } from 'lucide-react'
 import { Button, buttonClasses, FitToScreen, Paged, Panel, ProgressBar, Select } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
@@ -18,6 +18,10 @@ import { Snapshot } from '../../world3d/SnapshotImage'
 import { unlockLevel } from '../../game/unlocks'
 import { BRANCHES, PET_NAMES, PET_SPECIES, petForm, petNext, STEPS, type Pet, type PetSpecies } from './petRules'
 import { dressPet, evolvePet, hatchPet, petKey, usePet } from './usePet'
+import { personalityOf } from './personality'
+import { EvolutionScene } from './EvolutionScene'
+import { achievementsKey, useAchievements } from '../journal/achievements'
+import { AchievementToast, celebrate } from '../journal/AchievementToast'
 
 type Slot = 'hat' | 'neck' | 'dye'
 const SLOTS: Slot[] = ['hat', 'neck', 'dye']
@@ -39,6 +43,7 @@ export function PetView({ level, gold, pet, owned, busy, onHatch, onEvolve, onDr
   const short = useShortScreen()
   const { t, i18n } = useTranslation()
   const [species, setSpecies] = useState<PetSpecies>('kancil')
+  const [played, setPlayed] = useState(0)
   const [name, setName] = useState<string>(PET_NAMES[0])
   const eggLevel = unlockLevel('pet', 'pet_egg')!
 
@@ -86,24 +91,40 @@ export function PetView({ level, gold, pet, owned, busy, onHatch, onEvolve, onDr
   }
 
   const next = petNext(pet.stage, pet.points, level, gold)
+  const personality = personalityOf(pet)
+  const voice = t(`pet.voice.${personality}`, { returnObjects: true }) as string[]
+  const favourite = BRANCHES.some((b) => pet.branches[b] > 0) ? BRANCHES.reduce((best, b) => (pet.branches[b] > pet.branches[best] ? b : best)) : null
+  const date = (iso: string) => new Date(iso).toLocaleDateString(i18n.language)
   const branchTotal = BRANCHES.reduce((s, b) => s + pet.branches[b], 0)
   const petName = t(`pet.names.${pet.name}`)
   const ownedFor = (slot: Slot) => CATALOGUE.filter((i) => i.slot === `pet_${slot}` && owned.has(i.id))
 
   return (
     // Phones held sideways: two panels per page (the pet and its growth, then souvenirs and dressing up).
-    <Paged items={[0, 1, 2, 3]} perPage={short ? 2 : Infinity} label={petName} className="grid gap-5 md:grid-cols-2 short:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] short:gap-3">
+    <Paged items={[0, 1, 2, 3, 4]} perPage={short ? 2 : Infinity} label={petName} className="grid gap-5 md:grid-cols-2 short:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] short:gap-3">
       {(n) => (
         <Fragment key={n}>
           {n === 0 && (
             <Panel className="flex flex-col items-center gap-3 text-center">
-              <Snapshot subject={{ kind: 'pet', pet }} px={200} alt={petName} className="w-[200px] short:w-28 tiny:w-20" />
+              {/* Playing is just for fun: no points, no timers, nothing lost by not playing (brief, part 7). */}
+              <div className="relative">
+                <Snapshot key={played} subject={{ kind: 'pet', pet }} px={200} alt={petName} className={`w-[200px] short:w-28 tiny:w-20 ${played ? 'pet-hop' : ''}`} />
+                {played > 0 && (
+                  <p role="status" className="absolute -top-2 start-1/2 w-max max-w-48 -translate-x-1/2 rounded-2xl border-2 border-wood bg-white px-2 py-1 text-sm font-semibold shadow rtl:translate-x-1/2 short:text-xs">
+                    {voice[played % voice.length]}
+                  </p>
+                )}
+              </div>
               <p className="font-display text-2xl font-bold short:text-lg">{petName}</p>
-              <p className="font-semibold text-wood-dark">
+              <p className="font-semibold text-wood-dark short:text-sm">
                 {t(`pet.species.${pet.species}`)} · {t(`pet.stage.${pet.stage}`)}
                 {pet.form && ` · ${t(`pet.form.${pet.form}`)}`}
               </p>
-              <p className="text-sm short:text-xs tiny:hidden">{t('pet.howToGrow')}</p>
+              <p className="text-sm font-semibold short:text-xs">{t('pet.personalityLabel', { p: t(`pet.personality.${personality}`) })}</p>
+              <Button variant="secondary" onClick={() => setPlayed((n) => n + 1)} className="short:min-h-9!">
+                <Heart size={18} aria-hidden /> {t('pet.play')}
+              </Button>
+              <p className="text-sm short:hidden">{t('pet.howToGrow')}</p>
             </Panel>
           )}
           {n === 1 && (
@@ -196,6 +217,17 @@ export function PetView({ level, gold, pet, owned, busy, onHatch, onEvolve, onDr
               )}
             </Panel>
           )}
+          {n === 4 && (
+            <Panel className="flex flex-col gap-2">
+              <h2 className="font-display text-xl font-semibold short:text-base">{t('pet.memories')}</h2>
+              <ul aria-label={t('pet.memories')} className="flex flex-col gap-1.5 text-sm font-semibold short:gap-1 short:text-xs">
+                {pet.hatched_at && <li>{t('pet.hatchedOn', { date: date(pet.hatched_at) })}</li>}
+                {pet.evolved_at && <li>{t('pet.grew', { date: date(pet.evolved_at) })}</li>}
+                <li>{t('pet.souvenirsFound', { n: souvenirs.length })}</li>
+                {favourite && <li>{t('pet.favourite', { branch: t(`pet.branch.${favourite}`) })}</li>}
+              </ul>
+            </Panel>
+          )}
         </Fragment>
       )}
     </Paged>
@@ -221,6 +253,8 @@ export function PetPage() {
   })
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<{ kind: 'error' | 'success'; text: string } | null>(null)
+  const [evolving, setEvolving] = useState<Pet | null>(null) // the pet before it evolved, while the moment plays
+  useAchievements(uid, celebrate) // "Pet Master" pops up here when the pet grows up
 
   async function run(action: () => Promise<unknown>, success?: (r: unknown) => string) {
     setBusy(true)
@@ -266,12 +300,23 @@ export function PetPage() {
             busy={busy}
             souvenirs={souvenirs.data ?? []}
             onHatch={(s, n) => run(() => hatchPet(s, n), () => (playSfx('sparkle'), t('pet.hatched', { name: t(`pet.names.${n}`) })))}
-            onEvolve={() => run(evolvePet, () => (playSfx('levelup'), t('pet.evolved', { name, fee: STEPS[pet.data!.stage === 'baby' ? 'young' : 'adult'].gold })))}
+            onEvolve={() => {
+              const before = pet.data!
+              void run(evolvePet, () => {
+                setEvolving(before)
+                playSfx('levelup')
+                void queryClient.invalidateQueries({ queryKey: achievementsKey(uid) })
+                return t('pet.evolved', { name, fee: STEPS[before.stage === 'baby' ? 'young' : 'adult'].gold })
+              })
+            }}
             onDress={(slot, item) => run(() => dressPet(slot, item))}
           />
           </FitToScreen>
         )}
       </div>
+      {/* Shown once the refreshed pet has its new stage. */}
+      {evolving && pet.data && pet.data.stage !== evolving.stage && <EvolutionScene before={evolving} after={pet.data} onDone={() => setEvolving(null)} />}
+      <AchievementToast />
     </main>
   )
 }
