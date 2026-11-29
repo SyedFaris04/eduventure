@@ -26,7 +26,7 @@ describe('story rules', () => {
 
   it('the goal line names the step and counts what the server has seen', () => {
     expect(goal(at('gh_arrival', 1))).toEqual({ key: 'story.goal.talk', params: { npc: 'elder' } })
-    expect(goal(at('gh_corruption', 2, 1))).toEqual({ key: 'story.goal.win', params: { n: 3, done: 1 } })
+    expect(goal(at('gh_corruption', 2, 1))).toEqual({ key: 'story.goal.win', params: { n: 3, done: 1, place: 'greenhaven' } }) // only Greenhaven's monsters count
     expect(goal(at('gh_supplies', 3, 1))).toEqual({ key: 'story.goal.deliver', params: { n: 2, done: 1, material: 'herbs', npc: 'shopkeeper' } })
     expect(goal(at('gh_crystal', 2))).toEqual({ key: 'story.goal.boss', params: { boss: 'guardian' } })
     expect(goal(at('gh_voyage', 2))).toEqual({ key: 'story.goal.sail', params: { place: 'science_island' } })

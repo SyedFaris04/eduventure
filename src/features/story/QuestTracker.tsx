@@ -24,7 +24,7 @@ export function QuestTracker() {
         <span className="min-w-0">
           <span className="sr-only">{t('story.open')}: </span>
           <span className="block truncate font-display text-xs font-bold text-wood-dark">{t(`story.quests.${state.quest.id}.title`)}</span>
-          <span className="block truncate text-xs font-semibold">{goalText(t, state)}</span>
+          <span className="line-clamp-2 block text-xs leading-tight font-semibold">{goalText(t, state)}</span>
         </span>
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title={t('story.listTitle')}>

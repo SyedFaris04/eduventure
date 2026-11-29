@@ -1463,7 +1463,7 @@
     "onward": "Continue",
     "goal": {
       "talk": "Go and see {{name}}",
-      "win": "Calm confused monsters: {{done}}/{{n}}",
+      "win": "Calm confused monsters in {{place}}: {{done}}/{{n}}",
       "deliver": "{{material}} for {{name}}: {{done}}/{{n}}",
       "boss": "Defeat the {{name}}",
       "sail": "Sail to {{place}} with Pak Hamid"

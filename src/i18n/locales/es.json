@@ -1463,7 +1463,7 @@
     "onward": "Continuar",
     "goal": {
       "talk": "Habla con {{name}}",
-      "win": "Calma a monstruos confundidos: {{done}}/{{n}}",
+      "win": "Calma a monstruos confundidos en {{place}}: {{done}}/{{n}}",
       "deliver": "{{material}} para {{name}}: {{done}}/{{n}}",
       "boss": "Derrota al {{name}}",
       "sail": "Navega a {{place}} con Pak Hamid"

@@ -1463,7 +1463,7 @@
     "onward": "继续",
     "goal": {
       "talk": "和{{name}}说话",
-      "win": "安抚迷糊的怪物：{{done}}/{{n}}",
+      "win": "安抚{{place}}迷糊的怪物：{{done}}/{{n}}",
       "deliver": "给{{name}}的{{material}}：{{done}}/{{n}}",
       "boss": "打败{{name}}",
       "sail": "跟哈米德伯伯坐船去{{place}}"

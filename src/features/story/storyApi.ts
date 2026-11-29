@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { useEffect } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../../services/supabase'
 import type { StoryReward, StoryState } from './storyRules'
@@ -9,7 +10,7 @@ export const storyKey = (uid: string | undefined) => ['story', uid]
  * The latest story state, for the 3D world and the dialogue box (outside React Query's reach inside the canvas),
  * and a finished quest's reward until the player has seen it.
  */
-export const useStoryStore = create<{ state: StoryState | null; reward: StoryReward | null }>(() => ({ state: null, reward: null }))
+export const useStoryStore = create<{ uid?: string; state: StoryState | null; reward: StoryReward | null }>(() => ({ state: null, reward: null }))
 
 // Development builds only: lets automated tests read the story state.
 if (import.meta.env.DEV) (window as unknown as { __story: typeof useStoryStore }).__story = useStoryStore
@@ -24,4 +25,10 @@ export async function storySync(event?: 'talk' | 'deliver' | 'sail', target?: st
 }
 
 /** Loads the story; battles and the boss refresh it (useProgressRefresh), which moves won battles into the story. */
-export const useStory = (uid: string | undefined) => useQuery({ queryKey: storyKey(uid), enabled: Boolean(uid), queryFn: () => storySync() })
+export function useStory(uid: string | undefined) {
+  // Another player signed in on this device: forget the last one's story at once, not when the new one arrives.
+  useEffect(() => {
+    if (useStoryStore.getState().uid !== uid) useStoryStore.setState({ uid, state: null, reward: null })
+  }, [uid])
+  return useQuery({ queryKey: storyKey(uid), enabled: Boolean(uid), queryFn: () => storySync() })
+}

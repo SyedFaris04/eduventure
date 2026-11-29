@@ -30,7 +30,7 @@ test('the first quest: walk, meet the Elder, win a battle, collect the reward; H
   await expect(page.getByRole('dialog', { name: 'Elder Rowan' })).toContainText("You've come just in time")
   for (let i = 0; i < 3; i++) await page.getByRole('dialog', { name: 'Elder Rowan' }).getByRole('button', { name: /Next|Close/ }).first().click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(tracker).toContainText('Calm confused monsters: 0/1')
+  await expect(tracker).toContainText('Calm confused monsters in Greenhaven Kampung: 0/1')
   // The walk to the Elder taught walking, and talking is done: the camera tip is next.
   await expect(page.getByRole('status').filter({ hasText: 'Hold the right mouse button' })).toBeVisible()
 

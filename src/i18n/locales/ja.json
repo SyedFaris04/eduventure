@@ -1463,7 +1463,7 @@
     "onward": "つづける",
     "goal": {
       "talk": "{{name}}と話す",
-      "win": "まよったモンスターをしずめる：{{done}}/{{n}}",
+      "win": "{{place}}のまよったモンスターをしずめる：{{done}}/{{n}}",
       "deliver": "{{name}}に{{material}}：{{done}}/{{n}}",
       "boss": "{{name}}をたおす",
       "sail": "ハミドさんの船で{{place}}へ"

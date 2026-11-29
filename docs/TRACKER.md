@@ -4,6 +4,98 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 2: Phase 1 (story and first adventure)
+
+**1. Current phase:** Phase 1 of the improvement roadmap, core experience (branch `story-ch1`, merged). The owner
+dropped the separate test project (decision #59).
+
+**2. Implemented this session** (decision #60)
+- **Quest system on the server:** `story_sync` checks each step against what really happened and pays each reward once.
+- **Chapter one, "The Lost Knowledge", in Greenhaven:** five quests with story conversations in 7 languages:
+  1. meet Elder Rowan and win a first battle (Leaf Crown);
+  2. Nori's supplies;
+  3. confused monsters;
+  4. restore the Knowledge Crystal by beating the Guardian (the "Knowledge Guardian" title);
+  5. sail to Science Island.
+- **In the world:**
+  - a quest card and quest list;
+  - a gold marker over whoever is next;
+  - "Quest complete!" with the next quest;
+  - the Knowledge Crystal, dim until its quest is won.
+- **Guided first adventure:** one tip at a time (walk, camera, talk, battle, harvest), worded for keys or touch, done
+  by doing, skippable, remembered on the device.
+- **Home:** shows the next quest; story titles appear in the title picker.
+
+**3. Tested and passed**
+- **Server:** `tests/rls/story.test.ts`, 5 passed on the live project:
+  - steps only move for the right event;
+  - wins from before a step don't count;
+  - the reward pays once (the Leaf Crown included);
+  - materials are really taken;
+  - progress can't be written, and nobody else can read it.
+- **Unit tests:** 558 passed, 1 skipped (the C++ compile).
+- **Browser tests:**
+  - the world test now plays the whole first quest: tips, story talk, the tracker, a battle, the reward, the Leaf
+    Crown in the shop;
+  - every browser test has now run this week: world, landscape, phone fit at every size, first-run, islands,
+    harvest, board, pet, island, parents, hall and offline. All pass.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested**
+- **Later quests in the browser:** quests 2 to 5 are checked by the server test and unit tests, but no browser test
+  plays them through to the voyage.
+- **Real phone:** the tips and the crystal haven't been seen on the owner's phone.
+
+**5. Existing features modified**
+- **World:** the dialogue box (story conversations), the world's talk routing, the HUD, the battle refresh.
+- **Shared:** the modal (always takes taps), the title picker and `set_title` (story titles), Home (both layouts).
+- **Map:** the Greenhaven map (the crystal at 14, 31).
+- **Tests:** the world test.
+
+**6. Bugs discovered**
+- **Modals in the world:** modals inside the world's overlay ignored taps, so the reward and quest list couldn't be
+  closed.
+- **Walking tip:** loading into the world counted as walking, so the walking tip vanished before the player moved.
+- **Hidden goal count:** the goal line hid the count on the HUD card, and didn't say only Greenhaven's monsters
+  count.
+- **Stale story:** a second player on the same device briefly saw the first one's story.
+
+**7. Bugs fixed:** all four in item 6, each with a test that failed first.
+
+**8. Remaining blockers**
+- **Owner choices:** a privacy-request address, and a lawyer's check of the privacy page.
+- **Owner setup:** custom SMTP, and deploying the room server (needed for Phase 4, multiplayer).
+- **Before the public beta:** clear the test accounts from the live database (decision #59).
+
+**9. Files modified**
+- **New:**
+  - `src/features/story/*`, `src/features/tutorial/*`;
+  - `src/world3d/{QuestMarker,KnowledgeCrystal}.tsx`, `src/world3d/crystalLook(.test).ts`;
+  - `supabase/migrations/20261129100000_story.sql`, `tests/rls/story.test.ts`.
+- **Changed:**
+  - `src/features/world/{WorldPage,DialogueBox}.tsx`, `src/world3d/World3D.tsx`,
+    `src/features/battle/BattlePanel.tsx`;
+  - `src/features/home/{HomePage,HomeLobby}.tsx`, `src/features/character/TitlePicker(.test).tsx`;
+  - `src/components/ui/Modal.tsx`, `src/game/{store,map}.ts`, `src/game/maps/greenhaven.ts`;
+  - `src/i18n/locales/*`, `src/test-setup.ts`, `tests/e2e/world.spec.ts`.
+- **Docs:** `docs/decisions.md` (#59, #60), the audit, this tracker.
+
+**10. Database and security changes**
+- **Story migration (pushed):** three tables. Players can only read their own progress and the quest content.
+- **`story_sync`:** `security definer`, a per-player lock, events used once, rewards once.
+- **`set_title`:** also accepts titles earned in the story.
+
+**11. Performance observations:** one small extra 3D group per island (the marker) and in Greenhaven (the crystal).
+No new frame-rate measurements.
+
+**12. Next three tasks**
+1. **Phase 2, learning:** the six-level mastery dashboard and skill tree, and a chapter on each island using the same
+   quest system (Science Island first).
+2. **Phase 3, progression:** achievements and an Adventure Journal (quests and missions together), boss phases and
+   rewards.
+3. **A full browser run of quests 2 to 5:** add it once the Science Island chapter exists, so the voyage is tested
+   end to end.
+
 ## Session 29 Nov 2026
 
 **1. Current phase:** Phase 0.5, beta readiness (branch `beta-basics`, merged).

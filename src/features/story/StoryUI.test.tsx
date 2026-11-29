@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { initI18n } from '../../i18n'
 import { useGame } from '../../game/store'
@@ -9,7 +9,7 @@ import type { StoryState } from './storyRules'
 const rpc = vi.hoisted(() => vi.fn(async () => ({ data: { quest: null, done: [] } as unknown, error: null })))
 vi.mock('../../services/supabase', () => ({ supabase: { rpc }, isSupabaseConfigured: true }))
 
-const { useStoryStore } = await import('./storyApi')
+const { useStory, useStoryStore } = await import('./storyApi')
 const { QuestTracker } = await import('./QuestTracker')
 const { QuestReward } = await import('./QuestReward')
 const { NextQuest } = await import('./NextQuest')
@@ -74,11 +74,17 @@ describe('story in the world', () => {
     useStoryStore.setState({ state: at('gh_corruption', 2, 2, ['gh_arrival', 'gh_supplies']) })
     const { unmount } = wrap(<NextQuest />)
     expect(screen.getByText('Confused Monsters')).toBeTruthy()
-    expect(screen.getByText('Calm confused monsters: 2/3')).toBeTruthy()
+    expect(screen.getByText('Calm confused monsters in Greenhaven Kampung: 2/3')).toBeTruthy()
     unmount()
     useStoryStore.setState({ state: { quest: null, done: CHAPTER_ONE.map((q) => q.id) } })
     wrap(<NextQuest />)
     expect(screen.getByText(/Chapter one is complete/)).toBeTruthy()
+  })
+
+  it("another player signing in on this device clears the last one's story at once", () => {
+    useStoryStore.setState({ uid: 'player-a', state: at('gh_crystal', 2) })
+    renderHook(() => useStory('player-b'), { wrapper: ({ children }) => <QueryClientProvider client={new QueryClient()}>{children}</QueryClientProvider> })
+    expect(useStoryStore.getState()).toMatchObject({ uid: 'player-b', state: null })
   })
 
   it('a finished quest shows its rewards and the next quest, once', () => {

@@ -31,7 +31,7 @@ export function goal(s: StoryState): { key: string; params: Record<string, strin
     case 'talk':
       return { key: 'story.goal.talk', params: { npc: step.target } }
     case 'win':
-      return { key: 'story.goal.win', params: { n: step.amount, done } }
+      return { key: 'story.goal.win', params: { n: step.amount, done, place: step.target } }
     case 'deliver':
       return { key: 'story.goal.deliver', params: { n: step.amount, done, material: step.target, npc: s.quest!.giver } }
     case 'boss':

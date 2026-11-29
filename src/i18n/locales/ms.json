@@ -1463,7 +1463,7 @@
     "onward": "Teruskan",
     "goal": {
       "talk": "Bercakap dengan {{name}}",
-      "win": "Tenangkan raksasa yang keliru: {{done}}/{{n}}",
+      "win": "Tenangkan raksasa yang keliru di {{place}}: {{done}}/{{n}}",
       "deliver": "{{material}} untuk {{name}}: {{done}}/{{n}}",
       "boss": "Kalahkan {{name}}",
       "sail": "Belayar ke {{place}} bersama Pak Hamid"
