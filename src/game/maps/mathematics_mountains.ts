@@ -18,6 +18,7 @@ export const MATHEMATICS_MOUNTAINS: MapSource = {
     { name: 'Sundial Terraces', x0: 0, y0: 42, x1: 43, y1: 59 },
   ],
   legend: {
+    '!': { tile: 'grass', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
     '@': { tile: 'grass', npc: 'mathematician', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
@@ -53,7 +54,7 @@ export const MATHEMATICS_MOUNTAINS: MapSource = {
   },
   rows: [
     'PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP',
-    'P..........................................................P',
+    'P!........................................................!P',
     'P.....t..tt..t..t.t..............................oo..o.....P',
     'P.tt..t.........tttt.....................o......o.....oc.o.P',
     'P...t...tt...t.t.............a.............o...o.........o.P',
@@ -94,7 +95,7 @@ export const MATHEMATICS_MOUNTAINS: MapSource = {
     'T..99999999999=99b.I..I..I..I..I...R....b..T...............P',
     'Tb.99999999999=99........T.....R.bT........T...............P',
     'TT.RT.........=.....T...RT...Rb....b..T....T...............P',
-    'Tb...T..b...TT=.R...T.=====.T....T.......T.T...............P',
+    'Tb...T..b...TT=.R...T.=====.T!...T.......T.T...............P',
     'T.....T.T.....=....T.b=b.ffffff.ffffffffb..T..888888888888.P',
     'TTR.T.T...T.b.=....D..=...7777777777777b.T.T..888888888888.P',
     'T..sssssssss..=Tb....T=...7777777777777....T..888888888888.P',

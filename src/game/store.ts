@@ -10,6 +10,7 @@ export type Prompt =
   | { kind: 'harvest'; x: number; y: number; material: Material }
   | { kind: 'workbench' }
   | { kind: 'board' }
+  | { kind: 'chest'; x: number; y: number }
 
 type GameState = {
   /** Joystick vector in screen space (−1..1); keyboard is read inside Phaser. */
@@ -52,6 +53,8 @@ type GameState = {
   buildHover: { x: number; y: number } | null
   /** The camp workbench is open. */
   workbench: boolean
+  /** A chest the player asked to open (src/features/treasure/ChestOpener). */
+  chestReq: { x: number; y: number; seq: number } | null
   /** The island's camp board is open. */
   board: boolean
   /** The settings panel is open. */
@@ -89,6 +92,7 @@ export const useGame = create<GameState>(() => ({
   buildHover: null,
   workbench: false,
   board: false,
+  chestReq: null,
   settings: false,
   travel: null,
   area: null,

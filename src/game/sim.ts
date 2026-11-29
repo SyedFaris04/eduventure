@@ -34,6 +34,8 @@ export class WorldSim {
   cameraYaw = Math.PI / 4
   /** Harvest nodes ("x,y") this player harvested recently: they show as regrowing and offer nothing. */
   regrowing = new Set<string>()
+  /** Treasure chests ("x,y") this player has opened: they stay open and offer nothing. */
+  opened = new Set<string>()
   /** Tiles taken by things built on My island ("x,y"); updated as items are placed, moved or removed. */
   extraBlocked = new Set<string>()
   readonly blocked = (x: number, y: number) => this.map.blocked(x, y) || this.extraBlocked.has(`${x},${y}`)
@@ -165,6 +167,9 @@ export class WorldSim {
     if (monster) return { kind: 'monster', id: monster.id, monster: monster.kind, returning: Boolean(monster.returning) }
     const near = (k: (q: GameMap['props'][number]) => boolean) =>
       this.map.props.filter((q) => k(q) && dist({ x: q.x + 0.5, y: q.y + 0.5 }) <= INTERACT_RANGE).sort((a, b) => dist({ x: a.x + 0.5, y: a.y + 0.5 }) - dist({ x: b.x + 0.5, y: b.y + 0.5 }))[0]
+    // A closed chest comes before the trees and rocks around it (they hide it).
+    const chest = near((q) => q.kind === 'treasure_chest' && !this.opened.has(`${q.x},${q.y}`))
+    if (chest) return { kind: 'chest', x: chest.x, y: chest.y }
     const camp = near((q) => q.kind === 'workbench' || q.kind === 'whiteboard')
     if (camp) return { kind: camp.kind === 'workbench' ? 'workbench' : 'board' }
     const node = near((q) => q.kind in HARVEST && !this.regrowing.has(`${q.x},${q.y}`))

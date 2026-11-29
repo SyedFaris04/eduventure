@@ -40,6 +40,7 @@ import { BuildGhost } from './BuildGhost'
 import { isBuildTap } from './buildTap'
 import { QuestMarker } from './QuestMarker'
 import { KnowledgeCrystal } from './KnowledgeCrystal'
+import { TreasureChests } from './TreasureChests'
 import { useStoryStore } from '../features/story/storyApi'
 import { storyDialogue } from '../features/story/storyRules'
 import { DefeatBurst } from './DefeatBurst'
@@ -87,6 +88,7 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       if (prompt?.kind === 'monster') useGame.setState({ battle: { monsterId: prompt.id, monster: prompt.monster, returning: prompt.returning } })
       if (prompt?.kind === 'boss') useGame.setState({ boss: prompt.id })
       if (prompt?.kind === 'harvest') useGame.setState((s) => ({ slashReq: { x: prompt.x, y: prompt.y, material: prompt.material, seq: (s.slashReq?.seq ?? 0) + 1 } }))
+      if (prompt?.kind === 'chest') useGame.setState((s) => ({ chestReq: { x: prompt.x, y: prompt.y, seq: (s.chestReq?.seq ?? 0) + 1 } }))
       if (prompt?.kind === 'workbench') useGame.setState({ workbench: true })
       if (prompt?.kind === 'board') useGame.setState({ board: true })
     }
@@ -320,11 +322,11 @@ let buildTaps = 0
 const NO_ITEMS: Placed[] = []
 
 /** Identity of a prompt, so the store only changes when the thing nearby changes. */
-const promptKey = (p: Prompt | null) => (!p ? '' : p.kind === 'harvest' ? `harvest:${p.x},${p.y}` : p.kind === 'workbench' || p.kind === 'board' ? p.kind : `${p.kind}:${p.id}`)
+const promptKey = (p: Prompt | null) => (!p ? '' : p.kind === 'harvest' || p.kind === 'chest' ? `${p.kind}:${p.x},${p.y}` : p.kind === 'workbench' || p.kind === 'board' ? p.kind : `${p.kind}:${p.id}`)
 
 const NO_FESTIVALS: FestivalKind[] = []
 
-export default function World3D({ hero, pet, returning = 0, regrowing = NONE, built = NONE, festivals = NO_FESTIVALS, map, atArrival = false, startAt, island = NO_ITEMS }: { hero: Appearance; pet?: Pet | null; returning?: number; regrowing?: Set<string>; built?: Set<string>; festivals?: FestivalKind[]; map: GameMap; atArrival?: boolean; startAt?: { x: number; y: number }; island?: Placed[] }) {
+export default function World3D({ hero, pet, returning = 0, regrowing = NONE, opened = NONE, built = NONE, festivals = NO_FESTIVALS, map, atArrival = false, startAt, island = NO_ITEMS }: { hero: Appearance; pet?: Pet | null; returning?: number; regrowing?: Set<string>; opened?: Set<string>; built?: Set<string>; festivals?: FestivalKind[]; map: GameMap; atArrival?: boolean; startAt?: { x: number; y: number }; island?: Placed[] }) {
   const sim = useMemo(() => {
     const s = new WorldSim(map, Math.random, { atArrival, start: startAt })
     // Development only: /dev/world?at=x,y starts the hero on that tile (for screenshots).
@@ -337,6 +339,9 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, bu
   useEffect(() => {
     sim.regrowing = regrowing
   }, [sim, regrowing])
+  useEffect(() => {
+    sim.opened = opened
+  }, [sim, opened])
   // Things built on My island block walking as soon as they are placed.
   useEffect(() => {
     sim.extraBlocked = blockedTiles(island)
@@ -387,6 +392,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, bu
       <Bosses sim={sim} reduced={reduced} />
       <QuestMarker sim={sim} reduced={reduced} />
       <KnowledgeCrystal map={map} reduced={reduced} />
+      <TreasureChests map={map} opened={opened} reduced={reduced} />
       <Hero sim={sim} appearance={hero} reduced={reduced} />
       <PetFollower leader={sim} pet={pet} reduced={reduced} />
       <OtherPlayers sim={sim} client={room} reduced={reduced} lowQuality={level === 'low'} />

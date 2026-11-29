@@ -20,6 +20,7 @@ export const SCIENCE_ISLAND: MapSource = {
     { name: 'Hutan Borneo', x0: 0, y0: 16, x1: 43, y1: 59 },
   ],
   legend: {
+    '!': { tile: 'grass', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
     c: { tile: 'grass', prop: 'crystal', blocks: true }, // crystal rock (needs a pickaxe)
@@ -54,7 +55,7 @@ export const SCIENCE_ISLAND: MapSource = {
     'T..........................................................T',
     'T.........t..,..t..t......................oo.....oo.....o..T',
     'T.,t...ttt.t...tt.t.,..................o.................o.T',
-    'T..tt....tt..t..t.tt.........a..........c.o.......o........T',
+    'T..tt...!tt..t..t.tt.........a..........c.o.......o........T',
     'T..t...tt.tt.t.t............................oo......o......T',
     'T..t....t.t.,,.t.............k............,.o..........o...T',
     'T..ttt...,..t..tt.tt....................o..o.....,.........T',
@@ -103,9 +104,9 @@ export const SCIENCE_ISLAND: MapSource = {
     'T...R.T..bM...,Fb,,,,-,,,,,,,.bGTGF.....sssT..555555555555.T',
     'T.bM...b...Rb.,,,,,,,-,,D,,,,M.M.T....R.sGsT..555555555555.T',
     'T....T.M..MT..b,,,,F,-,,,b,,,.b...F.....sGsT..555555555555.T',
-    'T.............,-------------,b.......R..sGsT.........,.....T',
+    'T.............,-------------,b.......R..sGsT.........,....!T',
     'T.bT..........,,F,,,,-,,,,,,,b...RM..bFFsGsTTTTTTTTTTTTTTTTT',
-    'T.....T.F....F,,,,,,,-,,,,,,,..F...b.bT.sssT~~~~~~~~~~~~~~~~',
+    'T!....T.F....F,,,,,,,-,,,,,,,..F...b.bT.sssT~~~~~~~~~~~~~~~~',
     'TsssssssssssssssssssBAsssssssssssssssssssssT~~~~~~~~~~~~~~~~',
     'TGGsGGGGGssGGGssGs~~~J~~~GGGGGsGsGsGGssssGGT~~~~~~~~~~~~~~~~',
     'Tsssssssssssssssss~~~J~~~ssssssssssssssssssT~~~~~~~~~~~~~~~~',

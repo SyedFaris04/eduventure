@@ -451,3 +451,13 @@ Phase 6 of the improvement roadmap (brief, part 17).
 - **The first run found one problem in four places:** the link blue (`#4fa3c7` on cream, about 2.7:1). The token is
   now `#1f6f99` (5.2:1 on cream, 5.5:1 on white). Every page then passed.
 - **Still to do by hand:** a screen-reader walk-through on a real phone, and keyboard play through a whole quest.
+
+## 71. Hidden treasure chests on every island (2026-11-29)
+The brief's part 13 (hidden chests, secret places, region discovery rewards).
+- **15 chests, three per island,** in quiet corners half-hidden by trees or buildings. A script picked open tiles
+  with cover, far from the jetty, spread apart and reachable on foot; a unit test checks each can be reached.
+- **Opening one pays 20 gold and 10 XP once.** `open_chest` records it, the chest stays open, and the "Treasure
+  Hunter" achievement counts 5. The server can't see where a player stands, so a script could open all 15 from
+  anywhere: it would gain 15 small rewards once.
+- **Closed chests twinkle and offer "Open the chest"** before the trees around them.
+- **Not done:** weather. More effects would cost frame rate on low-end phones, and those aren't measured yet.

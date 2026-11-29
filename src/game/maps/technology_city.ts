@@ -19,6 +19,7 @@ export const TECHNOLOGY_CITY: MapSource = {
     { name: 'Server Gardens', x0: 0, y0: 16, x1: 43, y1: 59 },
   ],
   legend: {
+    '!': { tile: 'metal', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
     '@': { tile: 'metal', npc: 'engineer', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'metal', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'metal', prop: 'harvest_rock', blocks: true }, // rock node (stone)
@@ -54,7 +55,7 @@ export const TECHNOLOGY_CITY: MapSource = {
     'V..t.t...tt.t.t.t..t....................o......o...........V',
     'V...t.tt.....tt...tt...........................coo.........V',
     'V.ttt.ttt....................a............o..c....o........V',
-    'V.....t.......t....t.....................o..oo...o.........V',
+    'V.....t!......t....t.....................o..oo...o.........V',
     'V.t.tt.ttt....t..t...........k.........oc.............o....V',
     'V......t....tt..t........................o.......o....o....V',
     'V.t......t.........t......n......l..........o.....o.o.o..o.V',
@@ -102,12 +103,12 @@ export const TECHNOLOGY_CITY: MapSource = {
     'V.ggggggggggggg......=......3333333333333..V..222222222222.V',
     'V.gggHHgggggggg......=..@...3333333333333..V..222222222222.V',
     'VVgggggggHgggHg......=..V.H.3333333333333..V..222222222222.V',
-    'V.ggggggggggggg.....L=L.....3333333333333..V...............V',
+    'V.ggggggggggggg.....L=L.....3333333333333..V..............!V',
     'V.ggHgggggggggg......=......H..........V...VVVVVVVVVVVVVVVVV',
     'VV..VV.........H..H..=.....V...............V~~~~~~~~~~~~~~~~',
     'V...........H.......=BA==.V................V~~~~~~~~~~~~~~~~',
     'V.....HV..........~~~~J~~~~..V.............V~~~~~~~~~~~~~~~~',
-    'V.................~~~~J~~~~...........V....V~~~~~~~~~~~~~~~~',
+    'V!................~~~~J~~~~...........V....V~~~~~~~~~~~~~~~~',
     'VVVVVVVVVVVVVVVVVV~~~~J~~~~VVVVVVVVVVVVVVVVV~~~~~~~~~~~~~~~~',
   ],
 }

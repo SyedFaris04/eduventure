@@ -2108,6 +2108,10 @@
     "language_explorer": {
       "name": "Explorador de idiomas",
       "how": "Lleva 5 temas de idiomas a Mejorando."
+    },
+    "treasure_hunter": {
+      "name": "Cazatesoros",
+      "how": "Encuentra 5 cofres del tesoro escondidos."
     }
   },
   "visits": {
@@ -2147,5 +2151,11 @@
       "c07": "¡Muy creativo!",
       "c08": "¡Quiero volver!"
     }
+  },
+  "treasure": {
+    "open": "Abrir el cofre",
+    "found": "¡Tesoro! +{{gold}} de oro, +{{xp}} XP",
+    "already": "Ya abriste este cofre.",
+    "generic": "No se pudo abrir. Inténtalo de nuevo."
   }
 }

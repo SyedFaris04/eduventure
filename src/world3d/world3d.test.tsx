@@ -11,6 +11,7 @@ vi.mock('../features/authentication/useSession', () => ({ useSession: () => ({ s
 vi.mock('../features/harvest/harvestApi', () => ({ useRegrowing: () => ({ data: undefined }), useCamp: () => ({ data: undefined }) }))
 vi.mock('../features/festival/festivalApi', () => ({ useFestivals: () => ({ data: undefined }) }))
 vi.mock('../features/island/islandApi', () => ({ useIslandItems: () => ({ data: undefined }) }))
+vi.mock('../features/treasure/treasureApi', () => ({ useMyChests: () => ({ data: undefined }) }))
 vi.mock('./World3D', () => ({
   default: () => {
     world.renders++
