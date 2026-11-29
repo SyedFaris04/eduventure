@@ -14,7 +14,7 @@
   --color-path-dark: #d9894a;
   --color-cream: #fff6e3;
   --color-water: #9ed8f0;
-  --color-water-dark: #4fa3c7;
+  --color-water-dark: #1f6f99; /* 5.2:1 on cream, enough for link text (WCAG AA, decision #70) */
   --color-wood: #8a5a3b;
   --color-wood-dark: #5c3a24;
   --color-ink: #3b2a1e;

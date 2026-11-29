@@ -54,6 +54,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
     "@capacitor/android": "8.6.2",
     "@capacitor/cli": "8.6.2",
     "@gltf-transform/core": "^4.5.1",
