@@ -332,3 +332,18 @@ Phase 2 of the improvement roadmap (brief, part 5).
   curriculum and the player's level call for, because locking questions would block what a student's school is
   teaching now.
 - **No database change.** The page reads rows the player could already read (RLS: own rows).
+
+## 62. Story chapter two, "The Withering Forest", on Science Island (2026-11-29)
+Phase 2's learning quests, on the quest system of #60 (no new server code; new rows only).
+- **A new NPC, Dr. Aisyah,** a field scientist at the research station by Science Island's town path.
+- **The quests teach how science works:**
+  - observe: calm 2 of the island's monsters;
+  - gather evidence: 3 herbs and 2 stone;
+  - run an experiment: calm 4 more and see the plants recover;
+  - the source: Raja Rafflesia, which island bosses' level-5 rule still gates (she says so); the reward is the
+    "Forest Guardian" title;
+  - sail on to the Mathematics Mountains.
+  Only Science Island's monsters count, and the goal line names the island.
+- **The quest list shows the chapter under way.** "Every chapter is done" now means the last chapter is finished.
+- **Next chapters** (the Mathematics Mountains, Technology City, the Language Kingdom) follow the same pattern: an NPC,
+  a migration of quests, story text in 7 languages, and a browser check on the island.

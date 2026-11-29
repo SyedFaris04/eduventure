@@ -54,5 +54,63 @@ export const CHAPTER_ONE: { id: string; giver: NpcId; steps: Step[] }[] = [
   },
 ]
 
+/** Chapter two, "The Withering Forest", on Science Island with Dr. Aisyah (decision #62). */
+export const CHAPTER_TWO: { id: string; giver: NpcId; steps: Step[] }[] = [
+  {
+    id: 'sc_station',
+    giver: 'scientist',
+    steps: [
+      { kind: 'talk', target: 'scientist', amount: 1 },
+      { kind: 'win', target: 'science_island', amount: 2 },
+      { kind: 'talk', target: 'scientist', amount: 1 },
+    ],
+  },
+  {
+    id: 'sc_samples',
+    giver: 'scientist',
+    steps: [
+      { kind: 'talk', target: 'scientist', amount: 1 },
+      { kind: 'deliver', target: 'herbs', amount: 3 },
+      { kind: 'deliver', target: 'stone', amount: 2 },
+    ],
+  },
+  {
+    id: 'sc_experiment',
+    giver: 'scientist',
+    steps: [
+      { kind: 'talk', target: 'scientist', amount: 1 },
+      { kind: 'win', target: 'science_island', amount: 4 },
+      { kind: 'talk', target: 'scientist', amount: 1 },
+    ],
+  },
+  {
+    id: 'sc_rafflesia',
+    giver: 'scientist',
+    steps: [
+      { kind: 'talk', target: 'scientist', amount: 1 },
+      { kind: 'boss', target: 'raja_rafflesia', amount: 1 },
+      { kind: 'talk', target: 'scientist', amount: 1 },
+    ],
+  },
+  {
+    id: 'sc_voyage',
+    giver: 'boatman',
+    steps: [
+      { kind: 'talk', target: 'boatman', amount: 1 },
+      { kind: 'sail', target: 'mathematics_mountains', amount: 1 },
+    ],
+  },
+]
+
+/** Every chapter in story order; the quest list shows the chapter under way. */
+export const CHAPTERS = [
+  { id: 'greenhaven', quests: CHAPTER_ONE },
+  { id: 'science_island', quests: CHAPTER_TWO },
+]
+export const ALL_QUESTS = CHAPTERS.flatMap((c) => c.quests)
+
 /** Titles the story awards, and the quest that awards each (public.story_quests.title; a test checks they match). */
-export const STORY_TITLES = [{ key: 'knowledge_guardian', quest: 'gh_crystal' }]
+export const STORY_TITLES = [
+  { key: 'knowledge_guardian', quest: 'gh_crystal' },
+  { key: 'forest_guardian', quest: 'sc_rafflesia' },
+]

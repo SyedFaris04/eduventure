@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import sql from '../../../supabase/migrations/20261129100000_story.sql?raw'
+// Every story migration, in order (chapter one, then each later chapter).
+const sql = Object.values(import.meta.glob<string>('../../../supabase/migrations/*_story*.sql', { eager: true, query: '?raw', import: 'default' })).join('\n')
 import en from '../../i18n/locales/en.json'
-import { CHAPTER_ONE, STORY_TITLES } from './chapters'
+import { ALL_QUESTS, CHAPTER_ONE, CHAPTERS, STORY_TITLES } from './chapters'
 import { goal, markerFor, storyDialogue, storyNpc, type StoryState } from './storyRules'
 
 const at = (id: string, step: number, progress = 0): StoryState => ({
@@ -40,29 +41,34 @@ describe('story rules', () => {
   })
 })
 
-describe('chapter one', () => {
-  it('matches the quests and steps in the database', () => {
-    const quests = [...sql.matchAll(/\('(gh_\w+)', 'greenhaven', (\d+), '(\w+)'/g)].map((m) => ({ id: m[1], giver: m[3] }))
-    expect(CHAPTER_ONE.map(({ id, giver }) => ({ id, giver }))).toEqual(quests)
-    const steps = [...sql.matchAll(/\('(gh_\w+)', (\d+), '(\w+)', '(\w+)', (\d+)\)/g)].map((m) => `${m[1]} ${m[2]} ${m[3]} ${m[4]} ${m[5]}`)
-    expect(CHAPTER_ONE.flatMap((q) => q.steps.map((s, i) => `${q.id} ${i + 1} ${s.kind} ${s.target} ${s.amount}`))).toEqual(steps)
+describe('the chapters', () => {
+  it('match the quests (in order, chapter by chapter) and steps in the database', () => {
+    const quests = [...sql.matchAll(/\('(\w+)', '(\w+)', (\d+), '(\w+)', \d+, \d+,/g)].map((m) => ({ id: m[1], chapter: m[2], sort: Number(m[3]), giver: m[4] }))
+    expect(quests.map((q) => q.sort)).toEqual(quests.map((_, i) => i + 1))
+    expect(CHAPTERS.flatMap((c) => c.quests.map(({ id, giver }) => ({ id, chapter: c.id, giver })))).toEqual(quests.map(({ id, chapter, giver }) => ({ id, chapter, giver })))
+    const steps = [...sql.matchAll(/\('(\w+)', (\d+), '(\w+)', '(\w+)', (\d+)\)/g)].map((m) => `${m[1]} ${m[2]} ${m[3]} ${m[4]} ${m[5]}`)
+    expect(ALL_QUESTS.flatMap((q) => q.steps.map((s, i) => `${q.id} ${i + 1} ${s.kind} ${s.target} ${s.amount}`))).toEqual(steps)
+  })
+
+  it('each chapter ends by sailing on to the next island', () => {
+    for (const c of CHAPTERS) expect(c.quests.at(-1)!.steps.at(-1)!.kind, c.id).toBe('sail')
   })
 
   it('story titles match the quests that award them in the database', () => {
-    const titles = [...sql.matchAll(/\('(gh_\w+)', 'greenhaven', \d+, '\w+', \d+, \d+, (?:'\w+'|null), '(\w+)'\)/g)].map((m) => ({ key: m[2], quest: m[1] }))
+    const titles = [...sql.matchAll(/\('(\w+)', '\w+', \d+, '\w+', \d+, \d+, (?:'\w+'|null), '(\w+)'\)/g)].map((m) => ({ key: m[2], quest: m[1] }))
     expect(STORY_TITLES).toEqual(titles)
   })
 
   it('every quest starts with a conversation (a quest is never only things the server cannot check)', () => {
-    for (const q of CHAPTER_ONE) {
+    for (const q of ALL_QUESTS) {
       expect(q.steps[0].kind, q.id).toBe('talk')
-      expect(q.steps.some((s) => s.kind === 'win' || s.kind === 'boss' || s.kind === 'deliver') || q.id === 'gh_voyage', q.id).toBe(true)
+      expect(q.steps.some((s) => s.kind === 'win' || s.kind === 'boss' || s.kind === 'deliver') || q.id.endsWith('_voyage'), q.id).toBe(true)
     }
   })
 
   it('has a title, words for every conversation and a reward line for every quest', () => {
     const story = (en as unknown as { story: { quests: Record<string, { title: string; done: string; talk: Record<string, string[]> }> } }).story
-    for (const q of CHAPTER_ONE) {
+    for (const q of ALL_QUESTS) {
       const text = story.quests[q.id]
       expect(text?.title, q.id).toBeTruthy()
       expect(text.done, q.id).toBeTruthy()

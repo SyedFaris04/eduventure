@@ -486,6 +486,13 @@
       "pages": [
         "Selamat datang ke Dewan Bahasa! Masuklah dan belajar bahasa baharu bersama saya."
       ]
+    },
+    "scientist": {
+      "name": "Dr. Aisyah",
+      "pages": [
+        "Selamat datang ke stesen penyelidikan, {{name}}! Saya mengkaji bagaimana hutan hujan kekal sihat.",
+        "Setiap tumbuhan dan haiwan di sini bergantung antara satu sama lain. Sains membantu kita memahaminya."
+      ]
     }
   },
   "monsters": {
@@ -731,7 +738,8 @@
     "island_explorer": "Penjelajah Pulau",
     "scholar_of_the_seas": "Cendekiawan Lautan",
     "locked": "{{title}} (tahap {{level}})",
-    "knowledge_guardian": "Penjaga Ilmu"
+    "knowledge_guardian": "Penjaga Ilmu",
+    "forest_guardian": "Penjaga Hutan"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1445,7 +1453,6 @@
     }
   },
   "story": {
-    "chapter": "Bab 1 · Ilmu yang Hilang",
     "quest": "Misi",
     "open": "Buka senarai misi",
     "listTitle": "Misi",
@@ -1454,7 +1461,7 @@
     "later": "Nanti",
     "complete": "Misi selesai!",
     "next": "Seterusnya: {{title}}",
-    "chapterDone": "Bab satu selesai! Pengembaraan baharu akan datang tidak lama lagi.",
+    "chapterDone": "Anda sudah tamatkan semua bab setakat ini! Pengembaraan baharu akan datang tidak lama lagi.",
     "xp": "+{{n}} XP",
     "gold": "+{{n}} emas",
     "item": "Barang baharu: {{name}}",
@@ -1537,7 +1544,80 @@
             "Naiklah bot saya bila-bila masa anda bersedia, Penjaga, dan pilih Pulau Sains."
           ]
         }
+      },
+      "sc_station": {
+        "title": "Stesen Penyelidikan",
+        "done": "Dr. Aisyah sudah dapat petunjuk pertama tentang hutan yang layu.",
+        "talk": {
+          "1": [
+            "Anda tentu Penjaga Ilmu dari Greenhaven! Saya Dr. Aisyah.",
+            "Hutan ini semakin layu: daun menjadi kelabu dan haiwan menjadi keliru.",
+            "Tenangkan dua raksasa di sini supaya saya boleh memerhati tingkah laku mereka. Sains bermula dengan pemerhatian yang teliti!"
+          ],
+          "3": [
+            "Menarik! Apabila anda menjawab dengan betul, warna kelabu pada bulu mereka pudar.",
+            "Ilmu memang penawarnya. Sekarang saya perlukan sampel untuk menguji idea saya."
+          ]
+        }
+      },
+      "sc_samples": {
+        "title": "Kumpul Sampel",
+        "done": "Sampel sudah ada. Eksperimen boleh bermula!",
+        "talk": {
+          "1": [
+            "Saintis yang baik menguji idea dengan bukti.",
+            "Tolong bawakan saya 3 herba dan 2 batu. Saya akan bandingkan sampel yang sihat dan yang layu."
+          ],
+          "2": [
+            "Herba dahulu: saya perlukan 3. Pokok herba tumbuh di padang sebelah timur."
+          ],
+          "3": [
+            "Herba yang bagus! Sekarang 2 batu daripada batu-batan, untuk menguji mineral tanah."
+          ]
+        }
+      },
+      "sc_experiment": {
+        "title": "Eksperimen Aneh",
+        "done": "Eksperimen berjaya: jawapan betul menghilangkan kabus dari hutan.",
+        "talk": {
+          "1": [
+            "Ujian saya menunjukkan kabus paling tebal di tempat raksasa paling keliru.",
+            "Jika anda tenangkan empat lagi, kita boleh lihat sama ada tumbuhan pulih. Itulah eksperimen kita!"
+          ],
+          "3": [
+            "Berjaya! Tumbuhan berhampiran raksasa yang tenang kembali hijau.",
+            "Tetapi punca kabus ada di kawasan lapang timur laut: Raja Rafflesia, bunga gergasi."
+          ]
+        }
+      },
+      "sc_rafflesia": {
+        "title": "Raja Rafflesia",
+        "done": "Raja Rafflesia mekar semula, dan hutan sihat. Anda Penjaga Hutan!",
+        "talk": {
+          "1": [
+            "Raja Rafflesia, bunga terbesar di dunia, telah dirosakkan oleh kabus.",
+            "Menangi pusingan soalan sainsnya untuk menyembuhkannya. Ia kuat: wira perlu mencapai tahap 5 untuk menghadapinya."
+          ],
+          "3": [
+            "Hutan bernafas semula! Lihat warna-warna yang kembali.",
+            "Bacaan saya menunjukkan lebih banyak kabus datang dari Pergunungan Matematik. Pak Hamid boleh membawa anda ke sana."
+          ]
+        }
+      },
+      "sc_voyage": {
+        "title": "Ke Pergunungan",
+        "done": "Anda sudah tiba di Pergunungan Matematik. Bab baharu menanti!",
+        "talk": {
+          "1": [
+            "Dr. Aisyah kata kabus sedang menuju ke Pergunungan Matematik.",
+            "Naiklah bila-bila masa anda bersedia, Penjaga, dan pilih Pergunungan Matematik."
+          ]
+        }
       }
+    },
+    "chapters": {
+      "greenhaven": "Bab 1 · Ilmu yang Hilang",
+      "science_island": "Bab 2 · Hutan yang Layu"
     }
   },
   "tutorial": {

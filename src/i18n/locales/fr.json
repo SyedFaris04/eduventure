@@ -486,6 +486,13 @@
       "pages": [
         "Bienvenue dans la Salle des langues ! Entre et apprends une nouvelle langue avec moi."
       ]
+    },
+    "scientist": {
+      "name": "Dr Aisyah",
+      "pages": [
+        "Bienvenue à la station de recherche, {{name}} ! J’étudie comment la forêt tropicale reste en bonne santé.",
+        "Chaque plante et chaque animal d’ici dépend des autres. La science nous aide à comprendre comment."
+      ]
     }
   },
   "monsters": {
@@ -731,7 +738,8 @@
     "island_explorer": "Explorateur des îles",
     "scholar_of_the_seas": "Savant des mers",
     "locked": "{{title}} (niveau {{level}})",
-    "knowledge_guardian": "Gardien du Savoir"
+    "knowledge_guardian": "Gardien du Savoir",
+    "forest_guardian": "Gardien de la Forêt"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1445,7 +1453,6 @@
     }
   },
   "story": {
-    "chapter": "Chapitre 1 · Le Savoir perdu",
     "quest": "Quête",
     "open": "Ouvrir la liste des quêtes",
     "listTitle": "Quêtes",
@@ -1454,7 +1461,7 @@
     "later": "Plus tard",
     "complete": "Quête terminée !",
     "next": "Ensuite : {{title}}",
-    "chapterDone": "Le chapitre un est terminé ! De nouvelles aventures arrivent bientôt.",
+    "chapterDone": "Tu as terminé tous les chapitres pour le moment ! De nouvelles aventures arrivent bientôt.",
     "xp": "+{{n}} XP",
     "gold": "+{{n}} pièces d'or",
     "item": "Nouvel objet : {{name}}",
@@ -1537,7 +1544,80 @@
             "Monte dans mon bateau quand tu veux, Gardien, et choisis l'Île des Sciences."
           ]
         }
+      },
+      "sc_station": {
+        "title": "La station de recherche",
+        "done": "Le Dr Aisyah a ses premiers indices sur la forêt qui fane.",
+        "talk": {
+          "1": [
+            "Tu dois être le Gardien du Savoir de Greenhaven ! Je suis le Dr Aisyah.",
+            "La forêt fane : les feuilles deviennent grises et les animaux sont confus.",
+            "Calme deux monstres ici pour que je puisse observer leur comportement. La science commence par une observation attentive !"
+          ],
+          "3": [
+            "Intéressant ! Quand tu répondais juste, le gris de leur pelage s’effaçait.",
+            "Le savoir est bien le remède. Il me faut maintenant des échantillons pour tester mon idée."
+          ]
+        }
+      },
+      "sc_samples": {
+        "title": "Récolte des échantillons",
+        "done": "Les échantillons sont là. L’expérience peut commencer !",
+        "talk": {
+          "1": [
+            "Une bonne scientifique teste ses idées avec des preuves.",
+            "Apporte-moi 3 herbes et 2 pierres. Je comparerai des échantillons sains et fanés."
+          ],
+          "2": [
+            "D’abord les herbes : il m’en faut 3. Les buissons poussent dans la prairie à l’est."
+          ],
+          "3": [
+            "Belles herbes ! Maintenant 2 pierres des rochers, pour tester les minéraux du sol."
+          ]
+        }
+      },
+      "sc_experiment": {
+        "title": "L’étrange expérience",
+        "done": "L’expérience a marché : les bonnes réponses chassent la brume de la forêt.",
+        "talk": {
+          "1": [
+            "Mon test montre que la brume est plus forte là où les monstres sont le plus confus.",
+            "Si tu en calmes quatre de plus, on verra si les plantes guérissent. Voilà notre expérience !"
+          ],
+          "3": [
+            "Ça a marché ! Les plantes près des monstres calmés sont redevenues vertes.",
+            "Mais la source de la brume est dans la clairière au nord-est : Raja Rafflesia, la fleur géante."
+          ]
+        }
+      },
+      "sc_rafflesia": {
+        "title": "Raja Rafflesia",
+        "done": "Raja Rafflesia refleurit et la forêt est en bonne santé. Tu es un Gardien de la Forêt !",
+        "talk": {
+          "1": [
+            "Raja Rafflesia, la plus grande fleur du monde, a été corrompue par la brume.",
+            "Gagne ses manches de questions de sciences pour la soigner. Elle est forte : il faut être niveau 5 pour l’affronter."
+          ],
+          "3": [
+            "La forêt respire de nouveau ! Regarde les couleurs revenir.",
+            "Mes mesures montrent encore de la brume venant des Montagnes des Maths. Pak Hamid peut t’y emmener."
+          ]
+        }
+      },
+      "sc_voyage": {
+        "title": "Vers les montagnes",
+        "done": "Tu es arrivé aux Montagnes des Maths. Un nouveau chapitre t’attend !",
+        "talk": {
+          "1": [
+            "Le Dr Aisyah dit que la brume se dirige vers les Montagnes des Maths.",
+            "Monte à bord quand tu es prêt, Gardien, et choisis les Montagnes des Maths."
+          ]
+        }
       }
+    },
+    "chapters": {
+      "greenhaven": "Chapitre 1 · Le Savoir perdu",
+      "science_island": "Chapitre 2 · La Forêt qui fane"
     }
   },
   "tutorial": {

@@ -486,6 +486,13 @@
       "pages": [
         "¡Bienvenido al Salón de Idiomas! Entra y aprende un idioma nuevo conmigo."
       ]
+    },
+    "scientist": {
+      "name": "Dra. Aisyah",
+      "pages": [
+        "¡Bienvenido a la estación de investigación, {{name}}! Estudio cómo se mantiene sana la selva.",
+        "Cada planta y animal de aquí depende de los demás. La ciencia nos ayuda a entender cómo."
+      ]
     }
   },
   "monsters": {
@@ -731,7 +738,8 @@
     "island_explorer": "Explorador de Islas",
     "scholar_of_the_seas": "Sabio de los Mares",
     "locked": "{{title}} (nivel {{level}})",
-    "knowledge_guardian": "Guardián del Saber"
+    "knowledge_guardian": "Guardián del Saber",
+    "forest_guardian": "Guardián del Bosque"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1445,7 +1453,6 @@
     }
   },
   "story": {
-    "chapter": "Capítulo 1 · El Saber Perdido",
     "quest": "Misión",
     "open": "Abrir la lista de misiones",
     "listTitle": "Misiones",
@@ -1454,7 +1461,7 @@
     "later": "Más tarde",
     "complete": "¡Misión completada!",
     "next": "Siguiente: {{title}}",
-    "chapterDone": "¡Has completado el capítulo uno! Pronto llegarán nuevas aventuras.",
+    "chapterDone": "¡Has terminado todos los capítulos por ahora! Pronto llegarán nuevas aventuras.",
     "xp": "+{{n}} XP",
     "gold": "+{{n}} de oro",
     "item": "Objeto nuevo: {{name}}",
@@ -1537,7 +1544,80 @@
             "Sube a mi barca cuando quieras, Guardián, y elige la Isla de la Ciencia."
           ]
         }
+      },
+      "sc_station": {
+        "title": "La estación de investigación",
+        "done": "La Dra. Aisyah tiene sus primeras pistas sobre el bosque marchito.",
+        "talk": {
+          "1": [
+            "¡Tú debes de ser el Guardián del Saber de Greenhaven! Soy la Dra. Aisyah.",
+            "El bosque se marchita: las hojas se vuelven grises y los animales están confundidos.",
+            "Calma a dos monstruos para que pueda observar cómo se comportan. ¡La ciencia empieza con una observación cuidadosa!"
+          ],
+          "3": [
+            "¡Interesante! Cuando respondías bien, el gris de su pelaje se desvanecía.",
+            "El saber es la cura. Ahora necesito muestras para comprobar mi idea."
+          ]
+        }
+      },
+      "sc_samples": {
+        "title": "Recoge muestras",
+        "done": "Ya tengo las muestras. ¡Puede empezar el experimento!",
+        "talk": {
+          "1": [
+            "Una buena científica comprueba sus ideas con pruebas.",
+            "Tráeme 3 hierbas y 2 de piedra. Compararé muestras sanas y marchitas."
+          ],
+          "2": [
+            "Primero las hierbas: necesito 3. Los arbustos crecen en el prado del este."
+          ],
+          "3": [
+            "¡Qué buenas hierbas! Ahora 2 de piedra de las rocas, para analizar los minerales del suelo."
+          ]
+        }
+      },
+      "sc_experiment": {
+        "title": "El extraño experimento",
+        "done": "El experimento funcionó: las respuestas correctas despejan la niebla del bosque.",
+        "talk": {
+          "1": [
+            "Mi prueba muestra que la niebla es más fuerte donde los monstruos están más confundidos.",
+            "Si calmas a cuatro más, veremos si las plantas se recuperan. ¡Ese es nuestro experimento!"
+          ],
+          "3": [
+            "¡Funcionó! Las plantas cerca de los monstruos calmados vuelven a estar verdes.",
+            "Pero el origen de la niebla está en el claro del noreste: Raja Rafflesia, la flor gigante."
+          ]
+        }
+      },
+      "sc_rafflesia": {
+        "title": "Raja Rafflesia",
+        "done": "Raja Rafflesia vuelve a florecer y el bosque está sano. ¡Eres un Guardián del Bosque!",
+        "talk": {
+          "1": [
+            "Raja Rafflesia, la flor más grande del mundo, ha sido corrompida por la niebla.",
+            "Gana sus rondas de preguntas de ciencias para curarla. Es fuerte: hay que ser nivel 5 para enfrentarse a ella."
+          ],
+          "3": [
+            "¡El bosque vuelve a respirar! Mira cómo vuelven los colores.",
+            "Mis mediciones muestran más niebla que llega de las Montañas Matemáticas. Pak Hamid puede llevarte allí."
+          ]
+        }
+      },
+      "sc_voyage": {
+        "title": "Hacia las montañas",
+        "done": "Llegaste a las Montañas Matemáticas. ¡Te espera un nuevo capítulo!",
+        "talk": {
+          "1": [
+            "La Dra. Aisyah dice que la niebla va hacia las Montañas Matemáticas.",
+            "Sube cuando estés listo, Guardián, y elige las Montañas Matemáticas."
+          ]
+        }
       }
+    },
+    "chapters": {
+      "greenhaven": "Capítulo 1 · El Saber Perdido",
+      "science_island": "Capítulo 2 · El Bosque Marchito"
     }
   },
   "tutorial": {

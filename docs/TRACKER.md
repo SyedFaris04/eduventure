@@ -4,6 +4,67 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 4: Phase 2 (Science Island chapter)
+
+**1. Current phase:** Phase 2 of the improvement roadmap, learning quests on each island (branch `story-ch2`, merged).
+The mastery release passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #62)
+- **Chapter two, "The Withering Forest":** Dr. Aisyah (a new NPC at Science Island's research station) and five
+  quests:
+  1. observe (2 wins);
+  2. samples (3 herbs, 2 stone);
+  3. experiment (4 wins);
+  4. Raja Rafflesia (the "Forest Guardian" title);
+  5. sail to the Mathematics Mountains.
+  Story text in 7 languages.
+- **The quest list shows the chapter under way.**
+
+**3. Tested and passed**
+- **Server:** `tests/rls/story.test.ts`, 6 passed on the live project; new: chapter two follows the first voyage,
+  with its boss and title.
+- **Unit tests:** 569 passed, 1 skipped:
+  - every chapter matches the migrations;
+  - each chapter ends with a voyage;
+  - every quest starts with a talk;
+  - all story text exists.
+- **Browser tests:**
+  - new `story.spec.ts`: Dr. Aisyah on Science Island tells her part and the talk reaches the server (the chapter-two
+    state is a stand-in);
+  - islands (sail and fight) and landscape pass with the new map tile.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** a real player playing from chapter one into chapter two in the browser (no
+test plays the Guardian boss through to the voyage).
+
+**5. Existing features modified:**
+- **Story:** the quest list, the "every chapter done" wording.
+- **Map:** Science Island (Dr. Aisyah at 24, 51).
+- **NPC list:** the NPC types and appearances.
+
+**6. Bugs discovered:** none.
+
+**7. Bugs fixed:** none.
+
+**8. Remaining blockers:** as in part 2.
+
+**9. Files modified**
+- **New:** `supabase/migrations/20261129140000_story_science.sql`, `tests/e2e/story.spec.ts`.
+- **Changed:**
+  - `src/features/story/{chapters,QuestTracker}.ts(x)` and their tests;
+  - `src/game/{map,npcs}.ts`, `src/game/maps/science_island.ts`;
+  - `src/i18n/locales/*`, `tests/rls/story.test.ts`, `playwright.config.ts`.
+- **Docs:** decision #62, the audit, this tracker.
+
+**10. Database and security changes:** chapter two's quest and step rows (pushed). No new functions or grants.
+
+**11. Performance observations:** none new.
+
+**12. Next three tasks**
+1. **Phase 3, progression:** achievements and an Adventure Journal (quests and missions in one place).
+2. **Phase 3, bosses:** distinct boss phases and exclusive rewards.
+3. **The other three island chapters,** the same way as Science Island.
+
 ## Session 29 Nov 2026, part 3: Phase 2 (mastery and skill trees)
 
 **1. Current phase:** Phase 2 of the improvement roadmap, learning (branch `learning-dashboard`, merged). Phase 1

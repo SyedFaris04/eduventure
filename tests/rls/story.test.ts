@@ -104,6 +104,15 @@ describe.skipIf(!url || !key)('story quests (live project)', () => {
     expect(await wood()).toBe(had - 3)
   })
 
+  it('chapter two (Science Island) follows the first voyage, with its own boss and title', async () => {
+    const { data } = await a.from('story_quests').select('id, chapter, sort, title').order('sort')
+    const ids = data!.map((q) => q.id)
+    expect(ids.slice(4, 10)).toEqual(['gh_voyage', 'sc_station', 'sc_samples', 'sc_experiment', 'sc_rafflesia', 'sc_voyage'])
+    expect(data!.find((q) => q.id === 'sc_rafflesia')).toMatchObject({ chapter: 'science_island', title: 'forest_guardian' })
+    const { data: steps } = await a.from('story_steps').select('kind, target').eq('quest_id', 'sc_rafflesia').eq('step', 2)
+    expect(steps).toEqual([{ kind: 'boss', target: 'raja_rafflesia' }])
+  })
+
   it('players can read their own progress but never write it, and nobody else can read it', async () => {
     expect((await a.from('story_progress').insert({ quest_id: 'gh_crystal', step: 3 })).error).not.toBeNull()
     expect((await a.from('story_progress').update({ step: 9 }).eq('quest_id', 'gh_supplies').select()).data ?? []).toEqual([])

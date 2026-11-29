@@ -73,6 +73,24 @@ export const NPCS: Record<NpcId, { appearance: Appearance; pages: number }> = {
       backpack: 'none',
     },
   },
+  // Dr. Aisyah, the field scientist at Science Island's research station (story chapter two).
+  scientist: {
+    pages: 2,
+    appearance: {
+      body: 'a',
+      skin: '#7b4a2e',
+      hairStyle: 'hijab',
+      hairColour: '#7cc04a',
+      eyes: 'round',
+      face: 'smile',
+      top: 'scholar_coat',
+      bottom: 'trousers_dark',
+      shoes: 'boots_brown',
+      accessory: 'glasses',
+      weapon: 'quill',
+      backpack: 'satchel',
+    },
+  },
   // Cikgu Lina, the language teacher at the Language Hall door: talking opens the Hall.
   linguist: {
     pages: 1,
