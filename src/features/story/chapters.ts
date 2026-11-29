@@ -102,10 +102,157 @@ export const CHAPTER_TWO: { id: string; giver: NpcId; steps: Step[] }[] = [
   },
 ]
 
+/** Chapter three, "The Broken Patterns", in the Mathematics Mountains with Sifu Mei (decision #68). */
+export const CHAPTER_THREE: { id: string; giver: NpcId; steps: Step[] }[] = [
+  {
+    id: 'mm_arrival',
+    giver: 'mathematician',
+    steps: [
+      { kind: 'talk', target: 'mathematician', amount: 1 },
+      { kind: 'win', target: 'mathematics_mountains', amount: 2 },
+      { kind: 'talk', target: 'mathematician', amount: 1 },
+    ],
+  },
+  {
+    id: 'mm_supplies',
+    giver: 'mathematician',
+    steps: [
+      { kind: 'talk', target: 'mathematician', amount: 1 },
+      { kind: 'deliver', target: 'stone', amount: 3 },
+      { kind: 'deliver', target: 'wood', amount: 2 },
+    ],
+  },
+  {
+    id: 'mm_patterns',
+    giver: 'mathematician',
+    steps: [
+      { kind: 'talk', target: 'mathematician', amount: 1 },
+      { kind: 'win', target: 'mathematics_mountains', amount: 4 },
+      { kind: 'talk', target: 'mathematician', amount: 1 },
+    ],
+  },
+  {
+    id: 'mm_titan',
+    giver: 'mathematician',
+    steps: [
+      { kind: 'talk', target: 'mathematician', amount: 1 },
+      { kind: 'boss', target: 'abacus_titan', amount: 1 },
+      { kind: 'talk', target: 'mathematician', amount: 1 },
+    ],
+  },
+  {
+    id: 'mm_voyage',
+    giver: 'boatman',
+    steps: [
+      { kind: 'talk', target: 'boatman', amount: 1 },
+      { kind: 'sail', target: 'technology_city', amount: 1 },
+    ],
+  },
+]
+
+/** Chapter four, "The Glitched City", in Technology City with Dr. Arjun (decision #68). */
+export const CHAPTER_FOUR: { id: string; giver: NpcId; steps: Step[] }[] = [
+  {
+    id: 'tc_arrival',
+    giver: 'engineer',
+    steps: [
+      { kind: 'talk', target: 'engineer', amount: 1 },
+      { kind: 'win', target: 'technology_city', amount: 2 },
+      { kind: 'talk', target: 'engineer', amount: 1 },
+    ],
+  },
+  {
+    id: 'tc_parts',
+    giver: 'engineer',
+    steps: [
+      { kind: 'talk', target: 'engineer', amount: 1 },
+      { kind: 'deliver', target: 'stone', amount: 2 },
+      { kind: 'deliver', target: 'wood', amount: 3 },
+    ],
+  },
+  {
+    id: 'tc_debug',
+    giver: 'engineer',
+    steps: [
+      { kind: 'talk', target: 'engineer', amount: 1 },
+      { kind: 'win', target: 'technology_city', amount: 4 },
+      { kind: 'talk', target: 'engineer', amount: 1 },
+    ],
+  },
+  {
+    id: 'tc_golem',
+    giver: 'engineer',
+    steps: [
+      { kind: 'talk', target: 'engineer', amount: 1 },
+      { kind: 'boss', target: 'glitch_golem', amount: 1 },
+      { kind: 'talk', target: 'engineer', amount: 1 },
+    ],
+  },
+  {
+    id: 'tc_voyage',
+    giver: 'boatman',
+    steps: [
+      { kind: 'talk', target: 'boatman', amount: 1 },
+      { kind: 'sail', target: 'language_kingdom', amount: 1 },
+    ],
+  },
+]
+
+/** Chapter five, "The Lost Words", in the Language Kingdom with Tok Pujangga; it ends by sailing home (decision #68). */
+export const CHAPTER_FIVE: { id: string; giver: NpcId; steps: Step[] }[] = [
+  {
+    id: 'lk_arrival',
+    giver: 'poet',
+    steps: [
+      { kind: 'talk', target: 'poet', amount: 1 },
+      { kind: 'win', target: 'language_kingdom', amount: 2 },
+      { kind: 'talk', target: 'poet', amount: 1 },
+    ],
+  },
+  {
+    id: 'lk_ink',
+    giver: 'poet',
+    steps: [
+      { kind: 'talk', target: 'poet', amount: 1 },
+      { kind: 'deliver', target: 'herbs', amount: 3 },
+      { kind: 'deliver', target: 'wood', amount: 2 },
+    ],
+  },
+  {
+    id: 'lk_words',
+    giver: 'poet',
+    steps: [
+      { kind: 'talk', target: 'poet', amount: 1 },
+      { kind: 'win', target: 'language_kingdom', amount: 4 },
+      { kind: 'talk', target: 'poet', amount: 1 },
+    ],
+  },
+  {
+    id: 'lk_dragon',
+    giver: 'poet',
+    steps: [
+      { kind: 'talk', target: 'poet', amount: 1 },
+      { kind: 'boss', target: 'lexicon_dragon', amount: 1 },
+      { kind: 'talk', target: 'poet', amount: 1 },
+    ],
+  },
+  {
+    id: 'lk_voyage',
+    giver: 'boatman',
+    steps: [
+      { kind: 'talk', target: 'boatman', amount: 1 },
+      { kind: 'sail', target: 'greenhaven', amount: 1 },
+    ],
+  },
+]
+
 /** Every chapter in story order; the quest list shows the chapter under way. */
 export const CHAPTERS = [
   { id: 'greenhaven', quests: CHAPTER_ONE },
   { id: 'science_island', quests: CHAPTER_TWO },
+  { id: 'mathematics_mountains', quests: CHAPTER_THREE },
+  { id: 'technology_city', quests: CHAPTER_FOUR },
+  { id: 'language_kingdom', quests: CHAPTER_FIVE },
 ]
 export const ALL_QUESTS = CHAPTERS.flatMap((c) => c.quests)
 
@@ -113,4 +260,7 @@ export const ALL_QUESTS = CHAPTERS.flatMap((c) => c.quests)
 export const STORY_TITLES = [
   { key: 'knowledge_guardian', quest: 'gh_crystal' },
   { key: 'forest_guardian', quest: 'sc_rafflesia' },
+  { key: 'mountain_sage', quest: 'mm_titan' },
+  { key: 'code_guardian', quest: 'tc_golem' },
+  { key: 'word_keeper', quest: 'lk_dragon' },
 ]

@@ -4,6 +4,58 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 10: Phase 2 (chapters three to five)
+
+**1. Current phase:** Phase 2 of the improvement roadmap, learning quests on each island: done (branch
+`story-ch3-5`, merged). The visits release passed on GitHub (tests, website, APK).
+
+**2. Implemented this session** (decision #68)
+- **Chapters three to five:** Sifu Mei (the Mathematics Mountains), Dr. Arjun (Technology City) and Tok Pujangga
+  (the Language Kingdom); 15 quests, three boss titles, and the voyage home that ends the story. Text in all 7
+  languages.
+
+**3. Tested and passed**
+- **Server:** `tests/rls/story.test.ts`, 6 passed on the live project. New checks: chapters three to five follow in
+  order, each ends with a voyage, and the last sails home.
+- **Unit tests:** 590 passed, 1 skipped:
+  - all five chapters match the migrations;
+  - every quest has its text;
+  - the map checks, with the three new NPCs placed.
+- **Browser tests:** `story.spec.ts`, 4 passed. Each chapter NPC stands by its jetty path, tells their part, and the
+  talk reaches the server (chapter state stood in).
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** one player playing from chapter one to the end in the browser (it needs all
+five bosses).
+
+**5. Existing features modified:** three island maps (an NPC each), the NPC list.
+
+**6. Bugs discovered:** none in the game. I wrote Dr. Arjun's Chinese name as a woman's name (阿珍) and corrected it
+to 阿俊.
+
+**7. Bugs fixed:** that.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified**
+- **New:** `supabase/migrations/20261129200000_story_chapters_3_5.sql`.
+- **Changed:**
+  - `src/features/story/chapters.ts`, `src/game/{map,npcs}.ts`,
+    `src/game/maps/{mathematics_mountains,technology_city,language_kingdom}.ts`;
+  - `src/i18n/locales/*`, `tests/rls/story.test.ts`, `tests/e2e/story.spec.ts`.
+- **Docs:** decision #68, the audit, this tracker.
+
+**10. Database and security changes:** chapter rows only (pushed).
+
+**11. Performance observations:** none new.
+
+**12. Next three tasks**
+1. **Phase 5, polish:** code lessons that fit a phone without scrolling; battle feedback (damage numbers, combo
+   flashes).
+2. **Phase 6, security and performance:** an accessibility pass (keyboard, screen reader, contrast) and a measured
+   run on a low-end Android phone (needs the owner's phone).
+3. **Phase 4, multiplayer:** a co-op boss once the room server is deployed (needs the owner's Cloudflare account).
+
 ## Session 29 Nov 2026, part 9: Phase 3 (island visits)
 
 **1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `island-visits`, merged). The

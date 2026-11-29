@@ -91,6 +91,21 @@ export const NPCS: Record<NpcId, { appearance: Appearance; pages: number }> = {
       backpack: 'satchel',
     },
   },
+  // Sifu Mei, the abacus master of the Mathematics Mountains (story chapter three).
+  mathematician: {
+    pages: 2,
+    appearance: { body: 'a', skin: '#f7d0ae', hairStyle: 'buns', hairColour: '#8a8f99', eyes: 'happy', face: 'smile', top: 'robe_purple', bottom: 'trousers_dark', shoes: 'sandals', accessory: 'glasses', weapon: 'quill', backpack: 'none' },
+  },
+  // Dr. Arjun, the engineer of Technology City (story chapter four).
+  engineer: {
+    pages: 2,
+    appearance: { body: 'c', skin: '#7b4a2e', hairStyle: 'short', hairColour: '#2b1d14', eyes: 'round', face: 'grin', top: 'vest_blue', bottom: 'trousers_dark', shoes: 'boots_black', accessory: 'headband', weapon: 'quill', backpack: 'satchel' },
+  },
+  // Tok Pujangga, the storyteller of the Language Kingdom (story chapter five).
+  poet: {
+    pages: 2,
+    appearance: { body: 'b', skin: '#c08356', hairStyle: 'buzz', hairColour: '#f4f1ea', eyes: 'happy', face: 'smile', top: 'scholar_coat', bottom: 'trousers_dark', shoes: 'sandals', accessory: 'headband', weapon: 'quill', backpack: 'book_bag' },
+  },
   // Cikgu Lina, the language teacher at the Language Hall door: talking opens the Hall.
   linguist: {
     pages: 1,

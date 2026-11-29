@@ -108,6 +108,10 @@ describe.skipIf(!url || !key)('story quests (live project)', () => {
     const { data } = await a.from('story_quests').select('id, chapter, sort, title').order('sort')
     const ids = data!.map((q) => q.id)
     expect(ids.slice(4, 10)).toEqual(['gh_voyage', 'sc_station', 'sc_samples', 'sc_experiment', 'sc_rafflesia', 'sc_voyage'])
+    // Chapters three to five follow, each ending with a voyage; the last one sails home to Greenhaven.
+    expect(ids.slice(10).filter((id) => id.endsWith('_voyage'))).toEqual(['mm_voyage', 'tc_voyage', 'lk_voyage'])
+    const { data: home } = await a.from('story_steps').select('kind, target').eq('quest_id', 'lk_voyage').eq('step', 2)
+    expect(home).toEqual([{ kind: 'sail', target: 'greenhaven' }])
     expect(data!.find((q) => q.id === 'sc_rafflesia')).toMatchObject({ chapter: 'science_island', title: 'forest_guardian' })
     const { data: steps } = await a.from('story_steps').select('kind, target').eq('quest_id', 'sc_rafflesia').eq('step', 2)
     expect(steps).toEqual([{ kind: 'boss', target: 'raja_rafflesia' }])

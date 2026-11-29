@@ -19,6 +19,7 @@ export const LANGUAGE_KINGDOM: MapSource = {
     { name: 'Story Gardens', x0: 0, y0: 16, x1: 43, y1: 59 },
   ],
   legend: {
+    '@': { tile: 'grass', npc: 'poet', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
     c: { tile: 'grass', prop: 'crystal', blocks: true }, // crystal rock (needs a pickaxe)
@@ -100,7 +101,7 @@ export const LANGUAGE_KINGDOM: MapSource = {
     'W.,P,,P,,,,,,P,.P....=S.....3333333333333..W..222222222222.W',
     'W.,,,,,,,,,P,,,..K...=......3333333333333..W..222222222222.W',
     'W.,,P,,P,,,,,,,...K.P=......3333333333333..W..222222222222.W',
-    'W.,,,,,,,,,,,,,......=......3333333333333..W..222222222222.W',
+    'W.,,,,,,,,,,,,,......=..@...3333333333333..W..222222222222.W',
     'W.,,,,P,,,,,,,,P..P..=....P.3333333333333..W...............W',
     'W.,,,,P,,,,,,,,......=SP.................PKWWWWWWWWWWWWWWWWW',
     'W...............K....=................PPK..W~~~~~~~~~~~~~~~~',

@@ -11,7 +11,7 @@ export type PropKind =
   // The story (src/world3d/KnowledgeCrystal: dim until the chapter's crystal quest is done)
   | 'knowledge_crystal'
 export type MonsterKind = 'sproutling' | 'pebblewing' | 'dinobud' | 'hornbill' | 'tapir' | 'pangolin' | 'cubelet' | 'hexowl' | 'pisnake' | 'bugsy' | 'bytebot' | 'loopy' | 'wordworm' | 'alphabat' | 'commaleon'
-export type NpcId = 'elder' | 'shopkeeper' | 'boatman' | 'teacher' | 'linguist' | 'scientist'
+export type NpcId = 'elder' | 'shopkeeper' | 'boatman' | 'teacher' | 'linguist' | 'scientist' | 'mathematician' | 'engineer' | 'poet'
 
 export type BossId = 'guardian' | 'raja_rafflesia' | 'abacus_titan' | 'glitch_golem' | 'lexicon_dragon'
 export type Theme = 'kampung' | 'rainforest' | 'alpine' | 'tech' | 'kingdom'

@@ -493,6 +493,27 @@
         "Selamat datang to the research station, {{name}}! I study how the rainforest stays healthy.",
         "Every plant and animal here depends on the others. Science helps us understand how."
       ]
+    },
+    "mathematician": {
+      "name": "Sifu Mei",
+      "pages": [
+        "Welcome to the Mathematics Mountains, {{name}}. I have taught the abacus here for sixty years.",
+        "Every pattern on this mountain tells a story, if you count carefully."
+      ]
+    },
+    "engineer": {
+      "name": "Dr. Arjun",
+      "pages": [
+        "Hello, {{name}}! I'm Dr. Arjun. I build the machines that keep Technology City running.",
+        "Every program is just small steps in the right order."
+      ]
+    },
+    "poet": {
+      "name": "Tok Pujangga",
+      "pages": [
+        "Selamat datang, {{name}}. I am Tok Pujangga, keeper of stories in the Language Kingdom.",
+        "Words are bridges between people. Every language is a treasure."
+      ]
     }
   },
   "monsters": {
@@ -740,7 +761,10 @@
     "scholar_of_the_seas": "Scholar of the Seas",
     "locked": "{{title}} (level {{level}})",
     "knowledge_guardian": "Knowledge Guardian",
-    "forest_guardian": "Forest Guardian"
+    "forest_guardian": "Forest Guardian",
+    "mountain_sage": "Mountain Sage",
+    "code_guardian": "Code Guardian",
+    "word_keeper": "Word Keeper"
   },
   "bosses": {
     "raja_rafflesia": {
@@ -1694,11 +1718,212 @@
             "Climb aboard when you are ready, Guardian, and choose the Mathematics Mountains."
           ]
         }
+      },
+      "mm_arrival": {
+        "title": "The Broken Patterns",
+        "done": "Sifu Mei sees the fog mixing up the mountain’s patterns.",
+        "talk": {
+          "1": [
+            "Ah, the Knowledge Guardian! Dr. Aisyah sent word you were coming.",
+            "The fog has scrambled the patterns of the mountain. Calm two monsters and watch their numbers settle."
+          ],
+          "3": [
+            "Good. When you answered, the numbers on the rocks lined up again.",
+            "Patterns hold the world together. Now I need materials to rebuild the counting stones."
+          ]
+        }
+      },
+      "mm_supplies": {
+        "title": "Rebuild the Counting Stones",
+        "done": "The counting stones stand tall again.",
+        "talk": {
+          "1": [
+            "The old counting stones were knocked down. Bring me 3 stone and 2 wood to rebuild them."
+          ],
+          "2": [
+            "First the stone: 3 pieces. Count them as you collect!"
+          ],
+          "3": [
+            "Now 2 wood for the frames. Then the stones can count again."
+          ]
+        }
+      },
+      "mm_patterns": {
+        "title": "Find the Missing Numbers",
+        "done": "The mountain’s sequences are whole again.",
+        "talk": {
+          "1": [
+            "Some sequences are still missing numbers. Calm four monsters: each right answer fills a gap."
+          ],
+          "3": [
+            "Every sequence is complete! But the fog grows thick on the summit.",
+            "The Abacus Titan guards it, and the fog has confused even him."
+          ]
+        }
+      },
+      "mm_titan": {
+        "title": "The Abacus Titan",
+        "done": "The Abacus Titan counts calmly again. You are a Mountain Sage!",
+        "talk": {
+          "1": [
+            "The Abacus Titan once helped every climber count their way up. Now the fog spins his beads.",
+            "Win his rounds of maths questions. Heroes need to be level 5 to face him."
+          ],
+          "3": [
+            "Listen: the beads click in order again. Well done, Mountain Sage.",
+            "Dr. Arjun in Technology City says machines there are going wrong. Pak Hamid will take you."
+          ]
+        }
+      },
+      "mm_voyage": {
+        "title": "To Technology City",
+        "done": "You’ve reached Technology City. A new chapter begins!",
+        "talk": {
+          "1": [
+            "Sifu Mei says the fog has reached Technology City.",
+            "Climb aboard when you are ready, Guardian, and choose Technology City."
+          ]
+        }
+      },
+      "tc_arrival": {
+        "title": "The Glitched City",
+        "done": "Dr. Arjun has found where the glitches start.",
+        "talk": {
+          "1": [
+            "Thank goodness you are here! The fog has got into our machines. Lights flicker, robots spin in circles.",
+            "Calm two monsters. I will watch the city’s systems while you do."
+          ],
+          "3": [
+            "When you answered correctly, the error messages stopped! Your knowledge is fixing the bugs.",
+            "Next I need parts to repair the main computer."
+          ]
+        }
+      },
+      "tc_parts": {
+        "title": "Spare Parts",
+        "done": "The main computer has its parts back.",
+        "talk": {
+          "1": [
+            "The main computer needs a new case and frame. Bring me 2 stone and 3 wood."
+          ],
+          "2": [
+            "Stone first, please: 2 pieces, for the heavy case."
+          ],
+          "3": [
+            "Now 3 wood for the frame. Almost there!"
+          ]
+        }
+      },
+      "tc_debug": {
+        "title": "Debug the City",
+        "done": "The city’s programs run in the right order again.",
+        "talk": {
+          "1": [
+            "The city’s programs are full of bugs. Calm four monsters: each right answer fixes one."
+          ],
+          "3": [
+            "The lights are steady! But the biggest bug is in the server tower.",
+            "The Glitch Golem lives there, and it has been corrupted."
+          ]
+        }
+      },
+      "tc_golem": {
+        "title": "The Glitch Golem",
+        "done": "The Glitch Golem runs smoothly again. You are a Code Guardian!",
+        "talk": {
+          "1": [
+            "The Glitch Golem keeps the city’s code safe, but the fog has scrambled it.",
+            "Win its rounds of technology questions. Heroes need to be level 5 to face it."
+          ],
+          "3": [
+            "Every system is green! You are a true Code Guardian.",
+            "The last of the fog has gone to the Language Kingdom. Tok Pujangga needs you."
+          ]
+        }
+      },
+      "tc_voyage": {
+        "title": "To the Language Kingdom",
+        "done": "You’ve reached the Language Kingdom. The last chapter begins!",
+        "talk": {
+          "1": [
+            "Dr. Arjun says the fog has drifted to the Language Kingdom.",
+            "Climb aboard when you are ready, Guardian, and choose the Language Kingdom."
+          ]
+        }
+      },
+      "lk_arrival": {
+        "title": "The Lost Words",
+        "done": "Tok Pujangga has found where the words are disappearing.",
+        "talk": {
+          "1": [
+            "The fog is stealing words, {{name}}. Signs go blank, and stories lose their endings.",
+            "Calm two monsters, and listen to the words come back."
+          ],
+          "3": [
+            "Do you hear it? The signs are speaking again.",
+            "To write the lost stories again, I need ink and paper."
+          ]
+        }
+      },
+      "lk_ink": {
+        "title": "Ink and Paper",
+        "done": "Tok Pujangga’s pen is full of ink again.",
+        "talk": {
+          "1": [
+            "Ink is made from herbs, and paper from wood. Bring me 3 herbs and 2 wood."
+          ],
+          "2": [
+            "The herbs first: 3 for the ink."
+          ],
+          "3": [
+            "Now 2 wood for paper. Then we can write!"
+          ]
+        }
+      },
+      "lk_words": {
+        "title": "Find the Words",
+        "done": "The kingdom’s words are back where they belong.",
+        "talk": {
+          "1": [
+            "Words are hiding across the kingdom. Calm four monsters: each right answer brings a word home."
+          ],
+          "3": [
+            "Almost every word is home. But the Lexicon Dragon has swallowed the rest.",
+            "It guards the great library at the top of the hill."
+          ]
+        }
+      },
+      "lk_dragon": {
+        "title": "The Lexicon Dragon",
+        "done": "The Lexicon Dragon gives back every word. You are a Word Keeper!",
+        "talk": {
+          "1": [
+            "The Lexicon Dragon loves words more than anything, and the fog made it greedy.",
+            "Win its rounds of language questions. Heroes need to be level 5 to face it."
+          ],
+          "3": [
+            "The dragon has returned every word! The last of the fog is gone.",
+            "Go home to Greenhaven, Guardian. Elder Rowan will want to hear everything."
+          ]
+        }
+      },
+      "lk_voyage": {
+        "title": "Home to Greenhaven",
+        "done": "Home at last! Every island is free of the fog. Thank you, Knowledge Guardian.",
+        "talk": {
+          "1": [
+            "You did it, Guardian. Every island is safe again.",
+            "Climb aboard, and choose Greenhaven. It is time to go home."
+          ]
+        }
       }
     },
     "chapters": {
       "greenhaven": "Chapter 1 · The Lost Knowledge",
-      "science_island": "Chapter 2 · The Withering Forest"
+      "science_island": "Chapter 2 · The Withering Forest",
+      "mathematics_mountains": "Chapter 3 · The Broken Patterns",
+      "technology_city": "Chapter 4 · The Glitched City",
+      "language_kingdom": "Chapter 5 · The Lost Words"
     }
   },
   "tutorial": {

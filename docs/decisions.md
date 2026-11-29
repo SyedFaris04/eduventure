@@ -417,3 +417,15 @@ The brief's part 9.3, with the child-safety rules the project already uses for m
 - **Blocks work both ways** and look like a closed island. The owner's visitor board shows how many of each compliment
   came in (30 days), never who sent them.
 - **All through functions:** both tables are closed to direct reads and writes.
+
+## 68. Story chapters three to five: the whole of "The Lost Knowledge" (2026-11-29)
+The other islands' chapters, on the quest system of #60 (new rows only, like chapter two in #62).
+- **Chapter 3, "The Broken Patterns",** on the Mathematics Mountains with Sifu Mei, an abacus master: patterns,
+  counting stones, missing numbers, then the Abacus Titan (title "Mountain Sage").
+- **Chapter 4, "The Glitched City",** in Technology City with Dr. Arjun, an engineer: bugs, spare parts, debugging,
+  then the Glitch Golem (title "Code Guardian").
+- **Chapter 5, "The Lost Words",** in the Language Kingdom with Tok Pujangga, a storyteller: lost words, ink and
+  paper, then the Lexicon Dragon (title "Word Keeper"), and the voyage home to Greenhaven ends the story.
+- **Each chapter has five quests,** with the same pattern and checks: the island's own monsters, real hand-overs, the
+  boss (level 5, as every island boss), a voyage. Text is in all 7 languages, and the NPCs mirror Malaysia's
+  communities.
