@@ -4,6 +4,74 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 29 Nov 2026, part 5: Phase 3 (achievements and journal)
+
+**1. Current phase:** Phase 3 of the improvement roadmap, RPG progression (branch `achievements`, merged). Chapter
+two was released: GitHub's tests, the website and the APK all passed.
+
+**2. Implemented this session** (decision #63)
+- **19 achievements** in six categories, counted by the server, earned once, celebrated once in the world and on
+  Home.
+- **The Adventure Journal** (`/journal`, linked from both Home layouts): story quests, missions and achievements.
+
+**3. Tested and passed**
+- **Server:** `tests/rls/achievements.test.ts`, 3 passed on the live project:
+  - real progress for a new player;
+  - "new" only the first time;
+  - the first quest earns "First Adventure";
+  - no writing achievements, and nobody else can read them.
+  The security advisors found no issues.
+- **Unit tests:** 573 passed, 1 skipped:
+  - the list matches the migration;
+  - every achievement has a name and a how-to;
+  - the cards, and the unlock toast.
+- **Browser tests:**
+  - the world test sees "Achievement unlocked! First Adventure" after the first quest;
+  - phone fit passes at every size, with the Journal's three tabs and every achievements page.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:** the long achievements (100 monsters, all bosses, adult pet, mastered topics)
+are counted by the same queries the server test runs, but no test reaches their goals.
+
+**5. Existing features modified:**
+- **Missions:** the missions panel (a columns option).
+- **Story:** the story reward refresh.
+- **Battles:** the battle refresh (achievements too).
+- **Pages:** Home (both layouts), the world page, My learning (fit box height).
+- **Tests:** the phone-fit test (a readable-size guard).
+
+**6. Bugs discovered**
+- **Quests tab:** the Journal's Quests tab collapsed to a tiny box on phones. The fit box had no height of its own,
+  so a shrink fed back into itself; My learning had the same latent bug.
+- **Missions tab:** the Journal's Missions tab shrank to 46% at 640 × 300.
+
+**7. Bugs fixed:** both, with the new phone-fit guard (fails anything shrunk below half size) catching the second.
+
+**8. Remaining blockers:** as before (privacy address, lawyer, SMTP, room server, clearing test accounts).
+
+**9. Files modified**
+- **New:** `src/features/journal/*`, `supabase/migrations/20261129160000_achievements.sql`,
+  `tests/rls/achievements.test.ts`.
+- **Changed:**
+  - `src/features/{world/WorldPage,home/HomePage,home/HomeLobby,missions/MissionsPanel,story/QuestReward,story/QuestTracker,battle/BattlePanel,learning/LearningView}.tsx`;
+  - `src/app/App.tsx`, `src/styles/index.css`, `src/i18n/locales/*`;
+  - `tests/e2e/{phone-fit,world}.spec.ts`.
+- **Docs:** decision #63, the audit, this tracker.
+
+**10. Database and security changes (pushed):**
+- **Tables:** `achievements` (content) and `player_achievements` (own rows, read-only to players).
+- **Functions:** `achievement_progress` (internal) and `my_achievements` (`security definer`).
+
+**11. Performance observations:** `my_achievements` runs one query per achievement on each refresh, after battles
+and on Home. That's fine at today's numbers; if it ever shows up, cache it per player and run it only after
+something countable changes.
+
+**12. Next three tasks**
+1. **Phase 3, bosses:** distinct boss phases and exclusive boss rewards.
+2. **Phase 3, pet and island:** pet personalities and learning hints; a museum on My island for trophies and
+   achievements.
+3. **The other three island chapters,** like Science Island.
+
 ## Session 29 Nov 2026, part 4: Phase 2 (Science Island chapter)
 
 **1. Current phase:** Phase 2 of the improvement roadmap, learning quests on each island (branch `story-ch2`, merged).

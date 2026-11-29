@@ -1689,5 +1689,103 @@
       "code": "Pengekodan",
       "words": "Perkataan dan penulisan"
     }
+  },
+  "journal": {
+    "title": "Jurnal Pengembaraan",
+    "open": "Jurnal",
+    "quests": "Misi cerita",
+    "missions": "Misi",
+    "achievements": "Pencapaian",
+    "earned": "{{n}} daripada {{total}} diperoleh",
+    "earnedOn": "Diperoleh {{date}}",
+    "progressOf": "Kemajuan ke arah {{name}}",
+    "unlocked": "Pencapaian dibuka!",
+    "noQuest": "Semua bab setakat ini sudah selesai.",
+    "category": {
+      "exploration": "Penerokaan",
+      "learning": "Pembelajaran",
+      "combat": "Pertarungan",
+      "collection": "Koleksi",
+      "social": "Sosial",
+      "events": "Acara istimewa"
+    }
+  },
+  "achievements": {
+    "first_adventure": {
+      "name": "Pengembaraan Pertama",
+      "how": "Selesaikan misi pertama anda bersama Tok Rowan."
+    },
+    "chapter_one": {
+      "name": "Greenhaven Diselamatkan",
+      "how": "Tamatkan bab satu dan belayar."
+    },
+    "island_explorer": {
+      "name": "Peneroka Pulau",
+      "how": "Menangi pertarungan di setiap pulau."
+    },
+    "forest_guardian": {
+      "name": "Penjaga Hutan",
+      "how": "Sembuhkan Raja Rafflesia di Pulau Sains."
+    },
+    "first_answers": {
+      "name": "Jawapan Pertama",
+      "how": "Jawab 25 soalan dengan betul."
+    },
+    "bookworm": {
+      "name": "Ulat Buku",
+      "how": "Lengkapkan 20 pelajaran di Akademi atau Dewan."
+    },
+    "code_master": {
+      "name": "Pakar Kod",
+      "how": "Lengkapkan semua pelajaran Asas Python."
+    },
+    "math_genius": {
+      "name": "Genius Matematik",
+      "how": "Kuasai 10 topik matematik."
+    },
+    "perfect_scholar": {
+      "name": "Cendekiawan Sempurna",
+      "how": "Kuasai 10 topik dalam mana-mana subjek."
+    },
+    "week_streak": {
+      "name": "Pelajar Tekun",
+      "how": "Belajar 7 hari berturut-turut."
+    },
+    "monster_hunter": {
+      "name": "Pemburu Raksasa",
+      "how": "Tenangkan 10 raksasa."
+    },
+    "monster_master": {
+      "name": "Pakar Raksasa",
+      "how": "Tenangkan 100 raksasa."
+    },
+    "boss_slayer": {
+      "name": "Penumpas Bos",
+      "how": "Kalahkan seekor bos."
+    },
+    "all_bosses": {
+      "name": "Juara Ilmu",
+      "how": "Kalahkan kelima-lima bos."
+    },
+    "pet_master": {
+      "name": "Pakar Pet",
+      "how": "Besarkan pet anda hingga dewasa."
+    },
+    "collector": {
+      "name": "Pengumpul",
+      "how": "Miliki 10 barang."
+    },
+    "island_builder": {
+      "name": "Pembina Pulau",
+      "how": "Letakkan 10 benda di Pulau saya."
+    },
+    "team_player": {
+      "name": "Pemain Berpasukan",
+      "how": "Bantu bina 5 projek kem bersama pemain lain."
+    },
+    "festival_friend": {
+      "name": "Kawan Perayaan",
+      "how": "Dapatkan barang dari gerai perayaan."
+    }
   }
 }

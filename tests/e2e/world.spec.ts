@@ -73,6 +73,8 @@ test('the first quest: walk, meet the Elder, win a battle, collect the reward; H
   await expect(reward).toContainText('+30 XP')
   await expect(reward).toContainText('New item: Leaf Crown')
   await expect(reward).toContainText("Next: Nori's Missing Supplies")
+  // The server records the first achievement and the world celebrates it (once).
+  await expect(page.getByRole('status').filter({ hasText: 'Achievement unlocked!' })).toContainText('First Adventure')
   await reward.getByRole('button', { name: 'Continue' }).click()
   await expect(tracker).toContainText('Go and see Nori')
 

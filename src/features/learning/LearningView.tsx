@@ -163,7 +163,7 @@ export function LearningView({ rows, answers, now = new Date() }: { rows: TopicR
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       {tabs}
-      {short ? <FitToScreen>{body}</FitToScreen> : body}
+      {short ? <FitToScreen className="flex-1">{body}</FitToScreen> : body}
     </div>
   )
 }

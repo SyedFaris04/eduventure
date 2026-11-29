@@ -1689,5 +1689,103 @@
       "code": "Coding",
       "words": "Words and writing"
     }
+  },
+  "journal": {
+    "title": "Adventure Journal",
+    "open": "Journal",
+    "quests": "Quests",
+    "missions": "Missions",
+    "achievements": "Achievements",
+    "earned": "{{n}} of {{total}} earned",
+    "earnedOn": "Earned {{date}}",
+    "progressOf": "Progress towards {{name}}",
+    "unlocked": "Achievement unlocked!",
+    "noQuest": "Every chapter so far is done.",
+    "category": {
+      "exploration": "Exploration",
+      "learning": "Learning",
+      "combat": "Combat",
+      "collection": "Collection",
+      "social": "Social",
+      "events": "Special events"
+    }
+  },
+  "achievements": {
+    "first_adventure": {
+      "name": "First Adventure",
+      "how": "Finish your first quest with Elder Rowan."
+    },
+    "chapter_one": {
+      "name": "Greenhaven Saved",
+      "how": "Finish chapter one and set sail."
+    },
+    "island_explorer": {
+      "name": "Island Explorer",
+      "how": "Win a battle on every island."
+    },
+    "forest_guardian": {
+      "name": "Forest Guardian",
+      "how": "Heal Raja Rafflesia on Science Island."
+    },
+    "first_answers": {
+      "name": "First Answers",
+      "how": "Answer 25 questions correctly."
+    },
+    "bookworm": {
+      "name": "Bookworm",
+      "how": "Complete 20 lessons in the Academy or the Hall."
+    },
+    "code_master": {
+      "name": "Code Master",
+      "how": "Complete every lesson of Python Basics."
+    },
+    "math_genius": {
+      "name": "Math Genius",
+      "how": "Master 10 mathematics topics."
+    },
+    "perfect_scholar": {
+      "name": "Perfect Scholar",
+      "how": "Master 10 topics in any subjects."
+    },
+    "week_streak": {
+      "name": "Steady Learner",
+      "how": "Learn 7 days in a row."
+    },
+    "monster_hunter": {
+      "name": "Monster Hunter",
+      "how": "Calm 10 monsters."
+    },
+    "monster_master": {
+      "name": "Monster Master",
+      "how": "Calm 100 monsters."
+    },
+    "boss_slayer": {
+      "name": "Boss Slayer",
+      "how": "Beat a boss."
+    },
+    "all_bosses": {
+      "name": "Knowledge Champion",
+      "how": "Beat all five bosses."
+    },
+    "pet_master": {
+      "name": "Pet Master",
+      "how": "Raise your pet to adult."
+    },
+    "collector": {
+      "name": "Collector",
+      "how": "Own 10 items."
+    },
+    "island_builder": {
+      "name": "Island Builder",
+      "how": "Place 10 things on My island."
+    },
+    "team_player": {
+      "name": "Team Player",
+      "how": "Help build 5 camp projects with other players."
+    },
+    "festival_friend": {
+      "name": "Festival Friend",
+      "how": "Get an item from a festival stall."
+    }
   }
 }

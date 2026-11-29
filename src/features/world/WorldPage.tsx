@@ -40,6 +40,8 @@ import { storySync, useStory, useStoryStore } from '../story/storyApi'
 import { QuestTracker } from '../story/QuestTracker'
 import { QuestReward } from '../story/QuestReward'
 import { CoachTips } from '../tutorial/CoachTips'
+import { useAchievements } from '../journal/achievements'
+import { AchievementToast, celebrate } from '../journal/AchievementToast'
 
 export function WorldPage() {
   const { t } = useTranslation()
@@ -57,6 +59,7 @@ export function WorldPage() {
   const navigate = useNavigate()
   const academy = useGame((s) => s.academy)
   useStory(uid)
+  useAchievements(uid, celebrate) // battles refresh it; anything newly earned pops up here
 
   // Arriving where the story sends the player (Pak Hamid's boat) finishes that step: the server can't see the trip.
   const step = useStoryStore((s) => s.state?.quest?.steps[s.state.quest.step - 1])
@@ -123,6 +126,7 @@ export function WorldPage() {
         <BoardPanel />
         <CoinBurst />
         <QuestReward />
+        <AchievementToast />
         <PlayerCard />
         <BreakReminder minutes={sessionMinutes} />
         {settingsOpen && <WorldSettings onClose={() => setSettingsOpen(false)} />}

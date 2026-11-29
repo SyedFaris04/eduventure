@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { BarChart3, BookOpen, ClipboardCheck, Code2, Coins, Languages, Globe2, GraduationCap, LogOut, PawPrint, Pencil, ShoppingBag, Sparkles, Star, Volume2, VolumeX } from 'lucide-react'
+import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Code2, Coins, Languages, Globe2, GraduationCap, LogOut, PawPrint, Pencil, ShoppingBag, Sparkles, Star, Volume2, VolumeX } from 'lucide-react'
 import { useMyRoles } from '../admin/review'
 import { MissionsPanel } from '../missions/MissionsPanel'
 import { TitlePicker, useMyTitle } from '../character/TitlePicker'
@@ -17,6 +17,8 @@ import { FeedbackButton } from '../feedback/FeedbackButton'
 import { PrivacyLink } from '../privacy/PrivacyLink'
 import { NextQuest } from '../story/NextQuest'
 import { useStory } from '../story/storyApi'
+import { useAchievements } from '../journal/achievements'
+import { AchievementToast, celebrate } from '../journal/AchievementToast'
 import { useShortScreen } from '../../app/useShortScreen'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
@@ -45,6 +47,7 @@ export function HomePage() {
   const [confirmSignOut, setConfirmSignOut] = useState(false)
   const short = useShortScreen()
   useStory(uid) // the next quest on Home, and story titles in the title picker
+  useAchievements(uid, celebrate)
 
   const isGuest = session?.user.is_anonymous ?? false
   const under13 = profile.data?.birth_year != null && ageBandFromBirthYear(profile.data.birth_year) === 'under13'
@@ -116,6 +119,7 @@ export function HomePage() {
           onSignOut={() => (isGuest ? setConfirmSignOut(true) : void doSignOut())}
         />
         {signOutModal}
+        <AchievementToast />
       </>
     )
 
@@ -168,6 +172,9 @@ export function HomePage() {
               <Link to="/learning" className={buttonClasses('secondary', 'md', 'w-full')}>
                 <BarChart3 size={18} aria-hidden /> {t('learning.open')}
               </Link>
+              <Link to="/journal" className={buttonClasses('secondary', 'md', 'w-full')}>
+                <BookMarked size={18} aria-hidden /> {t('journal.open')}
+              </Link>
               <Link to="/shop" className={buttonClasses('secondary', 'md', 'w-full')}>
                 <ShoppingBag size={18} aria-hidden /> {t('home.shop')}
               </Link>
@@ -217,6 +224,7 @@ export function HomePage() {
       </div>
 
       {signOutModal}
+      <AchievementToast />
     </main>
   )
 }

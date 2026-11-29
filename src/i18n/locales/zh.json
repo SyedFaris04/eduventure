@@ -1689,5 +1689,103 @@
       "code": "编程",
       "words": "词语与写作"
     }
+  },
+  "journal": {
+    "title": "冒险日志",
+    "open": "日志",
+    "quests": "故事任务",
+    "missions": "每日任务",
+    "achievements": "成就",
+    "earned": "已获得 {{n}}/{{total}}",
+    "earnedOn": "获得于 {{date}}",
+    "progressOf": "{{name}}的进度",
+    "unlocked": "解锁成就！",
+    "noQuest": "目前所有章节都完成了。",
+    "category": {
+      "exploration": "探索",
+      "learning": "学习",
+      "combat": "战斗",
+      "collection": "收藏",
+      "social": "社交",
+      "events": "特别活动"
+    }
+  },
+  "achievements": {
+    "first_adventure": {
+      "name": "第一次冒险",
+      "how": "和罗文长老完成你的第一个任务。"
+    },
+    "chapter_one": {
+      "name": "拯救绿港村",
+      "how": "完成第一章并启航。"
+    },
+    "island_explorer": {
+      "name": "海岛探险家",
+      "how": "在每个岛上赢一场战斗。"
+    },
+    "forest_guardian": {
+      "name": "森林守护者",
+      "how": "在科学岛治好大王花。"
+    },
+    "first_answers": {
+      "name": "初次答题",
+      "how": "答对 25 道题。"
+    },
+    "bookworm": {
+      "name": "书虫",
+      "how": "在学院或语言馆完成 20 节课。"
+    },
+    "code_master": {
+      "name": "编程高手",
+      "how": "完成 Python 入门的全部课程。"
+    },
+    "math_genius": {
+      "name": "数学天才",
+      "how": "掌握 10 个数学主题。"
+    },
+    "perfect_scholar": {
+      "name": "完美学者",
+      "how": "在任意科目掌握 10 个主题。"
+    },
+    "week_streak": {
+      "name": "坚持学习",
+      "how": "连续学习 7 天。"
+    },
+    "monster_hunter": {
+      "name": "怪物猎人",
+      "how": "安抚 10 只怪物。"
+    },
+    "monster_master": {
+      "name": "怪物大师",
+      "how": "安抚 100 只怪物。"
+    },
+    "boss_slayer": {
+      "name": "首领克星",
+      "how": "打败一个首领。"
+    },
+    "all_bosses": {
+      "name": "知识冠军",
+      "how": "打败全部五个首领。"
+    },
+    "pet_master": {
+      "name": "宠物大师",
+      "how": "把宠物养到成年。"
+    },
+    "collector": {
+      "name": "收藏家",
+      "how": "拥有 10 件物品。"
+    },
+    "island_builder": {
+      "name": "海岛建造者",
+      "how": "在我的岛上摆放 10 样东西。"
+    },
+    "team_player": {
+      "name": "团队精神",
+      "how": "和其他玩家一起帮忙建造 5 个营地项目。"
+    },
+    "festival_friend": {
+      "name": "节日之友",
+      "how": "从节日摊位得到一件物品。"
+    }
   }
 }

@@ -33,7 +33,8 @@ function useSyncTimezone(uid: string | undefined) {
   }, [uid])
 }
 
-export function MissionsPanel({ uid }: { uid: string }) {
+/** `columns`: on a phone held sideways, the streak and each mission list side by side (the Journal has no room to scroll). */
+export function MissionsPanel({ uid, columns = false }: { uid: string; columns?: boolean }) {
   const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
   const [busy, setBusy] = useState<string | null>(null)
@@ -123,7 +124,7 @@ export function MissionsPanel({ uid }: { uid: string }) {
   )
 
   return (
-    <Panel title={t('missions.title')} className="flex flex-col gap-3">
+    <Panel title={t('missions.title')} className={`flex flex-col gap-3 ${columns ? 'short:grid short:grid-cols-3 short:items-start short:gap-2' : ''}`}>
       {streak.data && <StreakBox streak={streak.data} onToggleView={() => void toggleView(streak.data!)} />}
       {error && (
         <p role="alert" className="text-sm font-semibold text-danger">

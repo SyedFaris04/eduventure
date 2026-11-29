@@ -21,7 +21,7 @@ export function QuestReward() {
     if (!reward) return
     playSfx('victory')
     queryClient.setQueryData(['progression', uid], { xp: Number(reward.totals.xp), level: reward.totals.level, gold: Number(reward.totals.gold) })
-    for (const key of [ownedItemsKey(uid), titleKey(uid), ['missions', uid]]) void queryClient.invalidateQueries({ queryKey: key })
+    for (const key of [ownedItemsKey(uid), titleKey(uid), ['missions', uid], ['achievements', uid]]) void queryClient.invalidateQueries({ queryKey: key })
   }, [reward, queryClient, uid])
 
   if (!reward) return null

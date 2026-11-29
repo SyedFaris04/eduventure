@@ -26,6 +26,12 @@ async function expectFits(page: Page, name: string, { boxes = true, root = 'main
   }))
   expect.soft(m.h, `${name}: ${m.h}px tall on a ${m.vh}px screen`).toBeLessThanOrEqual(m.vh + 1)
   expect.soft(m.w, `${name}: ${m.w}px wide on a ${m.vw}px screen`).toBeLessThanOrEqual(m.vw + 1)
+  // Fitting by shrinking must stay readable: a fit box that shrank below half size was a layout bug (the Journal's
+  // quest list once collapsed to a tiny box).
+  const scales = await page.evaluate(() =>
+    [...document.querySelectorAll('[data-fit="content"]')].map((e) => Number(/scale\(([\d.]+)\)/.exec((e as HTMLElement).style.transform)?.[1] ?? 1)),
+  )
+  expect.soft(Math.min(1, ...scales), `${name}: shrunk to ${Math.min(1, ...scales)} to fit`).toBeGreaterThanOrEqual(0.5)
   if (!boxes) return
   const clipped = await page.evaluate((root) =>
     [...document.querySelectorAll(`${root} *`)]
@@ -216,6 +222,21 @@ test.describe('phone fit', () => {
       await page.getByRole('tab', { name: 'Skill tree' }).click()
       await expectFits(page, `${tag} skill tree`)
       await page.unroute('**/rest/v1/topic_mastery*')
+
+      // The Adventure Journal: quests, missions and every page of achievements fit.
+      await page.goto('/journal')
+      await expect(page.getByRole('tab', { name: 'Quests' })).toBeVisible()
+      await expectFits(page, `${tag} journal quests`)
+      await page.getByRole('tab', { name: 'Missions' }).click()
+      await expectFits(page, `${tag} journal missions`)
+      await page.getByRole('tab', { name: 'Achievements' }).click()
+      await expect(page.getByText(/of 19 earned/)).toBeVisible()
+      for (let part = 1; ; part++) {
+        await expectFits(page, `${tag} achievements ${part}`)
+        const next = page.getByRole('button', { name: 'Next page' })
+        if (!(await next.count()) || (await next.isDisabled())) break
+        await next.click()
+      }
 
       // A language lesson's word card leaves its Continue button on screen.
       await page.goto('/hall/japanese-basics')

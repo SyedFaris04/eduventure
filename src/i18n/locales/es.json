@@ -1689,5 +1689,103 @@
       "code": "Programación",
       "words": "Palabras y escritura"
     }
+  },
+  "journal": {
+    "title": "Diario de aventuras",
+    "open": "Diario",
+    "quests": "Misiones de la historia",
+    "missions": "Misiones",
+    "achievements": "Logros",
+    "earned": "{{n}} de {{total}} conseguidos",
+    "earnedOn": "Conseguido el {{date}}",
+    "progressOf": "Progreso hacia {{name}}",
+    "unlocked": "¡Logro desbloqueado!",
+    "noQuest": "Todos los capítulos por ahora están terminados.",
+    "category": {
+      "exploration": "Exploración",
+      "learning": "Aprendizaje",
+      "combat": "Combate",
+      "collection": "Colección",
+      "social": "Social",
+      "events": "Eventos especiales"
+    }
+  },
+  "achievements": {
+    "first_adventure": {
+      "name": "Primera aventura",
+      "how": "Termina tu primera misión con el Anciano Rowan."
+    },
+    "chapter_one": {
+      "name": "Greenhaven a salvo",
+      "how": "Termina el capítulo uno y zarpa."
+    },
+    "island_explorer": {
+      "name": "Explorador de islas",
+      "how": "Gana una batalla en cada isla."
+    },
+    "forest_guardian": {
+      "name": "Guardián del Bosque",
+      "how": "Cura a Raja Rafflesia en la Isla de la Ciencia."
+    },
+    "first_answers": {
+      "name": "Primeras respuestas",
+      "how": "Responde bien 25 preguntas."
+    },
+    "bookworm": {
+      "name": "Ratón de biblioteca",
+      "how": "Completa 20 lecciones en la Academia o la Sala."
+    },
+    "code_master": {
+      "name": "Maestro del código",
+      "how": "Completa todas las lecciones de Python básico."
+    },
+    "math_genius": {
+      "name": "Genio de las mates",
+      "how": "Domina 10 temas de matemáticas."
+    },
+    "perfect_scholar": {
+      "name": "Estudiante perfecto",
+      "how": "Domina 10 temas de cualquier asignatura."
+    },
+    "week_streak": {
+      "name": "Constancia",
+      "how": "Aprende 7 días seguidos."
+    },
+    "monster_hunter": {
+      "name": "Cazador de monstruos",
+      "how": "Calma a 10 monstruos."
+    },
+    "monster_master": {
+      "name": "Maestro de monstruos",
+      "how": "Calma a 100 monstruos."
+    },
+    "boss_slayer": {
+      "name": "Vencedor de jefes",
+      "how": "Vence a un jefe."
+    },
+    "all_bosses": {
+      "name": "Campeón del Saber",
+      "how": "Vence a los cinco jefes."
+    },
+    "pet_master": {
+      "name": "Maestro de mascotas",
+      "how": "Haz que tu mascota llegue a adulta."
+    },
+    "collector": {
+      "name": "Coleccionista",
+      "how": "Ten 10 objetos."
+    },
+    "island_builder": {
+      "name": "Constructor de islas",
+      "how": "Coloca 10 cosas en Mi isla."
+    },
+    "team_player": {
+      "name": "Buen compañero",
+      "how": "Ayuda a construir 5 proyectos del campamento con otros jugadores."
+    },
+    "festival_friend": {
+      "name": "Amigo de las fiestas",
+      "how": "Consigue un objeto de un puesto de festival."
+    }
   }
 }
