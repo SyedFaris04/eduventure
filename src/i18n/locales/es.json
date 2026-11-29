@@ -658,9 +658,9 @@
       "science": "Ciencias",
       "wisdom": "Sabiduría",
       "final": "Final",
-      "r1": "Ronda 1",
-      "r2": "Ronda 2",
-      "r3": "Ronda 3"
+      "r1": "Calentamiento",
+      "r2": "Más difícil",
+      "r3": "Desafío"
     },
     "intro": {
       "maths": "Ronda 1: el Guardián pone a prueba tus números. Tres respuestas correctas superan la ronda.",
@@ -672,7 +672,8 @@
     "victoryText": "Superaste las cuatro rondas. ¡Greenhaven está orgulloso de ti!",
     "lostText": "El Guardián espera pacientemente tu regreso. Todo lo que ganaste está a salvo; lee las explicaciones y vuelve a intentarlo.",
     "alreadyToday": "Ya reclamaste hoy la recompensa del Guardián. ¡Vuelve mañana por otra!",
-    "locked": "Llega al nivel {{level}} para desafiar a {{name}}."
+    "locked": "Llega al nivel {{level}} para desafiar a {{name}}.",
+    "trophyHint": "El trofeo de este jefe te espera en el menú Construir de Mi isla, en Trofeos."
   },
   "shop": {
     "title": "Tienda",
@@ -1361,7 +1362,8 @@
       "lights": "Luces",
       "furniture": "Muebles",
       "malaysian": "Malasia",
-      "water": "Agua"
+      "water": "Agua",
+      "trophies": "Trofeos"
     },
     "item": {
       "house_pondok": "Choza pondok",
@@ -1413,9 +1415,18 @@
       "pond": "Estanque",
       "fountain": "Fuente",
       "well": "Pozo",
-      "bridge_small": "Puentecito"
+      "bridge_small": "Puentecito",
+      "trophy_guardian": "Trofeo del Guardián",
+      "trophy_rafflesia": "Trofeo Rafflesia",
+      "trophy_abacus": "Trofeo del Ábaco",
+      "trophy_glitch": "Trofeo Glitch",
+      "trophy_lexicon": "Trofeo Lexicón"
     },
-    "heroInTheWay": "¡Apártate primero: caería encima de ti!"
+    "heroInTheWay": "¡Apártate primero: caería encima de ti!",
+    "needBoss": "Vence a {{name}}",
+    "needBossError": "Vence primero a su jefe para ganar este trofeo.",
+    "alreadyPlaced": "Ese trofeo ya está en tu isla.",
+    "onIsland": "En tu isla"
   },
   "feedback": {
     "title": "Enviar comentarios",

@@ -1,15 +1,16 @@
 import data from '../../../content/island-items.json'
-import type { Material } from '../../game/map'
+import type { BossId, Material } from '../../game/map'
 
 // The island catalogue and placement rules. The server checks the same rules (supabase island_fits); this copy only
 // predicts, so the ghost turns red before a refused tap.
-export type Category = 'house' | 'garden' | 'trees' | 'paths' | 'lights' | 'furniture' | 'malaysian' | 'water'
-export type ItemDef = { id: string; category: Category; cost: Partial<Record<Material, number>>; level: number; w: number; h: number; blocks: boolean }
+export type Category = 'house' | 'garden' | 'trees' | 'paths' | 'lights' | 'furniture' | 'malaysian' | 'water' | 'trophies'
+/** `boss`: a trophy, free once that boss is beaten, placed once (decision #64). */
+export type ItemDef = { id: string; category: Category; cost: Partial<Record<Material, number>>; level: number; w: number; h: number; blocks: boolean; boss?: BossId }
 export type Placed = { id: number; item: string; x: number; y: number; rot: number }
 
 export const ITEMS = data.items as ItemDef[]
 export const ITEM: Record<string, ItemDef> = Object.fromEntries(ITEMS.map((i) => [i.id, i]))
-export const CATEGORIES: Category[] = ['house', 'garden', 'trees', 'paths', 'lights', 'furniture', 'malaysian', 'water']
+export const CATEGORIES: Category[] = ['house', 'garden', 'trees', 'paths', 'lights', 'furniture', 'malaysian', 'water', 'trophies']
 export const AREA = { x0: 4, y0: 4, x1: 27, y1: 27 }
 export const MAX_ITEMS = 400
 

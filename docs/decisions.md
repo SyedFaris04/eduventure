@@ -364,3 +364,17 @@ Phase 3 of the improvement roadmap (brief, parts 8 and 11).
   today. Co-op battles (Phase 4) can be added to it later.
 - **The Adventure Journal** (`/journal`) puts the story's quests, the day's missions and the achievements in one
   place. On phones the missions sit in three columns, and a fit check now fails any screen shrunk below half size.
+
+## 64. Boss phases and boss trophies (2026-11-29)
+Phase 3 of the improvement roadmap (brief, part 6).
+- **Phases:** island bosses already rose in difficulty (round 1 any level, round 2 harder, then the subjects mixed in
+  the final round). Their rounds are now named for what they are: Warm-up, Harder, Challenge, Final.
+- **Round 3 is a special challenge for every boss:** it serves matching, ordering and multi-select questions first,
+  when the round's subjects have them. Measured on the live project for a primary player: 40 of 40 round-3 questions
+  were these types, against 0 of 40 in round 1.
+- **Rewards that recognise the win:** each boss has an exclusive trophy for My island, in a new "Trophies"
+  category. It costs no materials, but `place_island_item` refuses it until that boss is beaten, and it stands once.
+  The boss's victory screen says where to find it. The Achievements "Boss Slayer" and "Knowledge Champion" count
+  bosses too (#63).
+- **Not done:** exclusive clothing and Knowledge Crystals. The economy review (brief, part 12) decides whether a
+  second currency is worth it.

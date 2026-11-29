@@ -8,6 +8,8 @@ describe('island errors', () => {
     expect(islandErrorKey('Too many items')).toBe('island.tooMany')
     expect(islandErrorKey('Unlocks at level 10')).toBe('island.locked')
     expect(islandErrorKey("Time's up for today — see you tomorrow!")).toBe('parents.timeUp')
+    expect(islandErrorKey('Beat the boss first')).toBe('island.needBossError')
+    expect(islandErrorKey('You have already placed this trophy')).toBe('island.alreadyPlaced')
     expect(islandErrorKey('odd')).toBe('island.generic')
   })
 })

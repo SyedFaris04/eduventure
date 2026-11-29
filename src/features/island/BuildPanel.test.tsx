@@ -5,12 +5,12 @@ import { initI18n } from '../../i18n'
 import { useGame } from '../../game/store'
 import type { Placed } from './rules'
 
-const state = vi.hoisted(() => ({ items: [] as Placed[], level: 1, materials: { wood: 0, stone: 0, herbs: 10, crystal: 0 } }))
+const state = vi.hoisted(() => ({ items: [] as Placed[], level: 1, materials: { wood: 0, stone: 0, herbs: 10, crystal: 0 }, won: [] as string[] }))
 const api = vi.hoisted(() => ({ placeItem: vi.fn(), moveItem: vi.fn(), removeItem: vi.fn() }))
 vi.mock('../authentication/useSession', () => ({ useSession: () => ({ session: { user: { id: 'u' } } }) }))
 vi.mock('../character/useCharacter', () => ({ useProgression: () => ({ data: { level: state.level, xp: 0, gold: 0 } }) }))
 vi.mock('../harvest/harvestApi', async (orig) => ({ ...(await orig<object>()), useMaterials: () => ({ data: { materials: state.materials, tools: [] } }) }))
-vi.mock('./islandApi', async (orig) => ({ ...(await orig<object>()), useIslandItems: () => ({ data: state.items }), ...api }))
+vi.mock('./islandApi', async (orig) => ({ ...(await orig<object>()), useIslandItems: () => ({ data: state.items }), useWonBosses: () => ({ data: new Set(state.won) }), ...api }))
 vi.mock('../../world3d/SnapshotImage', () => ({ Snapshot: () => null }))
 
 const { BuildPanel } = await import('./BuildPanel')
@@ -45,6 +45,32 @@ describe('BuildPanel', () => {
     expect(villa.textContent).toMatch(/Level 10/)
     const hut = screen.getByRole('button', { name: /Pondok hut/ })
     expect(hut.querySelector('.text-danger')).toBeTruthy() // no wood yet
+  })
+
+  it("a boss trophy is free once that boss is beaten, and stands on the island only once", () => {
+    state.won = ['guardian']
+    state.items = [{ id: 9, item: 'trophy_guardian', x: 4, y: 4, rot: 0 }]
+    show()
+    fireEvent.click(screen.getByRole('button', { name: 'Build' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Trophies' }))
+    const guardian = screen.getByRole('button', { name: /Guardian Trophy/ }) as HTMLButtonElement
+    expect(guardian.disabled).toBe(true)
+    expect(guardian.textContent).toMatch(/On your island/)
+    const rafflesia = screen.getByRole('button', { name: /Rafflesia Trophy/ }) as HTMLButtonElement
+    expect(rafflesia.disabled).toBe(true)
+    expect(rafflesia.textContent).toMatch(/Beat Raja Rafflesia/)
+    state.won = []
+  })
+
+  it("a beaten boss's trophy can be chosen, and costs nothing", () => {
+    state.won = ['raja_rafflesia']
+    show()
+    fireEvent.click(screen.getByRole('button', { name: 'Build' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Trophies' }))
+    const rafflesia = screen.getByRole('button', { name: /Rafflesia Trophy/ }) as HTMLButtonElement
+    expect(rafflesia.disabled).toBe(false)
+    expect(rafflesia.querySelector('.text-danger')).toBeNull()
+    state.won = []
   })
 
   it('a tap on a free spot places the chosen item, turned', async () => {

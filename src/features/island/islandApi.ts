@@ -11,6 +11,8 @@ export function islandErrorKey(message: string | undefined) {
     : /too many items/i.test(m) ? 'island.tooMany'
     : /unlocks at level/i.test(m) ? 'island.locked'
     : /time's up/i.test(m) ? 'parents.timeUp'
+    : /beat the boss first/i.test(m) ? 'island.needBossError'
+    : /already placed this trophy/i.test(m) ? 'island.alreadyPlaced'
     : 'island.generic'
 }
 
@@ -27,6 +29,17 @@ async function call<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 }
 
 export const islandKey = (uid?: string) => ['island', uid]
+/** Bosses the player has beaten (their own boss runs; RLS), for the trophies they may place. */
+export const useWonBosses = (uid?: string) =>
+  useQuery({
+    queryKey: ['won-bosses', uid],
+    enabled: Boolean(uid),
+    queryFn: async () => {
+      const { data, error } = await supabase!.from('boss_runs').select('boss_id').eq('status', 'won')
+      if (error) throw error
+      return new Set((data as { boss_id: string }[]).map((r) => r.boss_id))
+    },
+  })
 export const useIslandItems = (uid?: string) => useQuery({ queryKey: islandKey(uid), enabled: Boolean(uid), queryFn: () => call<Placed[]>('my_island') })
 
 export const placeItem = (item: string, x: number, y: number, rot: number) =>

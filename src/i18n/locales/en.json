@@ -658,9 +658,9 @@
       "science": "Science",
       "wisdom": "Wisdom",
       "final": "Final",
-      "r1": "Round 1",
-      "r2": "Round 2",
-      "r3": "Round 3"
+      "r1": "Warm-up",
+      "r2": "Harder",
+      "r3": "Challenge"
     },
     "intro": {
       "maths": "Round 1: the Guardian tests your numbers. Three correct answers clear the round.",
@@ -672,7 +672,8 @@
     "victoryText": "You cleared all four rounds. Greenhaven is proud of you!",
     "lostText": "The Guardian waits patiently for your return. Everything you earned is safe; read the explanations and try again.",
     "alreadyToday": "You've already claimed today's Guardian reward. Come back tomorrow for another!",
-    "locked": "Reach level {{level}} to challenge {{name}}."
+    "locked": "Reach level {{level}} to challenge {{name}}.",
+    "trophyHint": "This boss's trophy is waiting in My island's Build menu, under Trophies."
   },
   "shop": {
     "title": "Shop",
@@ -1361,7 +1362,8 @@
       "lights": "Lights",
       "furniture": "Furniture",
       "malaysian": "Malaysian",
-      "water": "Water"
+      "water": "Water",
+      "trophies": "Trophies"
     },
     "item": {
       "house_pondok": "Pondok hut",
@@ -1413,9 +1415,18 @@
       "pond": "Pond",
       "fountain": "Fountain",
       "well": "Well",
-      "bridge_small": "Little bridge"
+      "bridge_small": "Little bridge",
+      "trophy_guardian": "Guardian Trophy",
+      "trophy_rafflesia": "Rafflesia Trophy",
+      "trophy_abacus": "Abacus Trophy",
+      "trophy_glitch": "Glitch Trophy",
+      "trophy_lexicon": "Lexicon Trophy"
     },
-    "heroInTheWay": "Step aside first: it would land on you!"
+    "heroInTheWay": "Step aside first: it would land on you!",
+    "needBoss": "Beat {{name}}",
+    "needBossError": "Beat its boss first to earn this trophy.",
+    "alreadyPlaced": "That trophy is already on your island.",
+    "onIsland": "On your island"
   },
   "feedback": {
     "title": "Send feedback",

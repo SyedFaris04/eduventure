@@ -658,9 +658,9 @@
       "science": "科学",
       "wisdom": "智慧",
       "final": "决战",
-      "r1": "第 1 轮",
-      "r2": "第 2 轮",
-      "r3": "第 3 轮"
+      "r1": "热身",
+      "r2": "更难",
+      "r3": "挑战"
     },
     "intro": {
       "maths": "第 1 回合：守护者考验你的数字能力。答对三题即可过关。",
@@ -672,7 +672,8 @@
     "victoryText": "你通过了全部四个回合，绿港为你骄傲！",
     "lostText": "守护者耐心地等你回来。你获得的一切都还在；读读讲解，再试一次。",
     "alreadyToday": "今天的守护者奖励已经领取过了，明天再来吧！",
-    "locked": "达到 {{level}} 级才能挑战{{name}}。"
+    "locked": "达到 {{level}} 级才能挑战{{name}}。",
+    "trophyHint": "这个首领的奖杯在“我的岛”的建造菜单里，在“奖杯”下。"
   },
   "shop": {
     "title": "商店",
@@ -1361,7 +1362,8 @@
       "lights": "灯光",
       "furniture": "家具",
       "malaysian": "马来西亚",
-      "water": "水景"
+      "water": "水景",
+      "trophies": "奖杯"
     },
     "item": {
       "house_pondok": "小茅屋",
@@ -1413,9 +1415,18 @@
       "pond": "池塘",
       "fountain": "喷泉",
       "well": "水井",
-      "bridge_small": "小桥"
+      "bridge_small": "小桥",
+      "trophy_guardian": "守护者奖杯",
+      "trophy_rafflesia": "大王花奖杯",
+      "trophy_abacus": "算盘奖杯",
+      "trophy_glitch": "故障奖杯",
+      "trophy_lexicon": "词典奖杯"
     },
-    "heroInTheWay": "先让开一点：它会压到你！"
+    "heroInTheWay": "先让开一点：它会压到你！",
+    "needBoss": "打败{{name}}",
+    "needBossError": "先打败它的首领才能获得这个奖杯。",
+    "alreadyPlaced": "这个奖杯已经在你的岛上了。",
+    "onIsland": "在你的岛上"
   },
   "feedback": {
     "title": "发送反馈",

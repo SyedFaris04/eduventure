@@ -209,6 +209,7 @@ function Boss({ id }: { id: BossId }) {
             <div className="space-y-3 text-center">
               <p className="font-display text-3xl font-bold text-wood-dark">{run.status === 'won' ? t(bossText(shown, 'victory')) : t('battle.lost')}</p>
               <p>{run.status === 'won' ? t(bossText(shown, 'victoryText')) : t(bossText(shown, 'lostText'))}</p>
+              {run.status === 'won' && <p className="text-sm font-semibold text-grass-dark">{t('boss.trophyHint')}</p>}
               {result?.reward && (
                 <div className="flex flex-col items-center gap-2">
                   {result.reward.already_today ? <p className="text-sm font-semibold">{t(bossText(shown, 'alreadyToday'))}</p> : <Rewards xp={result.reward.xp} gold={result.reward.gold} />}
