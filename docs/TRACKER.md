@@ -4,6 +4,56 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Nov 2026, part 5: the multiplayer room server goes live
+
+**1. Current phase:** Phase 4, multiplayer. The room server was deployed (branch `rooms-live`, docs only).
+
+**2. Implemented this session:**
+- The owner signed in with `wrangler login`, chose the workers.dev subdomain `eduventure-game`, and deployed
+  `server/rooms` to `wss://eduventure-rooms.eduventure-game.workers.dev` with the publishable key as its secret.
+- The address is the GitHub Actions variable `VITE_ROOMS_URL` and is in `.env.local`. The README explains how to
+  redeploy.
+
+**3. Tested and passed:**
+- `node server/rooms/smoke.mjs wss://eduventure-rooms.eduventure-game.workers.dev`: two guests joined a room, saw each
+  other and saw a move (`smoke ok`). `/health` answers 200.
+- Release run 46349659476 passed all three jobs: tests, pages and android. The android job passed on a re-run; the
+  first try failed while building the APK, and its log wasn't readable without signing in to GitHub.
+- The hosted game's `WorldPage` chunk contains the room server address.
+
+**4. Implemented but not fully tested:** two real players on two devices on the same island (NEEDS VERIFICATION).
+The two-player browser test (`npm run test:e2e:mp`) still runs against a local server.
+
+**5. Existing features modified:** none. Multiplayer turns on for the hosted game and the app because the address is
+now set.
+
+**6. Bugs discovered:** none. **7. Bugs fixed:** none.
+
+**8. Remaining blockers:** these still need the owner:
+- their phone;
+- a privacy address and a lawyer;
+- SMTP;
+- approval to clear the test accounts.
+
+The Cloudflare blocker is gone.
+
+**9. Files modified:** `README.md` (the live address and how to redeploy), this tracker.
+
+**10. Database and security changes:**
+- No migrations.
+- The room server holds only the public publishable key. Cloudflare sign-in stays on the owner's PC (`wrangler
+  login`), and no token is in the repository.
+
+**11. Performance observations:**
+- One SQLite Durable Object per island room, hibernating when idle, on Cloudflare's free plan.
+- Usage is worth checking in the Cloudflare dashboard once real players arrive.
+
+**12. Next three tasks**
+1. **Owner:** two accounts on two devices on the same island; also weather on Normal, the joystick, and a duel
+   between two phones.
+2. **Phase 4, multiplayer:** a co-op boss on the room server.
+3. **Duel answers towards topic mastery,** and a daily first-arena-win bonus, if the economy allows.
+
 ## Session 30 Nov 2026, part 4: friends, chat, duels, the arena, titles and a leaderboard
 
 **1. Current phase:** the owner's new list, its last items (branch `friends`). The production-buildings release
