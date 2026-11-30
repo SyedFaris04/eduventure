@@ -238,6 +238,45 @@ test.describe('phone fit', () => {
         await next.click()
       }
 
+      // Friends: the whole page (code, adding, requests, a page of friends) and a chat fit, from a test stand-in.
+      const friend = (n: number, chat = 'typed') => ({ public_id: `00000000-0000-0000-0000-00000000000${n}`, name: ['Aina', 'Ben', 'Chen', 'Dewi', 'Eli'][n], level: 3 + n, online: n % 2 === 0, chat, unread: n === 0 ? 2 : 0 })
+      await page.route('**/rest/v1/rpc/my_friends*', (r) => r.fulfill({ json: {
+        rights: { can_friend: true, can_chat: true, can_type: true, reason: null }, code: 'K7QW2M',
+        friends: [0, 1, 2, 3, 4].map((n) => friend(n, n === 1 ? 'phrases' : 'typed')),
+        incoming: [{ public_id: '00000000-0000-0000-0000-000000000009', name: 'Farid', level: 2 }],
+        outgoing: [{ public_id: '00000000-0000-0000-0000-000000000008', name: 'Gita', level: 6 }] } }))
+      await page.route('**/rest/v1/rpc/friend_chat*', (r) => r.fulfill({ json: [
+        { id: 1, mine: false, phrase: null, body: 'Want to study fractions after school?', created_at: '2026-11-30T10:00:00Z' },
+        { id: 2, mine: true, phrase: 'f01', body: null, created_at: '2026-11-30T10:01:00Z' }] }))
+      await page.goto('/friends')
+      await expect(page.getByText('K7QW2M')).toBeVisible()
+      await expectFits(page, `${tag} friends`)
+      await page.getByRole('button', { name: 'Chat with Aina' }).click()
+      await expect(page.getByText('Want to study fractions after school?')).toBeVisible()
+      await expectFits(page, `${tag} friend chat`, { root: 'dialog' })
+      await page.unroute('**/rest/v1/rpc/my_friends*')
+      await page.unroute('**/rest/v1/rpc/friend_chat*')
+
+      // The arena with a full leaderboard, and a duel round, fit (test stand-ins).
+      await page.route('**/rest/v1/rpc/arena_leaderboard*', (r) => r.fulfill({ json: {
+        week: '2026-11-30', ends_at: '2026-12-06T16:00:00Z', can_play: true, reason: null,
+        rows: Array.from({ length: 20 }, (_, i) => ({ rank: i + 1, name: `Player ${i + 1}`, title: ['legend', 'master', 'expert', 'advanced', 'intermediate', 'common'][Math.min(5, i)], points: 60 - i * 3, wins: 20 - i, played: 22, me: i === 7 })),
+        me: { points: 39, wins: 13, played: 22, rating: 1360, title: 'expert', rank: 8 } } }))
+      await page.goto('/arena')
+      await expect(page.getByRole('button', { name: 'Find an opponent' })).toBeVisible()
+      await expectFits(page, `${tag} arena`)
+      await page.route('**/rest/v1/rpc/duel_state*', (r) => r.fulfill({ json: {
+        id: 'd1', kind: 'arena', status: 'active', me: { lives: 2, title: 'expert' },
+        opponent: { public_id: 'p2', name: 'Aina', lives: 3, title: 'master' },
+        round: { round: 4, ends_in_ms: 12000, question: { id: 'q1', type: 'mcq', prompt: 'Which planet is known as the Red Planet?', options: [{ id: 'a', text: 'Venus' }, { id: 'b', text: 'Mars' }, { id: 'c', text: 'Jupiter' }, { id: 'd', text: 'Mercury' }], unit: null, difficulty: 2, subject: 'science', status: 'published' },
+          my_answer: null, their_answered: true, won_by: null, ended: false, reveal: null },
+        next_in_ms: null, starts_in_ms: null, winner: null, rating: null } }))
+      await page.goto('/duel/d1')
+      await expect(page.getByText('Which planet is known as the Red Planet?')).toBeVisible()
+      await expectFits(page, `${tag} duel`)
+      await page.unroute('**/rest/v1/rpc/arena_leaderboard*')
+      await page.unroute('**/rest/v1/rpc/duel_state*')
+
       // A code lesson (the editor, its output and the buttons) fits without scrolling.
       await page.goto('/academy/python-basics/py-u1-l1')
       await expect(page.getByRole('button', { name: /Run/ })).toBeVisible({ timeout: 30_000 })

@@ -1,3 +1,5 @@
+import { usePresence } from '../friends/friendsApi'
+import { DuelInvites } from '../duels/DuelInvites'
 import { BreakReminder } from '../parents/BreakReminder'
 import { usePlayClock } from '../parents/usePlayClock'
 import { Suspense, useEffect } from 'react'
@@ -50,6 +52,7 @@ export function WorldPage() {
   const { t } = useTranslation()
   const { session } = useSession()
   const uid = session?.user.id
+  usePresence(uid) // friends see who is in the game
   const place = usePlace((s) => s.place)
   const visiting = usePlace((s) => s.visiting)
   const character = useMyCharacter(uid)
@@ -131,6 +134,7 @@ export function WorldPage() {
         <ChestOpener />
         <CraftPanel />
         <ProductionPanel />
+        <DuelInvites />
         <BoardPanel />
         <CoinBurst />
         <QuestReward />

@@ -1,3 +1,6 @@
+import { FriendsLink } from '../friends/FriendsLink'
+import { DuelInvites } from '../duels/DuelInvites'
+import { usePresence } from '../friends/friendsApi'
 import { AdventureSlot } from '../pet/AdventureCard'
 import { ClassesSlot } from '../teacher/MyClassesCard'
 import { ParentCardSlot } from '../parents/ParentCardSlot'
@@ -5,7 +8,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Code2, Coins, Languages, Globe2, GraduationCap, LogOut, PawPrint, Pencil, ShoppingBag, Sparkles, Star, Volume2, VolumeX } from 'lucide-react'
+import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, PawPrint, Pencil, ShoppingBag, Sparkles, Star, Swords, Volume2, VolumeX } from 'lucide-react'
 import { useMyRoles } from '../admin/review'
 import { MissionsPanel } from '../missions/MissionsPanel'
 import { TitlePicker, useMyTitle } from '../character/TitlePicker'
@@ -36,6 +39,7 @@ export function HomePage() {
   const queryClient = useQueryClient()
   const { session } = useSession()
   const uid = session?.user.id
+  usePresence(uid) // friends see who is in the game
   const character = useMyCharacter(uid)
   const progression = useProgression(uid)
   const title = useMyTitle(uid)
@@ -120,6 +124,7 @@ export function HomePage() {
         />
         {signOutModal}
         <AchievementToast />
+        <DuelInvites />
       </>
     )
 
@@ -178,6 +183,10 @@ export function HomePage() {
               <Link to="/shop" className={buttonClasses('secondary', 'md', 'w-full')}>
                 <ShoppingBag size={18} aria-hidden /> {t('home.shop')}
               </Link>
+              <FriendsLink uid={uid} size={18} className={buttonClasses('secondary', 'md', 'w-full')} />
+              <Link to="/arena" className={buttonClasses('secondary', 'md', 'w-full')}>
+                <Swords size={18} aria-hidden /> {t('duels.arena')}
+              </Link>
               {session && !session.user.is_anonymous && (
                 <Link to="/teacher" className={buttonClasses('secondary', 'md', 'w-full')}>
                   <GraduationCap size={18} aria-hidden /> {t('teacher.title')}
@@ -225,6 +234,7 @@ export function HomePage() {
 
       {signOutModal}
       <AchievementToast />
+        <DuelInvites />
     </main>
   )
 }
