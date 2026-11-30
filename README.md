@@ -29,10 +29,15 @@ Requires Node.js 22+ and a free Supabase project.
 Players see each other through a small free Cloudflare room server in `server/rooms` (see its README).
 Without it the game works exactly as before, solo.
 
-1. Create a free account at cloudflare.com, then an API token from the **Edit Cloudflare Workers** template,
-   and put it in `.env.local` as `CLOUDFLARE_API_TOKEN=...` (never commit it).
-2. In `server/rooms`: `npm install`, `npx wrangler secret put SUPABASE_PUBLISHABLE_KEY` (paste the publishable key), then `npm run deploy`.
+**Live since 30 Nov 2026:** `wss://eduventure-rooms.eduventure-game.workers.dev`. That address is the GitHub
+Actions variable `VITE_ROOMS_URL` and a line in `.env.local`. After changing `server/rooms`, redeploy with step 2.
+
+1. Create a free account at cloudflare.com. In `server/rooms`, run `npx wrangler login` and click **Allow** in the
+   browser. (An API token from the **Edit Cloudflare Workers** template also works, as `CLOUDFLARE_API_TOKEN=...` in
+   `.env.local`; never commit it.)
+2. In `server/rooms`: `npm install`, `npm run deploy`, then (first time only) `npx wrangler secret put SUPABASE_PUBLISHABLE_KEY` (paste the publishable key).
 3. Add the address it prints to `.env.local` as `VITE_ROOMS_URL=wss://eduventure-rooms.<account>.workers.dev`, and rebuild the web app.
+4. Check it: `node server/rooms/smoke.mjs wss://eduventure-rooms.<account>.workers.dev` prints `smoke ok`.
 
 ## Website
 
