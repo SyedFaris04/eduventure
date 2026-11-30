@@ -13,6 +13,18 @@ test('two players see each other, wave, and a hidden player is not seen', async 
   await expect(a.getByRole('button', { name: 'Beta Rider: options' })).toBeVisible({ timeout: 45_000 })
   await expect(b.getByRole('button', { name: 'Alpha Rider: options' })).toBeVisible()
 
+  // The emote button only shows while connected, so only this test sees it: on a phone held sideways (and on a
+  // desktop), it stays clear of the map and the buttons beside it.
+  for (const size of [{ width: 740, height: 360 }, { width: 1280, height: 720 }]) {
+    await b.setViewportSize(size)
+    const emote = (await b.getByRole('button', { name: 'Emotes' }).boundingBox())!
+    for (const [role, name] of [['button', 'Enlarge map'], ['link', 'Back to Home'], ['button', 'Settings'], ['link', 'My pet']] as const) {
+      const o = (await b.getByRole(role, { name, exact: true }).boundingBox())!
+      const overlap = emote.x < o.x + o.width && o.x < emote.x + emote.width && emote.y < o.y + o.height && o.y < emote.y + emote.height
+      expect(overlap, `emote button overlaps "${name}" at ${size.width}×${size.height}`).toBe(false)
+    }
+  }
+
   // B waves; A sees the bubble over B.
   await b.getByRole('button', { name: 'Emotes' }).click()
   await b.getByRole('button', { name: 'Wave' }).click()

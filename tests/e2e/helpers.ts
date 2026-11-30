@@ -40,12 +40,13 @@ export async function newPlayer(page: Page, opts: { year?: string; name?: string
     await page.getByLabel('Hero name').fill(opts.name)
   }
   await page.getByRole('button', { name: 'Save hero' }).click()
-  await expect(page).toHaveURL(/\/home$/)
+  // The address changes once Home's code has loaded, which a freshly started dev server takes over 20 s to compile.
+  await expect(page).toHaveURL(/\/home$/, { timeout: 60_000 })
 }
 
 export async function enterWorld(page: Page) {
   await page.getByRole('link', { name: /Enter the World/ }).click()
-  await expect(page).toHaveURL(/\/world$/)
+  await expect(page).toHaveURL(/\/world$/, { timeout: 60_000 }) // a fresh dev server compiles the 3D world first
   await page.waitForFunction(() => ((window as unknown as { __game?: { getState: () => GameState } }).__game?.getState().player.x ?? 0) > 0, null, { timeout: 30_000 })
 }
 

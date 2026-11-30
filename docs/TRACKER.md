@@ -27,7 +27,18 @@ The two-player browser test (`npm run test:e2e:mp`) still runs against a local s
 **5. Existing features modified:** none. Multiplayer turns on for the hosted game and the app because the address is
 now set.
 
-**6. Bugs discovered:** none. **7. Bugs fixed:** none.
+**6. Bugs discovered:**
+- The owner found that on phones the map covered the emote (smile) button. Both used the same spot on the right, and
+  no test saw it because the button only shows while connected to a room server.
+- The two-player test timed out on a freshly started dev server: Home and the 3D world take over 20 s to compile
+  the first time.
+
+**7. Bugs fixed** (branch `emote-overlap`):
+- The emote button now sits beside Home in the top row. `multiplayer.spec.ts` checks that it overlaps neither the
+  map nor the Home, Settings or pet buttons, at 740 × 360 and 1280 × 720: it failed before the fix and passed after.
+- The test helpers wait up to 60 s for Home and the world to load.
+- On this PC, the two-player test also stalled twice on the second player's hero creator, with both pages drawing 3D
+  in software. One full run passed.
 
 **8. Remaining blockers:** these still need the owner:
 - their phone;
