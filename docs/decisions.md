@@ -589,3 +589,25 @@ lives. They also wanted titles and a leaderboard. They chose "Arena + weekly sea
   - A determined player could look an answer up in another tab within the 20 seconds. Duels give no gold or XP, so the
     gain is a little rating.
   - Duel answers don't yet count towards topic mastery.
+
+## 79. Customise controls: players move and resize their own buttons (2026-11-30)
+The owner asked for a PUBG-style screen where players place the buttons themselves, change their size, and set the
+sensitivity. They chose "controls and buttons": the joystick, the action button, the emote button, the map, and the
+Home, Settings and pet buttons. The hero card, quest list and panels stay where they are.
+- **Settings → Customise controls** pauses the world and outlines each of those controls that is on screen.
+  - Drag an outline to move the control, or select it and use the arrow keys. A control can't leave the screen.
+  - The selected control has size (50–150%) and transparency (0–70%) sliders.
+  - Reset to default, Cancel (also Escape and Android's back button), and Save.
+- **Saved on this device** (`eduventure.controls`): a layout that suits one phone may not suit another. Positions are
+  each control's centre as a share of the screen, so they survive rotating the phone or changing screen size.
+- **No saved layout** gives exactly the old layout: each control keeps its own position classes until moved, and the
+  editor measures where controls are now, so the defaults aren't written down twice.
+- **Sensitivity**, as two sliders in Settings:
+  - joystick sensitivity (75–200%): the push needed for full speed;
+  - turning speed (50–200%): the two-finger twist and the right-mouse drag.
+- **Moved controls:**
+  - A moved joystick still floats: the thumb area (42% × 55% of the screen) is centred on it but stays on screen, so
+    it also works on the right for left-handed players.
+  - A moved map enlarges in the middle of the screen.
+  - The emote list opens towards the middle.
+  - A moved button loses its small press-down movement.

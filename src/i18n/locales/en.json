@@ -1143,7 +1143,10 @@
     "rotation": "Rotation",
     "moving": "Moving",
     "moveStick": "Joystick",
-    "moveTap": "Tap to move"
+    "moveTap": "Tap to move",
+    "turnSpeed": "Turning speed",
+    "stickSensitivity": "Joystick sensitivity",
+    "customise": "Customise controls"
   },
   "teacher": {
     "title": "Teacher page",
@@ -1943,7 +1946,8 @@
     "move": {
       "keys": "Walk with W A S D or the arrow keys, or click the ground where you want to go.",
       "touch": "Put your thumb anywhere in the bottom-left corner and drag to walk. Rather tap? Switch in Settings.",
-      "touchTap": "Tap the ground where you want to go."
+      "touchTap": "Tap the ground where you want to go.",
+      "touchMoved": "Put your thumb on the joystick and drag to walk. Rather tap? Switch in Settings."
     },
     "camera": {
       "keys": "Hold the right mouse button and drag to turn the camera. Scroll to zoom.",
@@ -2368,5 +2372,24 @@
     "expert": "Expert",
     "master": "Master",
     "legend": "Legend"
+  },
+  "controls": {
+    "title": "Customise controls",
+    "hint": "Drag a button to move it. Tap it to change its size.",
+    "size": "Size",
+    "transparency": "Transparency",
+    "reset": "Reset to default",
+    "cancel": "Cancel",
+    "save": "Save",
+    "move": "Move {{name}}",
+    "name": {
+      "joystick": "Joystick",
+      "action": "Action button",
+      "emote": "Emotes",
+      "map": "Map",
+      "home": "Home",
+      "settings": "Settings",
+      "pet": "My pet"
+    }
   }
 }

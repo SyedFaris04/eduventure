@@ -63,6 +63,8 @@ type GameState = {
   board: boolean
   /** The settings panel is open. */
   settings: boolean
+  /** Customise controls is open (decision #79): the player is moving and resizing the on-screen controls. */
+  customising: boolean
   /** Sailing to another place (the boat ride is showing). */
   travel: { to: PlaceId } | null
   /** Name of the area the player is standing in, for the banner. */
@@ -99,6 +101,7 @@ export const useGame = create<GameState>(() => ({
   chestReq: null,
   building: null,
   settings: false,
+  customising: false,
   travel: null,
   area: null,
   academy: null,
@@ -111,7 +114,7 @@ if (import.meta.env.DEV) (window as unknown as { __game: typeof useGame }).__gam
 /** True while a panel owns the input (dialogue, battle, boss, jetty or settings) or the phone is upright: the world pauses movement. */
 export const worldPaused = () => {
   const s = useGame.getState()
-  return Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.settings || s.workbench || s.board || s.building || s.upright)
+  return Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.settings || s.customising || s.workbench || s.board || s.building || s.upright)
 }
 
 /** Hero reaction after an answer: a flinch for a wrong one, a cheer for a win. */

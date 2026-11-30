@@ -1143,7 +1143,10 @@
     "rotation": "Rotación",
     "moving": "Moverse",
     "moveStick": "Joystick",
-    "moveTap": "Tocar para moverse"
+    "moveTap": "Tocar para moverse",
+    "turnSpeed": "Velocidad de giro",
+    "stickSensitivity": "Sensibilidad del joystick",
+    "customise": "Personalizar controles"
   },
   "teacher": {
     "title": "Página del docente",
@@ -1943,7 +1946,8 @@
     "move": {
       "keys": "Camina con W A S D o las flechas, o haz clic en el suelo adonde quieras ir.",
       "touch": "Pon el pulgar en cualquier parte de la esquina inferior izquierda y arrastra para caminar. ¿Prefieres tocar? Cámbialo en Ajustes.",
-      "touchTap": "Toca el suelo adonde quieras ir."
+      "touchTap": "Toca el suelo adonde quieras ir.",
+      "touchMoved": "Pon el pulgar en el joystick y arrastra para caminar. ¿Prefieres tocar? Cámbialo en Ajustes."
     },
     "camera": {
       "keys": "Mantén pulsado el botón derecho del ratón y arrastra para girar la cámara. Usa la rueda para acercar.",
@@ -2368,5 +2372,24 @@
     "expert": "Experto",
     "master": "Maestro",
     "legend": "Leyenda"
+  },
+  "controls": {
+    "title": "Personalizar controles",
+    "hint": "Arrastra un botón para moverlo. Tócalo para cambiar su tamaño.",
+    "size": "Tamaño",
+    "transparency": "Transparencia",
+    "reset": "Restablecer",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "move": "Mover {{name}}",
+    "name": {
+      "joystick": "Joystick",
+      "action": "Botón de acción",
+      "emote": "Gestos",
+      "map": "Mapa",
+      "home": "Inicio",
+      "settings": "Ajustes",
+      "pet": "Mi mascota"
+    }
   }
 }

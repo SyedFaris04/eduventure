@@ -1143,7 +1143,10 @@
     "rotation": "Putaran",
     "moving": "Bergerak",
     "moveStick": "Kayu bedik",
-    "moveTap": "Ketik untuk bergerak"
+    "moveTap": "Ketik untuk bergerak",
+    "turnSpeed": "Kelajuan pusingan",
+    "stickSensitivity": "Kepekaan kayu bedik",
+    "customise": "Ubah suai kawalan"
   },
   "teacher": {
     "title": "Halaman guru",
@@ -1943,7 +1946,8 @@
     "move": {
       "keys": "Berjalan dengan W A S D atau kekunci anak panah, atau klik tanah yang ingin dituju.",
       "touch": "Letakkan ibu jari di mana-mana di sudut kiri bawah dan seret untuk berjalan. Mahu ketik sahaja? Tukar dalam Tetapan.",
-      "touchTap": "Ketik tanah yang ingin dituju."
+      "touchTap": "Ketik tanah yang ingin dituju.",
+      "touchMoved": "Letakkan ibu jari pada kayu bedik dan seret untuk berjalan. Mahu ketik sahaja? Tukar dalam Tetapan."
     },
     "camera": {
       "keys": "Tahan butang kanan tetikus dan seret untuk memusingkan kamera. Tatal untuk zum.",
@@ -2368,5 +2372,24 @@
     "expert": "Pakar",
     "master": "Sifu",
     "legend": "Lagenda"
+  },
+  "controls": {
+    "title": "Ubah suai kawalan",
+    "hint": "Seret butang untuk mengalihkannya. Ketik untuk menukar saiznya.",
+    "size": "Saiz",
+    "transparency": "Kelutsinaran",
+    "reset": "Kembali ke asal",
+    "cancel": "Batal",
+    "save": "Simpan",
+    "move": "Alihkan {{name}}",
+    "name": {
+      "joystick": "Kayu bedik",
+      "action": "Butang tindakan",
+      "emote": "Emosi",
+      "map": "Peta",
+      "home": "Laman utama",
+      "settings": "Tetapan",
+      "pet": "Haiwan peliharaan saya"
+    }
   }
 }

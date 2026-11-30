@@ -1,7 +1,7 @@
 import { useAudioSettings } from '../../audio/settings'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { RotateCcw, RotateCw, Settings, Undo2, X } from 'lucide-react'
+import { Move, RotateCcw, RotateCw, Settings, Undo2, X } from 'lucide-react'
 import { FeedbackButton } from '../feedback/FeedbackButton'
 import { Button, FitToScreen } from '../../components/ui'
 import { useCamera } from '../../world3d/cameraStore'
@@ -10,16 +10,18 @@ import { useQuality } from '../../world3d/qualityStore'
 import type { QualityChoice } from '../../world3d/quality'
 import { VisibilitySetting } from '../multiplayer/VisibilitySetting'
 import { touchScreen, useMoveMode, type MoveMode } from './moveMode'
+import { STICK, TURN, useControls } from './controls'
+import { useGame } from '../../game/store'
 
 const PRESET_IDS = Object.keys(PRESETS) as PresetId[]
 const QUALITIES: QualityChoice[] = ['auto', 'high', 'normal', 'low']
 const MOVES: [MoveMode, string][] = [['stick', 'settings.moveStick'], ['tap', 'settings.moveTap']]
 
-function Slider({ label, value, min, max, step = 1, onChange }: { label: string; value: number; min: number; max: number; step?: number; onChange: (v: number) => void }) {
+function Slider({ label, value, min, max, step = 1, unit = '', onChange }: { label: string; value: number; min: number; max: number; step?: number; unit?: string; onChange: (v: number) => void }) {
   return (
     <label className="flex flex-col gap-1 text-sm font-semibold short:gap-0 short:text-xs">
       <span className="flex justify-between">
-        {label} <span className="text-wood-dark/70">{Math.round(value)}</span>
+        {label} <span className="text-wood-dark/70">{Math.round(value)}{unit}</span>
       </span>
       <input type="range" aria-label={label} min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="accent-grass-dark" />
     </label>
@@ -33,6 +35,7 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
   const quality = useQuality()
   const sound = useAudioSettings()
   const move = useMoveMode()
+  const controls = useControls()
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', key)
@@ -65,6 +68,7 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
           <Slider label={t('settings.zoom')} value={cam.distance} min={9} max={32} step={0.5} onChange={(distance) => cam.set({ distance })} />
           <Slider label={t('settings.fov')} value={cam.fov} min={25} max={50} onChange={(fov) => cam.set({ fov })} />
           <Slider label={t('settings.rotation')} value={cam.yaw} min={0} max={359} onChange={(yaw) => cam.set({ yaw })} />
+          <Slider label={t('settings.turnSpeed')} unit="%" value={controls.turn * 100} min={TURN[0] * 100} max={TURN[1] * 100} step={10} onChange={(v) => controls.save({ turn: v / 100 })} />
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="secondary" onClick={() => cam.rotate(-45)} aria-label={t('settings.turnLeft')} className="short:min-h-8 short:px-2.5">
               <RotateCcw size={16} aria-hidden />
@@ -105,6 +109,9 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
                 </Button>
               ))}
             </div>
+            {move.mode === 'stick' && (
+              <Slider label={t('settings.stickSensitivity')} unit="%" value={controls.stick * 100} min={STICK[0] * 100} max={STICK[1] * 100} step={5} onChange={(v) => controls.save({ stick: v / 100 })} />
+            )}
           </div>
         )}
 
@@ -119,7 +126,13 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
           </div>
         </div>
         {import.meta.env.VITE_ROOMS_URL && <VisibilitySetting />}
-        <FeedbackButton className="self-start short:min-h-8 short:text-xs" />
+        <div className="flex flex-wrap gap-2">
+          {/* Moving and resizing the on-screen buttons (decision #79): Settings closes so the whole screen shows. */}
+          <Button variant="secondary" onClick={() => useGame.setState({ settings: false, customising: true })} className="short:min-h-8 short:text-xs">
+            <Move size={16} aria-hidden /> {t('settings.customise')}
+          </Button>
+          <FeedbackButton className="short:min-h-8 short:text-xs" />
+        </div>
         </div>
         </FitToScreen>
       </section>

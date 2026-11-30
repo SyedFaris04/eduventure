@@ -13,6 +13,7 @@ import { areaAt, type GameMap } from '../game/map'
 import { clearPlaceMaps } from '../game/placeMaps'
 import { WorldSim } from '../game/sim'
 import { tapWalks } from '../features/world/moveMode'
+import { useControls } from '../features/world/controls'
 import { useGame, worldPaused, type Prompt } from '../game/store'
 import { screenOf } from '../game/screen'
 import { Bosses, Hero, Monsters, Npcs } from './Actors'
@@ -125,8 +126,9 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       if (touches.size >= 2 && buildDown.current) buildDown.current.multi = true
     }
     const move = (e: PointerEvent) => {
+      const speed = useControls.getState().turn // the player's turning speed (decision #79)
       if (dragging) {
-        useCamera.getState().orbit(e.movementX * 0.35, e.movementY * 0.2)
+        useCamera.getState().orbit(e.movementX * 0.35 * speed, e.movementY * 0.2 * speed)
         return
       }
       if (!touches.has(e.pointerId)) return
@@ -136,7 +138,7 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       const [a1, b1] = [...touches.values()]
       const g = twoFinger(before[0], before[1], a1, b1)
       zoom(useCamera.getState().distance * g.scale)
-      useCamera.getState().orbit(-g.yawDeg, g.panY * 0.15)
+      useCamera.getState().orbit(-g.yawDeg * speed, g.panY * 0.15 * speed)
     }
     const up = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') dragging = false

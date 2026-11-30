@@ -6,6 +6,8 @@ import { useCamera } from '../../world3d/cameraStore'
 import { useQuality } from '../../world3d/qualityStore'
 import { WorldSettings } from './WorldSettings'
 import { useMoveMode } from './moveMode'
+import { useControls } from './controls'
+import { useGame } from '../../game/store'
 import { MemoryRouter } from 'react-router'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
@@ -25,6 +27,7 @@ describe('WorldSettings', () => {
   beforeEach(() => {
     localStorage.clear()
     useCamera.getState().reset()
+    useControls.setState({ layout: {}, stick: 1, turn: 1, draft: null })
   })
 
   afterEach(() => vi.unstubAllGlobals())
@@ -75,6 +78,23 @@ describe('WorldSettings', () => {
     fireEvent.change(screen.getByRole('slider', { name: 'Music' }), { target: { value: '20' } })
     fireEvent.change(screen.getByRole('slider', { name: 'Sound effects' }), { target: { value: '90' } })
     expect(useAudioSettings.getState()).toMatchObject({ music: 0.2, effects: 0.9 })
+  })
+
+  it('Customise controls closes Settings and opens the editor over the world', () => {
+    useGame.setState({ settings: true, customising: false })
+    show()
+    fireEvent.click(screen.getByRole('button', { name: 'Customise controls' }))
+    expect(useGame.getState()).toMatchObject({ settings: false, customising: true })
+  })
+
+  it('camera turning speed, and on a touch screen the joystick sensitivity, are saved on this device', () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('coarse'), addEventListener() {}, removeEventListener() {} }))
+    useMoveMode.setState({ mode: 'stick' })
+    show()
+    fireEvent.change(screen.getByRole('slider', { name: 'Turning speed' }), { target: { value: '150' } })
+    fireEvent.change(screen.getByRole('slider', { name: 'Joystick sensitivity' }), { target: { value: '125' } })
+    expect(useControls.getState()).toMatchObject({ turn: 1.5, stick: 1.25 })
+    expect(JSON.parse(localStorage.getItem('eduventure.controls')!)).toMatchObject({ turn: 1.5, stick: 1.25 })
   })
 
   it('feedback can be sent from here, without leaving the world', () => {

@@ -1143,7 +1143,10 @@
     "rotation": "Rotation",
     "moving": "Se déplacer",
     "moveStick": "Joystick",
-    "moveTap": "Toucher pour aller"
+    "moveTap": "Toucher pour aller",
+    "turnSpeed": "Vitesse de rotation",
+    "stickSensitivity": "Sensibilité du joystick",
+    "customise": "Personnaliser les commandes"
   },
   "teacher": {
     "title": "Espace enseignant",
@@ -1943,7 +1946,8 @@
     "move": {
       "keys": "Marche avec W A S D ou les flèches, ou clique sur le sol où tu veux aller.",
       "touch": "Pose ton pouce n'importe où dans le coin en bas à gauche et fais-le glisser pour marcher. Tu préfères toucher ? Change-le dans Réglages.",
-      "touchTap": "Touche le sol où tu veux aller."
+      "touchTap": "Touche le sol où tu veux aller.",
+      "touchMoved": "Pose ton pouce sur le joystick et fais-le glisser pour marcher. Tu préfères toucher ? Change-le dans Réglages."
     },
     "camera": {
       "keys": "Maintiens le bouton droit de la souris et fais glisser pour tourner la caméra. Utilise la molette pour zoomer.",
@@ -2368,5 +2372,24 @@
     "expert": "Expert",
     "master": "Maître",
     "legend": "Légende"
+  },
+  "controls": {
+    "title": "Personnaliser les commandes",
+    "hint": "Fais glisser un bouton pour le déplacer. Touche-le pour changer sa taille.",
+    "size": "Taille",
+    "transparency": "Transparence",
+    "reset": "Par défaut",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "move": "Déplacer {{name}}",
+    "name": {
+      "joystick": "Joystick",
+      "action": "Bouton d'action",
+      "emote": "Émotes",
+      "map": "Carte",
+      "home": "Accueil",
+      "settings": "Réglages",
+      "pet": "Mon compagnon"
+    }
   }
 }
