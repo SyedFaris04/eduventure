@@ -27,7 +27,7 @@ async function expectFits(page: Page, name: string) {
 const close = (page: Page) => set(page, { battle: null, boss: null, workbench: false, board: false, building: null, jetty: false, dialogue: null, settings: false })
 
 test('every world panel fits a sideways phone', async ({ page }) => {
-  test.setTimeout(300_000)
+  test.setTimeout(600_000) // ends by reloading the 3D world, which software rendering makes slow
   await newPlayer(page)
   await enterWorld(page)
   await page.waitForTimeout(2000)
@@ -76,6 +76,32 @@ test('every world panel fits a sideways phone', async ({ page }) => {
 
   await page.getByRole('button', { name: /Settings/ }).first().click()
   await expectFits(page, 'settings')
+
+  // Customise controls (decision #79): the editor fits, and a dragged joystick and map stay put after a reload.
+  await page.getByRole('button', { name: 'Customise controls' }).click()
+  await expectFits(page, 'customise controls')
+  const centre = async (l: ReturnType<Page['getByRole']>) => {
+    const b = (await l.first().boundingBox())!
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 }
+  }
+  const drag = async (name: string, to: { x: number; y: number }) => {
+    const from = await centre(page.getByRole('button', { name }))
+    await page.mouse.move(from.x, from.y)
+    await page.mouse.down()
+    await page.mouse.move(to.x, to.y, { steps: 6 })
+    await page.mouse.up()
+  }
+  await drag('Move Joystick', { x: 620, y: 260 })
+  await drag('Move Map', { x: 110, y: 290 })
+  await page.screenshot({ path: 'test-results/landscape-customise.png' })
+  await page.getByRole('button', { name: 'Save' }).click()
+  await page.reload()
+  await page.waitForFunction(() => ((window as unknown as { __game?: { getState: () => { player: { x: number } } } }).__game?.getState().player.x ?? 0) > 0, null, { timeout: 60_000 })
+  const pad = await centre(page.getByTestId('stick-pad'))
+  const map = await centre(page.getByRole('button', { name: 'Enlarge map' }))
+  expect(Math.abs(pad.x - 620) + Math.abs(pad.y - 260), `joystick at ${pad.x},${pad.y}`).toBeLessThan(6)
+  expect(Math.abs(map.x - 110) + Math.abs(map.y - 290), `map at ${map.x},${map.y}`).toBeLessThan(6)
+  await page.screenshot({ path: 'test-results/landscape-customised.png' })
 })
 
 /** The element is on screen without scrolling. */

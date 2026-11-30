@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { answerCorrectly, answerWrongly, clickGrid, enterWorld, newPlayer, state, type GameState } from './helpers'
 
 test('the first quest: walk, meet the Elder, win a battle, collect the reward; Home shows the server totals after a reload', async ({ page }) => {
-  test.setTimeout(240_000)
+  test.setTimeout(480_000) // software 3D on a slow PC: the whole quest took just over 4 minutes
   await newPlayer(page)
   await enterWorld(page)
   // The story starts at once: the quest card says where to go, and a gold marker floats over Elder Rowan.

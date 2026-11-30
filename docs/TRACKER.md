@@ -4,6 +4,71 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Nov 2026, part 6: Customise controls (PUBG-style layout)
+
+**1. Current phase:** the owner's request to let players place their own controls (branch `controls-layout`,
+decision #79, spec `docs/superpowers/specs/2026-11-30-controls-layout-design.md`).
+
+**2. Implemented this session:**
+- **Settings → Customise controls:**
+  - Drag the joystick, action button, emote button, map, Home, Settings and pet buttons anywhere on screen (or use
+    the arrow keys).
+  - Each has size (50–150%) and transparency (0–70%) sliders.
+  - Reset to default, Cancel and Save. The world pauses while editing, and Android's back button cancels.
+- **Saved on this device,** as shares of the screen. A player who never opens the editor sees the old layout.
+- **Sensitivity:** joystick sensitivity (75–200%) and camera turning speed (50–200%) in Settings.
+- **The walking tip** says "on the joystick" once the joystick has moved. No tips show while editing.
+
+**3. Tested and passed:**
+- **Unit tests:** 675 passed, 1 skipped (19 new):
+  - the saved layout (limits, junk, storage);
+  - the editor (outlines, drag within the screen, arrow keys, size, transparency, Save, Cancel, Reset, focus);
+  - joystick sensitivity and a moved joystick;
+  - the action and emote buttons while editing, and the emote list opening towards the middle;
+  - the Settings entries, the back button, and the tips.
+- **Browser:** `landscape.spec.ts`, "every world panel fits a sideways phone" (740 × 360): the editor fits, and a
+  dragged joystick and map are in the same places after Save and a reload.
+- **Browser:** `world.spec.ts`, both tests: the first quest, and the phone controls fitting.
+  - The first-quest test needed more than its 4-minute limit on this PC (the end of the test was already on screen
+    when time ran out).
+  - Its limit is now 8 minutes, and the landscape test's is now 10.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:**
+- On a real phone: dragging with a thumb, and the turning speed with a two-finger twist.
+- Phones narrower than 640 px: the beginner tip can touch the hero card (it could before too).
+
+**5. Existing features modified:**
+- the joystick, action button, map, emote button, and the Home, Settings and pet buttons;
+- Settings;
+- the camera gestures;
+- the beginner tips, which now sit left of the emote button.
+
+**6. Bugs discovered:** the emote button's new place beside Home (part 5) was under the beginner tip box.
+
+**7. Bugs fixed:** the tip box moved left of the emote button and is a little narrower.
+
+**8. Remaining blockers:** as in part 5.
+
+**9. Files modified:**
+- **New:** `src/features/world/{controls.ts,ControlsEditor.tsx}` and their tests.
+- **Changed:**
+  - `TouchControls`, `Minimap`, `WorldPage`, `WorldSettings`, `EmoteBar`, `CoachTips`;
+  - `World3D`, the game store, `backButton`;
+  - the 7 locales;
+  - `landscape.spec.ts`;
+  - decisions #79, this tracker.
+
+**10. Database and security changes:** none. The layout lives in the browser's storage, and stored values are
+checked and clamped when loaded.
+
+**11. Performance observations:** none expected; only the moved controls get inline positions.
+
+**12. Next three tasks**
+1. **Owner's phone:** try Customise controls with a thumb, two players on the same island, and the weather.
+2. **Phase 4, multiplayer:** a co-op boss on the room server.
+3. **Duel answers towards topic mastery,** if the economy allows.
+
 ## Session 30 Nov 2026, part 5: the multiplayer room server goes live
 
 **1. Current phase:** Phase 4, multiplayer. The room server was deployed (branch `rooms-live`, docs only).

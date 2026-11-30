@@ -1,10 +1,11 @@
 import type { useGame } from '../game/store'
 
 type GameState = ReturnType<typeof useGame.getState>
-export type BackState = Pick<GameState, 'battle' | 'boss' | 'playerCard' | 'settings' | 'board' | 'workbench' | 'building' | 'jetty' | 'dialogue'>
+export type BackState = Pick<GameState, 'battle' | 'boss' | 'playerCard' | 'settings' | 'customising' | 'board' | 'workbench' | 'building' | 'jetty' | 'dialogue'>
 
 // Topmost first. Battles and boss fights are not here: back never skips or closes a question.
 const PANELS = [
+  ['customising', false], // cancels, like the Cancel button
   ['playerCard', null],
   ['settings', false],
   ['board', false],

@@ -22,7 +22,8 @@ describe('multiplayer HUD', () => {
   })
   afterEach(() => {
     room.useRoom.setState(room.EMPTY_ROOM)
-    useGame.setState({ playerCard: null })
+    useGame.setState({ playerCard: null, customising: false })
+    vi.unstubAllEnvs()
     api.blockPlayer.mockClear()
     api.reportPlayer.mockClear()
   })
@@ -41,6 +42,26 @@ describe('multiplayer HUD', () => {
     room.useRoom.setState({ canEmote: true, visible: false })
     wrap(<EmoteBar onEmote={send} />)
     expect(screen.queryByRole('button', { name: 'Emotes' })).toBeNull() // nobody would see it
+  })
+
+  it('while customising the controls, the emote button shows (if multiplayer is on) so it can be placed', () => {
+    vi.stubEnv('VITE_ROOMS_URL', 'ws://rooms')
+    useGame.setState({ customising: true })
+    const { unmount } = wrap(<EmoteBar onEmote={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'Emotes' })).toBeTruthy()
+    unmount()
+    room.useRoom.setState({ canEmote: false })
+    wrap(<EmoteBar onEmote={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: 'Emotes' })).toBeNull() // a parent turned emotes off
+  })
+
+  it('a moved emote button opens its list towards the middle of the screen, without moving itself', () => {
+    room.useRoom.setState({ status: 'online', canEmote: true })
+    wrap(<EmoteBar onEmote={vi.fn()} up align="left" />)
+    fireEvent.click(screen.getByRole('button', { name: 'Emotes' }))
+    // Low on the left of the screen: the list opens upwards and to the right, floating, so the button stays put.
+    expect(screen.getByRole('list').className).toMatch(/absolute.*bottom-full.*start-0/)
+    expect(screen.getByRole('list').parentElement!.getAttribute('dir')).toBe('ltr')
   })
 
   it('Hide this player blocks them and removes them at once', async () => {

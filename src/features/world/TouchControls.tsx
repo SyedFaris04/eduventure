@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Axe, ClipboardList, Crown, Gift, Hammer, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
+import { Axe, ClipboardList, Crown, Gift, Hammer, Hand, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
 import { BUILDING_ICON } from '../production/buildingIcons'
 import { pressInteract, useGame } from '../../game/store'
 import { touchScreen, useMoveMode } from './moveMode'
+import { placed, stickZone, useControls, useSpot } from './controls'
 
 /**
  * Virtual joystick (touch screens, when the player moves with it). It floats: the pad appears wherever the thumb
@@ -20,6 +21,8 @@ export function Joystick() {
   const [touch] = useState(touchScreen)
   const mode = useMoveMode((s) => s.mode)
   const building = useGame((s) => s.build.open) // building taps the ground to place things, corner included
+  const spot = useSpot('joystick') // moved by the player (decision #79), or the bottom corner
+  const sensitivity = useControls((s) => s.stick)
 
   const hidden = !touch || mode !== 'stick' || building
   // Hidden or gone mid-press (the lift never arrives): let go, so the hero stops and the next touch steers again.
@@ -34,8 +37,9 @@ export function Joystick() {
   )
   if (hidden) return null
 
-  // How far the knob travels: 48 px on the 128 px pad, less on the phone's smaller one.
-  const reach = () => (base.current?.offsetWidth || 128) * 0.375
+  // How far the knob travels for full speed: 48 px on the 128 px pad, less on the phone's smaller one, scaled with a
+  // resized pad, and shorter for a more sensitive stick.
+  const reach = () => ((base.current?.getBoundingClientRect().width || 128) * 0.375) / sensitivity
   const move = (e: PointerEvent, from: { x: number; y: number }) => {
     const rect = zone.current!.getBoundingClientRect()
     const R = reach()
@@ -81,33 +85,40 @@ export function Joystick() {
       onPointerMove={(e) => pad && e.pointerId === finger.current && e.buttons && move(e, pad)}
       onPointerUp={end}
       onPointerCancel={end}
-      className="pointer-events-auto absolute start-0 bottom-0 z-[5] h-[55%] w-[42%] touch-none"
+      style={spot && stickZone(spot).zone}
+      className={`pointer-events-auto absolute z-[5] touch-none ${spot ? '' : 'start-0 bottom-0 h-[55%] w-[42%]'}`}
     >
       <div
         ref={base}
         data-testid="stick-pad"
-        style={pad ? { left: `${pad.x}px`, top: `${pad.y}px` } : undefined}
+        data-control="joystick"
+        style={pad ? { left: `${pad.x}px`, top: `${pad.y}px`, scale: spot && String(spot.size) } : spot && stickZone(spot).pad}
         className={`absolute grid size-32 place-items-center rounded-full border-[3px] border-wood/70 bg-cream/45 short:size-24 ${
-          pad ? '-translate-x-1/2 -translate-y-1/2' : 'start-5 bottom-5 opacity-50 short:start-3 short:bottom-3'
+          pad ? '-translate-x-1/2 -translate-y-1/2' : spot ? '' : 'start-5 bottom-5 opacity-50 short:start-3 short:bottom-3'
         }`}
       >
         <div
           className="size-14 rounded-full border-[3px] border-wood-dark bg-gradient-to-b from-cream to-path shadow-[0_3px_0_var(--color-wood-dark)] short:size-10"
-          style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }}
+          // The pad is scaled, so the knob moves in its unscaled units to stay under the thumb.
+          style={{ transform: `translate(${knob.x / (spot?.size ?? 1)}px, ${knob.y / (spot?.size ?? 1)}px)` }}
         />
       </div>
     </div>
   )
 }
 
-/** Interact: a big button on touch screens, a key hint on desktop. Hidden when there is nothing nearby. */
+/** Interact: a big button on touch screens, a key hint on desktop. Hidden when there is nothing nearby, except while
+ * the player is placing it (Customise controls). */
 export function InteractButton() {
   const { t } = useTranslation()
   const prompt = useGame((s) => s.prompt)
   const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.workbench || s.board || s.building))
-  if (!prompt || busy) return null
+  const customising = useGame((s) => s.customising)
+  const spot = useSpot('action')
+  if ((!prompt || busy) && !customising) return null
   const label =
-    prompt.kind === 'npc' ? t('world.talkTo', { name: t(`npc.${prompt.id}.name`) })
+    !prompt ? t('controls.name.action')
+    : prompt.kind === 'npc' ? t('world.talkTo', { name: t(`npc.${prompt.id}.name`) })
     : prompt.kind === 'boss' ? t('world.challenge', { name: t('boss.name') })
     : prompt.kind === 'monster' ? t('world.battle', { name: t(`monsters.${prompt.monster}.name`) })
     : prompt.kind === 'chest' ? t('treasure.open')
@@ -116,7 +127,8 @@ export function InteractButton() {
     : prompt.kind === 'board' ? t('board.prompt')
     : t('harvest.useWorkbench')
   const Icon =
-    prompt.kind === 'npc' ? MessageCircle
+    !prompt ? Hand
+    : prompt.kind === 'npc' ? MessageCircle
     : prompt.kind === 'boss' ? Crown
     : prompt.kind === 'monster' ? Swords
     : prompt.kind === 'workbench' ? Hammer
@@ -127,11 +139,13 @@ export function InteractButton() {
     : prompt.material === 'herbs' ? Leaf
     : Pickaxe
 
+  const at = placed('action', spot, 'end-5 bottom-6 short:start-auto short:end-3 short:bottom-3 short:translate-x-0 short:rtl:translate-x-0 md:start-1/2 md:end-auto md:-translate-x-1/2 md:rtl:translate-x-1/2')
   return (
     <button
       type="button"
       onClick={pressInteract}
-      className="pointer-events-auto absolute end-5 bottom-6 z-10 flex items-center gap-2 rounded-full border-[3px] border-wood-dark bg-gradient-to-b from-gold to-path-dark px-5 py-3 font-display text-lg font-semibold short:start-auto short:end-3 short:bottom-3 short:translate-x-0 short:px-4 short:py-2 short:text-base short:rtl:translate-x-0 text-ink shadow-[0_4px_0_var(--color-wood-dark)] active:translate-y-0.5 md:start-1/2 md:end-auto md:-translate-x-1/2 md:rtl:translate-x-1/2"
+      {...at.props}
+      className={`pointer-events-auto absolute z-10 flex items-center gap-2 rounded-full border-[3px] border-wood-dark bg-gradient-to-b from-gold to-path-dark px-5 py-3 font-display text-lg font-semibold short:px-4 short:py-2 short:text-base text-ink shadow-[0_4px_0_var(--color-wood-dark)] active:translate-y-0.5 ${at.cls}`}
     >
       <Icon size={22} aria-hidden /> {label}
       <kbd className="hidden rounded-md border-2 border-wood-dark bg-cream px-1.5 text-sm md:inline">E</kbd>

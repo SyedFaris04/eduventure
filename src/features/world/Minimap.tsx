@@ -4,6 +4,7 @@ import type { Cell } from '../../game/map'
 import { placeMap } from '../../game/placeMaps'
 import { usePlace } from '../../game/placeStore'
 import { useGame } from '../../game/store'
+import { placed, useSpot } from './controls'
 
 const COLOURS: Record<string, string> = {
   grass: '#8bc34a',
@@ -55,6 +56,8 @@ export function Minimap() {
   const ref = useRef<HTMLCanvasElement>(null)
   const base = useRef<HTMLCanvasElement | null>(null)
   const [big, setBig] = useState(false)
+  const customising = useGame((s) => s.customising) // placed at its small size
+  const spot = useSpot('map')
   const player = useGame((s) => s.player)
   const monsters = useGame((s) => s.monsters)
   const S = 3 // pixels per tile edge in the base drawing
@@ -106,14 +109,20 @@ export function Minimap() {
     dot(player.x, player.y, '#f7c843', 4.5)
   }, [player, monsters, map, W, H])
 
+  // Placed by the player (decision #79): the enlarged map then opens in the middle, never hanging off an edge.
+  const enlarged = big && !customising
+  const at = placed('map', spot, 'end-3 top-[10.5rem] short:top-[9.25rem] short:bottom-auto md:top-auto md:bottom-3')
+  const style = spot && enlarged ? { left: '50%', top: '50%', right: 'auto', bottom: 'auto', translate: '-50% -50%' } : at.props.style
   return (
     <button
       type="button"
       onClick={() => setBig((b) => !b)}
-      aria-label={t(big ? 'world.minimapShrink' : 'world.minimapEnlarge')}
-      className="pointer-events-auto absolute end-3 top-[10.5rem] z-10 rounded-2xl border-[3px] border-wood bg-[#5fb3d9]/90 p-1 short:top-[9.25rem] short:bottom-auto short:rounded-xl short:p-0.5 shadow-[0_4px_0_var(--color-wood-dark)] md:top-auto md:bottom-3"
+      aria-label={t(enlarged ? 'world.minimapShrink' : 'world.minimapEnlarge')}
+      data-control="map"
+      style={style}
+      className={`pointer-events-auto absolute z-10 rounded-2xl border-[3px] border-wood bg-[#5fb3d9]/90 p-1 short:rounded-xl short:p-0.5 shadow-[0_4px_0_var(--color-wood-dark)] ${at.cls}`}
     >
-      <canvas ref={ref} width={W} height={H} className={`block transition-[width] ${big ? 'w-[min(80vw,320px)] short:w-[min(60vw,260px)]' : 'w-28 sm:w-40 short:w-28'}`} />
+      <canvas ref={ref} width={W} height={H} className={`block transition-[width] ${enlarged ? 'w-[min(80vw,320px)] short:w-[min(60vw,260px)]' : 'w-28 sm:w-40 short:w-28'}`} />
     </button>
   )
 }

@@ -1143,7 +1143,10 @@
     "rotation": "旋转",
     "moving": "移动方式",
     "moveStick": "摇杆",
-    "moveTap": "点地移动"
+    "moveTap": "点地移动",
+    "turnSpeed": "转动速度",
+    "stickSensitivity": "摇杆灵敏度",
+    "customise": "自定义按键"
   },
   "teacher": {
     "title": "教师页面",
@@ -1943,7 +1946,8 @@
     "move": {
       "keys": "用 W A S D 或方向键走路，也可以点击想去的地面。",
       "touch": "把拇指放在左下角任意位置，拖动就能走。想点地走？去设置里切换。",
-      "touchTap": "点一下想去的地面。"
+      "touchTap": "点一下想去的地面。",
+      "touchMoved": "把拇指放在摇杆上，拖动就能走。想点地走？去设置里切换。"
     },
     "camera": {
       "keys": "按住鼠标右键拖动来转动镜头，滚动滚轮来缩放。",
@@ -2368,5 +2372,24 @@
     "expert": "专家",
     "master": "大师",
     "legend": "传奇"
+  },
+  "controls": {
+    "title": "自定义按键",
+    "hint": "拖动按钮可以移动它，点一下可以调整大小。",
+    "size": "大小",
+    "transparency": "透明度",
+    "reset": "恢复默认",
+    "cancel": "取消",
+    "save": "保存",
+    "move": "移动{{name}}",
+    "name": {
+      "joystick": "摇杆",
+      "action": "动作按钮",
+      "emote": "表情",
+      "map": "地图",
+      "home": "主页",
+      "settings": "设置",
+      "pet": "我的宠物"
+    }
   }
 }

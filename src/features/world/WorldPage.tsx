@@ -27,6 +27,8 @@ import { BattlePanel } from '../battle/BattlePanel'
 import { FinisherOverlay } from '../battle/FinisherOverlay'
 import { BossPanel } from '../battle/BossPanel'
 import { WorldSettings } from './WorldSettings'
+import { ControlsEditor } from './ControlsEditor'
+import { placed, useSpot } from './controls'
 import { Slasher } from '../harvest/Slasher'
 import { MaterialsBar } from '../harvest/MaterialsBar'
 import { FestivalChip } from '../festival/FestivalChip'
@@ -65,6 +67,11 @@ export function WorldPage() {
   const setSettingsOpen = (open: boolean) => useGame.setState({ settings: open })
   const navigate = useNavigate()
   const academy = useGame((s) => s.academy)
+  const home = placed('home', useSpot('home'), 'end-3 top-3')
+  const gear = placed('settings', useSpot('settings'), 'end-3 top-16 short:top-[3.6rem]')
+  const petButton = placed('pet', useSpot('pet'), 'end-3 top-[7.25rem] short:top-[6.4rem]')
+  const emoteSpot = useSpot('emote')
+  const emote = placed('emote', emoteSpot, 'end-[4.25rem] top-3 short:end-16')
   useStory(uid)
   useAchievements(uid, celebrate) // battles refresh it; anything newly earned pops up here
 
@@ -97,7 +104,8 @@ export function WorldPage() {
           <FestivalChip />
           <RoomStatus />
         </div>
-        <Link to="/home" aria-label={t('world.home')} className={buttonClasses('secondary', 'md', 'pointer-events-auto absolute end-3 top-3 z-10 px-3! short:px-2.5!')}>
+        {/* These four, the map, the joystick and the action button go where the player put them (decision #79). */}
+        <Link to="/home" aria-label={t('world.home')} {...home.props} className={buttonClasses('secondary', 'md', `pointer-events-auto absolute z-10 px-3! short:px-2.5! ${home.cls}`)}>
           <House size={20} aria-hidden />
         </Link>
         <button
@@ -105,16 +113,17 @@ export function WorldPage() {
           onClick={() => setSettingsOpen(true)}
           aria-label={t('settings.open')}
           title={t('settings.open')}
-          className={buttonClasses('secondary', 'md', 'pointer-events-auto absolute end-3 top-16 z-10 px-3! short:top-[3.6rem] short:px-2.5!')}
+          {...gear.props}
+          className={buttonClasses('secondary', 'md', `pointer-events-auto absolute z-10 px-3! short:px-2.5! ${gear.cls}`)}
         >
           <Settings size={20} aria-hidden />
         </button>
-        <Link to="/pet" aria-label={t('pet.open')} title={t('pet.open')} className={buttonClasses('secondary', 'md', 'pointer-events-auto absolute end-3 top-[7.25rem] z-10 px-3! short:top-[6.4rem] short:px-2.5!')}>
+        <Link to="/pet" aria-label={t('pet.open')} title={t('pet.open')} {...petButton.props} className={buttonClasses('secondary', 'md', `pointer-events-auto absolute z-10 px-3! short:px-2.5! ${petButton.cls}`)}>
           <PawPrint size={20} aria-hidden />
         </Link>
-        {/* Beside Home, not under the right-hand column, where the map sits on phones. */}
-        <div className="absolute end-[4.25rem] top-3 z-20 short:end-16">
-          <EmoteBar onEmote={sendEmote} />
+        {/* By default beside Home, not under the right-hand column, where the map sits on phones. */}
+        <div {...emote.props} className={`absolute z-20 ${emote.cls}`}>
+          <EmoteBar onEmote={sendEmote} up={(emoteSpot?.y ?? 0) > 0.5} align={emoteSpot && (emoteSpot.x < 0.5 ? 'left' : 'right')} />
         </div>
         <Suspense fallback={null}>
           <Minimap />
@@ -143,6 +152,7 @@ export function WorldPage() {
         <PlayerCard />
         <BreakReminder minutes={sessionMinutes} />
         {settingsOpen && <WorldSettings onClose={() => setSettingsOpen(false)} />}
+        <ControlsEditor />
       </div>
     </main>
   )
