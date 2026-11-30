@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Button } from '../../components/ui'
 import { supabase } from '../../services/supabase'
 
-type Report = { id: number; reported_public_id: string; name: string | null; reason: string; place: string | null; created_at: string; open_count: number }
+type Report = { id: number; reported_public_id: string; name: string | null; reason: string; place: string | null; evidence?: string | null; created_at: string; open_count: number }
 const REASON: Record<string, string> = { rude_name: 'Rude name', bad_behaviour: 'Bad behaviour', other: 'Something else' }
 const key = ['admin', 'player-reports']
 
@@ -47,6 +47,7 @@ export function PlayerReports() {
               <span className="text-ink/60">
                 {r.place ?? '—'} · {new Date(r.created_at).toLocaleString()} · {r.open_count} open
               </span>
+              {r.evidence && <q className="basis-full rounded bg-ink/5 px-2 py-1 text-sm">{r.evidence}</q>}
               <span className="ms-auto flex items-center gap-2">
                 <Button variant="secondary" aria-label={`Close report ${r.id}`} onClick={() => void run('close_report', { p_id: r.id }, 'Report closed.')}>
                   Close

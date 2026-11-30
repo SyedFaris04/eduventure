@@ -527,3 +527,65 @@ The owner asked for a gold mine "and others things similar", bought first and le
 - **Economy:** the gold mine is the only new gold. At the top level it gives at most about 160 gold per full
   storage, and reaching that level costs about 3,500 gold and 270 wood and stone. One collect a day is worth about
   half a session of battles, so learning stays the main way to earn. Watch it with the level-5 step (#72).
+
+## 77. Friends and friend chat (2026-11-30)
+The owner asked for friends who can add each other, chat and battle. They chose "the same rules as the camp board".
+- **Who may have friends:** the camp board's rules (`board_reason`).
+  - A known age; visible to others; not banned.
+  - Not an adult guest: anyone can claim to be an adult as a guest.
+  - Under-18s need an approving parent.
+- **Friends only by a friend code shared in person.** There is no search and no strangers.
+  - The 6-character code can be replaced if it was shared too widely.
+  - A request waits until the other player accepts, or adds back with your code.
+  - 50 friends at most, and 20 requests a day.
+  - Blocking someone hides them as a friend.
+- **Chat is the lower of the two players' levels:**
+  - typed, filtered text (`text_ok`: no phone numbers, emails, links, contact apps or blocked words) when both are
+    13 or over;
+  - otherwise 28 ready-made phrases: the camp board's 20, plus 8 for friends such as "Want to duel?" and "Good game!";
+  - none when a parent turned friend chat off (a new switch on the parents page) or an under-13's messages are off.
+  - Limits: 200 characters, 10 messages a minute, 300 a day. Messages are kept 30 days.
+- **Reporting a message** hides it from the reader at once. The report keeps its text as evidence, and moderators see
+  it on the reports page.
+- **Online** means the player opened the game in the last 2 minutes (a ping every minute). Only the time is kept,
+  never where they are.
+- **Polling, not live connections:** the list updates every 20 s and an open chat every 4 s. It's cheap at today's
+  numbers and needs no room server. Supabase Realtime is the upgrade path if chat gets busy.
+- **Challenges to a duel:** the crossed-swords button beside each friend (decision #78).
+
+## 78. Duels, the arena, rank titles and a weekly leaderboard (2026-11-30)
+The owner asked for players to fight each other by answering questions: the first right answer lowers the opponent's
+lives. They also wanted titles and a leaderboard. They chose "Arena + weekly season" and "titles from a duel rating".
+- **A duel:** two players with 3 lives each.
+  - Both see the same question at the same moment. It's a quick type (multiple choice or true/false), at a level that
+    suits both players and new to that duel.
+  - The first right answer takes a life from the other player. A wrong answer locks that player out of the round.
+  - Each round lasts 20 seconds. The answer and explanation show when it ends, then the next question comes 3 seconds
+    later.
+  - The duel ends when someone has no lives left, or after 12 rounds (more lives wins; equal is a draw).
+  - Leaving a running duel gives the other player the win.
+- **The server runs it all.** There is no room server: each poll of `duel_state` (about once a second) moves the duel
+  on (timeouts, the next round, the end). A duel nobody has looked at for a minute and a half ends with no result.
+  - A question stays hidden until its round starts, and its answer key until the round is over.
+  - Answers are marked with the battles' `is_correct`, and the first right one is decided by the server's clock.
+- **Friend duels are just for fun:** challenge a friend from Friends (the invitation lasts a minute).
+  - The friend sees a pop-up on Home, Friends, the Arena or in the world, checked every 5 seconds.
+  - No rating, no gold and no XP, so two friends can't farm rewards from each other.
+- **The arena:** "Find an opponent" pairs two real players who are waiting.
+  - Same age group (under 13, or 13 and over); near the same rating, a range that widens while waiting.
+  - Nobody blocked, and the same rules as friends (no adult guests).
+  - With nobody there, the search ends after a minute and says so. **There are never made-up opponents.**
+  - An arena opponent's level stays private (like the multiplayer card); friends see each other's.
+- **Rating and titles:** Elo, starting at 1000 (K = 32); only arena duels count.
+  - Titles come from the lifetime rating: Common (below 1,100), Intermediate (1,100), Advanced (1,200),
+    Expert (1,350), Master (1,500) and Legend (1,700).
+  - Learning XP keeps its own levels.
+- **The weekly leaderboard:** this week's arena points (3 a win, 1 a draw), from Monday, Malaysia time.
+  - It shows the top 20 with their titles, and where I stand. It starts empty each week and says so.
+  - It never shows adult guests, hidden or banned players, or players I blocked.
+- **Known limits:**
+  - Polling costs about 2 requests a second per player in a duel. That's fine for now; Supabase Realtime is the upgrade
+    path.
+  - A determined player could look an answer up in another tab within the 20 seconds. Duels give no gold or XP, so the
+    gain is a little rating.
+  - Duel answers don't yet count towards topic mastery.

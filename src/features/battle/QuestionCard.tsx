@@ -29,7 +29,7 @@ export function formatAnswer(question: Pick<PublicQuestion, 'type' | 'options' |
  * One question with its answer controls and, once marked, the feedback. Shared by monster battles and
  * the boss. Remount it (key = question id) for each new question.
  */
-export function QuestionCard({ question, hidden, busy, result, onSubmit, badge, children }: { question: PublicQuestion; hidden?: string[]; busy: boolean; result: Marked | null; onSubmit: (a: AnswerPayload) => void; badge?: ReactNode; children?: ReactNode }) {
+export function QuestionCard({ question, hidden, busy, result, onSubmit, badge, children, answered = false }: { question: PublicQuestion; hidden?: string[]; busy: boolean; result: Marked | null; onSubmit: (a: AnswerPayload) => void; badge?: ReactNode; children?: ReactNode; /** Locks the answer without "Checking…" (a duel waiting for its round to end). */ answered?: boolean }) {
   const { t } = useTranslation()
   const [chosen, setChosen] = useState<AnswerPayload | null>(null)
   const [text, setText] = useState('')
@@ -37,7 +37,7 @@ export function QuestionCard({ question, hidden, busy, result, onSubmit, badge, 
   const [order, setOrder] = useState<Opt[]>(() => (question.type === 'ordering' ? (question.options as Opt[]) : []))
   const [pairs, setPairs] = useState<Record<string, string>>({})
   const first = useRef<HTMLButtonElement | HTMLInputElement | HTMLSelectElement | null>(null)
-  const locked = busy || Boolean(result)
+  const locked = busy || answered || Boolean(result)
 
   useEffect(() => {
     if (!result) first.current?.focus()

@@ -4,6 +4,104 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 30 Nov 2026, part 4: friends, chat, duels, the arena, titles and a leaderboard
+
+**1. Current phase:** the owner's new list, its last items (branch `friends`). The production-buildings release
+(`island-production`) was pushed earlier this session.
+
+**2. Implemented this session** (decisions #77, #78)
+- **Friends:**
+  - added by a code shared in person (no search, no strangers);
+  - requests, a list showing who is online, and unread messages;
+  - removing a friend; a Friends button on Home with a badge.
+- **Friend chat** follows the camp board's rules:
+  - 13 and over type filtered text; under-13s, and anyone writing to them, use 28 ready-made phrases;
+  - a new parent switch for friend chat;
+  - reporting a message hides it and keeps its text for moderators, shown on the reports page.
+- **Duels:**
+  - 3 lives each, the same question for both, and the first right answer takes a life;
+  - 20 seconds a round, and the answer is shown after each round;
+  - a friend can be challenged from Friends; a challenge pops up on Home, Friends, the Arena or in the world.
+- **The Arena:** matches two real players waiting, of the same age group and a similar rating. With nobody there it
+  says so; it never makes up opponents.
+- **Rank titles** from an Elo rating: Common, Intermediate, Advanced, Expert, Master and Legend.
+- **A weekly leaderboard** (Monday, Malaysia time) of the top 20 with their titles, and an empty state.
+
+**3. Tested and passed**
+- **Server:** on the live project, 34 passed:
+  - `tests/rls/friends.test.ts` (6, new): who may have friends, codes, requests, typed versus phrase chat, the filter,
+    the parent switch, reports, no direct table access, removing;
+  - `tests/rls/duels.test.ts` (5, new): the same hidden question, lock-out after a wrong answer, only the player beaten
+    to a right answer loses a life, leaving gives the other the win, arena matching with no made-up opponent, the
+    rating, the leaderboard, titles, a stranger's level kept private;
+  - `board`, `multiplayer` and `parents` again (23), since `my_children` and `open_reports` were re-created.
+- **Unit tests:** 656 passed, 1 skipped. New:
+  - the Friends page and chat;
+  - the duel page and Arena;
+  - rank titles against the migration;
+  - the parent switch.
+- **Browser tests:**
+  - `phone-fit.spec.ts` at 740 × 360, 640 × 300 and 844 × 390: Friends, the chat, the Arena with a full
+    leaderboard, and a duel round;
+  - `a11y.spec.ts`: Friends and the Arena.
+- **Build:** type-check and production build.
+
+**4. Implemented but not fully tested:**
+- a live duel between two browsers (the full flow is tested on the server, and each screen with stand-ins);
+- challenge pop-ups arriving in the 3D world.
+
+**5. Existing features modified:**
+- Home (Friends and Arena buttons, invitations);
+- the world (presence, invitations);
+- the parents page (a friend-chat switch);
+- the moderators' reports (show the reported text);
+- the question card (an `answered` option for duels).
+
+**6. Bugs discovered:**
+- The chat crashed in Chrome: its scroll effect returned what `scrollIntoView` gives back, and newer Chrome returns a
+  promise. Found by the phone-fit test.
+- The leaderboard's date was too faint to read (the accessibility check).
+
+**7. Bugs fixed:** both. A unit test now makes `scrollIntoView` return a promise. Other faint text on the new screens
+was raised too.
+
+**8. Remaining blockers:** as before. These need the owner:
+- their phone;
+- a Cloudflare token for multiplayer;
+- a privacy address and a lawyer;
+- SMTP;
+- approval to clear the test accounts.
+
+**9. Files modified:**
+- **New:**
+  - `supabase/migrations/20261130140000_friends.sql`, `20261130150000_duels.sql`;
+  - `src/features/friends/*`, `src/features/duels/*`;
+  - `tests/rls/{friends,duels}.test.ts`.
+- **Changed:**
+  - App routes (`/friends`, `/arena`, `/duel/:id`), Home, the lobby, WorldPage;
+  - ParentPage, PlayerReports, QuestionCard;
+  - the 7 locales;
+  - the phone-fit and accessibility tests;
+  - decisions #77 and #78, this tracker.
+
+**10. Database and security changes (pushed):**
+- **Friends:** `friend_codes`, `friend_requests`, `friendships`, `friend_messages` and `player_presence`.
+- **Duels:** `duels`, `duel_rounds`, `arena_ratings` and `arena_weeks`.
+- **Access:** no direct access to any of them; functions only, and internal helpers aren't callable.
+- **Changed tables:** `guardianships.friend_chat`, `player_reports.evidence`.
+- **Re-created:** `my_children`, `open_reports`.
+- **Security advisors:** only the expected warnings. Game functions are callable by signed-in players, guest
+  sign-in is on, and leaked-password protection is a dashboard setting.
+
+**11. Performance observations:**
+- Polling: the friend list every 20 s, an open chat every 4 s, invitations every 5 s, and a duel about once a second.
+- That's fine for today's numbers; Supabase Realtime is the upgrade path.
+
+**12. Next three tasks**
+1. **Owner's phone:** weather on Normal, the joystick, a duel between two phones.
+2. **Duel answers towards topic mastery,** and a daily first-arena-win bonus, if the economy allows.
+3. **Phase 4, multiplayer:** the room server, once the owner provides the Cloudflare token.
+
 ## Session 30 Nov 2026, part 3: production buildings on My island
 
 **1. Current phase:** the owner's new list (branch `island-production`). The quick-fixes release (`feel-fixes`)
