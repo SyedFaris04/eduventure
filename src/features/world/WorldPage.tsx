@@ -112,7 +112,8 @@ export function WorldPage() {
         <Link to="/pet" aria-label={t('pet.open')} title={t('pet.open')} className={buttonClasses('secondary', 'md', 'pointer-events-auto absolute end-3 top-[7.25rem] z-10 px-3! short:top-[6.4rem] short:px-2.5!')}>
           <PawPrint size={20} aria-hidden />
         </Link>
-        <div className="absolute end-3 top-[10.5rem] z-10 short:top-[9.25rem]">
+        {/* Beside Home, not under the right-hand column, where the map sits on phones. */}
+        <div className="absolute end-[4.25rem] top-3 z-20 short:end-16">
           <EmoteBar onEmote={sendEmote} />
         </div>
         <Suspense fallback={null}>
