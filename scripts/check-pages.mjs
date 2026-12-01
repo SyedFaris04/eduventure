@@ -8,7 +8,7 @@ import { chromium } from 'playwright'
 
 const ROOT = 'pages'
 const PREFIX = '/eduventure'
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp',
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
   '.glb': 'model/gltf-binary', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml' }
 
 const server = createServer((req, res) => {
@@ -34,61 +34,77 @@ const fail = (msg) => {
   process.exitCode = 1
 }
 try {
-  // The website: both buttons, the language switch, a demo answer and the QR code.
+  // The website (decision #80): the real Play, APK and Privacy links, section links that land, the language switch,
+  // a demo answer, every image loading, and no sideways scrolling.
   const APK = 'https://github.com/SyedFaris04/eduventure/releases/latest/download/eduventure.apk'
+  const siteMissing = []
+  page.on('response', (r) => r.status() >= 400 && r.url().startsWith(`${base}/eduventure/`) && !r.url().includes('/play/') && siteMissing.push(`${r.status()} ${r.url()}`))
   await page.goto(`${base}/eduventure/`)
   await page.evaluate(() => localStorage.removeItem('eduventure.site.lang'))
   await page.reload()
-  const play = page.getByRole('link', { name: 'Play in your browser' }).first()
+  const play = page.getByRole('link', { name: 'Play for free' })
   if (!(await play.isVisible())) fail('website has no play link')
   if ((await play.getAttribute('href')) !== 'play/') fail('the play link does not go to the game')
-  const apk = page.getByRole('link', { name: 'Download for Android' }).first()
+  const apk = page.getByRole('link', { name: 'Download Android APK' })
   if (!(await apk.isVisible()) || (await apk.getAttribute('href')) !== APK) fail('website has no working APK link')
-  await page.getByRole('button', { name: /Bahasa Melayu|BM/ }).click()
-  if (!(await page.getByRole('link', { name: 'Muat turun untuk Android' }).first().isVisible())) fail('the language switch did not change the page to Malay')
-  await page.getByRole('button', { name: /English|EN/ }).click()
+  for (const name of ['Play now', 'Play on web', 'Play EDUVENTURE']) if ((await page.getByRole('link', { name, exact: true }).first().getAttribute('href')) !== 'play/') fail(`"${name}" does not open the game`)
+  for (const name of ['Download APK', 'Download for Android']) if ((await page.getByRole('link', { name, exact: true }).first().getAttribute('href')) !== APK) fail(`"${name}" does not download the app`)
+  if ((await page.getByRole('link', { name: 'Privacy' }).getAttribute('href')) !== 'play/privacy') fail('the privacy link does not go to the privacy page of the game')
+  // Every in-page link lands on a section, and no link is an empty "#".
+  const dead = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href')).filter((h) => h === '#' || !document.getElementById(h.slice(1))))
+  if (dead.length) fail(`in-page links that land nowhere: ${[...new Set(dead)].join(', ')}`)
+  await page.getByRole('button', { name: /Bahasa Melayu|BM/ }).first().click()
+  if (!(await page.getByRole('link', { name: 'Muat turun APK Android' }).isVisible())) fail('the language switch did not change the page to Malay')
+  await page.getByRole('button', { name: /English|EN/ }).first().click()
   await page.getByRole('button', { name: /Sunlight/ }).click()
   if (!(await page.getByText('Right! The Sproutling takes a hit.').isVisible())) fail('the demo question did not answer')
-  // On a phone, a vertical swipe over the 3D island scrolls the page (only sideways drags spin it).
+  // Scroll the whole page so every lazy picture loads, then check they all did.
+  for (let y = 0, h = await page.evaluate(() => document.documentElement.scrollHeight); y < h; y += 600) {
+    await page.evaluate((v) => window.scrollTo(0, v), y)
+    await page.waitForTimeout(150)
+  }
+  await page.waitForTimeout(1500)
+  const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')))
+  if (broken.length) fail(`pictures that did not load: ${broken.join(', ')}`)
+  if (siteMissing.length) fail(`website files missing: ${siteMissing.join(', ')}`)
+  const qrOk = await page.getByRole('img', { name: /QR code/ }).evaluate((img) => img.complete && img.naturalWidth > 0)
+  if (!qrOk) fail('the QR code did not load')
+  // Software 3D (CI and this check) is slow: one 3D page at a time, or the next tabs starve.
+  await page.goto('about:blank')
+  // On a phone, a vertical swipe over a 3D scene scrolls the page (only sideways drags would turn it).
   const phone = await browser.newPage({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true })
   await phone.goto(`${base}/eduventure/`)
+  // Phones show the hero as a still picture (light on low-end phones); the quiz monster is still 3D.
+  if (!(await phone.locator('[data-testid="hero-scene"] img').isVisible())) fail('a phone does not get the still hero picture')
   // CI machines often have no WebGL: then the stills show (correct) and there is no canvas to check.
   const hasGL = await phone.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl')))
-  if (hasGL) await phone.locator('canvas').first().waitFor({ timeout: 30_000 }).catch(() => fail('the 3D island did not load'))
+  await phone.evaluate(() => document.getElementById('try')?.scrollIntoView())
+  // Software 3D (this check, and GitHub's machines) takes about 30 s to set up a first scene; devices with a GPU don't.
+  if (hasGL) await phone.locator('canvas').first().waitFor({ timeout: 90_000 }).catch(() => fail('the 3D quiz monster did not load'))
   else console.log('no WebGL here: 3D scenes show their still pictures; swipe check skipped')
   const touch = await phone.evaluate(() => [...document.querySelectorAll('canvas')].map((c) => getComputedStyle(c).touchAction))
-  if (touch.some((t) => !t.includes('pan-y'))) fail(`a vertical swipe over the 3D island does not scroll the page (touch-action: ${touch.join(', ')})`)
+  if (touch.some((t) => !t.includes('pan-y'))) fail(`a vertical swipe over a 3D scene does not scroll the page (touch-action: ${touch.join(', ')})`)
+  // The phone menu opens and its links work.
+  await phone.evaluate(() => window.scrollTo(0, 0))
+  await phone.getByRole('button', { name: 'Open the menu' }).click()
+  await phone.locator('#site-menu').getByRole('link', { name: 'Worlds' }).click()
+  if (await phone.locator('#site-menu').isVisible()) fail('the phone menu did not close after choosing a section')
   await phone.close()
 
-  // The backs of the flip cards fit inside the cards, in both languages, at tablet and laptop widths.
-  for (const width of [320, 360, 768, 1024, 1366]) for (const lang of ['en', 'ms']) {
-    const tab = await browser.newPage({ viewport: { width, height: 900 } })
+  // No sideways scrolling from the narrowest phones to a wide laptop, in either language (stills, not 3D: layout only).
+  for (const width of [320, 360, 768, 1024, 1440]) for (const lang of ['en', 'ms']) {
+    const tab = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: 'reduce' })
     await tab.goto(`${base}/eduventure/`)
     await tab.evaluate((l) => localStorage.setItem('eduventure.site.lang', l), lang)
     await tab.reload()
-    await tab.evaluate(() => document.fonts.ready) // measure with the site's fonts, not the stand-in font
-    const spill = await tab.evaluate(() => [...document.querySelectorAll('.flip-back')].filter((b) => b.scrollHeight > b.clientHeight + 1).map((b) => `${b.scrollHeight}/${b.clientHeight}`))
-    if (spill.length) fail(`flip-card text spills out of its card at ${width}px (${lang}): ${spill.join(', ')}`)
-    await tab.close()
-  }
-
-  // No sideways scrolling on the narrowest phones, in either language.
-  for (const lang of ['en', 'ms']) {
-    const small = await browser.newPage({ viewport: { width: 320, height: 640 } })
-    await small.goto(`${base}/eduventure/`)
-    await small.evaluate((l) => localStorage.setItem('eduventure.site.lang', l), lang)
-    await small.reload()
-    await small.evaluate(() => document.fonts.ready)
-    const wide = await small.evaluate(() =>
+    await tab.evaluate(() => document.fonts.ready)
+    const wide = await tab.evaluate(() =>
       document.documentElement.scrollWidth > innerWidth
         ? [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).slice(0, 4).map((e) => `${e.tagName}(${(e.textContent ?? '').trim().slice(0, 20)}) ${Math.round(e.getBoundingClientRect().right)}px`)
         : [])
-    if (wide.length) fail(`the website scrolls sideways on a 320px phone (${lang}): ${wide.join('; ')}`)
-    await small.close()
+    if (wide.length) fail(`the website scrolls sideways at ${width}px (${lang}): ${wide.join('; ')}`)
+    await tab.close()
   }
-  const qrOk = await page.getByRole('img', { name: /QR code/ }).evaluate((img) => img.complete && img.naturalWidth > 0)
-  if (!qrOk) fail('the QR code did not load')
-
   await page.goto(`${base}/eduventure/play/explore`)
   await page.getByRole('heading').first().waitFor({ timeout: 30_000 })
   if (!page.url().endsWith('/eduventure/play/explore')) fail(`deep link moved to ${page.url()}`)
@@ -99,7 +115,7 @@ try {
   await page.waitForTimeout(4000)
   if (!page.url().endsWith('/eduventure/play/parent?code=TEST-CODE#access_token=x')) fail(`parent link moved to ${page.url()}`)
 
-  await page.goto(`${base}/eduventure/elsewhere`)
+  await page.goto(`${base}/eduventure/elsewhere`, { timeout: 90_000 }) // lands on the 3D website: slow in software 3D
   await page.waitForURL(/\/eduventure\/$/, { timeout: 15_000 }).catch(() => fail(`a path outside the game went to ${page.url()}`))
 
   await page.goto(`${base}/eduventure/play/no-such-page`)

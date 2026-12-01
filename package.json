@@ -19,6 +19,7 @@
     "check:pages": "node scripts/check-pages.mjs",
     "build:site": "vite build -c vite.site.config.ts",
     "dev:site": "vite -c vite.site.config.ts",
+    "gen:brand": "node --experimental-strip-types scripts/gen-brand.mts",
     "gen:island": "node scripts/gen-island-items.mjs"
   },
   "dependencies": {

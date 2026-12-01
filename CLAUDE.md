@@ -30,7 +30,11 @@ Branching (owner's standing instruction, 2026-11-16): build each phase on its ow
 - `npm run dev` — dev server, also reachable from a phone on the same Wi-Fi
 - `npm run build` — type-check (TypeScript 7) and production build
 - `npm run build:pages` / `npm run check:pages` — the GitHub Pages site (game at `/eduventure/play/`) and its browser check; `.github/workflows/release.yml` runs both and builds the signed APK on every push to `main`. Never hard-code a root path (`'/assets/…'`, `location.origin + '/…'`): use `withBase` / `appUrl` from `src/app/base.ts`.
-- Website (`site/`, served at `/eduventure/`): `npm run dev:site`, `npm run build:site`; every word is in `site/copy.ts` (English and Malay, kept in step by a test). It reuses the game's 3D code, so a change to `HeroScene`, `buildMonster` or `buildPet` shows on the website too.
+- Website (`site/`, served at `/eduventure/`): `npm run dev:site`, `npm run build:site`; every word is in `site/copy.ts` (English and Malay, kept in step by a test). It reuses the game's 3D code, so a change to `HeroModel`, `buildMonster` or `buildPet` shows on the website too.
+  - Its numbers and features must stay true to the game (decision #80).
+  - Brand drawings live in `site/brand/art.ts`; run `npm run gen:brand` after changing them.
+  - Gameplay pictures come only from `tests/e2e/site-shots.spec.ts`, so nothing on the site is a mock-up.
+  - Run `npx playwright test --project site` for the accessibility scan.
 - Phones are landscape-only (decision #46): compact layouts use the `short:` variant, and `tests/e2e/landscape.spec.ts` must pass (every world panel and main button fits 740 × 360). New panels: no page scrolling at that size.
 - My island catalogue: edit `content/island-items.json`, then `npm run gen:island` (writes a new migration; push it). Every item needs a model in `src/world3d/props/islandProps.ts` and a name in the 7 locales (tests check both).
 - Android: `npx cap sync android` after changing `capacitor.config.json` or a Capacitor plugin. The release key is never in the repository (GitHub secrets; the owner keeps the backup).
