@@ -17,11 +17,14 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:5173', launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader'] } },
     },
     // Device-pass screenshots (a tool; skipped unless DEVICE_SHOTS is set).
-    { name: 'devices', testMatch: 'device-shots.spec.ts', use: { baseURL: 'http://localhost:5173', launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader'] } } },
+    { name: 'devices', testMatch: ['device-shots.spec.ts', 'site-shots.spec.ts'], use: { baseURL: 'http://localhost:5173', launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader'] } } },
     { name: 'offline', testMatch: 'offline.spec.ts', use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:5174' } },
+    // The website (site/), on its own dev server. No sign-in.
+    { name: 'site', testMatch: 'site.spec.ts', use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:5175', launchOptions: { args: ['--use-gl=angle', '--use-angle=swiftshader'] } } },
   ],
   webServer: [
     { command: 'npx vite --port 5173 --strictPort', url: 'http://localhost:5173', reuseExistingServer: true },
+    { command: 'npx vite -c vite.site.config.ts --port 5175 --strictPort', url: 'http://localhost:5175/eduventure/', reuseExistingServer: true },
     {
       command: 'npx vite --port 5174 --strictPort',
       url: 'http://localhost:5174',

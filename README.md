@@ -41,10 +41,23 @@ Actions variable `VITE_ROOMS_URL` and a line in `.env.local`. After changing `se
 
 ## Website
 
-**https://syedfaris04.github.io/eduventure/** is the page to share: what the game is, the 3D island, a demo battle,
-the knowledge pet, the islands, safety for children, and the Android download (button, install steps and a QR code).
-English and Malay. It lives in `site/` (all its words are in `site/copy.ts`), reuses the game's 3D models, and is
-published with the game by the same workflow. `npm run dev:site` runs it locally; `npm run build:site` builds it.
+**https://syedfaris04.github.io/eduventure/** is the page to share, in a night-sky fantasy style (decision #80). It has:
+- a 3D hero with the game's own heroes and pet;
+- the game's real numbers;
+- the features, the six places and a gallery of real gameplay screenshots;
+- the subjects with a demo battle, progression with the real pet, and the community;
+- safety for children, and both ways to play (the browser, or the Android APK with install steps and a QR code).
+
+It's in English and Malay. It lives in `site/` (all its words are in `site/copy.ts`), reuses the game's 3D models, and is
+published with the game by the same workflow.
+- **Run and build:** `npm run dev:site` runs it locally; `npm run build:site` builds it.
+- **Brand files:** the logo, icons and mascot are drawn once in `site/brand/art.ts`. `npm run gen:brand` writes the SVG and
+  PNG files in `site/public/branding/`, and a test checks they match.
+- **Screenshots:** `SITE_SHOTS=site/public/shots npx playwright test site-shots --project devices` retakes the gameplay
+  screenshots from the real game.
+- **Generated pictures:** with `npm run dev:site` running, `node scripts/site-images.mjs` retakes the hero still and the
+  sharing image.
+- **To use your own art:** replace any of those files with your own art of the same name and size.
 
 ## Android app and hosting
 

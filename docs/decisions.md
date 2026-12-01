@@ -611,3 +611,33 @@ Home, Settings and pet buttons. The hero card, quest list and panels stay where 
   - A moved map enlarges in the middle of the screen.
   - The emote list opens towards the middle.
   - A moved button loses its small press-down movement.
+
+## 80. The website redesign: a night-sky fantasy look, built from the real game (2026-12-01)
+The owner asked for the public website to look like a premium fantasy MMORPG site. They supplied a master prompt, a
+brand prompt, a generated page mockup and a brand sheet. Spec: `docs/superpowers/specs/2026-12-01-website-redesign-design.md`.
+- **Artwork (owner's choice):** the game's real 3D, plus a logo, icons and mascot drawn in SVG in the reference's style.
+  - The 3D: the heroes (one in a hijab), the islands, the monsters and the pet.
+  - Each picture is its own file, so generated art can replace them one by one.
+  - The supplied images are references only: about 1000 px wide, with text baked in.
+- **The blue dragon-cat** is the brand mascot (owner's choice): it appears in the hero, the community section and the
+  final call to action. The knowledge-pet content shows the game's real pet, so the site never promises a pet the game
+  doesn't have.
+- **Only true things:**
+  - The numbers were checked against the live database on 1 Dec 2026: 630 published questions, 25 subjects, 15
+    monsters, 5 bosses and 6 places.
+  - Features, titles and names are the game's own, including "Knowledge Guardian", the crystal quest's title.
+  - The XP bar is marked "Example" and uses the real XP curve.
+  - Multiplayer features are marked live (they are, since 30 Nov). Clans and team missions are "coming soon".
+  - There are no player counts, reviews, social links or Terms page, because none of them exist.
+  - Feedback points to the game's Send feedback, the only channel.
+- **Gameplay pictures are real screenshots,** taken by `tests/e2e/site-shots.spec.ts`. The phone mockup is sideways,
+  because the game plays that way.
+- **Performance:**
+  - The live 3D hero runs on screens 768 px and wider, at 30 frames a second. Phones, devices without WebGL and visitors
+    who ask for less motion get its still picture.
+  - Measured on a 4G-like network: a phone's first view is 299 KB with LCP 2.2 s; a laptop's is 847 KB with LCP 0.55 s.
+    CLS is 0.02 or less.
+- **No new dependencies.** The site uses CSS and IntersectionObserver for effects, the existing R3F for 3D, and the game's
+  Fredoka and Nunito fonts. Its classes sit in Tailwind's components layer, so utilities still override them.
+- **Publishing:** for this work, the owner asked to approve before merging or pushing. That replaces the standing
+  auto-merge rule.

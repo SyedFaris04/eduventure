@@ -1,8 +1,7 @@
 import { CheckCircle2, Download, FileDown, Gamepad2, ShieldQuestion, Smartphone } from 'lucide-react'
-import { buttonClasses } from '../../src/components/ui/Button'
 import type { SiteCopy } from '../App'
 import { APK_URL, PLAY_URL } from '../links'
-import { card, Section } from './Section'
+import { asset, Section, Shot } from '../ui'
 
 const STEPS = [
   { key: 'one', Icon: Download },
@@ -11,35 +10,56 @@ const STEPS = [
   { key: 'four', Icon: CheckCircle2 },
 ] as const
 
-/** The Android app: one big button, four install steps, and a QR code for people reading on a laptop. */
+/** Both ways to play: the browser (a laptop showing the real game) and Android (a sideways phone, as the app plays). */
 export function DownloadSection({ t }: { t: SiteCopy }) {
+  const d = t.download
   return (
-    <Section id="download" title={t.download.title} lead={t.download.lead} tint="bg-gold/20">
-      <div className={`${card} mx-auto grid max-w-5xl gap-6 p-6 md:grid-cols-[1.5fr_1fr]`}>
-        <div className="flex flex-col gap-4">
-          <a href={APK_URL} className={buttonClasses('primary', 'lg', 'w-full')}>
-            <Smartphone aria-hidden /> {t.download.button}
+    <Section id="download" title={d.title} lead={d.lead}>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <article className="glass flex flex-col gap-5 rounded-3xl p-6">
+          {/* A laptop drawn in CSS around a real screenshot. */}
+          <div className="mx-auto w-full max-w-md">
+            <div className="rounded-t-2xl border-[6px] border-b-0 border-[#1b2340] bg-[#1b2340] p-1 shadow-[0_0_40px_rgb(62_230_255/0.25)]">
+              <Shot name="play-explore" alt={d.web.shot} className="aspect-video w-full rounded-lg object-cover" />
+            </div>
+            <div className="mx-auto h-3 w-[112%] -translate-x-[5.4%] rounded-b-xl bg-gradient-to-b from-[#3a4670] to-[#1b2340]" />
+          </div>
+          <h3 className="font-display text-2xl font-bold text-star">{d.web.title}</h3>
+          <p className="text-mist">{d.web.text}</p>
+          <a href={PLAY_URL} className="btn btn-gold btn-lg mt-auto">
+            <Gamepad2 aria-hidden /> {d.web.button}
           </a>
-          <ol className="grid gap-3 sm:grid-cols-2">
+          <p className="text-sm text-mist">{d.iphone}</p>
+        </article>
+
+        <article className="glass flex flex-col gap-5 rounded-3xl p-6">
+          {/* A phone held sideways, drawn in CSS, around a real screenshot from a phone. */}
+          <div className="mx-auto w-full max-w-md rounded-[1.6rem] border-[7px] border-[#151b33] bg-[#151b33] shadow-[0_0_40px_rgb(47_211_138/0.25)]">
+            <img src={asset('shots/phone-explore.jpg')} alt={d.android.shot} width={1480} height={720} loading="lazy" decoding="async" className="aspect-[740/360] w-full rounded-[1.1rem] object-cover" />
+          </div>
+          <h3 className="font-display text-2xl font-bold text-star">{d.android.title}</h3>
+          <p className="text-mist">{d.android.text}</p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <a href={APK_URL} className="btn btn-gem btn-lg flex-1">
+              <Smartphone aria-hidden /> {d.android.button}
+            </a>
+            <img src={asset('apk-qr.svg')} alt={d.qrAlt} width={112} height={112} loading="lazy" className="mx-auto hidden rounded-xl bg-white p-1.5 sm:block" />
+          </div>
+          <p className="text-sm font-bold text-gem">{d.android.requires}</p>
+          <ol className="grid gap-2 sm:grid-cols-2">
             {STEPS.map(({ key, Icon }, i) => (
-              <li key={key} className="flex items-start gap-3 rounded-2xl border-2 border-wood/30 bg-white p-3">
-                <span className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-water/40 text-water-dark">
-                  <Icon aria-hidden />
-                  <span className="absolute -top-2 -start-2 grid size-6 place-items-center rounded-full bg-wood-dark text-xs font-bold text-cream">{i + 1}</span>
+              <li key={key} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-night-950/40 p-3">
+                <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-gem/15 text-gem">
+                  <Icon size={20} aria-hidden />
+                  <span className="absolute -top-2 -start-2 grid size-5 place-items-center rounded-full bg-gem text-xs font-bold text-ink">{i + 1}</span>
                 </span>
-                <span className="font-semibold">{t.download.steps[key]}</span>
+                <span className="text-sm font-semibold text-star">{d.steps[key]}</span>
               </li>
             ))}
           </ol>
-          <p className="text-sm">{t.download.updates}</p>
-          <p className="flex items-center gap-2 text-sm font-semibold">
-            <Gamepad2 size={18} aria-hidden /> <a href={PLAY_URL} className="underline">{t.download.iphone}</a>
-          </p>
-        </div>
-        <div className="flex flex-col items-center justify-center gap-2 text-center">
-          <img src={`${import.meta.env.BASE_URL}apk-qr.svg`} alt={t.download.qrAlt} width={200} height={200} className="rounded-2xl border-4 border-wood bg-white p-2" />
-          <p className="max-w-56 text-sm font-semibold">{t.download.qr}</p>
-        </div>
+          <p className="hidden text-sm text-mist sm:block">{d.qr}</p>
+          <p className="text-sm text-mist">{d.updates}</p>
+        </article>
       </div>
     </Section>
   )

@@ -4,6 +4,101 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 1 Dec 2026: the website redesign and the brand set
+
+**1. Current phase:** the owner's website redesign (branch `site-redesign`, decision #80). It is waiting for the
+owner's approval before merging (their master prompt asks for that).
+
+**2. Implemented this session:**
+- **The website, rebuilt** in a night-sky fantasy style.
+  - Navigation: see-through at the top, blurred after scrolling, with a phone menu.
+  - The hero: "Learn. Explore. Level up." with a live 3D night island, four of the game's heroes (one in a hijab),
+    the pet, a crystal, books and sparks.
+  - Five real numbers that count up once.
+  - Six feature cards, the six places, a gameplay gallery (keyboard too), and four subject panels with the question
+    demo.
+  - Progression: an example XP bar, the real titles and arena titles, and the 3D pet demo.
+  - Community: live and coming-soon features. Safety for children.
+  - Play anywhere: a laptop and a sideways phone, the APK steps and the QR code.
+  - A final call to action, and a footer.
+  - English and Malay.
+- **The brand set** (`site/brand/art.ts`, then `npm run gen:brand`), 28 SVGs and 3 PNGs in `site/public/branding/`:
+  - the full logo, the wordmark, the symbol, and one-colour versions for dark and light backgrounds;
+  - the app icon (SVG and 512 px) and the favicon (SVG, 32 px and 180 px);
+  - 10 icons and 5 gems;
+  - the mascot in 5 moods.
+- **13 real gameplay screenshots** (`tests/e2e/site-shots.spec.ts`), the hero still, and the 1200 × 630 sharing image
+  (`scripts/site-images.mjs`).
+
+**3. Tested and passed:**
+- **Unit tests:** 685 passed, 1 skipped. New: the counter (including scrolling away mid-count), the gallery, the
+  navigation, and the brand drawings (valid SVG, and the files match the source).
+- **`npm run check:pages`** on the full Pages build:
+  - the real Play, APK and Privacy links;
+  - in-page links that land;
+  - the language switch and the demo answer;
+  - every picture loading, and no missing files;
+  - the still hero on phones, and phone swipes over 3D;
+  - the phone menu;
+  - no sideways scrolling at 320/360/768/1024/1440 in both languages;
+  - then the game's own checks.
+- **`npx playwright test --project site`:** the axe scan (WCAG 2.1 AA) at laptop and phone sizes in both languages,
+  plus keyboard reach and visible focus.
+- **Build:** type-check, the game's build, and the site's build.
+- **Performance, measured** on a 4G-like network:
+  - phone: 299 KB, LCP 2.2 s, CLS 0.023;
+  - laptop: 847 KB, LCP 0.55 s, CLS 0.001.
+
+**4. Implemented but not fully tested:**
+- On real phones and GPUs: the hero's smoothness, and taps through the page.
+- The sharing image as social apps show it.
+- The live site after publishing (waiting for the owner's approval).
+
+**5. Existing features modified:**
+- the whole website (`site/`);
+- the published-site check;
+- the device screenshot project (the site shots tool);
+- the browser test config (a `site` project);
+- the README and CLAUDE.md.
+
+**6. Bugs discovered:**
+- The counter froze if the visitor scrolled away mid-count.
+- The logo link's spoken name didn't contain its visible words (axe, WCAG 2.5.3).
+- Site classes outside Tailwind's layers overrode `lg:hidden`.
+- With software 3D, the published-site check timed out. Each first 3D scene takes about 30 s to set up there, and
+  several 3D tabs at once starve each other.
+
+**7. Bugs fixed:**
+- The counter and the logo name: each has a test that failed first.
+- The layering: the site classes moved into the components layer.
+- The check now frees the first tab's 3D and uses stills for the width checks, and gives the two 3D-dependent steps
+  90 s.
+
+**8. Remaining blockers:** as before. Also: a Terms page and social accounts, before the footer can list them.
+
+**9. Files modified:**
+- **New:**
+  - `site/{Nav,Footer,ui,useCountUp}.tsx/ts`, `site/brand/`, `site/three/NightIsland.tsx`;
+  - `site/sections/{Hero,Stats,Features,Worlds,Gameplay,Learn,Progress,Community,FinalCta}.tsx`;
+  - `site/public/{branding,shots}/`, `hero-night.jpg`, `og-image.jpg`;
+  - `scripts/{gen-brand.mts,site-images.mjs}`, `tests/e2e/{site,site-shots}.spec.ts`.
+- **Changed:** `site/{App,Hero3D,copy,links,site.css,index.html}`, the other sections, `vite.site.config.ts`,
+  `scripts/check-pages.mjs`, `playwright.config.ts`, `package.json`, and the docs.
+- **Removed:** `HowItWorks`, `Islands` and `Section`, and `hero.webp`.
+
+**10. Database and security changes:** none. Only read-only counts were run on the live database, to check the numbers.
+
+**11. Performance observations:**
+- The 3D hero is laptop and tablet only, at 30 frames a second.
+- three.js (245 KB gzipped) loads only when a 3D scene is near the screen.
+- The screenshots are lazy JPEGs (about 1.2 MB in all, mostly below the first screen).
+
+**12. Next three tasks**
+1. **Owner:** review the site at http://localhost:5175/eduventure/ (`npm run dev:site`) and approve, or ask for changes.
+2. **Owner (optional):** generate high-resolution art to replace the SVG mascot, icons and logo, file by file.
+3. **The brand in the game:** the app icon (needs a new APK), favicon and logo. This is the second project the owner
+   agreed to do later.
+
 ## Session 30 Nov 2026, part 6: Customise controls (PUBG-style layout)
 
 **1. Current phase:** the owner's request to let players place their own controls (branch `controls-layout`,
