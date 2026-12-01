@@ -38,6 +38,8 @@ Branching (owner's standing instruction, 2026-11-16): build each phase on its ow
 - Phones are landscape-only (decision #46): compact layouts use the `short:` variant, and `tests/e2e/landscape.spec.ts` must pass (every world panel and main button fits 740 × 360). New panels: no page scrolling at that size.
 - My island catalogue: edit `content/island-items.json`, then `npm run gen:island` (writes a new migration; push it). Every item needs a model in `src/world3d/props/islandProps.ts` and a name in the 7 locales (tests check both).
 - Android: `npx cap sync android` after changing `capacitor.config.json` or a Capacitor plugin. The release key is never in the repository (GitHub secrets; the owner keeps the backup).
+  - The launcher icon and splash, the game's favicon and the website's brand files all come from `npm run gen:brand` (decision #81).
+  - Don't edit those PNGs by hand.
 - Multiplayer room server (`server/rooms`, Cloudflare): `npm run dev --prefix server/rooms` serves ws://localhost:8787 (needs `server/rooms/.dev.vars` with `SUPABASE_PUBLISHABLE_KEY`); `node server/rooms/smoke.mjs` checks it; `npm run test:e2e:mp` runs the two-player test. The app connects only when `VITE_ROOMS_URL` is set. Deploy: `npm run deploy --prefix server/rooms` with `CLOUDFLARE_API_TOKEN`.
 - `npm run gen:questions` / `npm run gen:lessons` — turn edited `content/questions` or `content/courses` files into migrations (the tests check, and run, the content first)
 - After moving or adding harvest nodes (`t`, `o`, `c`, `v`) in a map, run `python scripts/gen-nodes.py`: it writes a migration listing every node, so the server only lets players harvest real ones.

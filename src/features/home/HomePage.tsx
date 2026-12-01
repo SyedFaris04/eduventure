@@ -1,3 +1,4 @@
+import { withBase } from '../../app/base'
 import { FriendsLink } from '../friends/FriendsLink'
 import { DuelInvites } from '../duels/DuelInvites'
 import { usePresence } from '../friends/friendsApi'
@@ -133,8 +134,9 @@ export function HomePage() {
       <SceneBackdrop />
       <div className="relative mx-auto flex max-w-5xl flex-col gap-5 px-4 pt-4 pb-10">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <p className="title-outline bg-gradient-to-b from-[#fff1a8] via-gold to-[#ef9b2f] bg-clip-text font-display text-3xl font-bold text-transparent">
-            {t('common.appName').toUpperCase()}
+          <p className="flex items-center gap-2 font-display text-3xl font-bold">
+            <img src={withBase('/branding/logo/eduventure-symbol.svg')} alt="" width={36} height={36} className="size-9 shrink-0" />
+            <span className="title-outline bg-gradient-to-b from-[#fff1a8] via-gold to-[#ef9b2f] bg-clip-text text-transparent">{t('common.appName').toUpperCase()}</span>
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <FeedbackButton />

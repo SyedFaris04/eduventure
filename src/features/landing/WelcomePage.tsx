@@ -53,8 +53,10 @@ export function WelcomePage() {
 
   const intro = (
     <div className="rise-in order-2 flex flex-col items-center text-center short:order-1 md:order-1 md:items-start md:text-start">
-      <h1 className="title-outline bg-gradient-to-b from-[#fff1a8] via-gold to-[#ef9b2f] bg-clip-text font-display text-[clamp(2.5rem,10vw,4.5rem)] leading-none font-bold short:text-4xl tracking-wide text-transparent">
-        {t('common.appName').toUpperCase()}
+      {/* The brand symbol beside the name, as on the website and the app icon (decision #81). */}
+      <h1 className="flex items-center gap-[0.2em] font-display text-[clamp(2.5rem,10vw,4.5rem)] leading-none font-bold short:text-4xl">
+        <img src={withBase('/branding/logo/eduventure-symbol.svg')} alt="" width={64} height={64} className="size-[0.95em] shrink-0" />
+        <span className="title-outline bg-gradient-to-b from-[#fff1a8] via-gold to-[#ef9b2f] bg-clip-text tracking-wide text-transparent">{t('common.appName').toUpperCase()}</span>
       </h1>
       <p className="mt-4 -rotate-1 rounded-xl border-[3px] border-wood bg-cream px-4 py-1.5 font-display text-lg font-semibold text-wood-dark shadow-[0_3px_0_var(--color-wood)] sm:text-xl short:mt-2 short:py-0.5 short:text-base">
         {t('common.tagline')}
