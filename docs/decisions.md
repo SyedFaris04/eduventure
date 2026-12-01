@@ -641,3 +641,21 @@ brand prompt, a generated page mockup and a brand sheet. Spec: `docs/superpowers
   Fredoka and Nunito fonts. Its classes sit in Tailwind's components layer, so utilities still override them.
 - **Publishing:** for this work, the owner asked to approve before merging or pushing. That replaces the standing
   auto-merge rule.
+
+## 81. The brand in the game and the Android app (2026-12-02)
+After the website redesign (decision #80), the owner chose the brand for the app too: "new icon and new splash".
+- **The Android launcher icon:**
+  - It is now the gold compass-and-crystal symbol. On Android 8+ it's an adaptive icon: the symbol sits in the safe
+    zone over the night blue `#0A1640`.
+  - Square and round icons for older launchers, at every density.
+  - It replaces the cat from the owner's loading artwork.
+- **The splash:** the full gold logo with "Learn by Playing" on the night sky, at every size and orientation the app
+  had. It replaces the owner's wooden-sign logo.
+  - Both of the owner's originals stay in git history.
+  - The loading screen inside the game still uses the owner's own artwork.
+- **The game:** a favicon and the tab title "EDUVENTURE". The symbol sits beside the name on Welcome and Home. The game
+  keeps its cream-and-wood look; only the brand marks are shared.
+- **One source:** `npm run gen:brand` draws everything from `site/brand/art.ts`: the website's files, the game's
+  `public/branding/`, and the Android `res/` icons and splashes. A test checks the copies match and the Android sizes are
+  right.
+- **Players see the new icon and splash** after installing the next APK. The game itself updates at once.

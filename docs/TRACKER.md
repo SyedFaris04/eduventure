@@ -4,6 +4,58 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 2 Dec 2026: the brand in the game and the Android app
+
+**1. Current phase:** the brand rollout the owner agreed to after the website redesign (branch `game-brand`, decision
+#81). The owner chose "new icon and new splash".
+
+**2. Implemented this session:**
+- **Android launcher icon:** the compass-and-crystal symbol.
+  - An adaptive foreground at every density on the night blue `#0A1640`.
+  - Square and round icons for older launchers.
+- **Android splash:** the gold logo and "Learn by Playing" on the night sky, at all 11 existing sizes (landscape and
+  portrait).
+- **The game:**
+  - a favicon (SVG, 32 px, 180 px) and the tab title "EDUVENTURE";
+  - the symbol beside the name on Welcome and Home.
+- **One generator:** `npm run gen:brand` writes the website, game and Android files from `site/brand/art.ts`.
+
+**3. Tested and passed:**
+- **Unit tests:** 687 passed, 1 skipped. New brand checks: the game's copies match the website's, the page head links the
+  favicon, the Android sizes are right at every density, and the background colour is set.
+- **`npm run check:pages`** on the full Pages build. The built game's links carry the `/eduventure/play/` base, and the
+  files are in the bundle.
+- **`landscape.spec.ts`:** each page's main button fits a sideways phone, including Welcome and Home.
+- **Type-check and build.** The Welcome page was checked by eye at 1280 × 720 and 740 × 360.
+
+**4. Implemented but not fully tested:**
+- The new icon and splash on a real phone; they need the next APK.
+- How the adaptive icon looks under different launcher mask shapes.
+
+**5. Existing features modified:** the Android icon and splash resources, the game's `index.html`, Welcome, Home, and the
+brand generator.
+
+**6. Bugs discovered:** none. **7. Bugs fixed:** none.
+
+**8. Remaining blockers:** as before.
+
+**9. Files modified:**
+- `android/app/src/main/res/{mipmap-*,drawable*,values/ic_launcher_background.xml}`;
+- `public/branding/`, `index.html`;
+- `src/features/{landing/WelcomePage,home/HomePage}.tsx`;
+- `scripts/gen-brand.mts`, `site/brand/art.test.ts`;
+- decision #81, CLAUDE.md, this tracker.
+
+**10. Database and security changes:** none.
+
+**11. Performance observations:** the favicon and symbol are under 5 KB each.
+
+**12. Next three tasks**
+1. **Owner:** install the next APK and check the icon and splash on your phone.
+2. **Owner (optional):** your own high-resolution art can replace any brand file. Re-run `npm run gen:brand` only for the
+   drawn ones.
+3. **Phase 4, multiplayer:** a co-op boss on the room server.
+
 ## Session 1 Dec 2026: the website redesign and the brand set
 
 **1. Current phase:** the owner's website redesign (decision #80). The owner approved it, and it was merged and
