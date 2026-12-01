@@ -6,8 +6,8 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
 ## Session 1 Dec 2026: the website redesign and the brand set
 
-**1. Current phase:** the owner's website redesign (branch `site-redesign`, decision #80). It is waiting for the
-owner's approval before merging (their master prompt asks for that).
+**1. Current phase:** the owner's website redesign (decision #80). The owner approved it, and it was merged and
+published on 2 Dec 2026 (`b9334e3`); release run: tests, pages and android all passed.
 
 **2. Implemented this session:**
 - **The website, rebuilt** in a night-sky fantasy style.
@@ -52,7 +52,8 @@ owner's approval before merging (their master prompt asks for that).
 **4. Implemented but not fully tested:**
 - On real phones and GPUs: the hero's smoothness, and taps through the page.
 - The sharing image as social apps show it.
-- The live site after publishing (waiting for the owner's approval).
+- The live site serves the new page, sharing image, favicon, brand files, screenshots and hero model (checked after
+  publishing). Not yet looked at on a real phone.
 
 **5. Existing features modified:**
 - the whole website (`site/`);
@@ -94,7 +95,8 @@ owner's approval before merging (their master prompt asks for that).
 - The screenshots are lazy JPEGs (about 1.2 MB in all, mostly below the first screen).
 
 **12. Next three tasks**
-1. **Owner:** review the site at http://localhost:5175/eduventure/ (`npm run dev:site`) and approve, or ask for changes.
+1. **Owner:** look at https://syedfaris04.github.io/eduventure/ on a phone and a laptop, and share the link to check the
+   sharing image.
 2. **Owner (optional):** generate high-resolution art to replace the SVG mascot, icons and logo, file by file.
 3. **The brand in the game:** the app icon (needs a new APK), favicon and logo. This is the second project the owner
    agreed to do later.
