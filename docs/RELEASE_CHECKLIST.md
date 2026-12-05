@@ -32,7 +32,7 @@ over a few hours.
 | Terms of use page | ✅ Done 5 Dec (decision #87); ⏳ a lawyer's check (owner) |
 | Friend messages really deleted after 30 days | ✅ Daily job since 5 Dec (decision #86) |
 | Security review | ✅ [SECURITY_REVIEW.md](SECURITY_REVIEW.md), `problems: 0` |
-| CAPTCHA on guest sign-up | ⏳ **Owner decision.** CAPTCHA would also block the tests on the live project (SECURITY_REVIEW risk 1) |
+| CAPTCHA on guest sign-up | ⏳ **At launch** (decision #88): turn on Turnstile and move the tests to a separate test project, together |
 | Custom SMTP for sign-up and reset emails | ⏳ Owner (Supabase → Authentication → Emails → SMTP) |
 | Backups checked and one restore tried | ⏳ Owner (Supabase → Database → Backups) |
 | Moderators named, with a response time for reports | ⏳ Owner |

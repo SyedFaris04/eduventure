@@ -60,8 +60,8 @@ changed.
   - the controls editor;
   - the app icon and splash;
   - music pausing;
-- wire the CAPTCHA into guest sign-up. **Waiting on an owner decision:** a CAPTCHA would also block the tests on the
-  live project;
+- wire the CAPTCHA into guest sign-up. **Moved to the public launch** (decision #88), together with a separate test
+  project;
 - add a Terms page. **Done** (decision #87);
 - mark test accounts. **Done 5 Dec:** tests stay on the live project and mark what they create (decision #84);
 - add minimal analytics (A1) as daily counts in `/admin`, leaving test accounts out (**done**, decision #85):

@@ -709,3 +709,15 @@ After the website redesign (decision #80), the owner chose the brand for the app
   - that this is a beta.
 
   Every line must stay true of the game.
+
+## 88. No CAPTCHA until the public launch (2026-12-05)
+
+- **The owner's choice:** no CAPTCHA during the beta. Guest sign-ups are limited only by Supabase's limit per address
+  (30 guest sign-ins an hour in `config.toml`).
+- **Why:** Supabase applies a CAPTCHA to every sign-in, so it would also block the automated tests, which create guest
+  accounts on the live project (decisions #59, #84).
+- **At the public launch,** together:
+  - turn on a Cloudflare Turnstile CAPTCHA for sign-ups and sign-ins;
+  - move the automated tests to a separate test project.
+
+  This keeps decision #14 ("CAPTCHA before public launch").

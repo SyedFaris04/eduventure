@@ -56,7 +56,7 @@ None of these is a hole in the rules. Most need a decision or an outside service
 
 | # | Risk | Effect | What would fix it | Who |
 |---|---|---|---|---|
-| 1 | **No CAPTCHA on guest sign-up.** The only brake is Supabase's limit per address (30 guest sign-ins an hour in `config.toml`; the live value hasn't been read) | Scripted account creation from many addresses | Turnstile CAPTCHA. But Supabase then requires a CAPTCHA on every sign-in, which would also block the automated tests that use the live project. See RELEASE_CHECKLIST, decision needed | Owner decides |
+| 1 | **No CAPTCHA on guest sign-up.** The only brake is Supabase's limit per address (30 guest sign-ins an hour in `config.toml`; the live value hasn't been read) | Scripted account creation from many addresses | Turnstile CAPTCHA at the public launch, with the tests moved to a separate project at the same time (decision #88) | At launch |
 | 2 | **Public repository:** answer keys can be read on GitHub | A player could look answers up. Rewards for repeats are already zero, and duels pay nothing, so the gain is small. The arena and leaderboard are most exposed | Make the repository private (GitHub Pages then needs a paid plan or another host) | Owner |
 | 3 | **Built-in email:** a few emails an hour | Sign-up and reset emails fail beyond that | Custom SMTP | Owner |
 | 4 | **Tests share the live project** (decisions #59, #84) | Test data sits beside real data, and test runs use the sign-in limit | Test accounts are now marked and left out of counts | Done; revisit at launch |
