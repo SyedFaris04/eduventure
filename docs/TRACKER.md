@@ -4,6 +4,30 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 5 Dec 2026 (part 2): lesson publishing and test-account marks
+
+**1. Current phase:** Phase 1 (reliability), on branch `phase1-lessons-tests`. The owner made the two Phase 1
+decisions:
+- the lessons are reviewed and published in `/admin`, and then the draft switch goes off;
+- the tests stay on the live project and mark their accounts.
+
+**2. Implemented this session:**
+- **`/admin` lesson review:**
+  - a "Publish unit (n)" button, for admins only;
+  - a line showing "X of Y lessons published".
+- **Test accounts marked** (decision #84): every server test sign-in passes `test: true`, and the app adds it when an
+  automated browser makes a guest.
+
+**3. Tested and passed:**
+- unit tests: 692 passed, 1 skipped (5 new);
+- type-check and build;
+- `tests/rls/feedback.test.ts` against the live project, 4 passed;
+- the first-run browser test, 1 passed;
+- a live query afterwards: the 3 accounts made since the runs started all carry `test: true`, and none is unmarked.
+
+**4. Waiting on the owner:** review and publish the 144 lessons. Then the draft switch is turned off (a migration),
+and the live count is checked.
+
 ## Session 5 Dec 2026: Phase 0 of the product evolution brief (audit and research)
 
 **1. Current phase:** Phase 0 of the product evolution brief: an audit and research only, with no code changes

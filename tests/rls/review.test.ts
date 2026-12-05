@@ -12,7 +12,7 @@ describe.skipIf(!url || !key)('question review: players', () => {
   let player: SupabaseClient
   beforeAll(async () => {
     player = newClient()
-    const { error } = await player.auth.signInAnonymously()
+    const { error } = await player.auth.signInAnonymously({ options: { data: { test: true } } })
     if (error) throw error
   })
 

@@ -9,7 +9,7 @@ const MATHS = ['mathematics', 'additional_mathematics', 'calculus', 'statistics'
 
 async function player(level = 'primary', subjects = ['mathematics']) {
   const c = createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
-  const { error } = await c.auth.signInAnonymously()
+  const { error } = await c.auth.signInAnonymously({ options: { data: { test: true } } })
   if (error) throw error
   await c.rpc('set_birth_year', { p_year: 2000 })
   const { error: e2 } = await c.from('academic_profiles').insert({ level_id: level, country_code: 'MY', curriculum_id: 'international', language: 'en', subject_ids: subjects, goals: [], difficulty: 3 })

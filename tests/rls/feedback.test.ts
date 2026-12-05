@@ -11,7 +11,7 @@ const year = new Date().getFullYear()
 const newClient = () => createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
 async function guest(birthYear: number) {
   const c = newClient()
-  const { error } = await c.auth.signInAnonymously()
+  const { error } = await c.auth.signInAnonymously({ options: { data: { test: true } } })
   if (error) throw error
   await c.rpc('set_birth_year', { p_year: birthYear })
   return c

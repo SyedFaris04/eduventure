@@ -43,10 +43,8 @@ changed.
 ## Phase 1: reliability and public readiness (P0)
 
 **Owner tasks** (only the owner can do these):
-- review the 144 lessons in `/admin`, or decide to keep the draft switch on for known testers only;
-- choose how to separate test accounts:
-  - a free second Supabase project for tests (recommended), or
-  - marking test accounts in the live one;
+- review and publish the 144 lessons in `/admin` (decided 5 Dec). The new **Publish unit** button makes it one
+  click per unit;
 - create a Cloudflare Turnstile key, for the CAPTCHA;
 - set up custom SMTP in Supabase;
 - arrange a lawyer's check of the privacy page and Terms;
@@ -64,7 +62,7 @@ changed.
   - music pausing;
 - wire the CAPTCHA into guest sign-up;
 - add a Terms page;
-- point the tests at the test project, or mark test accounts;
+- mark test accounts. **Done 5 Dec:** tests stay on the live project and mark what they create (decision #84);
 - add minimal analytics (A1) as daily counts in `/admin`, leaving test accounts out:
   - new players;
   - first battle and first quest done;

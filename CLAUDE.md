@@ -17,6 +17,7 @@ Branching (owner's standing instruction, 2026-11-16): build each phase on its ow
 
 - XP, gold, items and rankings change only through database functions (`security definer`). The client never writes them; RLS makes those tables read-only to users.
 - No fake players, fake chat or fake leaderboard rows. Show empty states instead.
+- Accounts made by tests carry `test: true` in their user metadata (decision #84): a new test that signs in must pass it. The mark is only for leaving tests out of counts; it never grants anything.
 - Every visible button works or is labelled as planned.
 - A question is published only after a person approves it. Every question has a source, licence and learning objective. Answer keys are never readable by the client before answering.
 - Age-band rules (under 13 / 13-17 / 18+) are enforced on the server, not only in the UI.

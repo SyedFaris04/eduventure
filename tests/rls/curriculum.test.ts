@@ -9,7 +9,7 @@ describe.skipIf(!url || !key)('curriculum tags and TP (live project)', () => {
   let a: SupabaseClient
   beforeAll(async () => {
     a = createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
-    const { error } = await a.auth.signInAnonymously()
+    const { error } = await a.auth.signInAnonymously({ options: { data: { test: true } } })
     if (error) throw error
   })
 

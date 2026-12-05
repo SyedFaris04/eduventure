@@ -41,7 +41,8 @@ function client() {
 
 
 export async function startGuest(): Promise<void> {
-  const { error } = await client().auth.signInAnonymously()
+  // Automated browsers (the Playwright tests) mark their guests, so counts of real players can leave them out (decision #84).
+  const { error } = await client().auth.signInAnonymously(navigator.webdriver ? { options: { data: { test: true } } } : undefined)
   if (error) throw mapAuthError(error)
 }
 

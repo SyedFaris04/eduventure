@@ -280,7 +280,7 @@ Farming is closed:
 
 | Item | Cost if left | Suggested fix |
 |---|---|---|
-| Tests share the production database | No real measurement; sign-in limit clashes; test accounts grow by hundreds a week | Revisit decision #59: a separate free test project, or at least mark test accounts so they can be excluded and cleaned |
+| Tests share the production database | No real measurement; sign-in limit clashes; test accounts grow by hundreds a week | **Decided 5 Dec:** keep one project and mark test accounts (decision #84) |
 | Festivals are edited in the table editor | Every event needs SQL or a migration | A general event table and an admin screen (feature E1) |
 | Timed checks for chat and duels | Database load grows with players online | Live updates through the existing room server or Supabase Realtime, when numbers justify it |
 | Mission templates don't rotate | Days feel the same | Rotation (feature D1) |

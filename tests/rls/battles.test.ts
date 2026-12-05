@@ -10,7 +10,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 async function player(level: string, subjects: string[], curriculum = 'international', grade: string | null = null) {
   const c = newClient()
-  const { error } = await c.auth.signInAnonymously()
+  const { error } = await c.auth.signInAnonymously({ options: { data: { test: true } } })
   if (error) throw error
   await c.rpc('set_birth_year', { p_year: 2000 })
   const res = await c.from('academic_profiles').insert({

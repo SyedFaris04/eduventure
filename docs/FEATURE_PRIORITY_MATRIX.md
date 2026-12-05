@@ -34,7 +34,7 @@ placed by dependency, not by score: everything else needs them.
 |---|---|---|
 | Decide the draft switch: approve and publish the reviewed lessons, then turn `allow_draft_questions` off | Owner reviews; I switch | 144 unreviewed lessons are live, which breaks a standing rule |
 | Real-device test pass (owner's phone plus a second device) | Owner plays; I write the checklist and fix | Phone frame rates, two-phone multiplayer, a live duel, the controls editor, icon and splash, music pause |
-| Tell test accounts apart: a separate test project, or marking test accounts | Owner decides (decision #59) | Measuring anything depends on it |
+| Tell test accounts apart | **Done 5 Dec:** tests mark their accounts on the live project (decision #84) | Measuring anything depends on it |
 | CAPTCHA on guest sign-up (Cloudflare Turnstile) | Owner makes a key; I wire it in | Decision #14: required before public launch |
 | Custom SMTP for sign-up and reset emails | Owner | Built-in email sends only a few an hour |
 | Terms of use page; a lawyer's check of the privacy page | I draft; owner arranges the check | A children's service with accounts |
