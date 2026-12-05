@@ -4,6 +4,37 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 5 Dec 2026: Phase 0 of the product evolution brief (audit and research)
+
+**1. Current phase:** Phase 0 of the product evolution brief: an audit and research only, with no code changes
+(branch `phase0-audit`).
+
+**2. Implemented this session:**
+- [PRODUCT_AUDIT.md](PRODUCT_AUDIT.md): every system classified A–F with its evidence, the live database counts, and
+  the feature opportunities.
+- [COMPETITOR_RESEARCH.md](COMPETITOR_RESEARCH.md): Duolingo, Prodigy, Minecraft Education, Roblox, Fortnite and
+  Wizard101.
+- [FEATURE_PRIORITY_MATRIX.md](FEATURE_PRIORITY_MATRIX.md) and [IMPROVEMENT_ROADMAP.md](IMPROVEMENT_ROADMAP.md).
+
+**3. Tested and passed:** unit tests, 687 passed and 1 skipped (rerun 5 Dec).
+
+**4. Found:**
+- **BROKEN (a rule):** `allow_draft_questions` is still on, so all 144 lessons, none of them reviewed, are served
+  (live check, 5 Dec).
+- **No real measurement possible:** 1,710 of the 1,711 accounts are guests, mostly made by tests, and there are no
+  analytics.
+- **NOT IMPLEMENTED:**
+  - mission rotation (every player gets the same missions every day);
+  - a learning summary after battles;
+  - duel answers counting towards mastery;
+  - a general event system;
+  - co-op;
+  - a teacher export;
+  - a Terms page;
+  - CAPTCHA.
+
+**5. Next:** the owner approves or changes the roadmap. Phase 1 (reliability and public readiness) then starts.
+
 ## Session 2 Dec 2026: the brand in the game and the Android app
 
 **1. Current phase:** the brand rollout the owner agreed to after the website redesign (branch `game-brand`, decision
