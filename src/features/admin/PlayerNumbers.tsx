@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../../services/supabase'
 
-type Day = { day: string; new: number; active: number; questions: number; correct: number; first_wins: number; first_quests: number }
+type Day = { day: string; new: number; active: number; questions: number; correct: number; first_wins: number; first_quests: number; followed: number; returned_weak: number }
 type Back = { players: number; returned: number }
 type Stats = { since: string; totals: { players: number; questions: number }; return: { day1: Back; day7: Back }; days: Day[] }
 
@@ -38,7 +38,7 @@ export function PlayerNumbers() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-start">
-                  {['Day', 'New players', 'Played', 'Questions', 'Per player', 'Right', 'First win', 'First quest'].map((h) => (
+                  {['Day', 'New players', 'Played', 'Questions', 'Per player', 'Right', 'First win', 'First quest', 'Followed a suggestion', 'Back to a weak topic'].map((h) => (
                     <th key={h} scope="col" className="px-2 text-start">
                       {h}
                     </th>
@@ -56,6 +56,8 @@ export function PlayerNumbers() {
                     <td className="px-2">{share(d.correct, d.questions)}</td>
                     <td className="px-2">{d.first_wins}</td>
                     <td className="px-2">{d.first_quests}</td>
+                    <td className="px-2">{d.followed}</td>
+                    <td className="px-2">{d.returned_weak}</td>
                   </tr>
                 ))}
               </tbody>

@@ -7,7 +7,7 @@ const adminEmail = process.env.TEST_ADMIN_EMAIL
 const adminPassword = process.env.TEST_ADMIN_PASSWORD
 const client = () => createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
 
-type Stats = { since: string; totals: { players: number; questions: number }; days: { day: string; active: number }[] }
+type Stats = { since: string; totals: { players: number; questions: number }; days: { day: string; active: number; followed: number; returned_weak: number }[] }
 const playedOnShownDays = (s: Stats) => s.days.reduce((n, d) => n + d.active, 0)
 
 // Decision #85: the owner's player numbers count real players only.
@@ -57,6 +57,14 @@ describe.skipIf(!url || !adminEmail)('admin_stats', () => {
       const after = await stats()
       expect(after.totals.players).toBe(before.totals.players + 1)
       expect(playedOnShownDays(after)).toBe(playedOnShownDays(before) + 1)
+      // Following a suggestion counts (one focus set today by this real player).
+      await real.rpc('set_birth_year', { p_year: 2000 })
+      await real.from('academic_profiles').insert({ level_id: 'primary', country_code: 'MY', curriculum_id: 'international', language: 'en', subject_ids: ['programming'], goals: [], difficulty: 3 })
+      const [open] = (await real.rpc('my_topics')).data as { subject: string; topic: string }[]
+      expect((await real.rpc('set_focus', { p_subject: open.subject, p_topic: open.topic, p_reason: 'weakest' })).error).toBeNull()
+      const followed = await stats()
+      expect(followed.days[0].followed).toBe(after.days[0].followed + 1)
+      expect(followed.days[0].returned_weak).toBe(after.days[0].returned_weak) // coming back counts 1 to 7 days later
     } finally {
       await real.auth.updateUser({ data: { test: true } })
     }
