@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { rightAnswer } from './answers'
+import { byId, rightAnswer } from './answers'
 
 const url = process.env.VITE_SUPABASE_URL
 const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -82,6 +82,29 @@ describe.skipIf(!url || !key)('the focus topic (live project)', () => {
     expect(await myFocus()).toBeNull()
     await a.from('academic_profiles').update({ subject_ids: ['programming'] }).eq('user_id', uid)
     expect((await myFocus())?.topic).toBe(topic.topic)
+  })
+
+  it('the focus topic comes up about 4 times as often in battles', { timeout: 240_000 }, async () => {
+    // Primary mathematics: Fractions is about 12% of the weight on its own, about 35% when it is the focus.
+    await a.from('academic_profiles').update({ subject_ids: ['mathematics'] }).eq('user_id', uid)
+    const fractions = async () => {
+      let n = 0
+      for (let i = 0; i < 80; i++) {
+        const { data, error } = await a.rpc('start_encounter', { p_monster: 'sproutling' })
+        expect(error).toBeNull()
+        if (byId.get(data.question.id)?.topic === 'Fractions') n++
+        await a.rpc('flee_encounter', { p_encounter: data.encounter_id }) // a new battle, so a new pick
+      }
+      return n
+    }
+    const plain = await fractions()
+    const r = await a.rpc('set_focus', { p_subject: 'mathematics', p_topic: 'Fractions', p_reason: 'chosen' })
+    expect(r.error).toBeNull()
+    set++
+    const focused = await fractions()
+    await a.from('academic_profiles').update({ subject_ids: ['programming'] }).eq('user_id', uid)
+    expect(focused, `plain ${plain}/80, focused ${focused}/80`).toBeGreaterThanOrEqual(15)
+    expect(focused - plain, `plain ${plain}/80, focused ${focused}/80`).toBeGreaterThanOrEqual(6)
   })
 
   it('a 21st focus change in a day is refused', { timeout: 60_000 }, async () => {
