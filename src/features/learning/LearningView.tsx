@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Lock } from 'lucide-react'
+import { Eye } from 'lucide-react'
 import { FitToScreen, Paged } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
 import { LEVELS, summarize, treeState, weekly, type Level, type TopicRow } from './mastery'
 import { SKILL_TREE } from './skillTree'
+import type { AvailableTopic, Suggestion } from './next'
+import type { StudentQuest } from '../teacher/MyClassesCard'
+import { TopicSheet } from './TopicSheet'
 
-const DOT: Record<Level, string> = {
+export const DOT: Record<Level, string> = {
   not_started: 'bg-wood/25',
   exploring: 'bg-water',
   learning: 'bg-[#f2b134]',
@@ -20,7 +23,7 @@ const heading = 'font-display font-bold text-wood-dark short:text-sm'
 type Answer = { correct: boolean; created_at: string }
 
 /** The Knowledge Mastery dashboard and skill tree (brief, part 5), from the player's own rows. */
-export function LearningView({ rows, answers, now = new Date() }: { rows: TopicRow[]; answers: Answer[]; now?: Date }) {
+export function LearningView({ rows, answers, now = new Date(), topics = [], quests = [], suggestion = null, parentCanSee = false }: { rows: TopicRow[]; answers: Answer[]; now?: Date; topics?: AvailableTopic[]; quests?: StudentQuest[]; suggestion?: Suggestion | null; parentCanSee?: boolean }) {
   const { t } = useTranslation()
   const short = useShortScreen()
   const [tab, setTab] = useState<'overview' | 'tree'>('overview')
@@ -32,6 +35,7 @@ export function LearningView({ rows, answers, now = new Date() }: { rows: TopicR
   }, [rows, subjectsWithPaths])
   const [subject, setSubject] = useState<string | null>(null)
   const shown = subject ?? mostPractised
+  const [sheet, setSheet] = useState<string | null>(null) // a topic of the shown subject, opened as a sheet
 
   if (rows.length === 0) return <p className={card}>{t('learning.empty')}</p>
 
@@ -124,28 +128,55 @@ export function LearningView({ rows, answers, now = new Date() }: { rows: TopicR
   )
 
   const tree = treeState(SKILL_TREE[shown], rows.filter((r) => r.subject_id === shown))
+  const isNext = (topic: string) => suggestion?.subject === shown && suggestion.topic === topic
+  const pathName = (id: string) => t(`learning.path.${id}`)
+  // The tree suggests an order, it never locks (decision #89): every topic opens its sheet.
   const treeView = (
     <div className="flex flex-col gap-2">
       <Paged items={tree.paths} perPage={short ? 2 : Infinity} resetKey={shown} label={t('learning.tree')} className="flex flex-col gap-2">
-        {(p) => (
-          <section key={p.id} className={card}>
-            <h2 className={heading}>{t(`learning.path.${p.id}`)}</h2>
-            <ul aria-label={t(`learning.path.${p.id}`)} className="flex flex-wrap items-center gap-1.5">
-              {p.nodes.map((n, i) => (
-                <li
-                  key={n.topic}
-                  title={n.open ? t(`learning.level.${n.level}`) : t('learning.locked', { topic: p.nodes[i - 1].topic })}
-                  className={`flex items-center gap-1.5 rounded-full border-2 px-2 py-0.5 text-sm short:text-xs ${n.open ? 'border-wood bg-white' : 'border-wood/30 bg-wood/10 text-ink/60'}`}
-                >
-                  {n.open ? <span className={`size-2.5 shrink-0 rounded-full ${DOT[n.level]}`} aria-hidden /> : <Lock size={12} aria-hidden />}
-                  <span>{n.topic}</span>
-                  <span className="sr-only">: {n.open ? t(`learning.level.${n.level}`) : t('learning.locked', { topic: p.nodes[i - 1].topic })}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
+        {(p) => {
+          const after = SKILL_TREE[shown].find((x) => x.id === p.id)?.after ?? []
+          return (
+            <section key={p.id} className={card}>
+              <h2 className={`${heading} flex flex-wrap items-baseline gap-x-2`}>
+                {pathName(p.id)}
+                {after.length > 0 && <span className="font-body text-xs font-semibold text-ink/60">{t('learning.after', { paths: after.map(pathName).join(', ') })}</span>}
+              </h2>
+              <ul aria-label={pathName(p.id)} className="flex flex-wrap items-center gap-1.5">
+                {p.nodes.map((n, i) => {
+                  const hint = n.open ? t(`learning.level.${n.level}`) : t('learning.locked', { topic: p.nodes[i - 1].topic })
+                  return (
+                    <li key={n.topic}>
+                      <button
+                        type="button"
+                        title={hint}
+                        onClick={() => setSheet(n.topic)}
+                        className={`flex min-h-8 items-center gap-1.5 rounded-full border-2 px-2 py-0.5 text-sm short:text-xs ${n.open ? 'border-wood bg-white' : 'border-dashed border-wood/40 bg-wood/10 text-ink/60'} ${isNext(n.topic) ? 'ring-2 ring-gold ring-offset-1' : ''}`}
+                      >
+                        <span className={`size-2.5 shrink-0 rounded-full ${n.open ? DOT[n.level] : 'bg-wood/25'}`} aria-hidden />
+                        <span>{n.topic}</span>
+                        {isNext(n.topic) && <span className="rounded-full bg-gold px-1.5 font-display text-xs font-bold text-wood-dark">{t('learning.nextMarker')}</span>}
+                        <span className="sr-only">: {hint}</span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          )
+        }}
       </Paged>
+      {sheet && (
+        <TopicSheet
+          subject={shown}
+          topic={sheet}
+          row={rows.find((r) => r.subject_id === shown && r.topic === sheet)}
+          available={topics.find((x) => x.subject === shown && x.topic === sheet)}
+          quests={quests}
+          isNext={isNext(sheet)}
+          onClose={() => setSheet(null)}
+        />
+      )}
     </div>
   )
 
@@ -153,6 +184,12 @@ export function LearningView({ rows, answers, now = new Date() }: { rows: TopicR
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-2">
       {tabs}
+      {/* The child is told what a linked parent can see (ICO children's code, standard 11). */}
+      {parentCanSee && (
+        <p className="flex items-center gap-1.5 self-start rounded-full bg-cream/90 px-3 py-0.5 text-xs font-semibold">
+          <Eye size={14} className="shrink-0 text-wood-dark" aria-hidden /> {t('learning.parentCanSee')}
+        </p>
+      )}
       {short ? <FitToScreen className="flex-1">{body}</FitToScreen> : body}
     </div>
   )

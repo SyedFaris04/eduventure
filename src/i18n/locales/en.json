@@ -1120,7 +1120,9 @@
     "leaveClass": "Take {{child}} out of {{name}}",
     "letOthersSee": "Let other players see this child",
     "boardWriting": "Can write on camp boards",
-    "friendChat": "Friend chat (friends added by code; under 13: ready-made phrases only)"
+    "friendChat": "Friend chat (friends added by code; under 13: ready-made phrases only)",
+    "levels": "Mastery by subject",
+    "next": "Next for {{name}}: {{topic}}"
   },
   "settings": {
     "title": "Settings",
@@ -1194,7 +1196,11 @@
       "due": "Choose a due date from today on.",
       "target": "Choose between 5 and 30 right answers.",
       "failed": "Something went wrong. Please try again."
-    }
+    },
+    "mastery": "Mastery",
+    "csv": "Download CSV",
+    "noMastery": "No mastery yet: students need to answer questions first",
+    "subject": "Subject"
   },
   "classes": {
     "title": "My classes",
@@ -1989,7 +1995,7 @@
     "subjects": "Subjects, strongest first",
     "empty": "Answer a few questions in battle and your progress appears here.",
     "subject": "Subject",
-    "locked": "Opens when {{topic}} reaches Improving",
+    "locked": "Best after {{topic}} reaches Improving",
     "levelHelp": "Topics move up with many tries and by remembering them days later, never from one lucky answer.",
     "level": {
       "not_started": "Not started",
@@ -2029,7 +2035,18 @@
       "focusing": "Focus: {{topic}}, on {{island}}",
       "empty": "Win a battle to see what to learn next",
       "failed": "The focus couldn't be set. Try again later."
-    }
+    },
+    "after": "After {{paths}}",
+    "nextMarker": "Next",
+    "sheet": {
+      "right": "{{right}} of {{tried}} right",
+      "due": "Due for revision on {{date}}",
+      "returning": "Returning monsters bring it back on {{island}}",
+      "objectives": "What you'll learn",
+      "quests": "Class quests",
+      "notAtLevel": "Not at your level yet"
+    },
+    "parentCanSee": "Your parent can see your levels and what's next."
   },
   "journal": {
     "title": "Adventure Journal",

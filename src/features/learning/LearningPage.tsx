@@ -8,7 +8,10 @@ import { useSession } from '../authentication/useSession'
 import { useShortScreen } from '../../app/useShortScreen'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { LearningView } from './LearningView'
-import { masteryKey, masteryRows } from './focusApi'
+import { masteryKey, masteryRows, myTopics, myTopicsKey } from './focusApi'
+import { useNextActivity } from './useNextActivity'
+import { useGuardian } from '../parents/useGuardian'
+import { myStudentClasses } from '../teacher/MyClassesCard'
 import { NextActivityCard } from './NextActivityCard'
 
 /** "My learning": the player's own topic rows and the last two weeks of answers (RLS: own rows only). */
@@ -17,6 +20,10 @@ export function LearningPage() {
   const uid = useSession().session?.user.id
   const short = useShortScreen()
   const rows = useQuery({ queryKey: masteryKey(uid), enabled: Boolean(uid), queryFn: masteryRows })
+  const topics = useQuery({ queryKey: myTopicsKey(uid), enabled: Boolean(uid), queryFn: myTopics })
+  const classes = useQuery({ queryKey: ['my-classes', uid], enabled: Boolean(uid), queryFn: myStudentClasses })
+  const { suggestion } = useNextActivity(uid)
+  const guardian = useGuardian(uid)
   const answers = useQuery({
     queryKey: ['recent-answers', uid],
     enabled: Boolean(uid),
@@ -47,7 +54,7 @@ export function LearningPage() {
           )}
         </header>
         {!short && <NextActivityCard uid={uid} />}
-        {rows.isPending ? <p className="font-display">{t('common.loading')}</p> : <LearningView rows={rows.data ?? []} answers={answers.data ?? []} />}
+        {rows.isPending ? <p className="font-display">{t('common.loading')}</p> : <LearningView rows={rows.data ?? []} answers={answers.data ?? []} topics={topics.data ?? []} quests={(classes.data ?? []).flatMap((c) => c.quests)} suggestion={suggestion} parentCanSee={guardian.data?.status === 'approved'} />}
       </div>
     </main>
   )

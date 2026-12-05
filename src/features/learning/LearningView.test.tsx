@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { initI18n } from '../../i18n'
 import { LearningView } from './LearningView'
 import type { TopicRow } from './mastery'
@@ -40,12 +41,44 @@ describe('My learning', () => {
     expect(subjects.map((s) => s.textContent)).toEqual([expect.stringMatching(/Science/), expect.stringMatching(/Mathematics/)])
   })
 
-  it('the skill tree shows each path, with later topics locked until the one before reaches Improving', () => {
+  it('the skill tree shows each path, with later topics dimmed (never locked) until the one before reaches Improving', () => {
     render(<LearningView rows={rows} answers={answers} now={now} />)
     fireEvent.click(screen.getByRole('tab', { name: 'Skill tree' }))
     fireEvent.change(screen.getByRole('combobox', { name: 'Subject' }), { target: { value: 'mathematics' } })
     const path = screen.getByRole('list', { name: 'Fractions to ratios' })
     expect(within(path).getByText('Fractions').closest('li')!.textContent).toMatch(/Mastered/)
-    expect(within(path).getByText('Percentages').closest('li')!.textContent).toMatch(/Opens when Decimals reaches Improving/)
+    expect(within(path).getByText('Percentages').closest('li')!.textContent).toMatch(/Best after Decimals reaches Improving/)
+  })
+
+  it('paths show what they come after, and the suggested topic is marked Next', () => {
+    const suggestion = { subject: 'mathematics', topic: 'Decimals', island: 'mathematics_mountains', reason: 'due' as const, detail: { days: 2 } }
+    render(<LearningView rows={rows} answers={answers} now={now} suggestion={suggestion} />)
+    fireEvent.click(screen.getByRole('tab', { name: 'Skill tree' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Subject' }), { target: { value: 'mathematics' } })
+    const section = screen.getByRole('list', { name: 'Fractions to ratios' }).closest('section')!
+    expect(within(section).getByText('After Numbers')).toBeInTheDocument()
+    expect(within(section).getByText('Decimals').closest('li')!.textContent).toMatch(/Next/)
+    expect(within(section).getByText('Fractions').closest('li')!.textContent).not.toMatch(/Next/)
+  })
+
+  it('every topic opens its sheet, including one not reached yet', () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <LearningView rows={rows} answers={answers} now={now} topics={[]} quests={[]} />
+      </QueryClientProvider>,
+    )
+    fireEvent.click(screen.getByRole('tab', { name: 'Skill tree' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Subject' }), { target: { value: 'mathematics' } })
+    fireEvent.click(within(screen.getByRole('list', { name: 'Fractions to ratios' })).getByRole('button', { name: /^Percentages/ }))
+    expect(screen.getByRole('dialog', { name: 'Percentages' })).toBeInTheDocument()
+    expect(screen.getByText('Not at your level yet')).toBeInTheDocument()
+  })
+
+  it('a child with an approved parent is told the parent can see this', () => {
+    const { unmount } = render(<LearningView rows={rows} answers={answers} now={now} />)
+    expect(screen.queryByText("Your parent can see your levels and what's next.")).toBeNull()
+    unmount()
+    render(<LearningView rows={rows} answers={answers} now={now} parentCanSee />)
+    expect(screen.getByText("Your parent can see your levels and what's next.")).toBeTruthy()
   })
 })

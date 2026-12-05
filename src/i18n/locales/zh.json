@@ -1120,7 +1120,9 @@
     "leaveClass": "让 {{child}} 退出 {{name}}",
     "letOthersSee": "让其他玩家看到这个孩子",
     "boardWriting": "可以在营地留言板上写字",
-    "friendChat": "好友聊天（通过好友码添加；13 岁以下：只能用预设短语）"
+    "friendChat": "好友聊天（通过好友码添加；13 岁以下：只能用预设短语）",
+    "levels": "各科掌握程度",
+    "next": "{{name}}的下一步：{{topic}}"
   },
   "settings": {
     "title": "设置",
@@ -1194,7 +1196,11 @@
       "due": "请选择今天或之后的截止日期。",
       "target": "请选择 5 到 30 道答对的题。",
       "failed": "出错了，请再试一次。"
-    }
+    },
+    "mastery": "掌握程度",
+    "csv": "下载 CSV",
+    "noMastery": "暂无掌握数据：学生需要先回答问题",
+    "subject": "科目"
   },
   "classes": {
     "title": "我的班级",
@@ -1989,7 +1995,7 @@
     "subjects": "科目，从强到弱",
     "empty": "在战斗中回答几道题，你的进度就会出现在这里。",
     "subject": "科目",
-    "locked": "当{{topic}}达到\"进步中\"时开放",
+    "locked": "最好在{{topic}}达到“进步中”之后学习",
     "levelHelp": "主题要靠多次练习、并在几天后仍记得才能升级，不会因为一次蒙对而升级。",
     "level": {
       "not_started": "未开始",
@@ -2029,7 +2035,18 @@
       "focusing": "专注：{{topic}}，在{{island}}",
       "empty": "赢得一场战斗，看看接下来学什么",
       "failed": "无法设置专注主题，请稍后再试。"
-    }
+    },
+    "after": "在{{paths}}之后",
+    "nextMarker": "下一个",
+    "sheet": {
+      "right": "{{tried}} 题答对 {{right}} 题",
+      "due": "复习日期：{{date}}",
+      "returning": "回归的怪物会在{{island}}带回这个主题",
+      "objectives": "你将学到",
+      "quests": "班级任务",
+      "notAtLevel": "还不适合你的级别"
+    },
+    "parentCanSee": "你的家长可以看到你的级别和下一步。"
   },
   "journal": {
     "title": "冒险日志",

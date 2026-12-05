@@ -9,6 +9,13 @@ import { useGuardian } from '../parents/useGuardian'
 export type StudentQuest = { id: string; subject: string; topic: string; tp: number | null; target: number; due_on: string; island: string; progress: number }
 export type StudentClass = { class_id: string; name: string; school: string | null; quests: StudentQuest[] }
 
+/** The player's classes and their quests (['my-classes', uid]). */
+export async function myStudentClasses(): Promise<StudentClass[]> {
+  const { data, error } = await supabase!.rpc('my_student_classes')
+  if (error) throw error
+  return data as StudentClass[]
+}
+
 type Props = { classes: StudentClass[]; canJoin: boolean; busy: boolean; error?: string | null; onJoin: (code: string) => void; onLeave: (classId: string) => void }
 
 /** Home card: the player's classes and their quests; join with a code (under-18s once a parent has approved). */
@@ -79,11 +86,7 @@ export function ClassesSlot({ uid }: { uid: string }) {
   const [error, setError] = useState<string | null>(null)
   const classes = useQuery({
     queryKey: ['my-classes', uid],
-    queryFn: async () => {
-      const { data, error } = await supabase!.rpc('my_student_classes')
-      if (error) throw error
-      return data as StudentClass[]
-    },
+    queryFn: myStudentClasses,
   })
   async function run(fn: () => PromiseLike<{ error: { message: string } | null }>) {
     setBusy(true)

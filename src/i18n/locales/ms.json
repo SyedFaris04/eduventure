@@ -1120,7 +1120,9 @@
     "leaveClass": "Keluarkan {{child}} daripada {{name}}",
     "letOthersSee": "Benarkan pemain lain melihat anak ini",
     "boardWriting": "Boleh menulis di papan kem",
-    "friendChat": "Sembang kawan (kawan ditambah melalui kod; bawah 13 tahun: frasa sedia ada sahaja)"
+    "friendChat": "Sembang kawan (kawan ditambah melalui kod; bawah 13 tahun: frasa sedia ada sahaja)",
+    "levels": "Penguasaan mengikut subjek",
+    "next": "Seterusnya untuk {{name}}: {{topic}}"
   },
   "settings": {
     "title": "Tetapan",
@@ -1194,7 +1196,11 @@
       "due": "Pilih tarikh akhir mulai hari ini.",
       "target": "Pilih antara 5 hingga 30 jawapan betul.",
       "failed": "Ada masalah. Sila cuba lagi."
-    }
+    },
+    "mastery": "Penguasaan",
+    "csv": "Muat turun CSV",
+    "noMastery": "Belum ada penguasaan: murid perlu menjawab soalan dahulu",
+    "subject": "Subjek"
   },
   "classes": {
     "title": "Kelas saya",
@@ -1989,7 +1995,7 @@
     "subjects": "Subjek, paling kuat dahulu",
     "empty": "Jawab beberapa soalan dalam pertarungan dan kemajuan anda akan muncul di sini.",
     "subject": "Subjek",
-    "locked": "Dibuka apabila {{topic}} mencapai Semakin baik",
+    "locked": "Paling sesuai selepas {{topic}} mencapai Semakin baik",
     "levelHelp": "Topik naik tahap dengan banyak percubaan dan dengan mengingatinya beberapa hari kemudian, bukan daripada satu jawapan bertuah.",
     "level": {
       "not_started": "Belum bermula",
@@ -2029,7 +2035,18 @@
       "focusing": "Fokus: {{topic}}, di {{island}}",
       "empty": "Menangi pertarungan untuk melihat apa yang perlu dipelajari seterusnya",
       "failed": "Fokus tidak dapat ditetapkan. Cuba lagi nanti."
-    }
+    },
+    "after": "Selepas {{paths}}",
+    "nextMarker": "Seterusnya",
+    "sheet": {
+      "right": "{{right}} daripada {{tried}} betul",
+      "due": "Perlu diulang kaji pada {{date}}",
+      "returning": "Raksasa yang kembali membawanya semula di {{island}}",
+      "objectives": "Apa yang anda akan pelajari",
+      "quests": "Misi kelas",
+      "notAtLevel": "Belum pada tahap anda"
+    },
+    "parentCanSee": "Ibu bapa anda boleh melihat tahap anda dan langkah seterusnya."
   },
   "journal": {
     "title": "Jurnal Pengembaraan",

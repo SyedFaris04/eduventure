@@ -72,6 +72,22 @@ describe('ParentView topics', () => {
   })
 })
 
+describe('ParentView mastery', () => {
+  beforeAll(async () => {
+    await initI18n()
+  })
+
+  it("a child's card shows mastery by subject and what's next", () => {
+    const row = (topic: string, attempts: number, correct: number) =>
+      ({ subject_id: 'mathematics', topic, attempts, correct, mastery: (correct + 1) / (attempts + 2), strength_days: 1, due_at: '2099-01-01T00:00:00Z', last_seen: '2026-12-01T00:00:00Z' })
+    const open = (topic: string) => ({ subject: 'mathematics', topic, island: 'mathematics_mountains', questions: 5, objectives: [] })
+    view({ kids: [{ child_id: 'c1', name: 'Aina', daily_limit: null }], reports: { c1: { ...report, mastery: [row('Addition', 5, 1), row('Place value', 1, 1)], available: [open('Place value'), open('Addition')] } } })
+    expect(within(screen.getByRole('list', { name: 'Mathematics' })).getAllByRole('listitem')).toHaveLength(2)
+    expect(screen.getByText('Mastery by subject')).toBeTruthy()
+    expect(screen.getByText('Next for Aina: Addition')).toBeTruthy()
+  })
+})
+
 describe('ParentView classes', () => {
   beforeAll(async () => {
     await initI18n()
