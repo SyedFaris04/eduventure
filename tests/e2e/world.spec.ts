@@ -58,6 +58,11 @@ test('the first quest: walk, meet the Elder, win a battle, collect the reward; H
   // The defeat cutscene plays on the world, then the rewards come back.
   await page.waitForFunction(() => (window as unknown as Seen).__finisher === 'Sproutling')
   await expect(battle).toContainText('Victory!')
+  // The learning summary: how the battle went, and one next step that can be set as the focus without leaving.
+  await expect(battle).toContainText(/\d+ of \d+ right/)
+  await expect(battle.getByText('Next for you')).toBeVisible()
+  await battle.getByRole('button', { name: /Focus on this/ }).click()
+  await expect(battle.getByText(/^Focus: /)).toBeVisible()
   await page.getByRole('button', { name: 'Back to the village' }).click()
 
   // The server saw the win; going back to the Elder finishes the quest and pays the reward, Leaf Crown included.

@@ -622,7 +622,12 @@
     },
     "finisher": "¡{{name}} derrotado!",
     "flawless": "¡Impecable!",
-    "inARow": "¡{{count}} aciertos seguidos!"
+    "inARow": "¡{{count}} aciertos seguidos!",
+    "summary": {
+      "right": "{{right}} de {{total}} correctas",
+      "rose": "↑ {{level}}",
+      "revise": "Repasa: {{topic}}"
+    }
   },
   "library": {
     "title": "Biblioteca académica",
@@ -899,7 +904,8 @@
     "tray": "Palabras",
     "matchHint": "Toca una palabra y luego su significado. Toca una pareja otra vez para deshacerla.",
     "beta": "Beta",
-    "betaNote": "Todavía en revisión. ¡Avísanos si ves un error!"
+    "betaNote": "Todavía en revisión. ¡Avísanos si ves un error!",
+    "firstTry": "{{right}} de {{total}} pasos correctos a la primera"
   },
   "hall": {
     "title": "Salón de Idiomas",

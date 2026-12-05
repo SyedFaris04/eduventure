@@ -184,3 +184,54 @@ for (const size of [{ width: 740, height: 360 }, { width: 667, height: 320 }])
       await close(page)
     }
   })
+
+// The end card with its learning summary (three topics, one risen, one to revise, and a suggestion with its button):
+// on a sideways phone it comes first, so all of it is on screen without scrolling; the last answer follows below.
+for (const size of [{ width: 740, height: 360 }, { width: 640, height: 300 }])
+  test(`the battle's end card and learning summary fit at ${size.width}×${size.height}`, async ({ page }) => {
+    test.setTimeout(300_000)
+    await page.emulateMedia({ reducedMotion: 'reduce' }) // no defeat cutscene: the card shows at once
+    await page.setViewportSize(size)
+    await newPlayer(page)
+    await enterWorld(page)
+    const q = bank.find((x) => x.type === 'true_false')!
+    const row = (topic: string, attempts: number, correct: number) =>
+      ({ subject_id: 'mathematics', topic, attempts, correct, mastery: (correct + 1) / (attempts + 2), strength_days: 1, due_at: '2099-01-01T00:00:00Z', last_seen: '2026-12-01T00:00:00Z' })
+    let ended = false
+    await page.route('**/rest/v1/topic_mastery*', (route) =>
+      route.fulfill({ json: ended ? [row('Decimals', 4, 1), row('Fractions', 3, 3), row('Ratio', 1, 1)] : [row('Decimals', 3, 1), row('Fractions', 2, 2)] }),
+    )
+    await page.route('**/rest/v1/rpc/my_topics*', (route) =>
+      route.fulfill({ json: ['Decimals', 'Fractions', 'Ratio', 'Percentages'].map((topic) => ({ subject: 'mathematics', topic, island: 'mathematics_mountains', questions: 5, objectives: [] })) }),
+    )
+    await page.route('**/rest/v1/rpc/my_focus*', (route) => route.fulfill({ json: null }))
+    let real: Record<string, unknown> = {}
+    const question = { id: q.id, type: q.type, prompt: q.prompt, options: q.options, unit: null, difficulty: q.difficulty, subject: q.subject, status: 'published' }
+    await page.route('**/rest/v1/rpc/start_encounter', async (route) => {
+      real = { ...(await (await route.fetch()).json()), pet_guess: null, question }
+      await route.fulfill({ json: real })
+    })
+    const answers = [{ topic: 'Decimals', correct: false }, { topic: 'Fractions', correct: true }, { topic: 'Ratio', correct: true }]
+    let n = 0
+    await page.route('**/rest/v1/rpc/answer_question', (route) => {
+      const a = answers[n++]
+      ended = n === answers.length
+      const state = { ...real, status: ended ? 'won' : 'active', monster_hp: ended ? 0 : 30 }
+      return route.fulfill({ json: { correct: a.correct, correct_answer: 'true', explanation: q.explanation, wrong_reason: null, damage: a.correct ? 25 : 0, farmed: false, xp_gained: 5, gold_gained: 2, bonus: { xp: 0, gold: 0 }, totals: { xp: 15, level: 1, gold: 6 }, leveled_up: false, second_chance: false, missions_completed: [], subject: 'mathematics', topic: a.topic, state } })
+    })
+    const monster = await page.evaluate(() => (window as unknown as { __game: Store }).__game.getState().monsters[0])
+    await set(page, { battle: { monsterId: monster.id, monster: monster.kind } })
+    const dialog = page.getByRole('dialog')
+    for (let i = 0; i < answers.length; i++) {
+      await dialog.getByRole('button', { name: /True|False/ }).first().click()
+      if (i < answers.length - 1) await dialog.getByRole('button', { name: 'Continue' }).click()
+    }
+    await expect(dialog).toContainText('2 of 3 right')
+    await expect(dialog).toContainText('Revise: Decimals')
+    await expect(dialog).toContainText('↑ Improving')
+    await expect(dialog.getByRole('button', { name: /Focus on this/ })).toBeVisible()
+    await expectFits(page, `${size.width}×${size.height} battle end card`)
+    await expectInView(page, `${size.width}×${size.height} back to the village`, dialog.getByRole('button', { name: 'Back to the village' }).first())
+    for (const [what, el] of [['the result', dialog.getByText('2 of 3 right')], ['Focus on this', dialog.getByRole('button', { name: /Focus on this/ })]] as const)
+      await expectInView(page, `${size.width}×${size.height} end card: ${what}`, el)
+  })

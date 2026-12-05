@@ -62,6 +62,7 @@ vi.mock('./CodeEditor', () => ({
   ),
 }))
 vi.mock('../authentication/useSession', () => ({ useSession: () => ({ session: { user: { id: 'u' } } }) }))
+vi.mock('../learning/NextActivityCard', () => ({ NextActivityCard: () => null }))
 vi.mock('../character/useCharacter', () => ({ useProgression: () => ({ data: { xp: 0, level: 1, gold: 0 } }) }))
 
 const { LessonPlayer } = await import('./LessonPlayer')
@@ -109,6 +110,8 @@ describe('LessonPlayer', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Finish lesson' }))
     expect(await screen.findByText('+25 XP')).toBeTruthy()
     expect(screen.getByText('+10 gold')).toBeTruthy()
+    // Predict needed a second try, Write was right first time.
+    expect(screen.getByText('1 of 2 steps right first time')).toBeTruthy()
     expect(api.answerStep).toHaveBeenCalledTimes(2)
     expect(api.completeLesson).toHaveBeenCalledWith('t1')
   })

@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}} 被打败了！",
     "flawless": "完美无伤！",
-    "inARow": "连对 {{count}} 题！"
+    "inARow": "连对 {{count}} 题！",
+    "summary": {
+      "right": "{{total}} 题答对 {{right}} 题",
+      "rose": "↑ {{level}}",
+      "revise": "复习：{{topic}}"
+    }
   },
   "library": {
     "title": "学术图书馆",
@@ -899,7 +904,8 @@
     "tray": "词语",
     "matchHint": "先点一个词，再点它的意思。再点一次配对可以取消。",
     "beta": "测试版",
-    "betaNote": "仍在审核中。发现错误请告诉我们！"
+    "betaNote": "仍在审核中。发现错误请告诉我们！",
+    "firstTry": "{{total}} 个步骤中 {{right}} 个一次答对"
   },
   "hall": {
     "title": "语言馆",

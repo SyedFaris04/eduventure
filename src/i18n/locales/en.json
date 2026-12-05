@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}} defeated!",
     "flawless": "Flawless!",
-    "inARow": "{{count}} right in a row!"
+    "inARow": "{{count}} right in a row!",
+    "summary": {
+      "right": "{{right}} of {{total}} right",
+      "rose": "↑ {{level}}",
+      "revise": "Revise: {{topic}}"
+    }
   },
   "library": {
     "title": "Academic Library",
@@ -899,7 +904,8 @@
     "tray": "Words",
     "matchHint": "Tap a word, then its meaning. Tap a pair again to undo it.",
     "beta": "Beta",
-    "betaNote": "Still being checked. Tell us if you spot a mistake!"
+    "betaNote": "Still being checked. Tell us if you spot a mistake!",
+    "firstTry": "{{right}} of {{total}} steps right first time"
   },
   "hall": {
     "title": "Language Hall",

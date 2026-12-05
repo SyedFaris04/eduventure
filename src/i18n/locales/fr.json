@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}} vaincu !",
     "flawless": "Parfait !",
-    "inARow": "{{count}} bonnes réponses d'affilée !"
+    "inARow": "{{count}} bonnes réponses d'affilée !",
+    "summary": {
+      "right": "{{right}} sur {{total}} justes",
+      "rose": "↑ {{level}}",
+      "revise": "À réviser : {{topic}}"
+    }
   },
   "library": {
     "title": "Bibliothèque",
@@ -899,7 +904,8 @@
     "tray": "Mots",
     "matchHint": "Touche un mot, puis son sens. Touche une paire à nouveau pour l'annuler.",
     "beta": "Bêta",
-    "betaNote": "Encore en vérification. Dis-nous si tu vois une erreur !"
+    "betaNote": "Encore en vérification. Dis-nous si tu vois une erreur !",
+    "firstTry": "{{right}} étapes sur {{total}} réussies du premier coup"
   },
   "hall": {
     "title": "Salle des langues",

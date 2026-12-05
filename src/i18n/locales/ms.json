@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}} tewas!",
     "flawless": "Sempurna!",
-    "inARow": "{{count}} betul berturut-turut!"
+    "inARow": "{{count}} betul berturut-turut!",
+    "summary": {
+      "right": "{{right}} daripada {{total}} betul",
+      "rose": "↑ {{level}}",
+      "revise": "Ulang kaji: {{topic}}"
+    }
   },
   "library": {
     "title": "Perpustakaan Akademik",
@@ -899,7 +904,8 @@
     "tray": "Perkataan",
     "matchHint": "Ketik satu perkataan, kemudian maksudnya. Ketik pasangan sekali lagi untuk membatalkannya.",
     "beta": "Beta",
-    "betaNote": "Masih disemak. Beritahu kami jika anda nampak kesilapan!"
+    "betaNote": "Masih disemak. Beritahu kami jika anda nampak kesilapan!",
+    "firstTry": "{{right}} daripada {{total}} langkah betul pada cubaan pertama"
   },
   "hall": {
     "title": "Dewan Bahasa",

@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}}をたおした！",
     "flawless": "ノーダメージ！",
-    "inARow": "{{count}}問連続正解！"
+    "inARow": "{{count}}問連続正解！",
+    "summary": {
+      "right": "{{total}} 問中 {{right}} 問正解",
+      "rose": "↑ {{level}}",
+      "revise": "復習：{{topic}}"
+    }
   },
   "library": {
     "title": "学習ライブラリー",
@@ -899,7 +904,8 @@
     "tray": "ことば",
     "matchHint": "ことばをタップして、次に意味をタップ。もう一度タップすると取り消せるよ。",
     "beta": "ベータ",
-    "betaNote": "まだ確認中です。まちがいを見つけたら教えてね！"
+    "betaNote": "まだ確認中です。まちがいを見つけたら教えてね！",
+    "firstTry": "{{total}} ステップ中 {{right}} ステップを一回で正解"
   },
   "hall": {
     "title": "ことばホール",

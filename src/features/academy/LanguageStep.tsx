@@ -6,7 +6,7 @@ import { Button } from '../../components/ui'
 import { AcademyError, answerStep, type LessonStep, type StepAnswer, type StepResult } from './academyApi'
 import { canSpeak, speak, type SpeechLang } from './speech'
 
-type Props = { step: LessonStep; attempt: string; language: SpeechLang; alreadySolved: boolean; last: boolean; finishing: boolean; onError: (k: string | null) => void; onContinue: () => void }
+type Props = { step: LessonStep; attempt: string; language: SpeechLang; alreadySolved: boolean; last: boolean; finishing: boolean; onError: (k: string | null) => void; onContinue: () => void; onMarked?: (correct: boolean) => void }
 
 /** Language tags for the course languages: the phone picks the right font (Japanese and Chinese characters differ). */
 const TAG: Record<SpeechLang, string> = { english: 'en', malay: 'ms', arabic: 'ar', japanese: 'ja', korean: 'ko', mandarin: 'zh' }
@@ -26,7 +26,7 @@ function Speak({ text, lang }: { text: string; lang: SpeechLang }) {
 }
 
 /** One Duolingo-style exercise. Everything except word cards is marked by the server. */
-export function LanguageStep({ step, attempt, language, alreadySolved, last, finishing, onError, onContinue }: Props) {
+export function LanguageStep({ step, attempt, language, alreadySolved, last, finishing, onError, onContinue, onMarked }: Props) {
   const { t } = useTranslation()
   const [passed, setPassed] = useState(step.kind === 'card' || alreadySolved)
   const [marked, setMarked] = useState<StepResult | null>(null)
@@ -48,6 +48,7 @@ export function LanguageStep({ step, attempt, language, alreadySolved, last, fin
     onError(null)
     try {
       const r = await answerStep(attempt, step.id, answer)
+      onMarked?.(r.correct)
       setMarked(r)
       playSfx(r.correct ? 'correct' : 'wrong')
       if (r.correct) setPassed(true)
