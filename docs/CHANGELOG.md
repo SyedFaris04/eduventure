@@ -26,3 +26,5 @@ Changes players, parents, teachers or the owner can notice, newest first. The fu
   The lists now page three at a time.
 - **The festival chip in the world:** its spoken name now starts with the words it shows (accessibility).
 - **World Settings** shrank to a third of its size on small phones with a large font.
+- **The welcome page** crashed if its 3D hero failed to download (a patchy network, or a tab left open across a
+  release). The page now keeps working without the hero.

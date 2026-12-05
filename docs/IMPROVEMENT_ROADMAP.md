@@ -43,9 +43,8 @@ changed.
 ## Phase 1: reliability and public readiness (P0)
 
 **Owner tasks** (only the owner can do these):
-- review and publish the 144 lessons in `/admin` (decided 5 Dec). The new **Publish unit** button makes it one
-  click per unit;
-- create a Cloudflare Turnstile key, for the CAPTCHA;
+- review and publish the 144 lessons in `/admin` (decided 5 Dec). **Done 5 Dec;**
+- create a Cloudflare Turnstile key, for the CAPTCHA. **At the public launch** (decision #88);
 - set up custom SMTP in Supabase;
 - arrange a lawyer's check of the privacy page and Terms;
 - confirm the Supabase plan's backups, and try one restore;
@@ -70,19 +69,19 @@ changed.
   - day 1 and day 7 return;
   - questions per session;
 - review every table rule and server function, and write `SECURITY_REVIEW.md`. **Done:** `problems: 0`;
-- run the full server and browser suites in batches, and write `TESTING_REPORT.md`;
+- run the full server and browser suites in batches, and write `TESTING_REPORT.md`. **Done:** every suite passes;
 - write `TECHNICAL_ARCHITECTURE.md`. **Done;**
 - found on the way and done: the privacy page brought up to date, friend messages really deleted after 30 days
-  (decision #86), and three phone and accessibility bugs fixed.
+  (decision #86), and four bugs fixed (three on phones or for accessibility, and a welcome page crash).
 
 **Done when:**
-- no unreviewed content is served;
-- guest sign-up has a CAPTCHA;
+- no unreviewed content is served (**met**);
+- guest sign-up has a CAPTCHA (moved to the public launch, decision #88);
 - emails send through SMTP;
-- Terms exists;
+- Terms exists (**met**);
 - the real-device checklist passes, or its failures are fixed;
-- the admin page shows real-player counts with test accounts left out;
-- every test suite passes.
+- the admin page shows real-player counts with test accounts left out (**met**);
+- every test suite passes (**met**, 5 Dec).
 
 **Effort:** 4–6 sessions, plus the owner's tasks.
 
