@@ -659,3 +659,15 @@ After the website redesign (decision #80), the owner chose the brand for the app
   `public/branding/`, and the Android `res/` icons and splashes. A test checks the copies match and the Android sizes are
   right.
 - **Players see the new icon and splash** after installing the next APK. The game itself updates at once.
+
+## 84. Tests stay on the live project and mark the accounts they make (2026-12-05)
+
+- **One Supabase project:** the owner chose to keep it (decision #59 stands). A separate test project wasn't wanted.
+- **The test mark:** every account a test creates carries `test: true` in its user metadata.
+  - The server tests (`tests/rls`) pass it when they sign in.
+  - The app adds it when the browser is automated (`navigator.webdriver`, which Playwright sets). Real players'
+    browsers never set it, and an automated bot gets marked too, which is right for counting.
+- **What the mark is for:** counts of real players (Phase 1 analytics) leave marked accounts out.
+- **The mark grants nothing:** players can edit their own user metadata, so it must never give or remove anything.
+- **Old accounts:** accounts made before 5 Dec 2026 have no mark and can't be told apart from real players, so counts
+  start from that day.

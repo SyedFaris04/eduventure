@@ -67,6 +67,23 @@ describe('startGuest', () => {
     signInAnonymously.mockResolvedValue({ data: { session: {}, user: {} }, error: null })
     await expect(startGuest()).resolves.toBeUndefined()
   })
+
+  it('leaves a real player unmarked', async () => {
+    signInAnonymously.mockResolvedValue({ data: { session: {}, user: {} }, error: null })
+    await startGuest()
+    expect(signInAnonymously).toHaveBeenCalledWith(undefined)
+  })
+
+  it('marks a guest made by an automated browser as a test account', async () => {
+    signInAnonymously.mockResolvedValue({ data: { session: {}, user: {} }, error: null })
+    Object.defineProperty(navigator, 'webdriver', { value: true, configurable: true })
+    try {
+      await startGuest()
+    } finally {
+      delete (navigator as { webdriver?: boolean }).webdriver
+    }
+    expect(signInAnonymously).toHaveBeenCalledWith({ options: { data: { test: true } } })
+  })
 })
 
 describe('mapAuthError', () => {

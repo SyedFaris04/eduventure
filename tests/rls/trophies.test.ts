@@ -13,7 +13,7 @@ describe.skipIf(!url || !key)('boss trophies and the museum on My island (live p
 
   beforeAll(async () => {
     a = createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
-    const { error } = await a.auth.signInAnonymously()
+    const { error } = await a.auth.signInAnonymously({ options: { data: { test: true } } })
     if (error) throw error
     await a.rpc('set_birth_year', { p_year: 2000 })
     await a.from('academic_profiles').insert({ level_id: 'primary', country_code: 'MY', curriculum_id: 'international', language: 'en', subject_ids: ['mathematics'], goals: [], difficulty: 3 })

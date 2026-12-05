@@ -31,6 +31,9 @@ export function LessonReview({ isAdmin, kind = 'code' }: { isAdmin: boolean; kin
 
   return (
     <div className="flex flex-col gap-4">
+      <p className="font-semibold">
+        {lessons.data.filter((l) => l.status === 'published').length} of {lessons.data.length} lessons published
+      </p>
       {message && (
         <p role="status" className="rounded-xl border-2 border-wood/40 bg-white p-2 text-sm font-semibold">
           {message}
@@ -38,15 +41,23 @@ export function LessonReview({ isAdmin, kind = 'code' }: { isAdmin: boolean; kin
       )}
       {[...units].map(([unit, list]) => {
         const waiting = list.filter((l) => l.status === 'in_review').map((l) => l.id)
+        const approved = list.filter((l) => l.status === 'approved').map((l) => l.id)
         return (
           <section key={unit} className="rounded-2xl border-[3px] border-wood/40 bg-cream p-3">
             <header className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg font-bold text-wood-dark">{unit}</h2>
-              {waiting.length > 0 && (
-                <Button variant="secondary" disabled={busy} onClick={() => void act(waiting, 'approve')}>
-                  Approve unit ({waiting.length})
-                </Button>
-              )}
+              <div className="flex flex-wrap gap-2">
+                {waiting.length > 0 && (
+                  <Button variant="secondary" disabled={busy} onClick={() => void act(waiting, 'approve')}>
+                    Approve unit ({waiting.length})
+                  </Button>
+                )}
+                {isAdmin && approved.length > 0 && (
+                  <Button disabled={busy} onClick={() => void act(approved, 'publish')}>
+                    Publish unit ({approved.length})
+                  </Button>
+                )}
+              </div>
             </header>
             <ul className="flex flex-col gap-2">
               {list.map((l) => (

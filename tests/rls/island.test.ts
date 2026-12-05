@@ -29,7 +29,7 @@ describe.skipIf(!url || !key)('my island (live project)', () => {
 
   beforeAll(async () => {
     a = createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
-    const { error } = await a.auth.signInAnonymously()
+    const { error } = await a.auth.signInAnonymously({ options: { data: { test: true } } })
     if (error) throw error
     await a.rpc('set_birth_year', { p_year: 2000 })
   })
@@ -73,7 +73,7 @@ describe.skipIf(!url || !key)('my island (live project)', () => {
 
   it("nobody can read the table directly or touch another player's items", async () => {
     const other = createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
-    expect((await other.auth.signInAnonymously()).error).toBeNull()
+    expect((await other.auth.signInAnonymously({ options: { data: { test: true } } })).error).toBeNull()
     const mine = ((await a.rpc('my_island')).data as Item[])[0]
     expect((await other.rpc('move_island_item', { p_id: mine.id, p_x: 20, p_y: 20, p_rot: 0 })).error?.message).toMatch(/No such item/)
     expect((await other.rpc('remove_island_item', { p_id: mine.id })).error?.message).toMatch(/No such item/)

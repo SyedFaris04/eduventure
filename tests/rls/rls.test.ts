@@ -32,8 +32,8 @@ describe.skipIf(!configured)('row level security (live project)', () => {
   beforeAll(async () => {
     a = newClient()
     b = newClient()
-    const ra = await a.auth.signInAnonymously()
-    const rb = await b.auth.signInAnonymously()
+    const ra = await a.auth.signInAnonymously({ options: { data: { test: true } } })
+    const rb = await b.auth.signInAnonymously({ options: { data: { test: true } } })
     if (ra.error || rb.error) throw ra.error ?? rb.error
     aId = ra.data.user!.id
     bId = rb.data.user!.id

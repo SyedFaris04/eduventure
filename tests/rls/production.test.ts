@@ -14,7 +14,7 @@ describe.skipIf(!url || !key)('island production buildings (live project)', () =
 
   beforeAll(async () => {
     a = createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
-    const { error } = await a.auth.signInAnonymously()
+    const { error } = await a.auth.signInAnonymously({ options: { data: { test: true } } })
     if (error) throw error
     await a.rpc('set_birth_year', { p_year: 2000 })
     const chests = [
