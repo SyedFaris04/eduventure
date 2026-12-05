@@ -9,6 +9,7 @@ import type { PublicQuestion } from '../battle/questionSchema'
 import { LessonReview } from './LessonReview'
 import { allowedActions, bulkReview, findDuplicates, reviewQuestion, useHistory, useMyRoles, useQuestionBank, type Action, type AdminQuestion, type Status } from './review'
 import { FestivalPreview } from './FestivalPreview'
+import { PlayerNumbers } from './PlayerNumbers'
 import { PlayerReports } from './PlayerReports'
 import { ReportedNotes } from './ReportedNotes'
 import { FeedbackInbox } from './FeedbackInbox'
@@ -124,6 +125,7 @@ export function AdminPage() {
         </div>
         <p className="text-sm text-ink/70">{isAdmin ? 'Admin' : 'Educator'} · {questions.length} questions</p>
       </header>
+      {isAdmin && <PlayerNumbers />}
       {isAdmin && <FestivalPreview />}
       {(isAdmin || isModerator) && <PlayerReports />}
       {(isAdmin || isModerator) && <ReportedNotes />}

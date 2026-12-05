@@ -2,8 +2,10 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { i18n, initI18n } from '../../i18n'
-import { PrivacyPage } from './PrivacyPage'
+import { PrivacyLink } from './PrivacyLink'
+import { PrivacyPage, TermsPage } from './PrivacyPage'
 import { privacyText } from './privacyText'
+import { termsText } from './termsText'
 
 const show = () => render(<MemoryRouter><PrivacyPage /></MemoryRouter>)
 
@@ -33,5 +35,43 @@ describe('Privacy page', () => {
   it('keeps the English and Malay notices in step, section for section and line for line', () => {
     const shape = (lang: string) => privacyText(lang).sections.map((s) => s.items.length)
     expect(shape('ms')).toEqual(shape('en'))
+  })
+
+  it('covers friends, the arena, the room server and the player totals, and how long messages are kept', () => {
+    show()
+    expect(screen.getByText(/your friend code/)).toBeTruthy()
+    expect(screen.getByText(/Messages to friends are deleted after 30 days/)).toBeTruthy()
+    expect(screen.getByText(/weekly points on the leaderboard/)).toBeTruthy()
+    expect(screen.getByText(/pass through a Cloudflare server/)).toBeTruthy()
+    expect(screen.getByText(/totals that never name anyone/)).toBeTruthy()
+  })
+})
+
+describe('Terms page', () => {
+  beforeAll(async () => {
+    await initI18n()
+  })
+  afterEach(() => i18n.changeLanguage('en'))
+
+  it('gives the rules in plain English and says it is a draft for the beta', () => {
+    render(<MemoryRouter><TermsPage /></MemoryRouter>)
+    expect(screen.getByRole('heading', { level: 1, name: 'Terms of use' })).toBeTruthy()
+    expect(screen.getByText(/can't be bought, sold or swapped for real money/)).toBeTruthy()
+    expect(screen.getByText(/a lawyer will check/)).toBeTruthy()
+  })
+
+  it('shows Malay to Malay players, kept in step with English', async () => {
+    await i18n.changeLanguage('ms')
+    render(<MemoryRouter><TermsPage /></MemoryRouter>)
+    expect(screen.getByRole('heading', { level: 1, name: 'Terma penggunaan' })).toBeTruthy()
+    const shape = (lang: string) => termsText(lang).sections.map((s) => s.items.length)
+    expect(shape('ms')).toEqual(shape('en'))
+    expect(termsText('ja').title).toBe('Terms of use')
+  })
+
+  it('is linked next to Privacy everywhere the privacy link appears', () => {
+    render(<MemoryRouter><PrivacyLink /></MemoryRouter>)
+    expect(screen.getByRole('link', { name: 'Privacy' }).getAttribute('href')).toBe('/privacy')
+    expect(screen.getByRole('link', { name: 'Terms' }).getAttribute('href')).toBe('/terms')
   })
 })

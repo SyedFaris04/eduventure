@@ -50,6 +50,7 @@ try {
   for (const name of ['Play now', 'Play on web', 'Play EDUVENTURE']) if ((await page.getByRole('link', { name, exact: true }).first().getAttribute('href')) !== 'play/') fail(`"${name}" does not open the game`)
   for (const name of ['Download APK', 'Download for Android']) if ((await page.getByRole('link', { name, exact: true }).first().getAttribute('href')) !== APK) fail(`"${name}" does not download the app`)
   if ((await page.getByRole('link', { name: 'Privacy' }).getAttribute('href')) !== 'play/privacy') fail('the privacy link does not go to the privacy page of the game')
+  if ((await page.getByRole('link', { name: 'Terms of use' }).getAttribute('href')) !== 'play/terms') fail('the terms link does not go to the terms page of the game')
   // Every in-page link lands on a section, and no link is an empty "#".
   const dead = await page.evaluate(() => [...document.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href')).filter((h) => h === '#' || !document.getElementById(h.slice(1))))
   if (dead.length) fail(`in-page links that land nowhere: ${[...new Set(dead)].join(', ')}`)
@@ -109,6 +110,9 @@ try {
   await page.getByRole('heading').first().waitFor({ timeout: 30_000 })
   if (!page.url().endsWith('/eduventure/play/explore')) fail(`deep link moved to ${page.url()}`)
   if (!(await page.getByText(/Greenhaven/i).first().isVisible())) fail('deep link to Explore did not show the islands')
+  // The footer's Terms link opens the game's terms page cold.
+  await page.goto(`${base}/eduventure/play/terms`)
+  await page.getByRole('heading', { name: 'Terms of use' }).waitFor({ timeout: 30_000 }).catch(() => fail('the terms page did not open'))
 
   // Links in emails and to parents open cold on a deep path, with a query and (Supabase) tokens in the hash.
   await page.goto(`${base}/eduventure/play/parent?code=TEST-CODE#access_token=x`)

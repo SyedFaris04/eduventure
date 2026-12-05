@@ -89,6 +89,16 @@ test.describe('phone fit', () => {
         await next.click()
       }
       await expect(page.getByText(/being set up before the public launch/)).toBeVisible()
+      // The terms, beside the privacy link, page through the same way.
+      await page.goto('/welcome')
+      await page.getByRole('link', { name: 'Terms' }).click()
+      await expect(page.getByRole('heading', { level: 1, name: 'Terms of use' })).toBeVisible()
+      for (let part = 1; ; part++) {
+        await expectFits(page, `${tag} terms part ${part}`)
+        const next = page.getByRole('button', { name: 'Next page' })
+        if (await next.isDisabled()) break
+        await next.click()
+      }
       // The sign-in forms use the width of the phone, not a narrow column in the middle.
       await page.goto('/login')
       const form = (await page.locator('form').boundingBox())!

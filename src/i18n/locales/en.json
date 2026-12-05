@@ -1556,6 +1556,7 @@
     "notAllowed": "Please remove phone numbers or email addresses.",
     "generic": "Couldn't send. Check your connection and try again.",
     "privacy": "Privacy",
+    "terms": "Terms",
     "presets": {
       "f01": "I love this game!",
       "f02": "Learning here is fun.",
