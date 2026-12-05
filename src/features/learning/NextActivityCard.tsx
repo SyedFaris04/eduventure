@@ -17,10 +17,11 @@ export function NextActivityCard({ uid, travel = true, compact = false }: { uid:
   const { t } = useTranslation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const { suggestion, focus, isPending } = useNextActivity(uid)
+  const { suggestion, focus, isPending, isError, practised } = useNextActivity(uid)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
-  if (!uid || isPending) return null
+  if (!uid || isPending || isError) return null
+  const empty = t(practised ? 'learning.next.nothing' : 'learning.next.empty')
 
   async function take() {
     if (!suggestion) return
@@ -41,7 +42,10 @@ export function NextActivityCard({ uid, travel = true, compact = false }: { uid:
     }
   }
 
-  const reason = suggestion && t(`learning.next.reason.${suggestion.reason}`, suggestion.detail)
+  // A due topic is often due the same day (a wrong answer brings it back in minutes): today and yesterday in words.
+  const days = suggestion?.detail.days
+  const reasonKey = suggestion?.reason === 'due' && days !== undefined && days < 2 ? (days === 0 ? 'dueToday' : 'dueYesterday') : suggestion?.reason
+  const reason = suggestion && t(`learning.next.reason.${reasonKey}`, suggestion.detail)
   const button = suggestion && (
     <Button size="md" variant={travel ? 'primary' : 'secondary'} className="shrink-0" onClick={take} disabled={busy}>
       {travel ? <MapPin size={18} aria-hidden /> : <Target size={18} aria-hidden />} {t(travel ? 'learning.next.go' : 'learning.next.focus')}
@@ -67,7 +71,7 @@ export function NextActivityCard({ uid, travel = true, compact = false }: { uid:
         <div className="min-w-32 flex-1">
           {title}
           <p className="line-clamp-2 text-xs font-semibold">
-            {focusing ?? (suggestion ? <><span className="font-bold">{suggestion.topic}</span> · {reason}</> : t('learning.next.empty'))}
+            {focusing ?? (suggestion ? <><span className="font-bold">{suggestion.topic}</span> · {reason}</> : empty)}
           </p>
         </div>
         {!focus && button}
@@ -89,7 +93,7 @@ export function NextActivityCard({ uid, travel = true, compact = false }: { uid:
           {button}
         </>
       ) : (
-        <p className="text-xs font-semibold">{t('learning.next.empty')}</p>
+        <p className="text-xs font-semibold">{empty}</p>
       )}
       {alert}
     </section>

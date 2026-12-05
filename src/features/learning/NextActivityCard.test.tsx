@@ -8,7 +8,7 @@ import type { Focus } from './focusApi'
 import type { Suggestion } from './next'
 import { NextActivityCard } from './NextActivityCard'
 
-const hook = vi.hoisted(() => ({ value: { suggestion: null, focus: null, isPending: false } as { suggestion: Suggestion | null; focus: Focus | null; isPending: boolean } }))
+const hook = vi.hoisted(() => ({ value: { suggestion: null, focus: null, isPending: false } as { suggestion: Suggestion | null; focus: Focus | null; isPending: boolean; isError?: boolean; practised?: boolean } }))
 const api = vi.hoisted(() => ({ setFocus: vi.fn() }))
 vi.mock('./useNextActivity', () => ({ useNextActivity: () => hook.value }))
 vi.mock('./focusApi', async (orig) => ({ ...(await orig<typeof import('./focusApi')>()), setFocus: api.setFocus }))
@@ -43,6 +43,22 @@ it('shows the topic, the reason in words and Go there', () => {
   expect(screen.getByText('Fractions')).toBeInTheDocument()
   expect(screen.getByText('Your weakest topic: 1 of 5 right')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: /Go there/ })).toBeEnabled()
+})
+
+it('a due topic says today, yesterday or how many days ago, never 0 or 1 days', () => {
+  const due = (days: number): Suggestion => ({ subject: 'mathematics', topic: 'Decimals', island: 'mathematics_mountains', reason: 'due', detail: { days } })
+  for (const [days, text] of [[0, 'Due for revision: practised today'], [1, 'Due for revision: last practised yesterday'], [4, 'Due for revision: last practised 4 days ago']] as const) {
+    hook.value = { suggestion: due(days), focus: null, isPending: false }
+    const { unmount } = render(
+      <QueryClientProvider client={new QueryClient()}>
+        <MemoryRouter>
+          <NextActivityCard uid="u1" />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
+    expect(screen.getByText(text)).toBeInTheDocument()
+    unmount()
+  }
 })
 
 it('Go there sets the focus, travels to the island and opens the world', async () => {
@@ -80,4 +96,17 @@ it('the empty state when there is nothing to suggest', () => {
   hook.value = { suggestion: null, focus: null, isPending: false }
   show()
   expect(screen.getByText('Win a battle to see what to learn next')).toBeInTheDocument()
+})
+
+it('a player who has practised but has nothing suggested is not told to win a battle', () => {
+  hook.value = { suggestion: null, focus: null, isPending: false, practised: true }
+  show()
+  expect(screen.getByText('Nothing to suggest right now: keep battling to keep your topics fresh')).toBeInTheDocument()
+  expect(screen.queryByText(/Win a battle/)).toBeNull()
+})
+
+it('when the topics or rows fail to load, no card shows (never a wrong empty message)', () => {
+  hook.value = { suggestion: null, focus: null, isPending: false, isError: true }
+  show()
+  expect(screen.queryByText('Next for you')).toBeNull()
 })

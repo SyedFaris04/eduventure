@@ -1200,7 +1200,8 @@
     "mastery": "Mastery",
     "csv": "Download CSV",
     "noMastery": "No mastery yet: students need to answer questions first",
-    "subject": "Subject"
+    "subject": "Subject",
+    "csvOnWeb": "To download a CSV, open the teacher page in a web browser."
   },
   "classes": {
     "title": "My classes",
@@ -2028,13 +2029,16 @@
         "due": "Due for revision: last practised {{days}} days ago",
         "weakest": "Your weakest topic: {{right}} of {{tried}} right",
         "next": "Next in your path, after {{after}}",
-        "new": "Something new to try"
+        "new": "Something new to try",
+        "dueToday": "Due for revision: practised today",
+        "dueYesterday": "Due for revision: last practised yesterday"
       },
       "go": "Go there",
       "focus": "Focus on this",
       "focusing": "Focus: {{topic}}, on {{island}}",
       "empty": "Win a battle to see what to learn next",
-      "failed": "The focus couldn't be set. Try again later."
+      "failed": "The focus couldn't be set. Try again later.",
+      "nothing": "Nothing to suggest right now: keep battling to keep your topics fresh"
     },
     "after": "After {{paths}}",
     "nextMarker": "Next",

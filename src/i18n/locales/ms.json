@@ -1200,7 +1200,8 @@
     "mastery": "Penguasaan",
     "csv": "Muat turun CSV",
     "noMastery": "Belum ada penguasaan: murid perlu menjawab soalan dahulu",
-    "subject": "Subjek"
+    "subject": "Subjek",
+    "csvOnWeb": "Untuk memuat turun CSV, buka halaman guru dalam pelayar web."
   },
   "classes": {
     "title": "Kelas saya",
@@ -2028,13 +2029,16 @@
         "due": "Masa untuk ulang kaji: kali terakhir berlatih {{days}} hari lalu",
         "weakest": "Topik paling lemah anda: {{right}} daripada {{tried}} betul",
         "next": "Seterusnya dalam laluan anda, selepas {{after}}",
-        "new": "Sesuatu yang baharu untuk dicuba"
+        "new": "Sesuatu yang baharu untuk dicuba",
+        "dueToday": "Masa untuk ulang kaji: berlatih hari ini",
+        "dueYesterday": "Masa untuk ulang kaji: kali terakhir berlatih semalam"
       },
       "go": "Pergi ke sana",
       "focus": "Fokus pada ini",
       "focusing": "Fokus: {{topic}}, di {{island}}",
       "empty": "Menangi pertarungan untuk melihat apa yang perlu dipelajari seterusnya",
-      "failed": "Fokus tidak dapat ditetapkan. Cuba lagi nanti."
+      "failed": "Fokus tidak dapat ditetapkan. Cuba lagi nanti.",
+      "nothing": "Tiada cadangan buat masa ini: teruskan bertarung supaya topik anda kekal segar"
     },
     "after": "Selepas {{paths}}",
     "nextMarker": "Seterusnya",

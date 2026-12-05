@@ -1200,7 +1200,8 @@
     "mastery": "Maîtrise",
     "csv": "Télécharger le CSV",
     "noMastery": "Pas encore de maîtrise : les élèves doivent d'abord répondre à des questions",
-    "subject": "Matière"
+    "subject": "Matière",
+    "csvOnWeb": "Pour télécharger un CSV, ouvre la page enseignant dans un navigateur web."
   },
   "classes": {
     "title": "Mes classes",
@@ -2028,13 +2029,16 @@
         "due": "À réviser : dernière pratique il y a {{days}} jours",
         "weakest": "Ton sujet le plus faible : {{right}} sur {{tried}} justes",
         "next": "Suivant sur ton parcours, après {{after}}",
-        "new": "Quelque chose de nouveau à essayer"
+        "new": "Quelque chose de nouveau à essayer",
+        "dueToday": "À réviser : pratiqué aujourd'hui",
+        "dueYesterday": "À réviser : dernière pratique hier"
       },
       "go": "Y aller",
       "focus": "Me concentrer sur ceci",
       "focusing": "Objectif : {{topic}}, à {{island}}",
       "empty": "Gagne un combat pour voir quoi apprendre ensuite",
-      "failed": "Impossible de fixer l'objectif. Réessaie plus tard."
+      "failed": "Impossible de fixer l'objectif. Réessaie plus tard.",
+      "nothing": "Rien à proposer pour l'instant : continue à combattre pour garder tes sujets frais"
     },
     "after": "Après {{paths}}",
     "nextMarker": "Suivant",

@@ -1200,7 +1200,8 @@
     "mastery": "Dominio",
     "csv": "Descargar CSV",
     "noMastery": "Aún no hay dominio: el alumnado debe responder preguntas primero",
-    "subject": "Asignatura"
+    "subject": "Asignatura",
+    "csvOnWeb": "Para descargar un CSV, abre la página del profesorado en un navegador web."
   },
   "classes": {
     "title": "Mis clases",
@@ -2028,13 +2029,16 @@
         "due": "Toca repasar: practicado por última vez hace {{days}} días",
         "weakest": "Tu tema más débil: {{right}} de {{tried}} correctas",
         "next": "Lo siguiente en tu ruta, después de {{after}}",
-        "new": "Algo nuevo que probar"
+        "new": "Algo nuevo que probar",
+        "dueToday": "Toca repasar: practicado hoy",
+        "dueYesterday": "Toca repasar: practicado por última vez ayer"
       },
       "go": "Ir allí",
       "focus": "Centrarme en esto",
       "focusing": "Enfoque: {{topic}}, en {{island}}",
       "empty": "Gana una batalla para ver qué aprender después",
-      "failed": "No se pudo fijar el enfoque. Inténtalo más tarde."
+      "failed": "No se pudo fijar el enfoque. Inténtalo más tarde.",
+      "nothing": "Nada que sugerir por ahora: sigue luchando para mantener frescos tus temas"
     },
     "after": "Después de {{paths}}",
     "nextMarker": "Siguiente",

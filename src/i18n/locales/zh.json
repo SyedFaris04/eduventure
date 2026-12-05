@@ -1200,7 +1200,8 @@
     "mastery": "掌握程度",
     "csv": "下载 CSV",
     "noMastery": "暂无掌握数据：学生需要先回答问题",
-    "subject": "科目"
+    "subject": "科目",
+    "csvOnWeb": "要下载 CSV，请在网页浏览器中打开教师页面。"
   },
   "classes": {
     "title": "我的班级",
@@ -2028,13 +2029,16 @@
         "due": "该复习了：上次练习是 {{days}} 天前",
         "weakest": "你最薄弱的主题：{{tried}} 题答对 {{right}} 题",
         "next": "学习路径中的下一个，在 {{after}} 之后",
-        "new": "尝试新内容"
+        "new": "尝试新内容",
+        "dueToday": "该复习了：今天练习过",
+        "dueYesterday": "该复习了：上次练习是昨天"
       },
       "go": "前往",
       "focus": "专注于此",
       "focusing": "专注：{{topic}}，在{{island}}",
       "empty": "赢得一场战斗，看看接下来学什么",
-      "failed": "无法设置专注主题，请稍后再试。"
+      "failed": "无法设置专注主题，请稍后再试。",
+      "nothing": "目前没有建议：继续战斗，让你的主题保持新鲜"
     },
     "after": "在{{paths}}之后",
     "nextMarker": "下一个",
