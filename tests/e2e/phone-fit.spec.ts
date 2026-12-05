@@ -226,12 +226,22 @@ test.describe('phone fit', () => {
         topic('science', 'Plants', 8, 0.78, 4), topic('science', 'Forces', 2, 0.25, 1, '2026-01-01T00:00:00Z'), topic('english', 'Grammar', 4, 0.66, 1),
         topic('history', 'Melaka Sultanate', 3, 0.6, 1, '2026-01-02T00:00:00Z'), topic('programming', 'Python basics', 9, 0.8, 5),
       ] }))
+      // The topics open to the player and no focus yet: the card shows a suggestion with its button (the tallest form).
+      const open = (subject: string, t: string, island: string) => ({ subject, topic: t, island, questions: 5, objectives: ['Compare and order decimals'] })
+      await page.route('**/rest/v1/rpc/my_topics*', (route) => route.fulfill({ json: [
+        open('mathematics', 'Decimals', 'mathematics_mountains'), open('mathematics', 'Fractions', 'mathematics_mountains'), open('mathematics', 'Percentages', 'mathematics_mountains'),
+        open('science', 'Forces', 'science_island'), open('science', 'Plants', 'science_island'),
+      ] }))
+      await page.route('**/rest/v1/rpc/my_focus*', (route) => route.fulfill({ json: null }))
       await page.goto('/learning')
       await expect(page.getByRole('tab', { name: 'Overview' })).toBeVisible()
       await expectFits(page, `${tag} my learning`)
       await page.getByRole('tab', { name: 'Skill tree' }).click()
       await expectFits(page, `${tag} skill tree`)
+      await expect(page.getByRole('button', { name: /Go there/ })).toBeVisible()
       await page.unroute('**/rest/v1/topic_mastery*')
+      await page.unroute('**/rest/v1/rpc/my_topics*')
+      await page.unroute('**/rest/v1/rpc/my_focus*')
 
       // The Adventure Journal: quests, missions and every page of achievements fit.
       await page.goto('/journal')

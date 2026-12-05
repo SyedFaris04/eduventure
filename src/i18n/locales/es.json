@@ -1981,8 +1981,6 @@
     "dueNone": "Nada que repasar por ahora.",
     "mastered": "Temas dominados: {{n}}",
     "subjects": "Asignaturas, de la más fuerte a la más débil",
-    "next": "Siguiente recomendado: {{topic}}",
-    "nextHow": "Lucha contra monstruos o abre la Biblioteca para practicarlo.",
     "empty": "Responde algunas preguntas en batalla y tu progreso aparecerá aquí.",
     "subject": "Asignatura",
     "locked": "Se abre cuando {{topic}} llegue a Mejorando",
@@ -2011,6 +2009,20 @@
       "genes": "Genes y herencia",
       "code": "Programación",
       "words": "Palabras y escritura"
+    },
+    "next": {
+      "title": "Lo siguiente para ti",
+      "reason": {
+        "due": "Toca repasar: practicado por última vez hace {{days}} días",
+        "weakest": "Tu tema más débil: {{right}} de {{tried}} correctas",
+        "next": "Lo siguiente en tu ruta, después de {{after}}",
+        "new": "Algo nuevo que probar"
+      },
+      "go": "Ir allí",
+      "focus": "Centrarme en esto",
+      "focusing": "Enfoque: {{topic}}, en {{island}}",
+      "empty": "Gana una batalla para ver qué aprender después",
+      "failed": "No se pudo fijar el enfoque. Inténtalo más tarde."
     }
   },
   "journal": {

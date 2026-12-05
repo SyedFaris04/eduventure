@@ -31,6 +31,7 @@ import { ageBandFromBirthYear } from '../authentication/ageBand'
 import { useSession } from '../authentication/useSession'
 import { useMyAcademicProfile, useMyProfile, useReferenceData } from '../onboarding/useReferenceData'
 import { Snapshot } from '../../world3d/SnapshotImage'
+import { NextActivityCard } from '../learning/NextActivityCard'
 import { useMyCharacter, useProgression } from '../character/useCharacter'
 import { getSoundEnabled, playChime, setSoundEnabled } from '../loading/sound'
 
@@ -172,6 +173,9 @@ export function HomePage() {
             <Link to="/world" className={buttonClasses('primary', 'lg', 'w-full short:order-first')}>
               <Globe2 size={22} aria-hidden /> {t('home.enterWorld')}
             </Link>
+            <div className="w-full">
+              <NextActivityCard uid={uid} />
+            </div>
             <div className="grid w-full grid-cols-2 gap-2">
               <Link to="/library" className={buttonClasses('secondary', 'md', 'w-full')}>
                 <BookOpen size={18} aria-hidden /> {t('home.library')}

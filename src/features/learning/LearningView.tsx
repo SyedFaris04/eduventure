@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Lock, Sparkles } from 'lucide-react'
+import { Lock } from 'lucide-react'
 import { FitToScreen, Paged } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
 import { LEVELS, summarize, treeState, weekly, type Level, type TopicRow } from './mastery'
@@ -37,7 +37,6 @@ export function LearningView({ rows, answers, now = new Date() }: { rows: TopicR
 
   const s = summarize(rows, now)
   const w = weekly(answers, now)
-  const next = treeState(SKILL_TREE[mostPractised], rows.filter((r) => r.subject_id === mostPractised)).next
   const subjectName = (id: string) => t(`battle.subject.${id}`, { defaultValue: id })
   const week = (x: { answers: number; right: number }) => (x.answers ? t('learning.answers', x) : t('learning.noAnswers'))
 
@@ -96,15 +95,6 @@ export function LearningView({ rows, answers, now = new Date() }: { rows: TopicR
           {t('learning.lastWeek')}: <span>{week(w.lastWeek)}</span>
         </p>
         <p className="font-semibold short:text-sm">{t('learning.mastered', { n: s.mastered.length })}</p>
-        {next && (
-          <p className="mt-auto flex items-start gap-1.5 rounded-xl bg-gold/40 p-2 text-sm short:p-1 short:text-xs">
-            <Sparkles size={16} className="mt-0.5 shrink-0 text-wood-dark" aria-hidden />
-            <span>
-              <span className="block font-bold">{t('learning.next', { topic: next.topic })}</span>
-              <span className="short:hidden">{t('learning.nextHow')}</span>
-            </span>
-          </p>
-        )}
       </section>
 
       <section className={card}>

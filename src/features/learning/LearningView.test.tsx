@@ -29,7 +29,7 @@ describe('My learning', () => {
     expect(screen.getByText(/Answer a few questions in battle/)).toBeTruthy()
   })
 
-  it('the overview shows levels, the week, what to revise, subjects strongest first and what to do next', () => {
+  it('the overview shows levels, the week, what to revise, subjects strongest first', () => {
     render(<LearningView rows={rows} answers={answers} now={now} />)
     const levels = screen.getByRole('list', { name: 'Your topics' })
     expect(within(levels).getByText('Mastered').parentElement!.textContent).toMatch(/1/)
@@ -38,7 +38,6 @@ describe('My learning', () => {
     expect(within(screen.getByRole('list', { name: 'Ready to revise' })).getByText(/Decimals/)).toBeTruthy()
     const subjects = within(screen.getByRole('list', { name: 'Subjects, strongest first' })).getAllByRole('listitem')
     expect(subjects.map((s) => s.textContent)).toEqual([expect.stringMatching(/Science/), expect.stringMatching(/Mathematics/)])
-    expect(screen.getByText('Recommended next: Decimals')).toBeTruthy()
   })
 
   it('the skill tree shows each path, with later topics locked until the one before reaches Improving', () => {

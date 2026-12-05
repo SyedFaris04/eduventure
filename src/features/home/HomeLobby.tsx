@@ -20,6 +20,7 @@ import { useCanTypeFeedback } from '../feedback/FeedbackButton'
 import { PrivacyLink } from '../privacy/PrivacyLink'
 import { FriendsLink } from '../friends/FriendsLink'
 import { NextQuest } from '../story/NextQuest'
+import { NextActivityCard } from '../learning/NextActivityCard'
 
 export type LobbyProps = {
   uid: string | undefined
@@ -129,6 +130,10 @@ export function HomeLobby(p: LobbyProps) {
               <Link to="/character" aria-label={t('home.editHero')} className={buttonClasses('secondary', 'md', 'px-2.5!')}>
                 <Pencil size={16} aria-hidden />
               </Link>
+            </div>
+            {/* Beside the hero, whose picture gives up the room: the menu columns keep their size. */}
+            <div className="w-full">
+              <NextActivityCard uid={p.uid} compact />
             </div>
           </section>
 

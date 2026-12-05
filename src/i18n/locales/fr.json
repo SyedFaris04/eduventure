@@ -1981,8 +1981,6 @@
     "dueNone": "Rien à réviser pour le moment.",
     "mastered": "Thèmes maîtrisés : {{n}}",
     "subjects": "Matières, de la plus forte à la plus faible",
-    "next": "À faire ensuite : {{topic}}",
-    "nextHow": "Affronte des monstres ou ouvre la Bibliothèque pour t’entraîner.",
     "empty": "Réponds à quelques questions en combat et tes progrès apparaîtront ici.",
     "subject": "Matière",
     "locked": "S’ouvre quand {{topic}} atteint En progrès",
@@ -2011,6 +2009,20 @@
       "genes": "Gènes et hérédité",
       "code": "Programmation",
       "words": "Mots et écriture"
+    },
+    "next": {
+      "title": "Pour toi ensuite",
+      "reason": {
+        "due": "À réviser : dernière pratique il y a {{days}} jours",
+        "weakest": "Ton sujet le plus faible : {{right}} sur {{tried}} justes",
+        "next": "Suivant sur ton parcours, après {{after}}",
+        "new": "Quelque chose de nouveau à essayer"
+      },
+      "go": "Y aller",
+      "focus": "Me concentrer sur ceci",
+      "focusing": "Objectif : {{topic}}, à {{island}}",
+      "empty": "Gagne un combat pour voir quoi apprendre ensuite",
+      "failed": "Impossible de fixer l'objectif. Réessaie plus tard."
     }
   },
   "journal": {

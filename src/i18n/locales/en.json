@@ -1981,8 +1981,6 @@
     "dueNone": "Nothing to revise right now.",
     "mastered": "Mastered topics: {{n}}",
     "subjects": "Subjects, strongest first",
-    "next": "Recommended next: {{topic}}",
-    "nextHow": "Battle monsters or open the Library to practise it.",
     "empty": "Answer a few questions in battle and your progress appears here.",
     "subject": "Subject",
     "locked": "Opens when {{topic}} reaches Improving",
@@ -2011,6 +2009,20 @@
       "genes": "Genes and inheritance",
       "code": "Coding",
       "words": "Words and writing"
+    },
+    "next": {
+      "title": "Next for you",
+      "reason": {
+        "due": "Due for revision: last practised {{days}} days ago",
+        "weakest": "Your weakest topic: {{right}} of {{tried}} right",
+        "next": "Next in your path, after {{after}}",
+        "new": "Something new to try"
+      },
+      "go": "Go there",
+      "focus": "Focus on this",
+      "focusing": "Focus: {{topic}}, on {{island}}",
+      "empty": "Win a battle to see what to learn next",
+      "failed": "The focus couldn't be set. Try again later."
     }
   },
   "journal": {

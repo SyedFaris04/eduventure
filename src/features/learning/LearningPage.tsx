@@ -5,23 +5,18 @@ import { ArrowLeft, GraduationCap } from 'lucide-react'
 import { buttonClasses } from '../../components/ui'
 import { supabase } from '../../services/supabase'
 import { useSession } from '../authentication/useSession'
+import { useShortScreen } from '../../app/useShortScreen'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { LearningView } from './LearningView'
-import type { TopicRow } from './mastery'
+import { masteryKey, masteryRows } from './focusApi'
+import { NextActivityCard } from './NextActivityCard'
 
 /** "My learning": the player's own topic rows and the last two weeks of answers (RLS: own rows only). */
 export function LearningPage() {
   const { t } = useTranslation()
   const uid = useSession().session?.user.id
-  const rows = useQuery({
-    queryKey: ['mastery-levels', uid],
-    enabled: Boolean(uid),
-    queryFn: async () => {
-      const { data, error } = await supabase!.from('topic_mastery').select('subject_id, topic, attempts, correct, mastery, strength_days, due_at, last_seen')
-      if (error) throw error
-      return data as TopicRow[]
-    },
-  })
+  const short = useShortScreen()
+  const rows = useQuery({ queryKey: masteryKey(uid), enabled: Boolean(uid), queryFn: masteryRows })
   const answers = useQuery({
     queryKey: ['recent-answers', uid],
     enabled: Boolean(uid),
@@ -44,7 +39,14 @@ export function LearningPage() {
           <h1 className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-1 text-2xl font-bold text-wood-dark short:py-0.5 short:text-lg">
             <GraduationCap aria-hidden /> {t('learning.title')}
           </h1>
+          {/* On a phone held sideways the suggestion shares the header row, so the dashboard keeps its height. */}
+          {short && (
+            <div className="ms-auto min-w-0 max-w-md flex-1">
+              <NextActivityCard uid={uid} compact />
+            </div>
+          )}
         </header>
+        {!short && <NextActivityCard uid={uid} />}
         {rows.isPending ? <p className="font-display">{t('common.loading')}</p> : <LearningView rows={rows.data ?? []} answers={answers.data ?? []} />}
       </div>
     </main>

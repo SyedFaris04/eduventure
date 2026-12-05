@@ -1981,8 +1981,6 @@
     "dueNone": "Tiada apa-apa untuk diulang kaji sekarang.",
     "mastered": "Topik yang dikuasai: {{n}}",
     "subjects": "Subjek, paling kuat dahulu",
-    "next": "Cadangan seterusnya: {{topic}}",
-    "nextHow": "Lawan raksasa atau buka Perpustakaan untuk berlatih.",
     "empty": "Jawab beberapa soalan dalam pertarungan dan kemajuan anda akan muncul di sini.",
     "subject": "Subjek",
     "locked": "Dibuka apabila {{topic}} mencapai Semakin baik",
@@ -2011,6 +2009,20 @@
       "genes": "Gen dan pewarisan",
       "code": "Pengekodan",
       "words": "Perkataan dan penulisan"
+    },
+    "next": {
+      "title": "Seterusnya untuk anda",
+      "reason": {
+        "due": "Masa untuk ulang kaji: kali terakhir berlatih {{days}} hari lalu",
+        "weakest": "Topik paling lemah anda: {{right}} daripada {{tried}} betul",
+        "next": "Seterusnya dalam laluan anda, selepas {{after}}",
+        "new": "Sesuatu yang baharu untuk dicuba"
+      },
+      "go": "Pergi ke sana",
+      "focus": "Fokus pada ini",
+      "focusing": "Fokus: {{topic}}, di {{island}}",
+      "empty": "Menangi pertarungan untuk melihat apa yang perlu dipelajari seterusnya",
+      "failed": "Fokus tidak dapat ditetapkan. Cuba lagi nanti."
     }
   },
   "journal": {
