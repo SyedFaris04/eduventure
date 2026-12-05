@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Coins, Gift, Sparkles, Star } from 'lucide-react'
-import { Button, Panel, ProgressBar } from '../../components/ui'
+import { Button, Paged, Panel, ProgressBar } from '../../components/ui'
+import { useShortScreen } from '../../app/useShortScreen'
 import { supabase } from '../../services/supabase'
 import { festivalsKey } from '../festival/festivalApi'
 import { untilLabel, type FestivalKind } from '../festival/festivalRules'
@@ -33,9 +34,13 @@ function useSyncTimezone(uid: string | undefined) {
   }, [uid])
 }
 
-/** `columns`: on a phone held sideways, the streak and each mission list side by side (the Journal has no room to scroll). */
+/**
+ * `columns`: on a phone held sideways, the streak and each mission list side by side, three at a time with pages for
+ * the rest (a festival adds a list), because the Journal has no room to scroll.
+ */
 export function MissionsPanel({ uid, columns = false }: { uid: string; columns?: boolean }) {
   const { t, i18n } = useTranslation()
+  const short = useShortScreen()
   const queryClient = useQueryClient()
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -123,16 +128,27 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
     </section>
   )
 
+  const blocks: { id: string; node: ReactNode }[] = [
+    ...(streak.data ? [{ id: 'streak', node: <StreakBox streak={streak.data} onToggleView={() => void toggleView(streak.data!)} /> }] : []),
+    ...(['daily', 'weekly'] as const).map((period) => ({ id: period, node: section(period, t(`missions.${period}`), normal.filter((m) => m.period === period)) })),
+    ...festivals.map((f) => ({ id: `festival-${f}`, node: section(`festival-${f}`, t(`festival.name.${f}`), missions.data!.filter((m) => m.festival === f)) })),
+  ]
+
   return (
-    <Panel title={t('missions.title')} className={`flex flex-col gap-3 ${columns ? 'short:grid short:grid-cols-3 short:items-start short:gap-2' : ''}`}>
-      {streak.data && <StreakBox streak={streak.data} onToggleView={() => void toggleView(streak.data!)} />}
+    <Panel title={t('missions.title')} className="flex flex-col gap-3 short:gap-2">
       {error && (
         <p role="alert" className="text-sm font-semibold text-danger">
           {error}
         </p>
       )}
-      {(['daily', 'weekly'] as const).map((period) => section(period, t(`missions.${period}`), normal.filter((m) => m.period === period)))}
-      {festivals.map((f) => section(`festival-${f}`, t(`festival.name.${f}`), missions.data!.filter((m) => m.festival === f)))}
+      <Paged
+        items={blocks}
+        perPage={columns && short ? 3 : Infinity}
+        label={t('missions.title')}
+        className={`flex flex-col gap-3 ${columns ? 'short:grid short:grid-cols-3 short:items-start short:gap-2' : ''}`}
+      >
+        {(b) => <Fragment key={b.id}>{b.node}</Fragment>}
+      </Paged>
     </Panel>
   )
 }

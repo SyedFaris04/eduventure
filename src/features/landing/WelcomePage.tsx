@@ -9,6 +9,7 @@ import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { AuthMessageError, startGuest } from '../authentication/authActions'
 import { useSession } from '../authentication/useSession'
 import { SceneBackdrop } from './SceneBackdrop'
+import { Quiet } from '../../world3d/hero/HeroPreviewSlot'
 import './landing.css'
 import { withBase } from '../../app/base'
 
@@ -105,10 +106,13 @@ export function WelcomePage() {
 
       <div className="relative mx-auto grid min-h-dvh max-w-6xl items-center gap-4 px-4 pt-16 pb-10 short:h-dvh short:min-h-0 short:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] short:items-stretch short:gap-4 short:pt-3 short:pb-3 md:grid-cols-2 md:gap-8 md:pt-6">
         <div className="order-1 h-[34dvh] min-h-56 short:order-2 short:h-[80dvh] short:min-h-0 md:order-2 md:h-[70dvh]">
+          {/* The hero is decoration: if its chunk won't download, the painted backdrop stays and the page still works. */}
           {show3D && (
-            <Suspense fallback={null}>
-              <HeroScene />
-            </Suspense>
+            <Quiet>
+              <Suspense fallback={null}>
+                <HeroScene />
+              </Suspense>
+            </Quiet>
           )}
         </div>
 

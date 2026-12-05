@@ -1,17 +1,18 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, ScrollText, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { buttonClasses, Paged } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
-import { PRIVACY_CONTACT, privacyText } from './privacyText'
+import { PRIVACY_CONTACT, privacyText, type PrivacyText } from './privacyText'
+import { termsText } from './termsText'
 
-/** The plain-language privacy notice. Sideways phones show one part at a time instead of scrolling. */
-export function PrivacyPage() {
+/** The plain-language privacy notice (or, given termsText, the terms). Sideways phones show one part at a time. */
+export function PrivacyPage({ pick = privacyText, Icon = ShieldCheck }: { pick?: (lang: string) => PrivacyText; Icon?: LucideIcon }) {
   const { t, i18n } = useTranslation()
   const short = useShortScreen()
-  const text = privacyText(i18n.language)
-  const lang = text === privacyText('ms') ? 'ms' : 'en'
+  const text = pick(i18n.language)
+  const lang = text === pick('ms') ? 'ms' : 'en'
   const last = text.sections.length - 1
 
   return (
@@ -23,7 +24,7 @@ export function PrivacyPage() {
             <ArrowLeft size={18} className="rtl:rotate-180" aria-hidden /> {t('common.back')}
           </Link>
           <h1 className="flex items-center gap-2 font-display text-3xl font-bold text-wood-dark short:text-xl">
-            <ShieldCheck aria-hidden /> {text.title}
+            <Icon aria-hidden /> {text.title}
           </h1>
           <p className="ms-auto text-xs font-semibold text-wood-dark/80">{text.updated}</p>
         </header>
@@ -49,3 +50,5 @@ export function PrivacyPage() {
     </main>
   )
 }
+
+export const TermsPage = () => <PrivacyPage pick={termsText} Icon={ScrollText} />

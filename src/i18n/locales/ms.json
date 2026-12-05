@@ -1287,7 +1287,7 @@
     "stallIntro": "Kumpul token perayaan daripada misi perayaan. Barang-barang ini kembali setiap tahun.",
     "needMore": "{{n}} token lagi",
     "owned": "Dimiliki",
-    "chipLabel": "{{names}}: {{n}} token perayaan. Buka gerai perayaan"
+    "chipTokens": "token perayaan. Buka gerai perayaan"
   },
   "multiplayer": {
     "player": "Pemain",
@@ -1556,6 +1556,7 @@
     "notAllowed": "Sila buang nombor telefon atau alamat e-mel.",
     "generic": "Tidak dapat dihantar. Semak sambungan anda dan cuba lagi.",
     "privacy": "Privasi",
+    "terms": "Terma",
     "presets": {
       "f01": "Saya suka permainan ini!",
       "f02": "Belajar di sini seronok.",

@@ -3,7 +3,7 @@
 
 /** Where privacy requests go. Empty until the owner chooses an address: the page then says so. */
 export const PRIVACY_CONTACT = ''
-export const UPDATED = '2026-11-29'
+export const UPDATED = '2026-12-05'
 
 export type Section = { title: string; items: string[] }
 export type PrivacyText = { title: string; intro: string; updated: string; contactPlanned: string; contact: string; sections: Section[] }
@@ -12,7 +12,7 @@ const en: PrivacyText = {
   title: 'Privacy',
   intro:
     'EDUVENTURE is a learning game made in Malaysia. This page says, in plain words, what the game keeps about you and why. It is for the beta and will be checked again before the public launch.',
-  updated: 'Last updated: 29 November 2026',
+  updated: 'Last updated: 5 December 2026',
   contactPlanned: 'An address for privacy requests is being set up before the public launch.',
   contact: 'Privacy requests: {{contact}}',
   sections: [
@@ -29,8 +29,10 @@ const en: PrivacyText = {
       title: 'What we keep while you play',
       items: [
         "Your hero: its name (under 13s pick from a safe list), look, level, XP, gold, items, pet and island.",
-        'Learning: your school level, country, curriculum, grade, subjects and goals; your answers to questions and lessons; how well you know each topic; and the days and minutes you play, so a parent can set time limits.',
-        'What you write or send: camp-board notes, reports about other players, players you block, and feedback.',
+        'Learning: your school level, country, curriculum, grade, subjects and goals; your answers to questions and lessons; how well you know each topic; and the days and minutes you play, so a parent can set time limits; and your time zone, so days and streaks follow your local time.',
+        'Friends and the arena: your friend code, your friends and friend requests, when you were last online, and your duel results, arena rating and weekly points.',
+        'What you write or send: camp-board notes, messages to friends, reports about other players, players you block, and feedback.',
+        'Messages to friends are deleted after 30 days. A reported message is kept with the report for moderators.',
         'Feedback also keeps the screen you were on, your device type and screen size, and the game version. It never keeps your name.',
       ],
     },
@@ -45,10 +47,11 @@ const en: PrivacyText = {
     {
       title: 'Who can see it',
       items: [
-        "Other players can see your hero's name and look, and your camp-board notes.",
+        "Other players can see your hero's name and look, your camp-board notes, and, if you play in the arena, your name, title and weekly points on the leaderboard.",
+        'Your friends see when you were last online. Anyone you give your island code to can visit your island, but cannot change it.',
         'A parent or guardian who links to your account sees your learning progress and play time, and can set limits.',
         "A teacher whose class you join sees your learning progress only, never your email or age.",
-        'The people who run the game (admins and moderators), to fix problems and keep players safe. Feedback reaches them without your name.',
+        'The people who run the game (admins and moderators), to fix problems and keep players safe. Feedback reaches them without your name, and the player numbers they see are totals that never name anyone.',
       ],
     },
     {
@@ -56,6 +59,7 @@ const en: PrivacyText = {
       items: [
         'In a database run by Supabase in Tokyo, Japan. Everything travels encrypted (HTTPS).',
         'The game is served by GitHub Pages, and Code Academy loads its Python runner from jsDelivr. Like any website host, they see your IP address when files load; we send them nothing about you.',
+        "When other players are near you, your hero's position and emotes pass through a Cloudflare server so you can see each other. They are not stored.",
         'Settings such as sound, camera, graphics and language are saved only on your device.',
       ],
     },
@@ -73,7 +77,7 @@ const ms: PrivacyText = {
   title: 'Privasi',
   intro:
     'EDUVENTURE ialah permainan pembelajaran buatan Malaysia. Halaman ini menerangkan dengan bahasa mudah apa yang disimpan oleh permainan tentang anda dan sebabnya. Ia untuk versi beta dan akan disemak semula sebelum pelancaran awam.',
-  updated: 'Kemas kini terakhir: 29 November 2026',
+  updated: 'Kemas kini terakhir: 5 Disember 2026',
   contactPlanned: 'Alamat untuk permintaan privasi sedang disediakan sebelum pelancaran awam.',
   contact: 'Permintaan privasi: {{contact}}',
   sections: [
@@ -90,8 +94,10 @@ const ms: PrivacyText = {
       title: 'Apa yang kami simpan semasa anda bermain',
       items: [
         'Wira anda: nama (pemain bawah 13 tahun memilih daripada senarai selamat), rupa, tahap, XP, emas, barang, haiwan peliharaan dan pulau.',
-        'Pembelajaran: tahap persekolahan, negara, kurikulum, tahun, subjek dan matlamat anda; jawapan anda kepada soalan dan pelajaran; sejauh mana anda menguasai setiap topik; serta hari dan minit anda bermain, supaya ibu bapa boleh menetapkan had masa.',
-        'Apa yang anda tulis atau hantar: nota papan kem, laporan tentang pemain lain, pemain yang anda sekat, dan maklum balas.',
+        'Pembelajaran: tahap persekolahan, negara, kurikulum, tahun, subjek dan matlamat anda; jawapan anda kepada soalan dan pelajaran; sejauh mana anda menguasai setiap topik; serta hari dan minit anda bermain, supaya ibu bapa boleh menetapkan had masa; dan zon waktu anda, supaya hari dan rentetan mengikut waktu tempatan anda.',
+        'Kawan dan arena: kod kawan anda, kawan dan permintaan kawan anda, bila kali terakhir anda dalam talian, serta keputusan pertarungan, rating arena dan mata mingguan anda.',
+        'Apa yang anda tulis atau hantar: nota papan kem, mesej kepada kawan, laporan tentang pemain lain, pemain yang anda sekat, dan maklum balas.',
+        'Mesej kepada kawan dipadam selepas 30 hari. Mesej yang dilaporkan disimpan bersama laporannya untuk moderator.',
         'Maklum balas juga menyimpan skrin yang anda buka, jenis peranti dan saiz skrin, serta versi permainan. Ia tidak pernah menyimpan nama anda.',
       ],
     },
@@ -106,10 +112,11 @@ const ms: PrivacyText = {
     {
       title: 'Siapa yang boleh melihatnya',
       items: [
-        'Pemain lain boleh melihat nama dan rupa wira anda, serta nota papan kem anda.',
+        'Pemain lain boleh melihat nama dan rupa wira anda, nota papan kem anda, dan, jika anda bermain di arena, nama, pangkat dan mata mingguan anda di papan pendahulu.',
+        'Kawan anda melihat bila kali terakhir anda dalam talian. Sesiapa yang anda beri kod pulau anda boleh melawat pulau anda, tetapi tidak boleh mengubahnya.',
         'Ibu bapa atau penjaga yang memautkan akaun anda melihat kemajuan pembelajaran dan masa bermain anda, dan boleh menetapkan had.',
         'Guru kelas yang anda sertai hanya melihat kemajuan pembelajaran anda, bukan e-mel atau umur anda.',
-        'Pengendali permainan (pentadbir dan moderator), untuk membaiki masalah dan menjaga keselamatan pemain. Maklum balas sampai kepada mereka tanpa nama anda.',
+        'Pengendali permainan (pentadbir dan moderator), untuk membaiki masalah dan menjaga keselamatan pemain. Maklum balas sampai kepada mereka tanpa nama anda, dan angka pemain yang mereka lihat hanyalah jumlah yang tidak pernah menamakan sesiapa.',
       ],
     },
     {
@@ -117,6 +124,7 @@ const ms: PrivacyText = {
       items: [
         'Dalam pangkalan data yang dikendalikan oleh Supabase di Tokyo, Jepun. Semua data dihantar secara tersulit (HTTPS).',
         'Permainan ini disediakan oleh GitHub Pages, dan Akademi Kod memuatkan pelaksana Python daripada jsDelivr. Seperti mana-mana hos laman web, mereka melihat alamat IP anda semasa fail dimuatkan; kami tidak menghantar apa-apa tentang anda kepada mereka.',
+        'Apabila pemain lain berada berhampiran anda, kedudukan dan emosi wira anda melalui pelayan Cloudflare supaya anda boleh melihat satu sama lain. Ia tidak disimpan.',
         'Tetapan seperti bunyi, kamera, grafik dan bahasa disimpan hanya pada peranti anda.',
       ],
     },

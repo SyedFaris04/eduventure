@@ -13,7 +13,7 @@ async function audit(page: Page, name: string) {
 }
 
 test('signed-out pages have no serious accessibility problems', async ({ page }) => {
-  for (const path of ['/welcome', '/login', '/signup', '/explore', '/privacy']) {
+  for (const path of ['/welcome', '/login', '/signup', '/explore', '/privacy', '/terms']) {
     await page.goto(path)
     await audit(page, path)
   }

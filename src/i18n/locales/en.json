@@ -1287,7 +1287,7 @@
     "stallIntro": "Earn festival tokens from festival missions. These items come back every year.",
     "needMore": "{{n}} more tokens",
     "owned": "Owned",
-    "chipLabel": "{{names}}: {{n}} festival tokens. Open the festival stall"
+    "chipTokens": "festival tokens. Open the festival stall"
   },
   "multiplayer": {
     "player": "Player",
@@ -1556,6 +1556,7 @@
     "notAllowed": "Please remove phone numbers or email addresses.",
     "generic": "Couldn't send. Check your connection and try again.",
     "privacy": "Privacy",
+    "terms": "Terms",
     "presets": {
       "f01": "I love this game!",
       "f02": "Learning here is fun.",

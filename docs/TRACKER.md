@@ -4,6 +4,47 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 5 Dec 2026 (part 3): Phase 1 finished (public readiness)
+
+**1. Current phase:** Phase 1 (reliability and public readiness), on branch `phase1-readiness`. The owner decided:
+no CAPTCHA until the public launch (decision #88).
+
+**2. Implemented this session:**
+- **Terms of use** at `/terms`, in English and Malay, linked beside Privacy in the game and the website footer
+  (decision #87).
+- **The privacy page** brought up to date: friends, friend chat, the arena leaderboard, island visits, the room
+  server, the time zone, and the owner's totals.
+- **Player numbers in `/admin`** (decision #85): the `admin_stats` server function counts real players day by day
+  (new, active, questions, right answers, first wins, first quests) and next-day and 7-day returns. Admins only;
+  test accounts left out.
+- **Friend messages deleted after 30 days** by a daily job, `tidy-friend-messages` (decision #86, pg_cron).
+- **Security review:** [SECURITY_REVIEW.md](SECURITY_REVIEW.md) and a repeatable check, `tests/sql/security-ok.sql`.
+- **Release checklist** with a real-phone test for the owner: [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Also new:
+  [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md), [CHANGELOG.md](CHANGELOG.md).
+- **Fixed** (each found by a browser test):
+  - the Journal's missions on a sideways phone (now paged three at a time);
+  - World Settings on small phones with a large font;
+  - the festival chip's spoken name;
+  - the welcome page crashing when its 3D hero failed to download.
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 702 passed and 1 skipped;
+- build, and `pages ok`;
+- all 36 server test files (205 tests);
+- all 16 online browser test files (37 tests);
+- offline and website browser tests, 6 passed;
+- security check `problems: 0`.
+
+**4. Still to do (owner):**
+- custom SMTP;
+- check the backups and try a restore;
+- name the moderators;
+- the real-phone test (checklist part C);
+- a lawyer's check of Privacy and Terms, and a contact address;
+- lower the guest sign-in limit again if it was raised only for the tests.
+
+The `story` server test failed twice early in the long run and then passed three times. It may be flaky.
+
 ## Session 5 Dec 2026 (part 2): lesson publishing and test-account marks
 
 **1. Current phase:** Phase 1 (reliability), on branch `phase1-lessons-tests`. The owner made the two Phase 1

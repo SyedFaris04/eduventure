@@ -76,11 +76,11 @@ are mixed in with real players in the same database.
 |---|---|---|
 | Guest play, age bands, onboarding, character creator | A | First-run and phone-fit browser tests |
 | Email sign-up and password reset | C | Uses Supabase's built-in email, which sends only a few emails an hour. Custom SMTP is still an open owner task |
-| CAPTCHA on guest sign-ups | D | Decision #14 requires it before public launch. It isn't enabled in `supabase/config.toml` |
+| CAPTCHA on guest sign-ups | D | Decision #14 requires it before public launch. *5 Dec: it comes at the launch, together with a separate test project (decision #88)* |
 | Parent approval, play limits, friend-chat switch | A | `parents` server test |
 | Break reminder (every 40 minutes, for every player) | A | Unit tests |
-| Privacy page | C | Built (decision #58). It still needs a lawyer's check and a contact address |
-| Terms of use | D | No page exists |
+| Privacy page | C | Built (decision #58). It still needs a lawyer's check and a contact address. *5 Dec: brought up to date with friends, chat, the arena, visits, the room server and the owner's totals* |
+| Terms of use | C | *Built 5 Dec (decision #87)*; it still needs a lawyer's check |
 
 ### World and gameplay
 
@@ -154,7 +154,7 @@ are mixed in with real players in the same database.
 | Teacher classes: class code, sharing on WhatsApp, topic and TP quests with due dates, a report per student | A | `classes` server test |
 | Teacher mastery overview and export | D | The class report has days, questions, right answers and quest progress per student, but no topics or mastery, and no export |
 | Admin: question and lesson review, feedback inbox, player and note reports, festival preview | A | `review` and `feedback` server tests |
-| Admin statistics | D | There are no aggregated numbers anywhere |
+| Admin statistics | C | *Player numbers since 5 Dec (decision #85)* |
 
 ### Platform
 
@@ -165,7 +165,7 @@ are mixed in with real players in the same database.
 | Phone-sized layouts (740 × 360, 640 × 300, 844 × 390) | A | `landscape` and `phone-fit` browser tests |
 | Automated accessibility check (axe) | A | `a11y` browser test (decision #70) |
 | Manual screen-reader audit | D | |
-| Analytics | D | None, first-party or otherwise |
+| Analytics | C | *Basic player numbers in `/admin` since 5 Dec (decision #85)*; event and co-op numbers come later |
 | In-game feedback button | A | `feedback` server test |
 
 **No system is classed F (no longer required).**

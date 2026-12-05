@@ -4,7 +4,8 @@ import { hasWebGL } from '../webgl'
 
 const HeroPreview = lazy(() => import('./HeroPreview'))
 
-class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
+/** Renders nothing if its 3D content fails (a chunk that will not download, a model that will not load). */
+export class Quiet extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }

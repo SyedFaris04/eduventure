@@ -1287,7 +1287,7 @@
     "stallIntro": "Gagne des jetons de fête avec les missions de fête. Ces objets reviennent chaque année.",
     "needMore": "Encore {{n}} jetons",
     "owned": "Possédé",
-    "chipLabel": "{{names}} : {{n}} jetons de fête. Ouvrir le stand de la fête"
+    "chipTokens": "jetons de fête. Ouvrir le stand de la fête"
   },
   "multiplayer": {
     "player": "Joueur",
@@ -1556,6 +1556,7 @@
     "notAllowed": "Retire les numéros de téléphone ou adresses e-mail.",
     "generic": "Impossible d'envoyer. Vérifie ta connexion et réessaie.",
     "privacy": "Confidentialité",
+    "terms": "Conditions",
     "presets": {
       "f01": "J'adore ce jeu !",
       "f02": "Apprendre ici est amusant.",

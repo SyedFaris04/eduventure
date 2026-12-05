@@ -1,8 +1,8 @@
 import type { SiteCopy } from './App'
-import { APK_URL, PLAY_URL, PRIVACY_URL } from './links'
+import { APK_URL, PLAY_URL, PRIVACY_URL, TERMS_URL } from './links'
 import { Brand, SECTIONS } from './Nav'
 
-/** Every link here goes somewhere real: page sections, the game, the app, and the game's privacy page. */
+/** Every link here goes somewhere real: page sections, the game, the app, and the game's privacy and terms pages. */
 export function Footer({ t }: { t: SiteCopy }) {
   const col = 'flex flex-col gap-2'
   const head = 'font-display text-sm font-bold tracking-[0.15em] text-glow uppercase'
@@ -28,6 +28,7 @@ export function Footer({ t }: { t: SiteCopy }) {
         <nav aria-label={t.footer.legal} className={col}>
           <p className={head}>{t.footer.legal}</p>
           <a href={PRIVACY_URL} className={link}>{t.footer.privacy}</a>
+          <a href={TERMS_URL} className={link}>{t.footer.terms}</a>
           <a href="#safety" className={link}>{t.footer.safety}</a>
         </nav>
       </div>

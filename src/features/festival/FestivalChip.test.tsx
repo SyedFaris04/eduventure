@@ -25,9 +25,10 @@ describe('FestivalChip', () => {
     ]
     state.tokens = 12
     show()
-    const link = screen.getByRole('link')
+    // The spoken name starts with exactly what is shown (WCAG 2.5.3, axe label-content-name-mismatch).
+    const link = screen.getByRole('link', { name: 'Chinese New Year · Hari Raya 12 festival tokens. Open the festival stall' })
     expect(link.getAttribute('href')).toBe('/shop#festival')
-    expect(link.getAttribute('aria-label')).toBe('Chinese New Year · Hari Raya: 12 festival tokens. Open the festival stall')
+    expect(link.getAttribute('aria-label')).toBeNull()
     expect(screen.getByText('Chinese New Year · Hari Raya')).toBeTruthy()
     expect(screen.getByText('12')).toBeTruthy()
   })

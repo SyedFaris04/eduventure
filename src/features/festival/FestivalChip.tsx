@@ -11,14 +11,14 @@ export function FestivalChip() {
   if (!data?.festivals.length) return null
   const names = data.festivals.map((f) => t(`festival.name.${f.kind}`)).join(' · ')
   return (
+    // No aria-label: the spoken name starts with exactly what is shown, then the hidden rest (WCAG 2.5.3).
     <Link
       to="/shop#festival"
-      aria-label={t('festival.chipLabel', { names, n: data.tokens })}
       className="pointer-events-auto flex items-center gap-2 rounded-full border-2 border-gold bg-cream/95 px-3 py-1 text-xs font-bold text-wood-dark"
     >
       <Star size={14} className="text-gold" aria-hidden />
-      <span>{names}</span>
-      <span className="rounded-full bg-gold/40 px-1.5">{data.tokens}</span>
+      <span>{names}</span> <span className="rounded-full bg-gold/40 px-1.5">{data.tokens}</span>{' '}
+      <span className="sr-only">{t('festival.chipTokens')}</span>
     </Link>
   )
 }
