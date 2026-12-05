@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { Capacitor } from '@capacitor/core'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Archive, Copy, Download, GraduationCap, MessageCircle, Trash2, UserMinus } from 'lucide-react'
 import { Button, buttonClasses, Field, Panel, Select } from '../../components/ui'
@@ -345,9 +346,14 @@ function MasteryView({ className, students, subject, onSubject }: { className: s
             </option>
           ))}
         </Select>
-        <Button variant="secondary" onClick={download}>
-          <Download size={16} aria-hidden /> {t('teacher.csv')}
-        </Button>
+        {/* The Android app's web view can't save a blob download, so the file comes from the website instead. */}
+        {Capacitor.isNativePlatform() ? (
+          <p className="text-xs text-wood-dark/80">{t('teacher.csvOnWeb')}</p>
+        ) : (
+          <Button variant="secondary" onClick={download}>
+            <Download size={16} aria-hidden /> {t('teacher.csv')}
+          </Button>
+        )}
       </div>
       <MasteryGrid students={grid} subject={shown} />
     </div>

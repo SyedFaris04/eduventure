@@ -4,6 +4,9 @@ import { MemoryRouter } from 'react-router'
 import { initI18n } from '../../i18n'
 import { TeacherView, type ClassReport } from './TeacherPage'
 
+const native = vi.hoisted(() => ({ value: false }))
+vi.mock('@capacitor/core', async (orig) => ({ ...(await orig<object>()), Capacitor: { isNativePlatform: () => native.value } }))
+
 const report: ClassReport = {
   quests: [{ id: 'q1', subject: 'mathematics', topic: 'Fractions', tp: 3, target: 5, due_on: '2099-01-01', finished: 1 }],
   students: [{ student_id: 's1', name: 'Aina', days: 3, questions: 4, correct: 3, quests: [{ quest_id: 'q1', progress: 2 }] }],
@@ -95,5 +98,15 @@ describe('TeacherView', () => {
     expect(click).toHaveBeenCalledOnce()
     expect(await blobs[0].text()).toContain('Aina,Improving,4,3')
     click.mockRestore()
+  })
+
+  it("inside the Android app the CSV button is replaced by a pointer to the website (blob downloads don't work there)", () => {
+    native.value = true
+    const mastery = [{ subject_id: 'mathematics', topic: 'Fractions', attempts: 4, correct: 3, mastery: 4 / 6, strength_days: 1, due_at: '2099-01-01T00:00:00Z', last_seen: '2026-12-01T00:00:00Z' }]
+    view({ classes: [{ id: 'c1', name: '6 Bestari', school: null, code: 'ABCD-EF23', members: 1 }], selected: 'c1', report: { ...report, students: [{ ...report.students[0], mastery }] } })
+    fireEvent.click(screen.getByRole('tab', { name: 'Mastery' }))
+    expect(screen.queryByRole('button', { name: 'Download CSV' })).toBeNull()
+    expect(screen.getByText('To download a CSV, open the teacher page in a web browser.')).toBeTruthy()
+    native.value = false
   })
 })
