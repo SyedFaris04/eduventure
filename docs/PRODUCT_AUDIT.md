@@ -231,6 +231,7 @@ Farming is closed:
 
 **Risks, most serious first:**
 1. **Unreviewed lessons are live,** because the draft switch is on.
+   *Fixed 5 Dec: the owner published all 144 lessons, and the switch is off.*
 2. **Tests run against the production database** (decision #59). This mixes test data with real players' data, uses
    up the guest sign-in limit, and makes measuring anything impossible.
 3. **No CAPTCHA on guest sign-ups.** A script could create accounts without limit, apart from Supabase's hourly
