@@ -1287,7 +1287,7 @@
     "stallIntro": "Gana fichas de festival con las misiones del festival. Estos objetos vuelven cada año.",
     "needMore": "Faltan {{n}} fichas",
     "owned": "Tuyo",
-    "chipLabel": "{{names}}: {{n}} fichas de festival. Abrir el puesto del festival"
+    "chipTokens": "fichas de festival. Abrir el puesto del festival"
   },
   "multiplayer": {
     "player": "Jugador",

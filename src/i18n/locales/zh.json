@@ -1287,7 +1287,7 @@
     "stallIntro": "完成节庆任务赚取节庆代币。这些物品每年都会回来。",
     "needMore": "还差 {{n}} 个代币",
     "owned": "已拥有",
-    "chipLabel": "{{names}}：{{n}} 个节庆代币。打开节庆摊位"
+    "chipTokens": "个节庆代币。打开节庆摊位"
   },
   "multiplayer": {
     "player": "玩家",

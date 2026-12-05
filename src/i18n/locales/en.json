@@ -1287,7 +1287,7 @@
     "stallIntro": "Earn festival tokens from festival missions. These items come back every year.",
     "needMore": "{{n}} more tokens",
     "owned": "Owned",
-    "chipLabel": "{{names}}: {{n}} festival tokens. Open the festival stall"
+    "chipTokens": "festival tokens. Open the festival stall"
   },
   "multiplayer": {
     "player": "Player",

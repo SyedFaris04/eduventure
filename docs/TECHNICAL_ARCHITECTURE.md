@@ -1,0 +1,75 @@
+# Technical architecture
+
+Written for developers joining the project. It's a map of how EDUVENTURE is put together and where the rules live.
+The reasons behind each choice are in [decisions.md](decisions.md), by number.
+
+## The pieces
+
+```
+ Players' browsers and the Android app (Capacitor, opens the hosted game)
+        │  HTTPS: GitHub Pages serves the game (/eduventure/play/) and the website (/eduventure/)
+        │
+        ├── Supabase (Tokyo): Postgres + Auth ── every rule about learning, rewards, safety
+        │      tables with row-level security · ~200 server functions (security definer) · pg_cron jobs
+        │
+        └── Cloudflare Worker "eduventure-rooms" (WebSocket, one room per island, 12 visible players)
+               positions and emotes only · checks each player's Supabase sign-in · stores nothing
+```
+
+| Part | Technology | Where |
+|---|---|---|
+| Game | React 19, TypeScript 7, Vite, Tailwind 4, zustand (game state), TanStack Query (server data), i18next (7 languages) | `src/` |
+| 3D world | React Three Fiber and three.js, with KayKit models | `src/world3d/` |
+| Website | A second Vite page that reuses the game's 3D code | `site/` |
+| Server | Supabase Postgres (108+ migrations), Supabase Auth (guest, email) | `supabase/migrations/` |
+| Room server | Cloudflare Worker with Durable Objects | `server/rooms/` |
+| Android | Capacitor shell that loads the hosted game | `android/` |
+| Release | GitHub Actions: tests, then the Pages site, then the signed APK | `.github/workflows/release.yml` |
+
+## Where the rules live
+
+- **The server decides everything of value.** XP, gold, items, answers, rewards, missions, ratings, buildings, friends,
+  chat and duels change only through server functions. The app asks; the server checks and answers (decision #1).
+- **Answer keys** are in tables players can't read. The server marks an answer and only then returns the explanation
+  (decision #4).
+- **Age rules** (under 13, 13–17, 18 and over) come from the birth year, worked out on the server and never stored
+  (decisions #3, #11).
+- **The app writes directly to only four tables:** the player's own settings, school details, privacy choices and hero.
+  Each is guarded by triggers ([SECURITY_REVIEW.md](SECURITY_REVIEW.md)).
+- **Content** (questions, lessons, island items, festivals) is reference data in files. Scripts and tests turn it into
+  migrations, and a person must publish each question and lesson in `/admin`.
+
+## One answer, start to finish
+
+1. The player meets a monster. The app calls `start_encounter`, which picks a question near the player's level (Elo,
+   decision #33). The server sends the question without its answer.
+2. The player answers. The app calls `answer_question` with the answer.
+3. The server:
+   - marks the answer against the hidden key;
+   - updates the player's skill rating and the topic's mastery and memory timer;
+   - works out damage, XP and gold (nothing for a question already answered);
+   - advances missions, the streak, achievements and the story;
+   - returns the result and the explanation.
+4. The app shows the result. It never computes a reward itself.
+
+## Players together
+
+- **Seeing each other:** the room server relays positions and emotes within an island. It checks each player's sign-in
+  token with Supabase, and asks Supabase who may be seen (bans, parents' choices, under-13 approval).
+- **Friends, chat, duels, the arena and camp boards** are Supabase functions that the app checks on a timer (every
+  4–30 seconds). Live updates are the upgrade path once enough players are online (audit item R2).
+
+## Scheduled work
+
+- `tidy-friend-messages` (pg_cron, daily at 03:20 Malaysia time) deletes friend messages older than 30 days that
+  weren't reported (decision #86).
+
+## Test layers
+
+| Layer | Command | Runs against |
+|---|---|---|
+| Unit | `npm test` | Nothing outside the computer |
+| Server | `npm run test:rls` | The live project, with test accounts marked (decision #84) |
+| Browser | `npm run test:e2e` | The dev server plus the live project |
+| Published site | `npm run check:pages` | The built site |
+| Security | `tests/sql/security-ok.sql` | The live project's catalogue |

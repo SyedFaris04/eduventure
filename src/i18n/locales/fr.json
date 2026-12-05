@@ -1287,7 +1287,7 @@
     "stallIntro": "Gagne des jetons de fête avec les missions de fête. Ces objets reviennent chaque année.",
     "needMore": "Encore {{n}} jetons",
     "owned": "Possédé",
-    "chipLabel": "{{names}} : {{n}} jetons de fête. Ouvrir le stand de la fête"
+    "chipTokens": "jetons de fête. Ouvrir le stand de la fête"
   },
   "multiplayer": {
     "player": "Joueur",

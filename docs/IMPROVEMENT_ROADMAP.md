@@ -51,26 +51,29 @@ changed.
 - confirm the Supabase plan's backups, and try one restore;
 - play on a real phone, plus a second device, following the checklist.
 
-**My tasks:**
-- turn the draft switch off once the lessons are published;
-- write `RELEASE_CHECKLIST.md`, including the real-device checklist:
+**My tasks** (status on 5 Dec):
+- turn the draft switch off once the lessons are published. **Done;**
+- write `RELEASE_CHECKLIST.md`, including the real-device checklist (**done**):
   - frame rates on Low, Normal and High, with weather;
   - two-phone multiplayer;
   - a live duel;
   - the controls editor;
   - the app icon and splash;
   - music pausing;
-- wire the CAPTCHA into guest sign-up;
-- add a Terms page;
+- wire the CAPTCHA into guest sign-up. **Waiting on an owner decision:** a CAPTCHA would also block the tests on the
+  live project;
+- add a Terms page. **Done** (decision #87);
 - mark test accounts. **Done 5 Dec:** tests stay on the live project and mark what they create (decision #84);
-- add minimal analytics (A1) as daily counts in `/admin`, leaving test accounts out:
+- add minimal analytics (A1) as daily counts in `/admin`, leaving test accounts out (**done**, decision #85):
   - new players;
   - first battle and first quest done;
   - day 1 and day 7 return;
   - questions per session;
-- review every table rule and server function, and write `SECURITY_REVIEW.md`;
+- review every table rule and server function, and write `SECURITY_REVIEW.md`. **Done:** `problems: 0`;
 - run the full server and browser suites in batches, and write `TESTING_REPORT.md`;
-- write `TECHNICAL_ARCHITECTURE.md`.
+- write `TECHNICAL_ARCHITECTURE.md`. **Done;**
+- found on the way and done: the privacy page brought up to date, friend messages really deleted after 30 days
+  (decision #86), and three phone and accessibility bugs fixed.
 
 **Done when:**
 - no unreviewed content is served;

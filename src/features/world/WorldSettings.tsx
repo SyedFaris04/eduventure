@@ -45,11 +45,11 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="pointer-events-auto absolute inset-0 z-30 grid place-items-center overflow-y-auto bg-ink/45 p-3 short:p-1">
-      <section role="dialog" aria-modal="true" aria-label={t('settings.title')} className="relative flex w-full max-w-md flex-col gap-4 rounded-3xl border-4 border-wood bg-cream p-4 shadow-[0_0_0_3px_var(--color-wood-dark),0_16px_40px_rgb(0_0_0/0.4)] short:grid short:max-h-full short:max-w-4xl short:grid-cols-2 short:grid-rows-[auto_minmax(0,1fr)] short:gap-x-5 short:gap-y-2 short:overflow-hidden short:p-3">
+      <section role="dialog" aria-modal="true" aria-label={t('settings.title')} className="relative flex w-full max-w-md flex-col gap-4 rounded-3xl border-4 border-wood bg-cream p-4 shadow-[0_0_0_3px_var(--color-wood-dark),0_16px_40px_rgb(0_0_0/0.4)] short:grid short:max-h-full short:max-w-4xl short:grid-cols-3 short:grid-rows-[auto_minmax(0,1fr)] short:gap-x-5 short:gap-y-2 short:overflow-hidden short:p-3">
         <button type="button" onClick={onClose} aria-label={t('common.close')} className="absolute end-3 top-3 rounded-lg p-1 hover:bg-wood/10">
           <X aria-hidden />
         </button>
-        <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-wood-dark short:col-span-2 short:text-xl">
+        <h2 className="flex items-center gap-2 font-display text-2xl font-bold text-wood-dark short:col-span-3 short:text-xl">
           <Settings aria-hidden /> {t('settings.title')}
         </h2>
 
@@ -68,7 +68,6 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
           <Slider label={t('settings.zoom')} value={cam.distance} min={9} max={32} step={0.5} onChange={(distance) => cam.set({ distance })} />
           <Slider label={t('settings.fov')} value={cam.fov} min={25} max={50} onChange={(fov) => cam.set({ fov })} />
           <Slider label={t('settings.rotation')} value={cam.yaw} min={0} max={359} onChange={(yaw) => cam.set({ yaw })} />
-          <Slider label={t('settings.turnSpeed')} unit="%" value={controls.turn * 100} min={TURN[0] * 100} max={TURN[1] * 100} step={10} onChange={(v) => controls.save({ turn: v / 100 })} />
           <div className="flex flex-wrap items-center gap-2">
             <Button variant="secondary" onClick={() => cam.rotate(-45)} aria-label={t('settings.turnLeft')} className="short:min-h-8 short:px-2.5">
               <RotateCcw size={16} aria-hidden />
@@ -84,13 +83,13 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
         </div>
         </FitToScreen>
 
-        {/* Sideways phones: sound, graphics and visibility share the right-hand column. */}
+        {/* Sideways phones: sound and moving in the middle column; graphics, visibility and the buttons on the right. */}
         <FitToScreen>
         <div className="flex flex-col gap-4 short:gap-2">
         <div className="flex flex-col gap-2">
           <p className="flex items-center justify-between font-display font-semibold">
             {t('settings.sound')}
-            <Button variant={sound.muted ? 'secondary' : 'primary'} aria-pressed={!sound.muted} onClick={() => sound.set({ muted: !sound.muted })}>
+            <Button variant={sound.muted ? 'secondary' : 'primary'} aria-pressed={!sound.muted} onClick={() => sound.set({ muted: !sound.muted })} className="short:min-h-8 short:text-xs">
               {sound.muted ? t('settings.soundOff') : t('settings.soundOn')}
             </Button>
           </p>
@@ -104,7 +103,7 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
             <p className="font-display font-semibold">{t('settings.moving')}</p>
             <div className="flex gap-2">
               {MOVES.map(([m, label]) => (
-                <Button key={m} variant={move.mode === m ? 'primary' : 'secondary'} aria-pressed={move.mode === m} onClick={() => move.set(m)}>
+                <Button key={m} variant={move.mode === m ? 'primary' : 'secondary'} aria-pressed={move.mode === m} onClick={() => move.set(m)} className="short:min-h-8 short:text-xs">
                   {t(label)}
                 </Button>
               ))}
@@ -114,12 +113,18 @@ export function WorldSettings({ onClose }: { onClose: () => void }) {
             )}
           </div>
         )}
+        {/* Turning the camera with two fingers or the right mouse button (decision #79): beside the other controls. */}
+        <Slider label={t('settings.turnSpeed')} unit="%" value={controls.turn * 100} min={TURN[0] * 100} max={TURN[1] * 100} step={10} onChange={(v) => controls.save({ turn: v / 100 })} />
+        </div>
+        </FitToScreen>
 
+        <FitToScreen>
+        <div className="flex flex-col gap-4 short:gap-2">
         <div className="flex flex-col gap-2">
           <p className="font-display font-semibold">{t('settings.graphics')}</p>
           <div className="flex gap-2">
             {QUALITIES.map((q) => (
-              <Button key={q} variant={quality.choice === q ? 'primary' : 'secondary'} aria-pressed={quality.choice === q} onClick={() => quality.setChoice(q)}>
+              <Button key={q} variant={quality.choice === q ? 'primary' : 'secondary'} aria-pressed={quality.choice === q} onClick={() => quality.setChoice(q)} className="short:min-h-8 short:text-xs">
                 {t(`world.qualityLevel.${q}`)}
               </Button>
             ))}

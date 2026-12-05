@@ -671,3 +671,41 @@ After the website redesign (decision #80), the owner chose the brand for the app
 - **The mark grants nothing:** players can edit their own user metadata, so it must never give or remove anything.
 - **Old accounts:** accounts made before 5 Dec 2026 have no mark and can't be told apart from real players, so counts
   start from that day.
+
+## 85. The owner's player numbers come from data the game already keeps (2026-12-05)
+
+- **What:** `/admin` shows real players day by day, from `admin_stats()`, which only admins can call:
+  - new players;
+  - players who played;
+  - questions, how many were right, and questions per player;
+  - first battles won and first quests finished;
+  - return on the day after joining and 7 days after.
+- **Who counts:** accounts marked as tests (decision #84), and accounts made before counting began on 5 Dec 2026, are
+  left out. Days are Malaysia days.
+- **What it uses:** accounts, play minutes, answers, battles and quests the game already stores. Nothing new is
+  collected, there's no outside analytics tool, and the result is totals that never name anyone. The privacy page says
+  so.
+- **Cost:** it's counted afresh on each call. Move it to a nightly summary table once there are thousands of players.
+
+## 86. Friend messages are deleted by a daily job (2026-12-05)
+
+- **The gap:** sending a message deleted that conversation's messages older than 30 days, so a conversation nobody
+  wrote in again kept its old messages indefinitely. The privacy page promises deletion after 30 days.
+- **The fix:** `pg_cron` runs `tidy_friend_messages()` every day at 03:20 Malaysia time. Players can't call it.
+- **Reported messages** stay hidden with their report for moderators, as before.
+- **Later:** the same job is the place for any future retention rule (camp-board notes, old reports).
+
+## 87. Plain-language Terms of use beside the privacy page (2026-12-05)
+
+- **Where:** `/terms` uses the privacy page's layout. It is linked next to Privacy wherever the game shows its small
+  print, and from the website footer.
+- **Languages:** English and Malay, like the privacy page, until a lawyer has checked it.
+- **What it says:**
+  - who can play;
+  - fair and kind play;
+  - that gold and items have no money value and nothing can be bought;
+  - that content is checked by a person;
+  - the CC BY 4.0 licence of the questions;
+  - that this is a beta.
+
+  Every line must stay true of the game.

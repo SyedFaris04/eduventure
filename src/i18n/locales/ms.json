@@ -1287,7 +1287,7 @@
     "stallIntro": "Kumpul token perayaan daripada misi perayaan. Barang-barang ini kembali setiap tahun.",
     "needMore": "{{n}} token lagi",
     "owned": "Dimiliki",
-    "chipLabel": "{{names}}: {{n}} token perayaan. Buka gerai perayaan"
+    "chipTokens": "token perayaan. Buka gerai perayaan"
   },
   "multiplayer": {
     "player": "Pemain",
