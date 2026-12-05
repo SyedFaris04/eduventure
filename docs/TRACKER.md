@@ -25,8 +25,15 @@ decisions:
 - the first-run browser test, 1 passed;
 - a live query afterwards: the 3 accounts made since the runs started all carry `test: true`, and none is unmarked.
 
-**4. Waiting on the owner:** review and publish the 144 lessons. Then the draft switch is turned off (a migration),
-and the live count is checked.
+**4. Draft switch off:** the owner reviewed and published all 144 lessons in `/admin`. Migration
+`20261205100000_draft_switch_off.sql` then turned `allow_draft_questions` off.
+
+Live checks afterwards:
+- 144 lessons and 630 questions are published, none waiting;
+- the switch reads `false`;
+- `academy`, `language` and `battles` server tests: 26 passed, so guests still get lessons and battles.
+
+Audit finding C1 (unreviewed content served) is **fixed**.
 
 ## Session 5 Dec 2026: Phase 0 of the product evolution brief (audit and research)
 
