@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { rightAnswer } from './answers'
 
 const url = process.env.VITE_SUPABASE_URL
 const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -44,6 +45,15 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('duels and the ar
   let admin: SupabaseClient
   const ids: string[] = []
   let bPublic = ''
+  // Duel answers count as practice (decision #91): every question B answers in this file, and B's attempts before.
+  const bAnswered = new Set<string>()
+  let bAttempts = 0
+  const attempts = async (c: SupabaseClient) => ((await c.from('topic_mastery').select('attempts')).data ?? []).reduce((n, r) => n + r.attempts, 0)
+  const purse = async (c: SupabaseClient) => ({
+    xp: (await c.from('player_xp').select('xp').single()).data?.xp,
+    gold: (await c.from('player_wallets').select('gold').single()).data?.gold,
+    arena: ((await c.rpc('arena_leaderboard')).data as { me: unknown }).me,
+  })
 
   beforeAll(async () => {
     a = await teen()
@@ -61,6 +71,7 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('duels and the ar
     const aCode = ((await a.rpc('my_friends')).data as { code: string }).code
     await b.rpc('add_friend', { p_code: aCode })
     bPublic = ((await a.rpc('my_friends')).data as { friends: { public_id: string }[] }).friends[0].public_id
+    bAttempts = await attempts(b)
   })
   afterAll(async () => {
     for (const id of ids) await admin.rpc('remove_child', { p_child: id })
@@ -82,6 +93,7 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('duels and the ar
     expect(sa.round!.question).not.toHaveProperty('answer')
     // B answers wrong first: no life lost, and B can't try again this round.
     expect(((await b.rpc('answer_duel', { p_duel: id, p_round: 1, p_answer: wrongChoice(sb.round!.question!) })).data as { correct: boolean }).correct).toBe(false)
+    bAnswered.add(sb.round!.question!.id)
     expect(await err(b.rpc('answer_duel', { p_duel: id, p_round: 1, p_answer: wrongChoice(sb.round!.question!) }))).toMatch(/Already answered/)
     expect((await state(b, id)).me.lives).toBe(3)
     // A also answers wrong: the round ends with nobody hurt, and now the answer is shown.
@@ -107,6 +119,7 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('duels and the ar
       if (ra.correct) livesB--
       else {
         const rb = (await b.rpc('answer_duel', { p_duel: id, p_round: round, p_answer: { choice: choices[1] } })).data as { correct: boolean }
+        bAnswered.add(q.id)
         if (rb.correct) livesA--
       }
       const s = await state(a, id)
@@ -121,6 +134,24 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('duels and the ar
       expect(done.rating).toBeNull() // a friend duel is just for fun: no rating
     }
   }, 120_000)
+
+  it('duel practice pays nothing, and a round won before B answers adds no practice for B', async () => {
+    const id = ((await a.rpc('challenge_friend', { p_public_id: bPublic })).data as { duel_id: string }).duel_id
+    await b.rpc('answer_duel_invite', { p_duel: id, p_accept: true })
+    // Round 1: B answers right. No XP, gold or arena change, only practice.
+    const q1 = (await question(b, id, 1)).round!.question!
+    const before = await purse(b)
+    expect((await b.rpc('answer_duel', { p_duel: id, p_round: 1, p_answer: rightAnswer(q1.id) })).error).toBeNull()
+    bAnswered.add(q1.id)
+    expect(await purse(b)).toEqual(before)
+    // Round 2: A is right first; B never answers, so B's attempts don't move.
+    const q2 = (await question(a, id, 2)).round!.question!
+    const was = await attempts(b)
+    expect((await a.rpc('answer_duel', { p_duel: id, p_round: 2, p_answer: rightAnswer(q2.id) })).error).toBeNull()
+    expect(await err(b.rpc('answer_duel', { p_duel: id, p_round: 2, p_answer: rightAnswer(q2.id) }))).toMatch(/round is over/)
+    expect(await attempts(b)).toBe(was)
+    await a.rpc('cancel_duel', { p_duel: id })
+  }, 90_000)
 
   it('the arena matches two waiting players; nobody waiting means no match, never a made-up opponent', async () => {
     const first = (await a.rpc('join_arena')).data as { duel_id: string; status: string }
@@ -153,5 +184,11 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('duels and the ar
   it('rank titles follow the rating', async () => {
     const title = async (r: number) => (await a.rpc('rank_title', { p_rating: r })).data
     expect([await title(1000), await title(1100), await title(1200), await title(1350), await title(1500), await title(1700)]).toEqual(['common', 'intermediate', 'advanced', 'expert', 'master', 'legend'])
+  })
+
+  it('a duel answer counts as practice once per question per day', async () => {
+    // Every question B answered in this file's duels (all today): one attempt each, however often it came up.
+    expect(bAnswered.size).toBeGreaterThan(0)
+    expect((await attempts(b)) - bAttempts).toBe(bAnswered.size)
   })
 })
