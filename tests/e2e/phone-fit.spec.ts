@@ -109,6 +109,16 @@ test.describe('phone fit', () => {
 
   // Phones often run a larger font or display size (Android "Font size", Chrome text scaling): the first screens must
   // still fit, and the login and signup forms use the width of wider phones instead of sitting in a narrow column.
+  test("the teacher's mastery grid and a parent's subject levels (stand-in rows)", async ({ browser }) => {
+    for (const size of SIZES) {
+      const page = await phone(browser, size)
+      await page.goto('/dev/mastery')
+      await expect(page.getByRole('table')).toBeVisible()
+      await expectFits(page, `${size.width}x${size.height} mastery grid`)
+      await page.close()
+    }
+  })
+
   test('welcome, login and signup fit with a 125% font and fill wide phones', async ({ browser }) => {
     for (const size of [...SIZES, { width: 915, height: 412 }]) {
       const tag = `${size.width}x${size.height} big font`

@@ -78,4 +78,22 @@ describe('TeacherView', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove Aina' }))
     expect(v.onRemoveStudent).toHaveBeenCalledWith('s1')
   })
+
+  it('the Mastery view shows the grid for a subject and downloads it as a CSV', async () => {
+    const mastery = [{ subject_id: 'mathematics', topic: 'Fractions', attempts: 4, correct: 3, mastery: 4 / 6, strength_days: 1, due_at: '2099-01-01T00:00:00Z', last_seen: '2026-12-01T00:00:00Z' }]
+    view({ classes: [{ id: 'c1', name: '6 Bestari', school: null, code: 'ABCD-EF23', members: 1 }], selected: 'c1', report: { ...report, students: [{ ...report.students[0], mastery }] } })
+    fireEvent.click(screen.getByRole('tab', { name: 'Mastery' }))
+    expect(screen.queryByRole('table', { name: 'Students' })).toBeNull()
+    expect(screen.getByLabelText('Aina, Fractions: Improving')).toBeTruthy()
+    const blobs: Blob[] = []
+    URL.createObjectURL = vi.fn((b: Blob) => (blobs.push(b), 'blob:x'))
+    URL.revokeObjectURL = vi.fn()
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+      expect(this.download).toMatch(/^6 Bestari-\d{4}-\d{2}-\d{2}\.csv$/)
+    })
+    fireEvent.click(screen.getByRole('button', { name: 'Download CSV' }))
+    expect(click).toHaveBeenCalledOnce()
+    expect(await blobs[0].text()).toContain('Aina,Improving,4,3')
+    click.mockRestore()
+  })
 })

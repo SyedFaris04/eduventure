@@ -83,6 +83,10 @@ describe.skipIf(!url || !key || !adultEmail)('teacher mode (live project)', () =
     const row = report.students.find((x: { student_id: string }) => x.student_id === childId)
     expect(row.questions).toBeGreaterThanOrEqual(1)
     expect(row.quests.find((x: { quest_id: string }) => x.quest_id === quest.data.id).progress).toBe(1)
+    // The mastery grid: each student's topic rows (the 8 columns of topic_mastery the app reads).
+    expect(row.mastery.length).toBeGreaterThanOrEqual(1)
+    expect(Object.keys(row.mastery[0]).sort()).toEqual(['attempts', 'correct', 'due_at', 'last_seen', 'mastery', 'strength_days', 'subject_id', 'topic'])
+    expect(row.mastery).toContainEqual(expect.objectContaining({ subject_id: q.subject, topic: q.topic }))
     expect((await child.rpc('class_report', { p_class: classId })).error?.message).toMatch(/not your class/i)
   })
 
