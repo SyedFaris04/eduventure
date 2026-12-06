@@ -622,7 +622,12 @@
     },
     "finisher": "¡{{name}} derrotado!",
     "flawless": "¡Impecable!",
-    "inARow": "¡{{count}} aciertos seguidos!"
+    "inARow": "¡{{count}} aciertos seguidos!",
+    "summary": {
+      "right": "{{right}} de {{total}} correctas",
+      "rose": "↑ {{level}}",
+      "revise": "Repasa: {{topic}}"
+    }
   },
   "library": {
     "title": "Biblioteca académica",
@@ -899,7 +904,8 @@
     "tray": "Palabras",
     "matchHint": "Toca una palabra y luego su significado. Toca una pareja otra vez para deshacerla.",
     "beta": "Beta",
-    "betaNote": "Todavía en revisión. ¡Avísanos si ves un error!"
+    "betaNote": "Todavía en revisión. ¡Avísanos si ves un error!",
+    "firstTry": "{{right}} de {{total}} pasos correctos a la primera"
   },
   "hall": {
     "title": "Salón de Idiomas",
@@ -1114,7 +1120,9 @@
     "leaveClass": "Sacar a {{child}} de {{name}}",
     "letOthersSee": "Dejar que otros jugadores vean a este niño o niña",
     "boardWriting": "Puede escribir en los tablones del campamento",
-    "friendChat": "Chat de amigos (amigos añadidos con código; menores de 13: solo frases preparadas)"
+    "friendChat": "Chat de amigos (amigos añadidos con código; menores de 13: solo frases preparadas)",
+    "levels": "Dominio por asignatura",
+    "next": "Lo siguiente para {{name}}: {{topic}}"
   },
   "settings": {
     "title": "Ajustes",
@@ -1188,7 +1196,12 @@
       "due": "Elige una fecha límite a partir de hoy.",
       "target": "Elige entre 5 y 30 respuestas correctas.",
       "failed": "Algo salió mal. Inténtalo de nuevo."
-    }
+    },
+    "mastery": "Dominio",
+    "csv": "Descargar CSV",
+    "noMastery": "Aún no hay dominio: el alumnado debe responder preguntas primero",
+    "subject": "Asignatura",
+    "csvOnWeb": "Para descargar un CSV, abre la página del profesorado en un navegador web."
   },
   "classes": {
     "title": "Mis clases",
@@ -1981,11 +1994,9 @@
     "dueNone": "Nada que repasar por ahora.",
     "mastered": "Temas dominados: {{n}}",
     "subjects": "Asignaturas, de la más fuerte a la más débil",
-    "next": "Siguiente recomendado: {{topic}}",
-    "nextHow": "Lucha contra monstruos o abre la Biblioteca para practicarlo.",
     "empty": "Responde algunas preguntas en batalla y tu progreso aparecerá aquí.",
     "subject": "Asignatura",
-    "locked": "Se abre cuando {{topic}} llegue a Mejorando",
+    "locked": "Mejor después de que {{topic}} llegue a Mejorando",
     "levelHelp": "Los temas suben con muchos intentos y recordándolos días después, nunca por una respuesta afortunada.",
     "level": {
       "not_started": "Sin empezar",
@@ -2011,7 +2022,35 @@
       "genes": "Genes y herencia",
       "code": "Programación",
       "words": "Palabras y escritura"
-    }
+    },
+    "next": {
+      "title": "Lo siguiente para ti",
+      "reason": {
+        "due": "Toca repasar: practicado por última vez hace {{days}} días",
+        "weakest": "Tu tema más débil: {{right}} de {{tried}} correctas",
+        "next": "Lo siguiente en tu ruta, después de {{after}}",
+        "new": "Algo nuevo que probar",
+        "dueToday": "Toca repasar: practicado hoy",
+        "dueYesterday": "Toca repasar: practicado por última vez ayer"
+      },
+      "go": "Ir allí",
+      "focus": "Centrarme en esto",
+      "focusing": "Enfoque: {{topic}}, en {{island}}",
+      "empty": "Gana una batalla para ver qué aprender después",
+      "failed": "No se pudo fijar el enfoque. Inténtalo más tarde.",
+      "nothing": "Nada que sugerir por ahora: sigue luchando para mantener frescos tus temas"
+    },
+    "after": "Después de {{paths}}",
+    "nextMarker": "Siguiente",
+    "sheet": {
+      "right": "{{right}} de {{tried}} correctas",
+      "due": "Repaso previsto el {{date}}",
+      "returning": "Los monstruos que regresan lo traen de vuelta en {{island}}",
+      "objectives": "Lo que aprenderás",
+      "quests": "Misiones de clase",
+      "notAtLevel": "Aún no es de tu nivel"
+    },
+    "parentCanSee": "Tu madre o padre puede ver tus niveles y lo que sigue."
   },
   "journal": {
     "title": "Diario de aventuras",

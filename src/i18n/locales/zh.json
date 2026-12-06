@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}} 被打败了！",
     "flawless": "完美无伤！",
-    "inARow": "连对 {{count}} 题！"
+    "inARow": "连对 {{count}} 题！",
+    "summary": {
+      "right": "{{total}} 题答对 {{right}} 题",
+      "rose": "↑ {{level}}",
+      "revise": "复习：{{topic}}"
+    }
   },
   "library": {
     "title": "学术图书馆",
@@ -899,7 +904,8 @@
     "tray": "词语",
     "matchHint": "先点一个词，再点它的意思。再点一次配对可以取消。",
     "beta": "测试版",
-    "betaNote": "仍在审核中。发现错误请告诉我们！"
+    "betaNote": "仍在审核中。发现错误请告诉我们！",
+    "firstTry": "{{total}} 个步骤中 {{right}} 个一次答对"
   },
   "hall": {
     "title": "语言馆",
@@ -1114,7 +1120,9 @@
     "leaveClass": "让 {{child}} 退出 {{name}}",
     "letOthersSee": "让其他玩家看到这个孩子",
     "boardWriting": "可以在营地留言板上写字",
-    "friendChat": "好友聊天（通过好友码添加；13 岁以下：只能用预设短语）"
+    "friendChat": "好友聊天（通过好友码添加；13 岁以下：只能用预设短语）",
+    "levels": "各科掌握程度",
+    "next": "{{name}}的下一步：{{topic}}"
   },
   "settings": {
     "title": "设置",
@@ -1188,7 +1196,12 @@
       "due": "请选择今天或之后的截止日期。",
       "target": "请选择 5 到 30 道答对的题。",
       "failed": "出错了，请再试一次。"
-    }
+    },
+    "mastery": "掌握程度",
+    "csv": "下载 CSV",
+    "noMastery": "暂无掌握数据：学生需要先回答问题",
+    "subject": "科目",
+    "csvOnWeb": "要下载 CSV，请在网页浏览器中打开教师页面。"
   },
   "classes": {
     "title": "我的班级",
@@ -1981,11 +1994,9 @@
     "dueNone": "现在没有需要复习的内容。",
     "mastered": "已掌握的主题：{{n}}",
     "subjects": "科目，从强到弱",
-    "next": "推荐下一个：{{topic}}",
-    "nextHow": "去和怪物战斗，或打开图书馆来练习。",
     "empty": "在战斗中回答几道题，你的进度就会出现在这里。",
     "subject": "科目",
-    "locked": "当{{topic}}达到\"进步中\"时开放",
+    "locked": "最好在{{topic}}达到“进步中”之后学习",
     "levelHelp": "主题要靠多次练习、并在几天后仍记得才能升级，不会因为一次蒙对而升级。",
     "level": {
       "not_started": "未开始",
@@ -2011,7 +2022,35 @@
       "genes": "基因与遗传",
       "code": "编程",
       "words": "词语与写作"
-    }
+    },
+    "next": {
+      "title": "下一步推荐",
+      "reason": {
+        "due": "该复习了：上次练习是 {{days}} 天前",
+        "weakest": "你最薄弱的主题：{{tried}} 题答对 {{right}} 题",
+        "next": "学习路径中的下一个，在 {{after}} 之后",
+        "new": "尝试新内容",
+        "dueToday": "该复习了：今天练习过",
+        "dueYesterday": "该复习了：上次练习是昨天"
+      },
+      "go": "前往",
+      "focus": "专注于此",
+      "focusing": "专注：{{topic}}，在{{island}}",
+      "empty": "赢得一场战斗，看看接下来学什么",
+      "failed": "无法设置专注主题，请稍后再试。",
+      "nothing": "目前没有建议：继续战斗，让你的主题保持新鲜"
+    },
+    "after": "在{{paths}}之后",
+    "nextMarker": "下一个",
+    "sheet": {
+      "right": "{{tried}} 题答对 {{right}} 题",
+      "due": "复习日期：{{date}}",
+      "returning": "回归的怪物会在{{island}}带回这个主题",
+      "objectives": "你将学到",
+      "quests": "班级任务",
+      "notAtLevel": "还不适合你的级别"
+    },
+    "parentCanSee": "你的家长可以看到你的级别和下一步。"
   },
   "journal": {
     "title": "冒险日志",

@@ -109,6 +109,16 @@ test.describe('phone fit', () => {
 
   // Phones often run a larger font or display size (Android "Font size", Chrome text scaling): the first screens must
   // still fit, and the login and signup forms use the width of wider phones instead of sitting in a narrow column.
+  test("the teacher's mastery grid and a parent's subject levels (stand-in rows)", async ({ browser }) => {
+    for (const size of SIZES) {
+      const page = await phone(browser, size)
+      await page.goto('/dev/mastery')
+      await expect(page.getByRole('table')).toBeVisible()
+      await expectFits(page, `${size.width}x${size.height} mastery grid`)
+      await page.close()
+    }
+  })
+
   test('welcome, login and signup fit with a 125% font and fill wide phones', async ({ browser }) => {
     for (const size of [...SIZES, { width: 915, height: 412 }]) {
       const tag = `${size.width}x${size.height} big font`
@@ -226,12 +236,33 @@ test.describe('phone fit', () => {
         topic('science', 'Plants', 8, 0.78, 4), topic('science', 'Forces', 2, 0.25, 1, '2026-01-01T00:00:00Z'), topic('english', 'Grammar', 4, 0.66, 1),
         topic('history', 'Melaka Sultanate', 3, 0.6, 1, '2026-01-02T00:00:00Z'), topic('programming', 'Python basics', 9, 0.8, 5),
       ] }))
+      // The topics open to the player and no focus yet: the card shows a suggestion with its button (the tallest form).
+      const open = (subject: string, t: string, island: string) => ({ subject, topic: t, island, questions: 5, objectives: ['Compare and order decimals'] })
+      await page.route('**/rest/v1/rpc/my_topics*', (route) => route.fulfill({ json: [
+        open('mathematics', 'Decimals', 'mathematics_mountains'), open('mathematics', 'Fractions', 'mathematics_mountains'), open('mathematics', 'Percentages', 'mathematics_mountains'),
+        open('science', 'Forces', 'science_island'), open('science', 'Plants', 'science_island'),
+      ] }))
+      await page.route('**/rest/v1/rpc/my_focus*', (route) => route.fulfill({ json: null }))
       await page.goto('/learning')
       await expect(page.getByRole('tab', { name: 'Overview' })).toBeVisible()
       await expectFits(page, `${tag} my learning`)
       await page.getByRole('tab', { name: 'Skill tree' }).click()
       await expectFits(page, `${tag} skill tree`)
+      // A topic's sheet (Decimals: due, with objectives and the Focus button) fits without scrolling its body.
+      await page.getByRole('tab', { name: 'Skill tree' }).click()
+      await page.getByRole('combobox', { name: 'Subject' }).selectOption('mathematics')
+      await page.getByRole('button', { name: /^Decimals/ }).click()
+      const topicSheet = page.getByRole('dialog', { name: 'Decimals' })
+      await expect(topicSheet.getByRole('button', { name: /Focus on this/ })).toBeVisible()
+      await expectFits(page, `${tag} topic sheet`, { boxes: false })
+      await expectInView(page, `${tag} topic sheet focus`, topicSheet.getByRole('button', { name: /Focus on this/ }))
+      const sheetSpill = await topicSheet.evaluate((d) => { const body = d.lastElementChild as HTMLElement; return body.scrollHeight - body.clientHeight })
+      expect.soft(sheetSpill, `${tag} topic sheet scrolls by ${sheetSpill}px`).toBeLessThanOrEqual(2)
+      await page.keyboard.press('Escape')
+      await expect(page.getByRole('button', { name: /Go there/ })).toBeVisible()
       await page.unroute('**/rest/v1/topic_mastery*')
+      await page.unroute('**/rest/v1/rpc/my_topics*')
+      await page.unroute('**/rest/v1/rpc/my_focus*')
 
       // The Adventure Journal: quests, missions and every page of achievements fit.
       await page.goto('/journal')

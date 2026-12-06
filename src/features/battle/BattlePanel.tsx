@@ -16,6 +16,10 @@ import { playSfx } from '../../audio/engine'
 import { FINISHER } from '../../world3d/finisher'
 import { answerQuestion, askFifty, BattleError, fleeEncounter, startEncounter, type AnswerPayload, type AnswerResult, type EncounterState } from './battleApi'
 import type { PublicQuestion } from './questionSchema'
+import { BattleSummary } from './BattleSummary'
+import type { Answered } from './summary'
+import { masteryKey, masteryRows, myFocusKey } from '../learning/focusApi'
+import type { TopicRow } from '../learning/mastery'
 import { HelperBar } from './HelperBar'
 import { QuestionCard } from './QuestionCard'
 
@@ -66,6 +70,13 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
   const guessShown = useRef<string | null>(null)
   const { level, startLevel } = usePlayerLevel()
   const cutscene = useGame((s) => s.finisher !== null)
+  // The learning summary: topic rows read as the battle opens and again when it ends (null when they can't be read).
+  const queryClient = useQueryClient()
+  const uid = useSession().session?.user.id
+  const [answered, setAnswered] = useState<Answered[]>([])
+  const [before, setBefore] = useState<TopicRow[] | null>(null)
+  const [after, setAfter] = useState<TopicRow[] | null>(null)
+  const readRows = () => queryClient.fetchQuery({ queryKey: masteryKey(uid), queryFn: masteryRows, staleTime: 0 })
 
   useEffect(() => {
     let cancelled = false
@@ -86,6 +97,15 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
   const monsterName = t(`monsters.${monster}.name`)
   const finished = enc && enc.status !== 'active'
 
+  useEffect(() => {
+    if (uid) readRows().then(setBefore, () => setBefore(null))
+  }, [uid])
+  useEffect(() => {
+    if (!finished || !uid) return
+    readRows().then(setAfter, () => setAfter(null))
+    void queryClient.invalidateQueries({ queryKey: myFocusKey(uid) })
+  }, [finished, uid])
+
   async function submit(answer: AnswerPayload) {
     if (!enc || busy || result) return
     setBusy(true)
@@ -96,6 +116,7 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
       guessShown.current = enc.pet_guess ?? null
       const r = await answerQuestion(enc.encounter_id, answer)
       setResult(r)
+      if (r.topic) setAnswered((list) => [...list, { subject: r.subject, topic: r.topic, correct: r.correct }])
       // What the answer cost each side, popped over them (brief, part 6.2).
       if (r.state) setPop((p) => ({ seq: (p?.seq ?? 0) + 1, monster: enc.monster_hp - r.state.monster_hp, player: enc.player_hp - r.state.player_hp }))
       setEnc(r.state)
@@ -199,7 +220,7 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
           {actions('hidden w-full flex-col gap-2 short:flex')}
         </header>
 
-        <div className="space-y-4 p-4 short:min-h-0 short:flex-1 short:space-y-1.5 short:overflow-y-auto short:p-2.5">
+        <div className="space-y-4 p-4 short:flex short:min-h-0 short:flex-1 short:flex-col short:gap-1.5 short:space-y-0 short:overflow-y-auto short:p-2.5">
           {error && (
             <p role="alert" className="rounded-xl border-2 border-danger bg-danger/10 p-2 text-sm font-semibold">
               {t(error)}
@@ -232,15 +253,17 @@ function Battle({ monsterId, kind, returning }: { monsterId: string; kind: Monst
             </>
           )}
 
+          {/* On a sideways phone the end card (and its learning summary) comes first; the last answer follows below. */}
           {finished && enc && (
-            <div className="space-y-3 text-center">
-              <p className="font-display text-3xl font-bold text-wood-dark">{enc.status === 'won' ? t('battle.victory') : t('battle.lost')}</p>
-              <p>{enc.status === 'won' ? t('battle.victoryText', { name: monsterName }) : t('battle.lostText', { name: monsterName })}</p>
+            <div className="space-y-3 text-center short:order-first short:space-y-1">
+              <p className="font-display text-3xl font-bold text-wood-dark short:text-2xl">{enc.status === 'won' ? t('battle.victory') : t('battle.lost')}</p>
+              <p className="short:text-sm">{enc.status === 'won' ? t('battle.victoryText', { name: monsterName }) : t('battle.lostText', { name: monsterName })}</p>
               <div className="flex justify-center">
                 <Rewards xp={earned.xp} gold={earned.gold} />
               </div>
               {result?.returning_bonus && <p className="font-bold text-path-dark">{t('review.bonus', result.returning_bonus)}</p>}
               {earned.leveledTo > 0 && <LevelUp level={earned.leveledTo} from={startLevel} />}
+              {answered.length > 0 && <BattleSummary answers={answered} before={before} after={after} uid={uid} />}
             </div>
           )}
 

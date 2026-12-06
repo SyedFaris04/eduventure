@@ -8,6 +8,7 @@ import { useSession } from '../authentication/useSession'
 import { LevelUp, usePlayerLevel } from '../battle/BattlePanel'
 import { AcademyError, answerStep, completeLesson, lessonSolution, noteWriteAttempt, progressKey, startLesson, type CodeLang, type CourseLang, type Lang, type LessonDone, type LessonStart, type LessonStep, type StepAnswer, type StepResult } from './academyApi'
 import { checkWrite } from './checkWrite'
+import { NextActivityCard } from '../learning/NextActivityCard'
 import { fixLine } from './fixLine'
 import { KeyRow } from './KeyRow'
 import { resetRunner, runCode, runnerFor, type RunResult } from './runner/runner'
@@ -35,6 +36,11 @@ export function LessonPlayer({ courseId, lessonId, language, onExit, onNext }: P
   const { startLevel } = usePlayerLevel()
   const queryClient = useQueryClient()
   const { session } = useSession()
+  // Each checked step's first result this session: the Done screen's "x of y right first time".
+  const firstTry = useRef(new Map<string, boolean>())
+  const marked = (id: string) => (correct: boolean) => {
+    if (!firstTry.current.has(id)) firstTry.current.set(id, correct)
+  }
 
   useEffect(() => {
     let live = true
@@ -71,7 +77,10 @@ export function LessonPlayer({ courseId, lessonId, language, onExit, onNext }: P
 
   if (error && !data) return <Notice text={t(error)} onExit={onExit} />
   if (!data) return <p className="p-6 text-center font-display text-wood-dark">{t('common.loading')}</p>
-  if (done) return <Done done={done} from={startLevel} onExit={onExit} onNext={onNext} />
+  if (done) {
+    const tries = [...firstTry.current.values()]
+    return <Done done={done} from={startLevel} firstTry={{ right: tries.filter(Boolean).length, total: tries.length }} uid={session?.user.id} onExit={onExit} onNext={onNext} />
+  }
 
   const step = data.steps[index]
   const last = index === data.steps.length - 1
@@ -100,6 +109,7 @@ export function LessonPlayer({ courseId, lessonId, language, onExit, onNext }: P
           attempt={data.attempt_id}
           language={language}
           alreadySolved={solved}
+          onMarked={marked(step.id)}
           last={last}
           finishing={finishing}
           onError={setError}
@@ -116,6 +126,7 @@ export function LessonPlayer({ courseId, lessonId, language, onExit, onNext }: P
         attempt={data.attempt_id}
         language={language as CodeLang}
         alreadySolved={solved}
+        onMarked={marked(step.id)}
         last={last}
         finishing={finishing}
         onError={setError}
@@ -130,7 +141,7 @@ export function LessonPlayer({ courseId, lessonId, language, onExit, onNext }: P
   )
 }
 
-function StepView({ step, attempt, language, alreadySolved, last, finishing, onError, onContinue }: { step: LessonStep; attempt: string; language: CodeLang; alreadySolved: boolean; last: boolean; finishing: boolean; onError: (k: string | null) => void; onContinue: () => void }) {
+function StepView({ step, attempt, language, alreadySolved, last, finishing, onError, onContinue, onMarked }: { step: LessonStep; attempt: string; language: CodeLang; alreadySolved: boolean; last: boolean; finishing: boolean; onError: (k: string | null) => void; onContinue: () => void; onMarked?: (correct: boolean) => void }) {
   const { t } = useTranslation()
   const editable = step.kind === 'fix' || step.kind === 'write'
   const runnable = runs(language)
@@ -174,6 +185,7 @@ function StepView({ step, attempt, language, alreadySolved, last, finishing, onE
     try {
       const r = await answerStep(attempt, step.id, answer)
       setMarked(r)
+      onMarked?.(r.correct)
       playSfx(r.correct ? 'correct' : 'wrong')
       if (r.correct) setPassed(true)
       // Without a runner, a right fix shows what the fixed program prints.
@@ -200,6 +212,7 @@ function StepView({ step, attempt, language, alreadySolved, last, finishing, onE
     const r = await execute(code)
     if (!r) return
     const c = checkWrite(code, r.stdout, { expected_output: step.expected_output ?? '', must_use: step.must_use })
+    onMarked?.(c.ok)
     if (c.ok) {
       setPassed(true)
       setNote(null)
@@ -320,7 +333,7 @@ function StepView({ step, attempt, language, alreadySolved, last, finishing, onE
 
 const optionText = (step: LessonStep, accepted: string) => step.options?.find((o) => o.id === accepted)?.text ?? accepted
 
-function Done({ done, from, onExit, onNext }: { done: LessonDone; from: number; onExit: () => void; onNext?: () => void }) {
+function Done({ done, from, firstTry, uid, onExit, onNext }: { done: LessonDone; from: number; firstTry: { right: number; total: number }; uid: string | undefined; onExit: () => void; onNext?: () => void }) {
   const { t } = useTranslation()
   return (
     <div className="mx-auto flex max-w-md flex-col items-center gap-4 p-6 text-center">
@@ -339,6 +352,11 @@ function Done({ done, from, onExit, onNext }: { done: LessonDone; from: number; 
         <p className="font-semibold">{t('academy.alreadyEarned')}</p>
       )}
       {done.leveled_up && <LevelUp level={done.totals.level} from={from} />}
+      {firstTry.total > 0 && <p className="font-semibold">{t('academy.firstTry', firstTry)}</p>}
+      {/* Lessons don't change topic mastery: no level lines, only the next step (decision #89). */}
+      <div className="w-full">
+        <NextActivityCard uid={uid} compact />
+      </div>
       <div className="flex flex-wrap justify-center gap-2">
         <Button variant="secondary" onClick={onExit}>
           {t('academy.backToCourse')}

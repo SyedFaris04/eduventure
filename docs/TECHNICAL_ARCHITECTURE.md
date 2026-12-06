@@ -52,6 +52,23 @@ The reasons behind each choice are in [decisions.md](decisions.md), by number.
    - returns the result and the explanation.
 4. The app shows the result. It never computes a reward itself.
 
+## Learning: levels, suggestions and focus
+
+How it works for players, parents and teachers: [LEARNING_SYSTEM.md](LEARNING_SYSTEM.md).
+- **In the app** (decision #89): the six levels (`src/features/learning/mastery.ts`), the paths and their links
+  (`skillTree.ts`), and the suggestion (`next.ts`), from the player's own `topic_mastery` rows.
+- **On the server:**
+  - `my_topics()`: the topics with a question open to the player (internal `topics_for(p_user)`, which uses
+    `pick_question`'s filter);
+  - `set_focus(subject, topic, reason)` and `my_focus()`, over the `learning_focus` table (players can't read it);
+  - `pick_question` reads the focus once per pick (`focus_of`, the newest row) and multiplies that topic's weight by
+    4, or by a teacher quest's 4 when both apply, never both (decision #90); `tests/sql/focus-ok.sql` checks a long
+    focus history doesn't slow it;
+  - `answer_question` returns the answered question's subject and topic, for the battle's end card;
+  - `answer_duel` records practice once per question per day in `duel_practice` (decision #91);
+  - `child_report` adds `mastery` and `available`, and `class_report` adds each student's `mastery`;
+  - `admin_stats` adds `followed` and `returned_weak` per day.
+
 ## Players together
 
 - **Seeing each other:** the room server relays positions and emotes within an island. It checks each player's sign-in
@@ -63,6 +80,8 @@ The reasons behind each choice are in [decisions.md](decisions.md), by number.
 
 - `tidy-friend-messages` (pg_cron, daily at 03:20 Malaysia time) deletes friend messages older than 30 days that
   weren't reported (decision #86).
+- `tidy-duel-practice` (pg_cron, daily at 03:25 Malaysia time) deletes duel practice rows older than 2 days
+  (decision #91).
 
 ## Test layers
 

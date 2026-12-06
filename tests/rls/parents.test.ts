@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { rightAnswer } from './answers'
 
 const url = process.env.VITE_SUPABASE_URL
 const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -78,11 +79,22 @@ describe.skipIf(!url || !key)('parent approval (live project)', () => {
     await child.rpc('note_play')
     const again = (await child.rpc('note_play')).data
     expect(again.minutes_today).toBe(1)
+    // One battle answer, so the report has a mastery row (primary programming: one topic open).
+    await child.from('academic_profiles').insert({ level_id: 'primary', country_code: 'MY', curriculum_id: 'international', language: 'en', subject_ids: ['programming'], goals: [], difficulty: 3 })
+    const { data: fight } = await child.rpc('start_encounter', { p_monster: 'sproutling' })
+    await new Promise((r) => setTimeout(r, 1600))
+    expect((await child.rpc('answer_question', { p_encounter: fight.encounter_id, p_answer: rightAnswer(fight.question.id) })).error).toBeNull()
 
     const report = (await p.rpc('child_report', { p_child: childId })).data
     expect(report.week).toHaveLength(7)
     expect(report.questions).toBeGreaterThanOrEqual(0)
     expect(Array.isArray(report.topics)).toBe(true)
+    // The report includes the child's mastery rows and the topics open to them, for the approved parent only.
+    expect(report.mastery).toHaveLength(1)
+    expect(Object.keys(report.mastery[0]).sort()).toEqual(['attempts', 'correct', 'due_at', 'last_seen', 'mastery', 'strength_days', 'subject_id', 'topic'])
+    expect(report.mastery[0]).toMatchObject({ subject_id: 'programming', attempts: 1, correct: 1 })
+    expect(report.available).toEqual([expect.objectContaining({ subject: 'programming', topic: report.mastery[0].topic, island: 'technology_city' })])
+    expect((await adult.rpc('child_report', { p_child: childId })).error?.message).toMatch(/not your child/i)
     expect((await child.rpc('child_report', { p_child: childId })).error?.message).toMatch(/not your child/i)
 
     expect((await p.rpc('remove_child', { p_child: childId })).error).toBeNull()

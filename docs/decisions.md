@@ -721,3 +721,34 @@ After the website redesign (decision #80), the owner chose the brand for the app
   - move the automated tests to a separate test project.
 
   This keeps decision #14 ("CAPTCHA before public launch").
+
+## 89. The learning rules stay in the app; the server keeps only what must be trusted (2026-12-05)
+
+- **The owner's choice** (Phase 2, option 1): the six levels (`mastery.ts`), the topic order and its links
+  (`skillTree.ts`) and the suggestion's rules (`next.ts`) are TypeScript, in one place. Parents see the same result
+  because their page runs the same code on the rows the server hands over.
+- **The server does only what must be trusted:** which topics have a question open to the player (`topics_for`), the
+  focus and its limits, the duel practice limit, and giving a parent or teacher the rows they may see.
+- **Declined:** SQL copies of the rules, kept in step by a test. If an email report ever needs them, port them then.
+- **Lessons** still don't change mastery: they teach, battles check.
+
+## 90. A suggestion leads into the world: the focus topic comes up 4 times as often (2026-12-05)
+
+- **The owner's choice** (option A): **Go there** sets a focus topic and sails to its island; in a battle's end card
+  and the Knowledge Tree, **Focus on this** sets it without travelling. A practice round outside the world was declined.
+- **The boost:** 4 times as likely in `pick_question`, the same as a teacher's quest. With both, the larger applies
+  (`greatest`), not the product.
+- **Limits:** it ends at the end of the player's own day (their time zone) or after 5 answers on the topic, and when
+  the topic is no longer open to the player (a level or subject change). At most 20 focus changes a day.
+- **Reasons kept:** due, weakest, next, new, and chosen (picked in the tree). Rows are kept so `/admin` can count how
+  many players follow a suggestion and come back to a weak topic within 7 days.
+- **Never a reward or a lock:** a focus only changes which questions come up.
+
+## 91. Duel answers count as practice, once per question per day, with nothing paid (2026-12-05)
+
+- **What counts:** a player's own answer in a friend duel or the arena runs the same mastery and memory-timer update
+  as a battle answer (`record_mastery`).
+- **Once per question per player per local day** (`duel_practice`), so repeating duels can't farm mastery. An
+  unanswered round never counts, because only an answer reaches the code.
+- **Nothing else:** no XP, gold, arena rating, missions, streak days or pet growth (`after_answer` isn't called).
+- **Tidy-up:** `tidy-duel-practice` (pg_cron, daily at 03:25 Malaysia time) deletes rows older than 2 days.

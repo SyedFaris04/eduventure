@@ -2,18 +2,21 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ShieldCheck, Smartphone, Target, ThumbsUp, Users } from 'lucide-react'
+import { Compass, ShieldCheck, Smartphone, Target, ThumbsUp, Users } from 'lucide-react'
 import { Button, buttonClasses, Field, Panel, Select } from '../../components/ui'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { FormMessage } from '../authentication/AuthLayout'
 import { useSession } from '../authentication/useSession'
 import { supabase } from '../../services/supabase'
 import { peekPendingCode, rememberParentCode, takePendingCode } from './pendingCode'
+import { SubjectLevels } from '../learning/SubjectLevels'
+import { nextActivity, type AvailableTopic } from '../learning/next'
+import type { TopicRow } from '../learning/mastery'
 
 export type Kid = { child_id: string; name: string | null; daily_limit: number | null; visible?: boolean; board_writing?: boolean; friend_chat?: boolean }
 export type ChildClass = { class_id: string; name: string; school: string | null }
 export type TopicTp = { subject: string; topic: string; answers: number; tp: number | null }
-export type Report = { week: { day: string; minutes: number; played: boolean }[]; questions: number; correct: number; lessons: number; strong: string[]; practise: string[]; streak: number; topics?: TopicTp[] }
+export type Report = { week: { day: string; minutes: number; played: boolean }[]; questions: number; correct: number; lessons: number; strong: string[]; practise: string[]; streak: number; topics?: TopicTp[]; mastery?: TopicRow[]; available?: AvailableTopic[] }
 const LIMITS = [30, 60, 90, 120]
 
 type ViewProps = {
@@ -120,6 +123,13 @@ export function ParentView({ session, code, kids, reports, classes, busy, onAppr
                         ))
                       : t('parents.nothingYet')}
                   </p>
+                  {r.mastery && r.mastery.length > 0 && (
+                    <section className="mt-2 flex flex-col gap-1">
+                      <h4 className="font-semibold">{t('parents.levels')}</h4>
+                      <SubjectLevels rows={r.mastery} />
+                    </section>
+                  )}
+                  <ChildNext name={k.name ?? '—'} report={r} />
                   {r.topics && r.topics.length > 0 && (
                     <div className="mt-2 overflow-x-auto">
                       <table className="w-full text-start text-sm">
@@ -298,5 +308,17 @@ export function ParentPage() {
         />
       </div>
     </main>
+  )
+}
+
+/** The child's suggested next topic, worked out with the same rules as their own card; no button for the parent. */
+function ChildNext({ name, report }: { name: string; report: Report }) {
+  const { t } = useTranslation()
+  const next = report.mastery && report.available ? nextActivity({ rows: report.mastery, topics: report.available }) : null
+  if (!next) return null
+  return (
+    <p className="flex items-center gap-1 font-semibold">
+      <Compass size={14} className="text-wood-dark" aria-hidden /> {t('parents.next', { name, topic: next.topic })}
+    </p>
   )
 }

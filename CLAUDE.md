@@ -4,6 +4,7 @@ Educational multiplayer RPG for primary-school to university learners. Web (Reac
 
 - Roadmap and phase order: `docs/ROADMAP.md`. Current phase task list: `docs/phases/phase-N.md`.
 - Architecture decisions: `docs/decisions.md`. Add an entry when a decision is hard to reverse.
+- How learning is tracked (levels, memory timer, suggestions, focus, duel practice, what parents and teachers see): `docs/LEARNING_SYSTEM.md`. Keep it true when those rules change.
 - Improvement roadmap and feature status: `docs/AUDIT-2026-11-28.md`. **Development tracker: `docs/TRACKER.md`** — update it at the end of every session (owner's standing instruction, 2026-11-28): phase, implemented, tested, implemented-but-untested, modified features, bugs found and fixed, blockers, files, database/security changes, performance, and the three most important next tasks. Never list planned work as implemented.
 - Visual reference: `docs/reference/isometric-style.jpg` (mood only, never ship or copy it). Loading art: `public/assets/loading/eduventure-loading.png` (owner's own artwork).
 

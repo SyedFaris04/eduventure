@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}} tewas!",
     "flawless": "Sempurna!",
-    "inARow": "{{count}} betul berturut-turut!"
+    "inARow": "{{count}} betul berturut-turut!",
+    "summary": {
+      "right": "{{right}} daripada {{total}} betul",
+      "rose": "↑ {{level}}",
+      "revise": "Ulang kaji: {{topic}}"
+    }
   },
   "library": {
     "title": "Perpustakaan Akademik",
@@ -899,7 +904,8 @@
     "tray": "Perkataan",
     "matchHint": "Ketik satu perkataan, kemudian maksudnya. Ketik pasangan sekali lagi untuk membatalkannya.",
     "beta": "Beta",
-    "betaNote": "Masih disemak. Beritahu kami jika anda nampak kesilapan!"
+    "betaNote": "Masih disemak. Beritahu kami jika anda nampak kesilapan!",
+    "firstTry": "{{right}} daripada {{total}} langkah betul pada cubaan pertama"
   },
   "hall": {
     "title": "Dewan Bahasa",
@@ -1114,7 +1120,9 @@
     "leaveClass": "Keluarkan {{child}} daripada {{name}}",
     "letOthersSee": "Benarkan pemain lain melihat anak ini",
     "boardWriting": "Boleh menulis di papan kem",
-    "friendChat": "Sembang kawan (kawan ditambah melalui kod; bawah 13 tahun: frasa sedia ada sahaja)"
+    "friendChat": "Sembang kawan (kawan ditambah melalui kod; bawah 13 tahun: frasa sedia ada sahaja)",
+    "levels": "Penguasaan mengikut subjek",
+    "next": "Seterusnya untuk {{name}}: {{topic}}"
   },
   "settings": {
     "title": "Tetapan",
@@ -1188,7 +1196,12 @@
       "due": "Pilih tarikh akhir mulai hari ini.",
       "target": "Pilih antara 5 hingga 30 jawapan betul.",
       "failed": "Ada masalah. Sila cuba lagi."
-    }
+    },
+    "mastery": "Penguasaan",
+    "csv": "Muat turun CSV",
+    "noMastery": "Belum ada penguasaan: murid perlu menjawab soalan dahulu",
+    "subject": "Subjek",
+    "csvOnWeb": "Untuk memuat turun CSV, buka halaman guru dalam pelayar web."
   },
   "classes": {
     "title": "Kelas saya",
@@ -1981,11 +1994,9 @@
     "dueNone": "Tiada apa-apa untuk diulang kaji sekarang.",
     "mastered": "Topik yang dikuasai: {{n}}",
     "subjects": "Subjek, paling kuat dahulu",
-    "next": "Cadangan seterusnya: {{topic}}",
-    "nextHow": "Lawan raksasa atau buka Perpustakaan untuk berlatih.",
     "empty": "Jawab beberapa soalan dalam pertarungan dan kemajuan anda akan muncul di sini.",
     "subject": "Subjek",
-    "locked": "Dibuka apabila {{topic}} mencapai Semakin baik",
+    "locked": "Paling sesuai selepas {{topic}} mencapai Semakin baik",
     "levelHelp": "Topik naik tahap dengan banyak percubaan dan dengan mengingatinya beberapa hari kemudian, bukan daripada satu jawapan bertuah.",
     "level": {
       "not_started": "Belum bermula",
@@ -2011,7 +2022,35 @@
       "genes": "Gen dan pewarisan",
       "code": "Pengekodan",
       "words": "Perkataan dan penulisan"
-    }
+    },
+    "next": {
+      "title": "Seterusnya untuk anda",
+      "reason": {
+        "due": "Masa untuk ulang kaji: kali terakhir berlatih {{days}} hari lalu",
+        "weakest": "Topik paling lemah anda: {{right}} daripada {{tried}} betul",
+        "next": "Seterusnya dalam laluan anda, selepas {{after}}",
+        "new": "Sesuatu yang baharu untuk dicuba",
+        "dueToday": "Masa untuk ulang kaji: berlatih hari ini",
+        "dueYesterday": "Masa untuk ulang kaji: kali terakhir berlatih semalam"
+      },
+      "go": "Pergi ke sana",
+      "focus": "Fokus pada ini",
+      "focusing": "Fokus: {{topic}}, di {{island}}",
+      "empty": "Menangi pertarungan untuk melihat apa yang perlu dipelajari seterusnya",
+      "failed": "Fokus tidak dapat ditetapkan. Cuba lagi nanti.",
+      "nothing": "Tiada cadangan buat masa ini: teruskan bertarung supaya topik anda kekal segar"
+    },
+    "after": "Selepas {{paths}}",
+    "nextMarker": "Seterusnya",
+    "sheet": {
+      "right": "{{right}} daripada {{tried}} betul",
+      "due": "Perlu diulang kaji pada {{date}}",
+      "returning": "Raksasa yang kembali membawanya semula di {{island}}",
+      "objectives": "Apa yang anda akan pelajari",
+      "quests": "Misi kelas",
+      "notAtLevel": "Belum pada tahap anda"
+    },
+    "parentCanSee": "Ibu bapa anda boleh melihat tahap anda dan langkah seterusnya."
   },
   "journal": {
     "title": "Jurnal Pengembaraan",

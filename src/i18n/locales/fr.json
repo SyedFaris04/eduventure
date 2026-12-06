@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}} vaincu !",
     "flawless": "Parfait !",
-    "inARow": "{{count}} bonnes réponses d'affilée !"
+    "inARow": "{{count}} bonnes réponses d'affilée !",
+    "summary": {
+      "right": "{{right}} sur {{total}} justes",
+      "rose": "↑ {{level}}",
+      "revise": "À réviser : {{topic}}"
+    }
   },
   "library": {
     "title": "Bibliothèque",
@@ -899,7 +904,8 @@
     "tray": "Mots",
     "matchHint": "Touche un mot, puis son sens. Touche une paire à nouveau pour l'annuler.",
     "beta": "Bêta",
-    "betaNote": "Encore en vérification. Dis-nous si tu vois une erreur !"
+    "betaNote": "Encore en vérification. Dis-nous si tu vois une erreur !",
+    "firstTry": "{{right}} étapes sur {{total}} réussies du premier coup"
   },
   "hall": {
     "title": "Salle des langues",
@@ -1114,7 +1120,9 @@
     "leaveClass": "Retirer {{child}} de {{name}}",
     "letOthersSee": "Laisser les autres joueurs voir cet enfant",
     "boardWriting": "Peut écrire sur les tableaux du camp",
-    "friendChat": "Discussion entre amis (amis ajoutés par code ; moins de 13 ans : phrases toutes faites seulement)"
+    "friendChat": "Discussion entre amis (amis ajoutés par code ; moins de 13 ans : phrases toutes faites seulement)",
+    "levels": "Maîtrise par matière",
+    "next": "Ensuite pour {{name}} : {{topic}}"
   },
   "settings": {
     "title": "Réglages",
@@ -1188,7 +1196,12 @@
       "due": "Choisissez une échéance à partir d’aujourd’hui.",
       "target": "Choisissez entre 5 et 30 bonnes réponses.",
       "failed": "Un problème est survenu. Réessayez."
-    }
+    },
+    "mastery": "Maîtrise",
+    "csv": "Télécharger le CSV",
+    "noMastery": "Pas encore de maîtrise : les élèves doivent d'abord répondre à des questions",
+    "subject": "Matière",
+    "csvOnWeb": "Pour télécharger un CSV, ouvre la page enseignant dans un navigateur web."
   },
   "classes": {
     "title": "Mes classes",
@@ -1981,11 +1994,9 @@
     "dueNone": "Rien à réviser pour le moment.",
     "mastered": "Thèmes maîtrisés : {{n}}",
     "subjects": "Matières, de la plus forte à la plus faible",
-    "next": "À faire ensuite : {{topic}}",
-    "nextHow": "Affronte des monstres ou ouvre la Bibliothèque pour t’entraîner.",
     "empty": "Réponds à quelques questions en combat et tes progrès apparaîtront ici.",
     "subject": "Matière",
-    "locked": "S’ouvre quand {{topic}} atteint En progrès",
+    "locked": "Idéal après que {{topic}} atteint En progrès",
     "levelHelp": "Les thèmes montent avec beaucoup d’essais et en s’en souvenant des jours plus tard, jamais grâce à une seule réponse chanceuse.",
     "level": {
       "not_started": "Pas commencé",
@@ -2011,7 +2022,35 @@
       "genes": "Gènes et hérédité",
       "code": "Programmation",
       "words": "Mots et écriture"
-    }
+    },
+    "next": {
+      "title": "Pour toi ensuite",
+      "reason": {
+        "due": "À réviser : dernière pratique il y a {{days}} jours",
+        "weakest": "Ton sujet le plus faible : {{right}} sur {{tried}} justes",
+        "next": "Suivant sur ton parcours, après {{after}}",
+        "new": "Quelque chose de nouveau à essayer",
+        "dueToday": "À réviser : pratiqué aujourd'hui",
+        "dueYesterday": "À réviser : dernière pratique hier"
+      },
+      "go": "Y aller",
+      "focus": "Me concentrer sur ceci",
+      "focusing": "Objectif : {{topic}}, à {{island}}",
+      "empty": "Gagne un combat pour voir quoi apprendre ensuite",
+      "failed": "Impossible de fixer l'objectif. Réessaie plus tard.",
+      "nothing": "Rien à proposer pour l'instant : continue à combattre pour garder tes sujets frais"
+    },
+    "after": "Après {{paths}}",
+    "nextMarker": "Suivant",
+    "sheet": {
+      "right": "{{right}} sur {{tried}} justes",
+      "due": "À réviser le {{date}}",
+      "returning": "Les monstres de retour le ramènent à {{island}}",
+      "objectives": "Ce que tu vas apprendre",
+      "quests": "Quêtes de classe",
+      "notAtLevel": "Pas encore à ton niveau"
+    },
+    "parentCanSee": "Ton parent peut voir tes niveaux et la suite."
   },
   "journal": {
     "title": "Journal d'aventure",

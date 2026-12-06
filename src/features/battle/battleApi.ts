@@ -39,6 +39,9 @@ export type AnswerResult = {
   returning_bonus?: { xp: number; gold: number } | null
   /** 'taught' when the player was right over the pet's wrong guess; 'both' when both were right. */
   pet?: 'taught' | 'both' | null
+  /** The question's subject and topic, sent only after answering (the end card's learning summary). */
+  subject: string
+  topic: string
   state: EncounterState
 }
 

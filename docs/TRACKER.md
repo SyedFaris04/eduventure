@@ -4,6 +4,52 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Sessions 5–6 Dec 2026: Phase 2 finished (educational intelligence)
+
+**1. Current phase:** Phase 2 (educational intelligence), on branch `phase2-learning`. Design
+`docs/superpowers/specs/2026-12-05-learning-intelligence-design.md` and plan
+`docs/superpowers/plans/2026-12-05-learning-intelligence.md`, both approved by the owner. The owner chose: a suggestion
+leads into the world (option A), and the learning rules stay in the app (option 1).
+
+**2. Implemented this session** (how it works: [LEARNING_SYSTEM.md](LEARNING_SYSTEM.md)):
+- **"Next for you"** on Home, the phone lobby, My learning, the battle end card and the lesson end: one topic and why.
+  **Go there** sets a focus topic, boosted 4× in battles until the player's day ends or 5 answers (decision #90).
+  WORKING.
+- **Learning summary** in the battle end card (x of y right, up to 3 topics with their level, one to revise) and at
+  the end of a lesson (steps right first time). WORKING.
+- **Duel answers count as practice,** once per question per day, with no rewards (decision #91). WORKING.
+- **Knowledge Tree:** links between paths, a Next marker, and a sheet for every topic with **Focus on this**; nothing
+  is locked. WORKING.
+- **Parents** see mastery by subject and the child's next topic; the child is told. WORKING.
+- **Teachers** get a Mastery grid per subject and a CSV download (on the website; the Android app points there).
+  WORKING on the web; the CSV in the APK is NOT IMPLEMENTED by design.
+- **`/admin`** counts players who follow a suggestion and come back to a weak topic within 7 days. WORKING.
+- **Docs:** `LEARNING_SYSTEM.md`, decisions #89–91, the architecture notes, the changelog.
+- **Fixed after the whole-branch review:** question picking slowed as focus history grew; "0 days ago"; a misleading
+  empty suggestion; the CSV button in the Android app.
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 742 passed and 1 skipped;
+- build, and `pages ok`;
+- all 37 server test files (217 tests);
+- all 16 online browser test files (40 tests);
+- offline and website browser tests, 6 passed;
+- security check `problems: 0`, and the new `focus-ok.sql` check `ok=t`.
+
+**4. Left for later (noted by the review, not fixed):**
+- the class report also sends each topic's last-practised time, which the grid doesn't use;
+- `/admin`'s "Followed a suggestion" also counts topics chosen in the tree, and "Back to a weak topic" is always 0
+  for today (it counts 1–7 days later);
+- the battle summary doesn't name the island when the suggestion is elsewhere (it shows after **Focus on this**);
+- while a focus is active, Home has no button to sail to it;
+- the topic sheet says "Not at your level yet" while the topics are still loading;
+- boss battles have no learning summary;
+- a player whose subjects have no skill tree, and who has tried every open topic, sees "Nothing to suggest right now"
+  until a topic is due (usually a day or two).
+
+**5. Still to do (owner):** as after Phase 1: custom SMTP, the backup check, naming moderators, the real-phone test,
+a lawyer's check of Privacy and Terms, and the guest sign-in limit.
+
 ## Session 5 Dec 2026 (part 3): Phase 1 finished (public readiness)
 
 **1. Current phase:** Phase 1 (reliability and public readiness), on branch `phase1-readiness`. The owner decided:

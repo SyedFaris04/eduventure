@@ -622,7 +622,12 @@
     },
     "finisher": "{{name}} defeated!",
     "flawless": "Flawless!",
-    "inARow": "{{count}} right in a row!"
+    "inARow": "{{count}} right in a row!",
+    "summary": {
+      "right": "{{right}} of {{total}} right",
+      "rose": "↑ {{level}}",
+      "revise": "Revise: {{topic}}"
+    }
   },
   "library": {
     "title": "Academic Library",
@@ -899,7 +904,8 @@
     "tray": "Words",
     "matchHint": "Tap a word, then its meaning. Tap a pair again to undo it.",
     "beta": "Beta",
-    "betaNote": "Still being checked. Tell us if you spot a mistake!"
+    "betaNote": "Still being checked. Tell us if you spot a mistake!",
+    "firstTry": "{{right}} of {{total}} steps right first time"
   },
   "hall": {
     "title": "Language Hall",
@@ -1114,7 +1120,9 @@
     "leaveClass": "Take {{child}} out of {{name}}",
     "letOthersSee": "Let other players see this child",
     "boardWriting": "Can write on camp boards",
-    "friendChat": "Friend chat (friends added by code; under 13: ready-made phrases only)"
+    "friendChat": "Friend chat (friends added by code; under 13: ready-made phrases only)",
+    "levels": "Mastery by subject",
+    "next": "Next for {{name}}: {{topic}}"
   },
   "settings": {
     "title": "Settings",
@@ -1188,7 +1196,12 @@
       "due": "Choose a due date from today on.",
       "target": "Choose between 5 and 30 right answers.",
       "failed": "Something went wrong. Please try again."
-    }
+    },
+    "mastery": "Mastery",
+    "csv": "Download CSV",
+    "noMastery": "No mastery yet: students need to answer questions first",
+    "subject": "Subject",
+    "csvOnWeb": "To download a CSV, open the teacher page in a web browser."
   },
   "classes": {
     "title": "My classes",
@@ -1981,11 +1994,9 @@
     "dueNone": "Nothing to revise right now.",
     "mastered": "Mastered topics: {{n}}",
     "subjects": "Subjects, strongest first",
-    "next": "Recommended next: {{topic}}",
-    "nextHow": "Battle monsters or open the Library to practise it.",
     "empty": "Answer a few questions in battle and your progress appears here.",
     "subject": "Subject",
-    "locked": "Opens when {{topic}} reaches Improving",
+    "locked": "Best after {{topic}} reaches Improving",
     "levelHelp": "Topics move up with many tries and by remembering them days later, never from one lucky answer.",
     "level": {
       "not_started": "Not started",
@@ -2011,7 +2022,35 @@
       "genes": "Genes and inheritance",
       "code": "Coding",
       "words": "Words and writing"
-    }
+    },
+    "next": {
+      "title": "Next for you",
+      "reason": {
+        "due": "Due for revision: last practised {{days}} days ago",
+        "weakest": "Your weakest topic: {{right}} of {{tried}} right",
+        "next": "Next in your path, after {{after}}",
+        "new": "Something new to try",
+        "dueToday": "Due for revision: practised today",
+        "dueYesterday": "Due for revision: last practised yesterday"
+      },
+      "go": "Go there",
+      "focus": "Focus on this",
+      "focusing": "Focus: {{topic}}, on {{island}}",
+      "empty": "Win a battle to see what to learn next",
+      "failed": "The focus couldn't be set. Try again later.",
+      "nothing": "Nothing to suggest right now: keep battling to keep your topics fresh"
+    },
+    "after": "After {{paths}}",
+    "nextMarker": "Next",
+    "sheet": {
+      "right": "{{right}} of {{tried}} right",
+      "due": "Due for revision on {{date}}",
+      "returning": "Returning monsters bring it back on {{island}}",
+      "objectives": "What you'll learn",
+      "quests": "Class quests",
+      "notAtLevel": "Not at your level yet"
+    },
+    "parentCanSee": "Your parent can see your levels and what's next."
   },
   "journal": {
     "title": "Adventure Journal",

@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import { rightAnswer, wrongAnswer } from './answers'
+import { byId, rightAnswer, wrongAnswer } from './answers'
 
 const url = process.env.VITE_SUPABASE_URL
 const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -112,6 +112,17 @@ describe.skipIf(!configured)('battles (live project)', () => {
     expect((await a.from('questions').select('*')).data ?? []).toEqual([])
     expect((await a.rpc('pick_question', { p_user: (await a.auth.getUser()).data.user!.id })).error).not.toBeNull()
     expect((await a.from('player_wallets').update({ gold: 9999 }).eq('gold', 0).select()).data ?? []).toEqual([])
+  })
+
+  it('an answer says which subject and topic it was (after answering, never before)', async () => {
+    const { data: s } = await a.rpc('start_encounter', { p_monster: 'sproutling' })
+    expect(JSON.stringify(s.question)).not.toContain('"topic"')
+    await wait(1600)
+    const { data, error } = await a.rpc('answer_question', { p_encounter: s.encounter_id, p_answer: rightAnswer(s.question.id) })
+    expect(error).toBeNull()
+    expect(data.subject).toBe(byId.get(s.question.id)!.subject)
+    expect(data.topic).toBe(byId.get(s.question.id)!.topic)
+    expect(data.topic.length).toBeGreaterThan(0)
   })
 
   it('a Doctoral player gets general questions, and a repeat within 24 h pays 0 XP', { timeout: 120_000 }, async () => {

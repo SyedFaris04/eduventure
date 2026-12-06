@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { Capacitor } from '@capacitor/core'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Archive, Copy, GraduationCap, MessageCircle, Trash2, UserMinus } from 'lucide-react'
+import { Archive, Copy, Download, GraduationCap, MessageCircle, Trash2, UserMinus } from 'lucide-react'
 import { Button, buttonClasses, Field, Panel, Select } from '../../components/ui'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { FormMessage } from '../authentication/AuthLayout'
@@ -10,12 +11,15 @@ import { useSession } from '../authentication/useSession'
 import { supabase } from '../../services/supabase'
 import { whatsappLink } from '../parents/links'
 import { saveReturnTo } from '../parents/pendingCode'
+import type { TopicRow } from '../learning/mastery'
+import { MasteryGrid } from './MasteryGrid'
+import { masteryCsv, type GridStudent } from './masteryCsv'
 
 export type TeacherClass = { id: string; name: string; school: string | null; code: string; members: number }
 export type CatalogTopic = { subject: string; topic: string; questions: number; curriculum: { system: string; subject: string; years: number[] } | null }
 export type ClassReport = {
   quests: { id: string; subject: string; topic: string; tp: number | null; target: number; due_on: string; finished: number }[]
-  students: { student_id: string; name: string | null; days: number; questions: number; correct: number; quests: { quest_id: string; progress: number }[] }[]
+  students: { student_id: string; name: string | null; days: number; questions: number; correct: number; quests: { quest_id: string; progress: number }[]; mastery?: TopicRow[] }[]
 }
 export type NewQuest = { subject: string; topic: string; tp: number | null; target: number; due: string }
 
@@ -45,6 +49,8 @@ export function TeacherView(p: ViewProps) {
   const [tp, setTp] = useState('')
   const [target, setTarget] = useState('10')
   const [due, setDue] = useState(inAWeek)
+  const [tab, setTab] = useState<'students' | 'mastery'>('students')
+  const [subject, setSubject] = useState<string | null>(null)
 
   if (p.session === 'none')
     return (
@@ -167,6 +173,24 @@ export function TeacherView(p: ViewProps) {
             </ul>
           )}
 
+          <div role="tablist" className="flex gap-2">
+            {(['students', 'mastery'] as const).map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={tab === id}
+                onClick={() => setTab(id)}
+                className={`rounded-xl border-[3px] px-4 py-1 font-display font-semibold ${tab === id ? 'border-wood-dark bg-gold' : 'border-wood/40 bg-cream/90'}`}
+              >
+                {t(`teacher.${id}`)}
+              </button>
+            ))}
+          </div>
+
+          {tab === 'mastery' && <MasteryView className={cls.name} students={p.report.students} subject={subject} onSubject={setSubject} />}
+
+          {tab === 'students' && (
           <div className="overflow-x-auto">
             <table aria-label={t('teacher.students')} className="w-full text-sm">
               <thead>
@@ -213,6 +237,7 @@ export function TeacherView(p: ViewProps) {
               </tbody>
             </table>
           </div>
+          )}
           <p className="text-xs text-wood-dark/80">{t('teacher.privacy')}</p>
         </Panel>
       )}
@@ -287,5 +312,50 @@ export function TeacherPage() {
         />
       </div>
     </main>
+  )
+}
+
+/** The class's topic-by-student mastery grid for one subject, and the same as a CSV file (built in the browser). */
+function MasteryView({ className, students, subject, onSubject }: { className: string; students: ClassReport['students']; subject: string | null; onSubject: (s: string) => void }) {
+  const { t } = useTranslation()
+  const grid: GridStudent[] = students.map((s) => ({ name: s.name, questions: s.questions, correct: s.correct, mastery: s.mastery ?? [] }))
+  const rows = grid.flatMap((s) => s.mastery)
+  // Subjects with the most practice first; the grid opens on the busiest.
+  const subjects = [...new Set(rows.map((r) => r.subject_id))].sort((a, b) => rows.filter((r) => r.subject_id === b).length - rows.filter((r) => r.subject_id === a).length)
+  const shown = subject && subjects.includes(subject) ? subject : subjects[0]
+  if (!shown) return <p className="text-sm text-wood-dark/80">{t('teacher.noMastery')}</p>
+
+  function download() {
+    const csv = masteryCsv(grid, shown, (l) => t(`learning.level.${l}`))
+    // A byte-order mark so spreadsheet apps read names in any script as UTF-8.
+    const url = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${className.replace(/[\\/:*?"<>|]/g, '-')}-${new Date().toLocaleDateString('en-CA')}.csv`
+    a.click()
+    URL.revokeObjectURL(url)
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-end gap-2">
+        <Select label={t('teacher.subject')} value={shown} onChange={(e) => onSubject(e.target.value)}>
+          {subjects.map((id) => (
+            <option key={id} value={id}>
+              {t(`battle.subject.${id}`, { defaultValue: id })}
+            </option>
+          ))}
+        </Select>
+        {/* The Android app's web view can't save a blob download, so the file comes from the website instead. */}
+        {Capacitor.isNativePlatform() ? (
+          <p className="text-xs text-wood-dark/80">{t('teacher.csvOnWeb')}</p>
+        ) : (
+          <Button variant="secondary" onClick={download}>
+            <Download size={16} aria-hidden /> {t('teacher.csv')}
+          </Button>
+        )}
+      </div>
+      <MasteryGrid students={grid} subject={shown} />
+    </div>
   )
 }

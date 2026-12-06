@@ -64,7 +64,8 @@ export function weekly(answers: { correct: boolean; created_at: string }[], now 
   return { thisWeek: week(0, 7), lastWeek: week(7, 14) }
 }
 
-export type Path = { id: string; topics: string[] }
+/** `after`: ids of paths in the same subject that usually come first (a suggestion, never a lock). */
+export type Path = { id: string; topics: string[]; after?: string[] }
 
 /**
  * A subject's skill tree from its rows: each topic opens once the one before it reaches Improving (brief, part 5.3).
