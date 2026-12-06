@@ -15,7 +15,7 @@ replaces the review of 30 Nov 2026; its findings still hold, and what changed si
 | A lesson | 25 | 10 | Once per lesson; replays pay nothing (they still count for missions) |
 | **Daily missions (3, chosen per player)** | **75–80** | **37–39** | Each once per day |
 | The Returning revision mission (while topics are due) | 30 | 15 | Once per day |
-| **Weekly missions (3, chosen per player)** | **280–320** | **140–160** | Each once per week |
+| **Weekly missions (3, chosen per player)** | **290–320** | **145–160** | Each once per week |
 | The story (25 quests) | 1,630 in all | 1,240 in all | Once |
 | Treasure chests (15) | 150 in all | 300 in all | Once each |
 | The gold mine on My island | — | 4–12 an hour | Stops at 40–160 until collected |
@@ -36,7 +36,7 @@ learning, one recent and one new.
 | Harvest 25 times | 90 / 45 |
 | Finish 3 story quests | 80 / 40 |
 
-  A week's three pay 120 plus two activity missions (80–100 each), so 280–320 XP. The old fixed three paid 300.
+  A week's three pay 120 plus two different activity missions (80–100 each), so 290–320 XP. The old fixed three paid 300.
 
 **Festival missions** pay festival tokens as well as a little XP and gold. For example, Chinese New Year:
 - the daily one: 10 XP, 5 gold and 2 tokens;

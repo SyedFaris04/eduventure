@@ -627,7 +627,8 @@
       "right": "{{total}} 問中 {{right}} 問正解",
       "rose": "↑ {{level}}",
       "revise": "復習：{{topic}}"
-    }
+    },
+    "missionDoneAny": "ミッション達成！ホームで受け取ろう。"
   },
   "library": {
     "title": "学習ライブラリー",

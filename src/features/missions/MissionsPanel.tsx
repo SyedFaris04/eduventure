@@ -8,6 +8,7 @@ import { supabase } from '../../services/supabase'
 import { festivalsKey } from '../festival/festivalApi'
 import { untilLabel, type FestivalKind } from '../festival/festivalRules'
 import { StreakBox, type Streak } from './StreakBox'
+import { missionTitle } from './missionTitle'
 
 export type Mission = {
   id: string
@@ -95,14 +96,7 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
     await queryClient.invalidateQueries({ queryKey: ['missions', uid] })
   }
 
-  const title = (m: Mission) =>
-    m.festival
-      ? t(`missions.festival.${m.template_id.split('_').at(-1)}`, { festival: t(`festival.name.${m.festival}`), target: m.target })
-      : t(`missions.${m.template_id}`, {
-          target: m.target,
-          subject: m.subject ? t(`battle.subject.${m.subject}`, { defaultValue: m.subject }) : t('missions.anySubject'),
-          island: m.island ? t(`regions.${m.island}.name`) : '',
-        })
+  const title = (m: Mission) => missionTitle(t, m)
   const normal = missions.data?.filter((m) => !m.festival) ?? []
   const festivals = [...new Set(missions.data?.flatMap((m) => (m.festival ? [m.festival] : [])))]
 

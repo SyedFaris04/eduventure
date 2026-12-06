@@ -627,7 +627,8 @@
       "right": "{{right}} of {{total}} right",
       "rose": "↑ {{level}}",
       "revise": "Revise: {{topic}}"
-    }
+    },
+    "missionDoneAny": "Mission complete! Claim it on Home."
   },
   "library": {
     "title": "Academic Library",

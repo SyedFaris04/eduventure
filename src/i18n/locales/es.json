@@ -627,7 +627,8 @@
       "right": "{{right}} de {{total}} correctas",
       "rose": "↑ {{level}}",
       "revise": "Repasa: {{topic}}"
-    }
+    },
+    "missionDoneAny": "¡Misión completada! Reclámala en Inicio."
   },
   "library": {
     "title": "Biblioteca académica",

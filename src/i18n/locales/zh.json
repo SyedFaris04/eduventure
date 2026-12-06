@@ -627,7 +627,8 @@
       "right": "{{total}} 题答对 {{right}} 题",
       "rose": "↑ {{level}}",
       "revise": "复习：{{topic}}"
-    }
+    },
+    "missionDoneAny": "任务完成！到主页领取奖励。"
   },
   "library": {
     "title": "学术图书馆",

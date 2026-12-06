@@ -627,7 +627,8 @@
       "right": "{{right}} daripada {{total}} betul",
       "rose": "↑ {{level}}",
       "revise": "Ulang kaji: {{topic}}"
-    }
+    },
+    "missionDoneAny": "Misi selesai! Tuntut di Laman Utama."
   },
   "library": {
     "title": "Perpustakaan Akademik",

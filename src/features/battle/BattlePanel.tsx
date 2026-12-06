@@ -16,6 +16,8 @@ import { playSfx } from '../../audio/engine'
 import { FINISHER } from '../../world3d/finisher'
 import { answerQuestion, askFifty, BattleError, fleeEncounter, startEncounter, type AnswerPayload, type AnswerResult, type EncounterState } from './battleApi'
 import type { PublicQuestion } from './questionSchema'
+import { missionTitle } from '../missions/missionTitle'
+import type { Mission } from '../missions/MissionsPanel'
 import { BattleSummary } from './BattleSummary'
 import type { Answered } from './summary'
 import { masteryKey, masteryRows, myFocusKey } from '../learning/focusApi'
@@ -305,15 +307,22 @@ export function Rewards({ xp, gold }: { xp: number; gold: number }) {
   )
 }
 
+/** "Mission complete" for each mission this answer finished, named from today's missions when they're loaded. */
 export function MissionNotes({ ids }: { ids?: string[] }) {
   const { t } = useTranslation()
+  const queryClient = useQueryClient()
+  const uid = useSession().session?.user.id
+  const today = queryClient.getQueryData<Mission[]>(['missions', uid])
   return (
     <>
-      {ids?.map((id) => (
-        <p key={id} className="flex items-center gap-2 rounded-xl border-2 border-wood-dark bg-gold/60 px-3 py-1 text-sm font-bold">
-          <Gift size={16} aria-hidden /> {t('battle.missionDone', { name: t(`missions.${id}`, { subject: t('missions.anySubject') }) })}
-        </p>
-      ))}
+      {ids?.map((id) => {
+        const m = today?.find((x) => x.template_id === id)
+        return (
+          <p key={id} className="flex items-center gap-2 rounded-xl border-2 border-wood-dark bg-gold/60 px-3 py-1 text-sm font-bold">
+            <Gift size={16} aria-hidden /> {m ? t('battle.missionDone', { name: missionTitle(t, m) }) : t('battle.missionDoneAny')}
+          </p>
+        )
+      })}
     </>
   )
 }

@@ -764,13 +764,15 @@ After the website redesign (decision #80), the owner chose the brand for the app
   A new player's recent mission is the battle one.
 - **Only doable missions** (`mission_doable`):
   - no story mission once the story is finished;
-  - no visit mission without a friend whose island is open, or when a parent has turned visits off;
+  - no visit mission for now: visiting needs the friend's island code, which the game gives no way to share, so the
+    "Visit a friend's island" mission is out of the pool until the friend list can open a friend's island (its
+    counting is built);
   - a subject mission only names a subject with questions open to the player.
 
   No duel missions: an opponent can't be promised, and there are no fake players.
 - **One swap a day:** an unfinished daily mission can be traded for another doable one of the same pool, never one
   already offered that day, by the player's own day. Progress starts again. Weekly missions can't be swapped.
-- **Pay is unchanged:** a day pays 75–80 XP and a week 280–320, and each mission pays once a period
+- **Pay is unchanged:** a day pays 75–80 XP and a week 290–320, and each mission pays once a period
   ([REWARD_ECONOMY.md](REWARD_ECONOMY.md)).
 - **Kept:** the Returning revision mission is still a fourth daily mission while topics are due (#29); festival
   missions are unchanged. Missions made before the change stay for their day or week.

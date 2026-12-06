@@ -627,7 +627,8 @@
       "right": "{{right}} من {{total}} صحيحة",
       "rose": "↑ {{level}}",
       "revise": "راجع: {{topic}}"
-    }
+    },
+    "missionDoneAny": "اكتملت المهمة! استلم مكافأتها من الرئيسية."
   },
   "library": {
     "title": "المكتبة الأكاديمية",

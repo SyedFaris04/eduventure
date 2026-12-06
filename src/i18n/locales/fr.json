@@ -627,7 +627,8 @@
       "right": "{{right}} sur {{total}} justes",
       "rose": "↑ {{level}}",
       "revise": "À réviser : {{topic}}"
-    }
+    },
+    "missionDoneAny": "Mission accomplie ! Récupère-la sur l'accueil."
   },
   "library": {
     "title": "Bibliothèque",

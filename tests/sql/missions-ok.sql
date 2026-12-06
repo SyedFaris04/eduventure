@@ -1,7 +1,7 @@
 -- Run: npx supabase db query --remote --yes -f tests/sql/missions-ok.sql → the run ends with the error
 -- "missions-ok: ok=true fails=[]". The block always raises at the end, so every row it writes is rolled back.
 -- Mission rotation (decision #92) on the two newest adult test accounts: each period offers one learning, one recent and
--- one new mission, every one doable; impossible missions (a finished story, a visit with no visitable friend, a
+-- one new mission, every one doable (each check calls pick_missions afresh per row: the lateral argument depends on g); impossible missions (a finished story, a visit with no visitable friend, a
 -- subject with no questions) are never offered; old missions on release day aren't doubled; missions count.
 do $$
 declare
@@ -56,26 +56,29 @@ begin
   -- A finished story: never a story mission. One quest left: its target is 1.
   insert into public.story_progress (user_id, quest_id, completed_at) select u, q.id, now() from public.story_quests q
   on conflict (user_id, quest_id) do update set completed_at = now();
-  select count(*) into v_bad from generate_series(1, 60) g, public.pick_missions(u, 'weekly') p where p.template_id = 'w_story_3';
+  select count(*) into v_bad from generate_series(1, 60) g cross join lateral public.pick_missions(u, 'weekly' || left(g::text, 0)) p where p.template_id = 'w_story_3';
   if v_bad > 0 then v_fails := v_fails || format('story offered %s times when finished', v_bad); end if;
   select id into v_last from public.story_quests order by sort desc limit 1;
   update public.story_progress set completed_at = null where user_id = u and quest_id = v_last;
   if not public.mission_doable(u, 'w_story_3') then v_fails := v_fails || 'story not doable with a quest left'::text; end if;
-  select count(*) into v_bad from generate_series(1, 60) g, public.pick_missions(u, 'weekly') p where p.template_id = 'w_story_3' and p.target <> 1;
+  select count(*) into v_bad from generate_series(1, 60) g cross join lateral public.pick_missions(u, 'weekly' || left(g::text, 0)) p where p.template_id = 'w_story_3' and p.target <> 1;
   if v_bad > 0 then v_fails := v_fails || 'story target not 1'::text; end if;
 
   -- No visitable friend: never a visit mission. A friend with an open island: doable.
-  select count(*) into v_bad from generate_series(1, 60) g, public.pick_missions(u, 'daily') p where p.template_id = 'd_visit_1';
+  select count(*) into v_bad from generate_series(1, 60) g cross join lateral public.pick_missions(u, 'daily' || left(g::text, 0)) p where p.template_id = 'd_visit_1';
   if v_bad > 0 then v_fails := v_fails || format('visit offered %s times without friends', v_bad); end if;
   insert into public.friendships (user_a, user_b) values (least(u, v_other), greatest(u, v_other));
   insert into public.island_visit_settings (user_id, code, open) values (v_other, 'QZQZQZ', true)
   on conflict (user_id) do update set open = true;
   if not public.mission_doable(u, 'd_visit_1') then v_fails := v_fails || 'visit not doable with a visitable friend'::text; end if;
+  -- Visit missions are off until the friend list can open a friend's island (a code is needed today): never offered.
+  select count(*) into v_bad from generate_series(1, 60) g cross join lateral public.pick_missions(u, 'daily' || left(g::text, 0)) p where p.template_id = 'd_visit_1';
+  if v_bad > 0 then v_fails := v_fails || format('visit offered %s times while visits are off', v_bad); end if;
 
   -- No subject with questions (a Doctoral player whose subject has none): the learning mission is the right-answers one.
   update public.academic_profiles set level_id = 'doctoral', subject_ids = array['research_methods'] where user_id = u;
   if jsonb_array_length(public.topics_for(u)) > 0 then v_fails := v_fails || 'set-up: research methods has questions'::text; end if;
-  select count(*) into v_bad from generate_series(1, 60) g, public.pick_missions(u, 'daily') p where p.slot = 'learning' and p.template_id <> 'd_correct_10';
+  select count(*) into v_bad from generate_series(1, 60) g cross join lateral public.pick_missions(u, 'daily' || left(g::text, 0)) p where p.slot = 'learning' and p.template_id <> 'd_correct_10';
   if v_bad > 0 then v_fails := v_fails || format('subject offered %s times with no subjects', v_bad); end if;
   update public.academic_profiles set level_id = 'primary', subject_ids = array['mathematics', 'science'] where user_id = u;
 
