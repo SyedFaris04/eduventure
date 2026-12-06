@@ -118,7 +118,7 @@ are mixed in with real players in the same database.
 |---|---|---|
 | XP, levels, level unlocks, titles | A | `unlocks` server test |
 | Daily missions (3, plus a Returning one when topics are due) and weekly missions (3) | A | `missions` server test |
-| Mission variety | **D** | `ensure_missions` gives every player **the same missions every day**: every template, every period. Nothing rotates and players can't choose |
+| Mission variety | A (Phase 3, 6 Dec) | Each player's own three missions a day and a week (learning, recent, new), always doable, one swap a day (decision #92; `missions` server test, `missions-ok.sql`). Was **D**: every player got the same missions every day |
 | Forgiving streaks with earned shields | A | `streaks` server test (decision #30) |
 | Achievements and the Adventure Journal | A | `achievements` server test |
 | Shop, gold, items | A | `shop` server test; [economy review](REWARD_ECONOMY.md) |
