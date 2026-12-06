@@ -5,7 +5,7 @@ import { rightAnswer as right } from './answers'
 const url = process.env.VITE_SUPABASE_URL
 const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
-type Mission = { id: string; template_id: string; period: string; slot: string | null; progress: number; target: number; completed: boolean; claimed: boolean; festival?: string | null }
+type Mission = { id: string; template_id: string; period: string; slot: string | null; progress: number; target: number; completed: boolean; claimed: boolean; festival?: string | null; can_swap: boolean; swapped: boolean }
 // The three regular missions of a period (decision #92): not festival ones, not the Returning revision mission.
 const regular = (m: Mission[], period: string) => m.filter((x) => x.period === period && !x.festival && x.template_id !== 'd_returning_3')
 
@@ -73,6 +73,29 @@ describe.skipIf(!url || !key)('missions and streaks (live project)', () => {
     const after = (await c.from('player_wallets').select('gold').single()).data!.gold
     expect(Number(after)).toBe(Number(before) + claim.data.gold)
     expect((await c.rpc('claim_mission', { p_id: done.id })).error?.message).toMatch(/already claimed/i)
+  })
+
+  it('one swap a day, within the slot, never back to the same mission', async () => {
+    const before = (await other.rpc('my_missions')).data as Mission[]
+    const pick = regular(before, 'daily').find((x) => x.slot === 'new')!
+    expect(pick.can_swap).toBe(true)
+    const { data, error } = await other.rpc('swap_mission', { p_id: pick.id })
+    expect(error).toBeNull()
+    expect(data).toMatchObject({ id: pick.id, slot: 'new', progress: 0, swapped: true, can_swap: false })
+    expect(data.template_id).not.toBe(pick.template_id)
+    const after = (await other.rpc('my_missions')).data as Mission[]
+    expect(after.filter((x) => x.template_id === data.template_id)).toHaveLength(1)
+    const recent = regular(after, 'daily').find((x) => x.slot === 'recent')!
+    expect(recent.can_swap).toBe(false)
+    expect((await other.rpc('swap_mission', { p_id: recent.id })).error?.message).toMatch(/One swap a day/)
+  })
+
+  it("a weekly mission, another player's, or a finished one can't be swapped", async () => {
+    const mine = (await missions()) as Mission[]
+    expect((await c.rpc('swap_mission', { p_id: regular(mine, 'weekly')[0].id })).error?.message).toMatch(/Only today/)
+    expect((await other.rpc('swap_mission', { p_id: regular(mine, 'daily')[0].id })).error?.message).toMatch(/not found/i)
+    const done = mine.find((x) => x.claimed)!
+    expect((await c.rpc('swap_mission', { p_id: done.id })).error?.message).toMatch(/Finished/)
   })
 
   it('tracks a learning streak that started today', async () => {

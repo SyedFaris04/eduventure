@@ -17,6 +17,9 @@ declare
   v_subjects text[];
   v_last text;
   v_id uuid;
+  v_code text;
+  v_msg text;
+  v_set jsonb;
 begin
   select ap.user_id into u from public.academic_profiles ap join auth.users x on x.id = ap.user_id
   where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1;
@@ -90,6 +93,56 @@ begin
   insert into public.player_missions (user_id, template_id, period_start, target, slot) values (u, 'w_story_3', v_week, 3, 'recent') returning id into v_id;
   perform public.bump_missions(u, 'story_quest', null);
   if (select progress from public.player_missions where id = v_id) <> 1 then v_fails := v_fails || 'story mission did not count'::text; end if;
+
+  -- Island missions count only on their island.
+  delete from public.player_missions m using public.mission_templates t where t.id = m.template_id and m.user_id = u and t.period = 'daily';
+  insert into public.player_missions (user_id, template_id, period_start, island_id, target, slot)
+  values (u, 'd_island_2', v_today, 'science_island', 2, 'new') returning id into v_id;
+  perform public.bump_missions(u, 'defeat_island', 'greenhaven');
+  if (select progress from public.player_missions where id = v_id) <> 0 then v_fails := v_fails || 'island mission counted another island'::text; end if;
+  perform public.bump_missions(u, 'defeat_island', 'science_island');
+  if (select progress from public.player_missions where id = v_id) <> 1 then v_fails := v_fails || 'island mission did not count'::text; end if;
+
+  -- Visiting a friend's island counts; visiting your own doesn't.
+  perform set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated')::text, true);
+  insert into public.player_missions (user_id, template_id, period_start, target, slot) values (u, 'd_visit_1', v_today, 1, 'recent') returning id into v_id;
+  insert into public.island_visit_settings (user_id, code, open) values (u, 'QZQZQY', true) on conflict (user_id) do update set open = true;
+  perform public.visit_island((select code from public.island_visit_settings where user_id = u));
+  if (select progress from public.player_missions where id = v_id) <> 0 then v_fails := v_fails || 'own island counted as a visit'::text; end if;
+  perform public.visit_island((select code from public.island_visit_settings where user_id = v_other));
+  if (select progress from public.player_missions where id = v_id) <> 1 then v_fails := v_fails || 'friend visit did not count'::text; end if;
+
+  -- Nothing to swap to: the learning mission of a player with no subject that has questions.
+  update public.academic_profiles set level_id = 'doctoral', subject_ids = array['research_methods'] where user_id = u;
+  delete from public.player_missions m using public.mission_templates t where t.id = m.template_id and m.user_id = u and t.period = 'daily';
+  insert into public.player_missions (user_id, template_id, period_start, target, slot) values (u, 'd_correct_10', v_today, 10, 'learning') returning id into v_id;
+  begin
+    perform public.swap_mission(v_id);
+    v_msg := 'swapped';
+  exception when others then v_msg := sqlerrm;
+  end;
+  if v_msg is distinct from 'Nothing to swap to' then v_fails := v_fails || ('nothing to swap to: ' || v_msg); end if;
+  if (select (x ->> 'can_swap')::boolean from jsonb_array_elements(public.my_missions()) x where x ->> 'id' = v_id::text) then
+    v_fails := v_fails || 'can_swap true with nothing to swap to'::text;
+  end if;
+  update public.academic_profiles set level_id = 'primary', subject_ids = array['mathematics', 'science'] where user_id = u;
+
+  -- One swap a day, by the player's own day: refused again that day, allowed again the next.
+  update public.user_settings set timezone = 'Pacific/Pago_Pago' where user_id = u;
+  delete from public.player_missions m using public.mission_templates t where t.id = m.template_id and m.user_id = u and t.period = 'daily';
+  v_set := public.my_missions();
+  perform public.swap_mission((select (x ->> 'id')::uuid from jsonb_array_elements(v_set) x where x ->> 'slot' = 'new' and x ->> 'period' = 'daily'));
+  begin
+    perform public.swap_mission((select (x ->> 'id')::uuid from jsonb_array_elements(v_set) x where x ->> 'slot' = 'recent' and x ->> 'period' = 'daily'));
+    v_msg := 'swapped twice';
+  exception when others then v_msg := sqlerrm;
+  end;
+  if v_msg is distinct from 'One swap a day' then v_fails := v_fails || ('second swap: ' || v_msg); end if;
+  update public.user_settings set timezone = 'Pacific/Kiritimati' where user_id = u;
+  v_set := public.my_missions();
+  if not exists (select 1 from jsonb_array_elements(v_set) x where x ->> 'period' = 'daily' and x ->> 'slot' = 'recent' and (x ->> 'can_swap')::boolean) then
+    v_fails := v_fails || 'no swap on the next local day'::text;
+  end if;
 
   raise exception 'missions-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
 end $$;
