@@ -64,7 +64,9 @@ reason. The first rule that matches wins (`src/features/learning/next.ts`, decis
 
 Only topics with a published question at the player's level and in their subjects are ever suggested. Subjects are
 looked at most-practised first. Subjects without a tree (History, Malay) still get suggestions from rules 1, 2 and 4.
-When nothing matches, the card says so; it never invents a suggestion.
+When nothing matches, the card says so ("Nothing to suggest right now"); it never invents a suggestion, and if
+the topics can't be loaded it shows nothing rather than a wrong message. A topic due the same day reads "practised
+today".
 
 ## The focus topic
 
@@ -123,7 +125,8 @@ Only the class's teacher sees the class report. A child under 13 can join a clas
 - **Mastery:** for one subject at a time, a grid of students and the topics any of them has tried. Each cell shows the
   level as a word and a colour.
 - **Download CSV:** the same grid as a spreadsheet file (level names, then the week's questions and right answers),
-  named after the class and the date. It lists only the names the teacher already sees.
+  named after the class and the date. It lists only the names the teacher already sees. Inside the Android app the
+  page says to open it in a web browser instead, because the app can't save the file.
 
 ## How the suggestion is measured
 

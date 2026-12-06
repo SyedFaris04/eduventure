@@ -87,21 +87,23 @@ changed.
 
 ## Phase 2: educational intelligence (P1)
 
-**Build:**
-- **L2,** the next best activity;
-- **L1,** the learning summary after battles and lessons;
-- **L3,** duel answers count towards mastery, once per question per day, with no XP or rating change;
-- **L4,** Knowledge Tree links;
-- **P1,** mastery levels in the parent report;
-- **P2,** the teacher mastery grid and CSV export;
-- `LEARNING_SYSTEM.md`, which explains the mastery criteria, revision timers and difficulty targets.
+**Build** (status on 5 Dec; design in `docs/superpowers/specs/2026-12-05-learning-intelligence-design.md`):
+- **L2,** the next best activity. **Done:** "Next for you", with a focus topic boosted 4× (decision #90);
+- **L1,** the learning summary after battles and lessons. **Done;**
+- **L3,** duel answers count towards mastery, once per question per day, with no XP or rating change. **Done**
+  (decision #91);
+- **L4,** Knowledge Tree links. **Done,** with a topic sheet and a Next marker;
+- **P1,** mastery levels in the parent report. **Done,** with the child's next topic;
+- **P2,** the teacher mastery grid and CSV export. **Done;**
+- `LEARNING_SYSTEM.md`, which explains the mastery criteria, revision timers and difficulty targets. **Done.**
 
 **Done when:**
-- server tests prove that duel mastery can't be farmed and that rewards are unchanged;
-- each new screen fits 740 × 360, 640 × 300 and 844 × 390, and passes the accessibility check;
-- the summary and the suggestion appear after a real battle in the browser test.
+- server tests prove that duel mastery can't be farmed and that rewards are unchanged (**met**);
+- each new screen fits 740 × 360, 640 × 300 and 844 × 390, and passes the accessibility check (**met**);
+- the summary and the suggestion appear after a real battle in the browser test (**met**).
 
-**Measure:** the share of sessions started from the suggestion, and revisits to weak topics within 7 days.
+**Measure:** the share of sessions started from the suggestion, and revisits to weak topics within 7 days. `/admin`
+now counts both per day ("Followed a suggestion", "Back to a weak topic").
 
 **Effort:** 6–8 sessions.
 

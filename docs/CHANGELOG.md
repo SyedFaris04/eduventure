@@ -3,6 +3,31 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 5 December 2026: Phase 2 (educational intelligence)
+
+How it all works, in plain words: [LEARNING_SYSTEM.md](LEARNING_SYSTEM.md).
+
+### Added
+- **"Next for you":** one suggested topic and why (due for revision, weakest topic, next in a path, or something new),
+  on Home, the phone lobby, My learning, the end of a battle and the end of a lesson. **Go there** sails to the topic's
+  island, and its questions come up 4 times as often until the end of the player's day or 5 answers (decision #90).
+- **The battle's end card** shows how many answers were right, up to 3 topics with their level ("↑" when it went up),
+  one topic to revise, and **Focus on this**. A lesson's end shows how many steps were right first time.
+- **Duel answers count as practice:** once per question a day, with no XP, gold or rating from it (decision #91).
+- **The Knowledge Tree** shows which paths usually come first and marks the suggested topic **Next**. Every topic opens
+  a sheet with its level, revision date, learning objectives, class quests and **Focus on this**.
+- **Parents** see their child's topics at each of the six mastery levels, by subject, and the child's next topic. The
+  child is told that their parent can see this.
+- **Teachers** get a Mastery view: a students-by-topics grid for each subject, and a CSV download (on the website;
+  the Android app points there).
+- **`/admin`** counts players who follow a suggestion, and who come back to a weak topic within 7 days.
+
+### Changed
+- **The Knowledge Tree never locks:** a topic whose topic before isn't Improving yet says "Best after…" instead of
+  "Opens when…", and it can still be opened and focused.
+- **My learning's old "Recommended next" box** is replaced by the "Next for you" card.
+- **On a sideways phone, a battle's end card** comes first, above the last question.
+
 ## 5 December 2026: Phase 1 (reliability and public readiness)
 
 ### Added

@@ -61,8 +61,9 @@ How it works for players, parents and teachers: [LEARNING_SYSTEM.md](LEARNING_SY
   - `my_topics()`: the topics with a question open to the player (internal `topics_for(p_user)`, which uses
     `pick_question`'s filter);
   - `set_focus(subject, topic, reason)` and `my_focus()`, over the `learning_focus` table (players can't read it);
-  - `pick_question` multiplies the focus topic's weight by 4 through `learning_boost` = the larger of `quest_boost`
-    and `focus_boost` (decision #90);
+  - `pick_question` reads the focus once per pick (`focus_of`, the newest row) and multiplies that topic's weight by
+    4, or by a teacher quest's 4 when both apply, never both (decision #90); `tests/sql/focus-ok.sql` checks a long
+    focus history doesn't slow it;
   - `answer_question` returns the answered question's subject and topic, for the battle's end card;
   - `answer_duel` records practice once per question per day in `duel_practice` (decision #91);
   - `child_report` adds `mastery` and `available`, and `class_report` adds each student's `mastery`;
