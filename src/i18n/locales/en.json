@@ -674,7 +674,19 @@
       "harvest": "{{festival}}: harvest {{target}} times",
       "lessons": "{{festival}}: finish {{target}} lessons"
     },
-    "w_story_3": "Finish {{target}} story quests"
+    "w_story_3": "Finish {{target}} story quests",
+    "d_island_2": "Defeat {{target}} monsters on {{island}}",
+    "w_island_8": "Defeat {{target}} monsters on {{island}}",
+    "d_harvest_5": "Harvest {{target}} times",
+    "w_harvest_25": "Harvest {{target}} times",
+    "d_lesson_1": "Finish a lesson",
+    "w_lesson_5": "Finish {{target}} lessons",
+    "d_visit_1": "Visit a friend's island",
+    "w_subject_25": "Answer {{target}} {{subject}} questions correctly",
+    "swap": "Swap",
+    "swapLabel": "Swap \"{{mission}}\" for another mission",
+    "swapped": "Swapped. One swap a day.",
+    "swapFailed": "Couldn't swap that mission. Please try again."
   },
   "boss": {
     "name": "Greenhaven Guardian",

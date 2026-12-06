@@ -674,7 +674,19 @@
       "harvest": "{{festival}}：{{target}}回収穫する",
       "lessons": "{{festival}}：レッスンを{{target}}回終える"
     },
-    "w_story_3": "ストーリーのクエストを{{target}}こ終える"
+    "w_story_3": "ストーリーのクエストを{{target}}こ終える",
+    "d_island_2": "{{island}}でモンスターを{{target}}体たおす",
+    "w_island_8": "{{island}}でモンスターを{{target}}体たおす",
+    "d_harvest_5": "{{target}}回収穫する",
+    "w_harvest_25": "{{target}}回収穫する",
+    "d_lesson_1": "レッスンを1つ終える",
+    "w_lesson_5": "レッスンを{{target}}回終える",
+    "d_visit_1": "友だちの島をたずねる",
+    "w_subject_25": "{{subject}}の問題に{{target}}問正解する",
+    "swap": "交換",
+    "swapLabel": "「{{mission}}」を別のミッションと交換する",
+    "swapped": "交換しました。交換は1日1回です。",
+    "swapFailed": "そのミッションを交換できませんでした。もう一度お試しください。"
   },
   "boss": {
     "name": "グリーンヘイブンの守り神",

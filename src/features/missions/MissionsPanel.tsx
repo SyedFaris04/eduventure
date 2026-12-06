@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Coins, Gift, Sparkles, Star } from 'lucide-react'
+import { Coins, Gift, Shuffle, Sparkles, Star } from 'lucide-react'
 import { Button, Paged, Panel, ProgressBar } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
 import { supabase } from '../../services/supabase'
@@ -23,6 +23,11 @@ export type Mission = {
   festival: FestivalKind | null
   tokens: number
   ends_on: string | null
+  /** The mission's place in the period (decision #92): null for festival, revision and pre-rotation missions. */
+  slot: 'learning' | 'recent' | 'new' | null
+  island: string | null
+  can_swap: boolean
+  swapped: boolean
 }
 
 /** Keeps the server's idea of "today" in the player's own time zone. */
@@ -44,6 +49,7 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
   const queryClient = useQueryClient()
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [swapped, setSwapped] = useState(false)
   useSyncTimezone(uid)
 
   const missions = useQuery({
@@ -78,12 +84,42 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
     await Promise.all([queryClient.invalidateQueries({ queryKey: ['missions', uid] }), queryClient.invalidateQueries({ queryKey: festivalsKey(uid) })])
   }
 
+  // One unfinished daily mission a day can be traded for another of the same kind (the server picks it).
+  async function swap(m: Mission) {
+    setBusy(m.id)
+    setError(null)
+    const { error } = await supabase!.rpc('swap_mission', { p_id: m.id })
+    setBusy(null)
+    if (error) return setError(t('missions.swapFailed'))
+    setSwapped(true)
+    await queryClient.invalidateQueries({ queryKey: ['missions', uid] })
+  }
+
   const title = (m: Mission) =>
     m.festival
       ? t(`missions.festival.${m.template_id.split('_').at(-1)}`, { festival: t(`festival.name.${m.festival}`), target: m.target })
-      : t(`missions.${m.template_id}`, { target: m.target, subject: m.subject ? t(`battle.subject.${m.subject}`, { defaultValue: m.subject }) : t('missions.anySubject') })
+      : t(`missions.${m.template_id}`, {
+          target: m.target,
+          subject: m.subject ? t(`battle.subject.${m.subject}`, { defaultValue: m.subject }) : t('missions.anySubject'),
+          island: m.island ? t(`regions.${m.island}.name`) : '',
+        })
   const normal = missions.data?.filter((m) => !m.festival) ?? []
   const festivals = [...new Set(missions.data?.flatMap((m) => (m.festival ? [m.festival] : [])))]
+
+  // Beside the progress. On a sideways phone it's an icon whose 24 px tap area overlaps the row's padding (-my-1), so the
+  // rows, and the Journal's three columns, don't grow.
+  const swapButton = (m: Mission) => (
+    <button
+      type="button"
+      onClick={() => void swap(m)}
+      disabled={busy === m.id}
+      aria-label={t('missions.swapLabel', { mission: title(m) })}
+      title={t('missions.swap')}
+      className={`flex shrink-0 items-center gap-1 rounded-lg border-2 border-wood/40 bg-cream text-xs font-bold text-wood-dark disabled:opacity-50 ${short ? '-my-1 size-6 justify-center' : 'min-h-8 px-2'}`}
+    >
+      <Shuffle size={short ? 12 : 14} aria-hidden /> {!short && <span>{t('missions.swap')}</span>}
+    </button>
+  )
 
   const row = (m: Mission) => (
     <div key={m.id} className="rounded-xl border-2 border-wood/25 bg-white/80 p-2">
@@ -115,6 +151,7 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
         <span className="text-xs font-bold">
           {Math.min(m.progress, m.target)}/{m.target}
         </span>
+        {m.can_swap && swapButton(m)}
       </div>
       {m.ends_on && <p className="mt-1 text-xs font-semibold text-wood-dark/80">{t('festival.until', { date: untilLabel(m.ends_on, i18n.language) })}</p>}
     </div>
@@ -139,6 +176,11 @@ export function MissionsPanel({ uid, columns = false }: { uid: string; columns?:
       {error && (
         <p role="alert" className="text-sm font-semibold text-danger">
           {error}
+        </p>
+      )}
+      {swapped && !error && (
+        <p role="status" className="text-sm font-semibold text-wood-dark">
+          {t('missions.swapped')}
         </p>
       )}
       <Paged

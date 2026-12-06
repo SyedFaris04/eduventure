@@ -674,7 +674,19 @@
       "harvest": "{{festival}} : récolte {{target}} fois",
       "lessons": "{{festival}} : termine {{target}} leçons"
     },
-    "w_story_3": "Termine {{target}} quêtes de l'histoire"
+    "w_story_3": "Termine {{target}} quêtes de l'histoire",
+    "d_island_2": "Bats {{target}} monstres sur {{island}}",
+    "w_island_8": "Bats {{target}} monstres sur {{island}}",
+    "d_harvest_5": "Récolte {{target}} fois",
+    "w_harvest_25": "Récolte {{target}} fois",
+    "d_lesson_1": "Termine une leçon",
+    "w_lesson_5": "Termine {{target}} leçons",
+    "d_visit_1": "Visite l'île d'un ami",
+    "w_subject_25": "Réponds juste à {{target}} questions de {{subject}}",
+    "swap": "Changer",
+    "swapLabel": "Changer « {{mission}} » pour une autre mission",
+    "swapped": "Changée. Un changement par jour.",
+    "swapFailed": "Impossible de changer cette mission. Réessaie."
   },
   "boss": {
     "name": "Gardien de Greenhaven",

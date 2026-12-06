@@ -674,7 +674,19 @@
       "harvest": "{{festival}}: tuai {{target}} kali",
       "lessons": "{{festival}}: habiskan {{target}} pelajaran"
     },
-    "w_story_3": "Selesaikan {{target}} misi cerita"
+    "w_story_3": "Selesaikan {{target}} misi cerita",
+    "d_island_2": "Kalahkan {{target}} raksasa di {{island}}",
+    "w_island_8": "Kalahkan {{target}} raksasa di {{island}}",
+    "d_harvest_5": "Tuai {{target}} kali",
+    "w_harvest_25": "Tuai {{target}} kali",
+    "d_lesson_1": "Selesaikan satu pelajaran",
+    "w_lesson_5": "Selesaikan {{target}} pelajaran",
+    "d_visit_1": "Lawati pulau rakan",
+    "w_subject_25": "Jawab {{target}} soalan {{subject}} dengan betul",
+    "swap": "Tukar",
+    "swapLabel": "Tukar \"{{mission}}\" dengan misi lain",
+    "swapped": "Sudah ditukar. Satu pertukaran sehari.",
+    "swapFailed": "Misi itu tidak dapat ditukar. Sila cuba lagi."
   },
   "boss": {
     "name": "Penjaga Greenhaven",
