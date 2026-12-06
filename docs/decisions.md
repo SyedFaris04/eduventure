@@ -463,7 +463,7 @@ The brief's part 13 (hidden chests, secret places, region discovery rewards).
 - **Not done:** weather. More effects would cost frame rate on low-end phones, and those aren't measured yet.
 
 ## 72. Missions meet the story; no new currency (2026-11-30)
-The brief's parts 11 and 12; the full numbers are in `docs/ECONOMY-REVIEW-2026-11-30.md`.
+The brief's parts 11 and 12; the full numbers are in `docs/REWARD_ECONOMY.md` (then `ECONOMY-REVIEW-2026-11-30.md`).
 - **A weekly mission, "finish 3 story quests"** (80 XP, 40 gold), counted by `story_sync` when a quest completes.
   The daily load stays at three missions; the week has three instead of two. The other examples in the brief are
   either already there (lessons, harvesting, returning topics) or would need the server to see visits it can't.
@@ -752,3 +752,26 @@ After the website redesign (decision #80), the owner chose the brand for the app
   unanswered round never counts, because only an answer reaches the code.
 - **Nothing else:** no XP, gold, arena rating, missions, streak days or pet growth (`after_answer` isn't called).
 - **Tidy-up:** `tidy-duel-practice` (pg_cron, daily at 03:25 Malaysia time) deletes rows older than 2 days.
+
+## 92. Each player's own missions: learning, recent and new, always doable, with one swap a day (2026-12-06)
+
+- **The owner's choice** (Phase 3, "balanced"): each day and each week the server chooses three regular missions per
+  player:
+  - one learning (right answers, or right answers in one of their subjects);
+  - one from what they did in the last 7 days (battles, battles on an island, harvesting, lessons, the story);
+  - one they didn't do.
+
+  A new player's recent mission is the battle one.
+- **Only doable missions** (`mission_doable`):
+  - no story mission once the story is finished;
+  - no visit mission without a friend whose island is open, or when a parent has turned visits off;
+  - a subject mission only names a subject with questions open to the player.
+
+  No duel missions: an opponent can't be promised, and there are no fake players.
+- **One swap a day:** an unfinished daily mission can be traded for another doable one of the same pool, never one
+  already offered that day, by the player's own day. Progress starts again. Weekly missions can't be swapped.
+- **Pay is unchanged:** a day pays 75–80 XP and a week 280–320, and each mission pays once a period
+  ([REWARD_ECONOMY.md](REWARD_ECONOMY.md)).
+- **Kept:** the Returning revision mission is still a fourth daily mission while topics are due (#29); festival
+  missions are unchanged. Missions made before the change stay for their day or week.
+- **Measured:** `/admin` shows missions done per day and the kinds of activity per player per week.
