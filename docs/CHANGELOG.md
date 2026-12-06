@@ -3,6 +3,29 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 6 December 2026: Phase 3 (daily and weekly variety)
+
+### Added
+- **Your own missions:** each day and each week the game picks three for you (decision #92):
+  - one learning mission (right answers, or answers in one of your subjects);
+  - one from what you've been doing lately;
+  - one you haven't tried this week.
+
+  They're always ones you can actually do.
+- **New kinds of mission:** defeat monsters on a particular island, harvest, finish a lesson (or several in a week),
+  and answer questions in one subject over the week.
+- **Swap:** trade one unfinished daily mission a day for another.
+- **`/admin`** shows how many daily missions players finish, and how many kinds of activity each player does in a
+  week.
+- **[REWARD_ECONOMY.md](REWARD_ECONOMY.md)** replaces the 30 November economy review, with every number rechecked
+  and the streak wording checked against the healthy-engagement rules (no changes needed).
+
+### Changed
+- **Missions pay the same as before:** a day's three pay 75–80 XP, a week's 290–320. "Answer 5 questions in a
+  subject" now pays 25 XP and 12 gold, like the other daily missions.
+- **No more "Finish 3 story quests" once the story is finished.**
+- **The battle's "Mission complete" note** names the mission properly for every kind.
+
 ## 5 December 2026: Phase 2 (educational intelligence)
 
 How it all works, in plain words: [LEARNING_SYSTEM.md](LEARNING_SYSTEM.md).

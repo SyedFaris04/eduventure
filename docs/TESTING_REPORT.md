@@ -2,6 +2,92 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 3: daily and weekly variety (6 December 2026)
+
+Every result below was run on 6 Dec 2026 on branch `phase3-variety`, against the live Supabase project, after the
+review fixes. The run was done one file at a time, as before; no file needed a retry.
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **749 passed**, 1 skipped, 154 files |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **37 of 37 files, 219 tests passed** |
+| Browser tests, online (16 files) | **16 of 16 files, 40 tests passed** |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| Mission rules (`tests/sql/missions-ok.sql`, new) | **`ok=t`** |
+| Question-picking cost (`tests/sql/focus-ok.sql`) | **`ok=t`** |
+
+Not run, as before: `multiplayer.spec.ts`, the room server's `smoke.mjs`, and the screenshot tools.
+
+### Server tests (`tests/rls`)
+
+| File | Passed | File | Passed | File | Passed |
+|---|---|---|---|---|---|
+| academy | 8 | harvest | 9 | rls | 11 |
+| achievements | 3 | island | 8 | shop | 6 |
+| battles | 12 | islands | 8 | slash | 4 |
+| board | 11 | language | 7 | **stats** (extended) | 3 |
+| boss | 4 | marking | 5 | story | 6 |
+| classes | 4 | mastery | 3 | streaks | 4 |
+| curriculum | 2 | **missions** (extended) | 8 | teach | 4 |
+| difficulty | 4 | multiplayer | 8 | treasure | 2 |
+| duels | 7 | parents | 4 | trophies | 3 |
+| feedback | 4 | pet | 4 | unlocks | 8 |
+| festivals | 9 | production | 4 | visits | 5 |
+| focus | 9 | returning | 3 |  |  |
+| friends | 6 | review | 9 |  |  |
+
+- **missions:**
+  - three missions a period, one per slot;
+  - two screens asking at once get one set;
+  - right answers and battles count, and a claim pays once;
+  - one swap a day, within its slot, never back to the same mission;
+  - weekly, finished and other players' missions can't be swapped.
+- **stats:** missions handed out are counted for real players, and the weekly variety is reported.
+- **`missions-ok.sql`** (each check over 60 fresh picks):
+  - one learning, one recent and one new mission, each doable;
+  - no story mission once the story is finished;
+  - no visit mission (switched off);
+  - no subject mission without a subject that has questions;
+  - real islands only;
+  - release day keeps the old set;
+  - island and story missions count, and a friend's island visit counts;
+  - "Nothing to swap to";
+  - the swap limit follows the player's own day.
+
+### Browser tests (online)
+
+| File | Passed | File | Passed |
+|---|---|---|---|
+| first-run | 5 | board | 1 |
+| world | 2 | landscape | 6 |
+| islands | 1 | island | 1 |
+| academy | 5 | phone-fit | 7 |
+| hall | 1 | story | 4 |
+| pet | 1 | visits | 1 |
+| parents | 1 | a11y | 2 |
+| harvest | 1 | treasure | 1 |
+
+The missions panel's Swap button is covered by `phone-fit` (the Journal and the phone lobby's Missions sheet at all
+three phone sizes), `landscape` and `a11y`.
+
+### Found while building and by the whole-branch review, and fixed
+
+1. **The Journal's missions shrank below half size at 640 × 300** with the first Swap button (a labelled button under
+   each mission, and long new titles). On phones the Swap control is now a small icon that adds no height, and "Finish
+   a lesson in the Code Academy or the Language Hall" became "Finish a lesson".
+2. **The battle's "Mission complete" note showed `{{target}}` and `{{island}}`** for the new missions. It now
+   names the mission as the missions panel does.
+3. **The visit mission was often impossible:** it needs a friend's island code, which the game gives no way to share.
+   It's switched off until the friend list can open a friend's island.
+4. **A weak test:** `missions-ok.sql`'s "never offered in 60 picks" checks were picking only once, because Postgres
+   evaluates an unchanging function call once. Each check now picks afresh 60 times. That is how the visit check
+   failed before its fix.
+
 ## Phase 2: educational intelligence (6 December 2026)
 
 Every result below was run on 5–6 Dec 2026 on branch `phase2-learning`, against the live Supabase project, after the

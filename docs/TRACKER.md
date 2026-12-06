@@ -4,6 +4,50 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 6 Dec 2026: Phase 3 finished (daily and weekly variety)
+
+**1. Current phase:** Phase 3 (daily and weekly variety), on branch `phase3-variety`. Design
+`docs/superpowers/specs/2026-12-06-mission-rotation-design.md` and plan
+`docs/superpowers/plans/2026-12-06-mission-rotation.md`, both approved by the owner. The owner chose the "balanced"
+missions: one learning, one recent, one new.
+
+**2. Implemented this session** (decision #92):
+- **Each player's own missions,** chosen by the server each day and week from a larger pool, and always doable.
+  WORKING.
+- **New kinds:** monsters on a named island, harvesting, lessons, and a subject over the week. WORKING. **Visiting a
+  friend's island** is built and counted, but switched off: the game has no way to share a friend's island code yet.
+  NOT IMPLEMENTED (switched off by design).
+- **Swap:** one unfinished daily mission a day. WORKING.
+- **`/admin`:** missions done per day, and the kinds of activity per player per week. WORKING.
+- **[REWARD_ECONOMY.md](REWARD_ECONOMY.md)** replaces the 30 Nov review: the numbers are rechecked, and so is the
+  streak wording (all rules met).
+- **Fixed after the whole-branch review:**
+  - the battle's "Mission complete" note showed `{{target}}`;
+  - the visit mission was often impossible;
+  - a SQL test was picking only once.
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 749 passed and 1 skipped;
+- build, and `pages ok`;
+- all 37 server test files (219 tests);
+- all 16 online browser test files (40 tests);
+- offline and website browser tests, 6 passed;
+- `problems: 0`;
+- `missions-ok.sql` and `focus-ok.sql` both `ok=t`.
+
+**4. Left for later (noted by the review, not fixed):**
+- a "Visit island" button in the friend list, which would let the visit mission come back;
+- a double tap on Swap can show "Couldn't swap" after a swap that worked;
+- the swapped note isn't kept across screens;
+- a subject mission's subject is weighted by how many topics it has;
+- a new player's recent and new missions can both be battles;
+- the learning mission can't be swapped after a change of subjects makes it impossible;
+- `missions-ok.sql` doesn't check what "recent" and "new" mean;
+- `phone-fit` uses random missions rather than a fixed worst case.
+
+**5. Still to do (owner):** as before: custom SMTP, the backup check, naming moderators, the real-phone test, a
+lawyer's check of Privacy and Terms, and the guest sign-in limit.
+
 ## Sessions 5–6 Dec 2026: Phase 2 finished (educational intelligence)
 
 **1. Current phase:** Phase 2 (educational intelligence), on branch `phase2-learning`. Design

@@ -118,10 +118,10 @@ are mixed in with real players in the same database.
 |---|---|---|
 | XP, levels, level unlocks, titles | A | `unlocks` server test |
 | Daily missions (3, plus a Returning one when topics are due) and weekly missions (3) | A | `missions` server test |
-| Mission variety | **D** | `ensure_missions` gives every player **the same missions every day**: every template, every period. Nothing rotates and players can't choose |
+| Mission variety | A (Phase 3, 6 Dec) | Each player's own three missions a day and a week (learning, recent, new), always doable, one swap a day (decision #92; `missions` server test, `missions-ok.sql`). Was **D**: every player got the same missions every day |
 | Forgiving streaks with earned shields | A | `streaks` server test (decision #30) |
 | Achievements and the Adventure Journal | A | `achievements` server test |
-| Shop, gold, items | A | `shop` server test; [economy review](ECONOMY-REVIEW-2026-11-30.md) |
+| Shop, gold, items | A | `shop` server test; [economy review](REWARD_ECONOMY.md) |
 | Production buildings | A (rules), B (real time) | `production` server test. Collecting after real hours have passed hasn't been checked |
 | Festivals: dates in the database, own tokens, festival missions, stall, admin preview | A | `festivals` server test (decision #41) |
 | A general event system: event hub, community goals, event objectives, admin create and schedule | D | Festivals are the only event type. They're added as table rows or migrations, with no screen for creating or editing them |
@@ -197,7 +197,7 @@ points → spend them on items, the pet and My island → unlock the next island
    anything together.
 
 **Passive play doesn't beat learning.** The gold mine at its top level pays at most about 160 gold per full store. A
-session of about ten battles earns about 300 gold ([economy review](ECONOMY-REVIEW-2026-11-30.md)).
+session of about ten battles earns about 300 gold ([economy review](REWARD_ECONOMY.md)).
 
 ---
 

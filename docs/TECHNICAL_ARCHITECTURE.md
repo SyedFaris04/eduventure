@@ -69,6 +69,17 @@ How it works for players, parents and teachers: [LEARNING_SYSTEM.md](LEARNING_SY
   - `child_report` adds `mastery` and `available`, and `class_report` adds each student's `mastery`;
   - `admin_stats` adds `followed` and `returned_weak` per day.
 
+## Missions
+
+Each player's own daily and weekly missions (decision #92):
+- `ensure_missions` chooses three regular missions once per period through `pick_missions`: learning, recent and new.
+  It reads `recent_activities` and asks `mission_doable`, and takes a per-player lock, so two screens asking at once
+  get one set.
+- `bump_missions` counts by kind; an island mission counts only on its island (`answer_question`); a friend's island
+  counts through `visit_island`.
+- `swap_mission` allows one swap a day; `claim_mission` pays once.
+- `tests/sql/missions-ok.sql` checks the rules (one per slot, never impossible, swaps).
+
 ## Players together
 
 - **Seeing each other:** the room server relays positions and emotes within an island. It checks each player's sign-in

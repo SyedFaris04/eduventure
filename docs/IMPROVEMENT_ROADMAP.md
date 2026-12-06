@@ -109,20 +109,23 @@ now counts both per day ("Followed a suggestion", "Back to a weak topic").
 
 ## Phase 3: daily and weekly variety (P2)
 
-**Build:**
-- **D1:** a larger mission pool;
-  - the server picks three doable missions a day by level and recent play;
+**Build** (status on 6 Dec; design in `docs/superpowers/specs/2026-12-06-mission-rotation-design.md`):
+- **D1:** a larger mission pool. **Done** (decision #92):
+  - the server picks three doable missions a day by level and recent play (learning, recent, new);
   - the player can swap one;
-  - weekly missions rotate the same way;
-- check the streak copy against the brief's healthy-engagement rules (it's already forgiving, and has no loss
-  pressure);
-- update the economy review into `REWARD_ECONOMY.md`.
+  - weekly missions rotate the same way.
+
+  The "visit a friend's island" mission is built but switched off until the friend list can open a friend's island.
+- check the streak copy against the brief's healthy-engagement rules. **Done:** every rule is met, and nothing needed
+  changing;
+- update the economy review into `REWARD_ECONOMY.md`. **Done.**
 
 **Done when:**
-- a server test shows that rotation never offers an impossible mission and pays only once a period;
-- the economy numbers are rechecked.
+- a server test shows that rotation never offers an impossible mission and pays only once a period (**met**:
+  `missions` server test and `tests/sql/missions-ok.sql`);
+- the economy numbers are rechecked (**met**).
 
-**Measure:** mission completion rate, and the kinds of activity done per player each week.
+**Measure:** mission completion rate, and the kinds of activity done per player each week. `/admin` shows both.
 
 **Effort:** 2–3 sessions.
 

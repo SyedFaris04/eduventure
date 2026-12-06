@@ -627,7 +627,8 @@
       "right": "{{right}} من {{total}} صحيحة",
       "rose": "↑ {{level}}",
       "revise": "راجع: {{topic}}"
-    }
+    },
+    "missionDoneAny": "اكتملت المهمة! استلم مكافأتها من الرئيسية."
   },
   "library": {
     "title": "المكتبة الأكاديمية",
@@ -674,7 +675,19 @@
       "harvest": "{{festival}}: احصد {{target}} مرات",
       "lessons": "{{festival}}: أكمل {{target}} دروس"
     },
-    "w_story_3": "أنهِ {{target}} مهام من القصة"
+    "w_story_3": "أنهِ {{target}} مهام من القصة",
+    "d_island_2": "اهزم {{target}} وحوش في {{island}}",
+    "w_island_8": "اهزم {{target}} وحوش في {{island}}",
+    "d_harvest_5": "احصد {{target}} مرات",
+    "w_harvest_25": "احصد {{target}} مرة",
+    "d_lesson_1": "أنهِ درسًا",
+    "w_lesson_5": "أنهِ {{target}} دروس",
+    "d_visit_1": "زر جزيرة صديق",
+    "w_subject_25": "أجب عن {{target}} سؤالًا في {{subject}} إجابة صحيحة",
+    "swap": "تبديل",
+    "swapLabel": "بدّل «{{mission}}» بمهمة أخرى",
+    "swapped": "تم التبديل. تبديل واحد في اليوم.",
+    "swapFailed": "تعذّر تبديل هذه المهمة. حاول مجددًا."
   },
   "boss": {
     "name": "حارس غرينهيفن",
