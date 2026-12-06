@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../../services/supabase'
 
-type Day = { day: string; new: number; active: number; questions: number; correct: number; first_wins: number; first_quests: number; followed: number; returned_weak: number }
+type Day = { day: string; new: number; active: number; questions: number; correct: number; first_wins: number; first_quests: number; followed: number; returned_weak: number; missions_given: number; missions_done: number }
 type Back = { players: number; returned: number }
-type Stats = { since: string; totals: { players: number; questions: number }; return: { day1: Back; day7: Back }; days: Day[] }
+type Stats = { since: string; totals: { players: number; questions: number }; return: { day1: Back; day7: Back }; days: Day[]; variety?: { players: number; average: number | null } }
 
 const back = (b: Back) => (b.players ? `${b.returned} of ${b.players}` : 'none yet')
 const share = (part: number, all: number) => (all ? `${Math.round((part / all) * 100)}%` : '—')
@@ -34,11 +34,15 @@ export function PlayerNumbers() {
           </p>
           <p className="text-sm">Came back the next day: {back(s.return.day1)}</p>
           <p className="text-sm">Came back 7 days later: {back(s.return.day7)}</p>
+          <p className="text-sm">
+            Kinds of activity per player this week:{' '}
+            {s.variety?.players ? `${s.variety.average} (${s.variety.players} players)` : 'none yet'}
+          </p>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-start">
-                  {['Day', 'New players', 'Played', 'Questions', 'Per player', 'Right', 'First win', 'First quest', 'Followed a suggestion', 'Back to a weak topic'].map((h) => (
+                  {['Day', 'New players', 'Played', 'Questions', 'Per player', 'Right', 'First win', 'First quest', 'Missions done', 'Followed a suggestion', 'Back to a weak topic'].map((h) => (
                     <th key={h} scope="col" className="px-2 text-start">
                       {h}
                     </th>
@@ -56,6 +60,7 @@ export function PlayerNumbers() {
                     <td className="px-2">{share(d.correct, d.questions)}</td>
                     <td className="px-2">{d.first_wins}</td>
                     <td className="px-2">{d.first_quests}</td>
+                    <td className="px-2">{d.missions_given ? `${d.missions_done} of ${d.missions_given}` : '—'}</td>
                     <td className="px-2">{d.followed}</td>
                     <td className="px-2">{d.returned_weak}</td>
                   </tr>

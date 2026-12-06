@@ -7,7 +7,8 @@ const adminEmail = process.env.TEST_ADMIN_EMAIL
 const adminPassword = process.env.TEST_ADMIN_PASSWORD
 const client = () => createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
 
-type Stats = { since: string; totals: { players: number; questions: number }; days: { day: string; active: number; followed: number; returned_weak: number }[] }
+type Stats = { since: string; totals: { players: number; questions: number }; days: { day: string; active: number; followed: number; returned_weak: number; missions_given: number; missions_done: number }[]; variety: { players: number; average: number | null } }
+const given = (s: Stats) => s.days.reduce((n, d) => n + d.missions_given, 0)
 const playedOnShownDays = (s: Stats) => s.days.reduce((n, d) => n + d.active, 0)
 
 // Decision #85: the owner's player numbers count real players only.
@@ -65,6 +66,12 @@ describe.skipIf(!url || !adminEmail)('admin_stats', () => {
       const followed = await stats()
       expect(followed.days[0].followed).toBe(after.days[0].followed + 1)
       expect(followed.days[0].returned_weak).toBe(after.days[0].returned_weak) // coming back counts 1 to 7 days later
+      // Its first look at its missions hands out three regular daily ones (decision #92).
+      await real.rpc('my_missions')
+      const missions = await stats()
+      expect(given(missions)).toBe(given(followed) + 3)
+      expect(missions.variety.players).toBeGreaterThanOrEqual(0)
+      expect(missions.variety.average === null || typeof missions.variety.average === 'number').toBe(true)
     } finally {
       await real.auth.updateUser({ data: { test: true } })
     }
