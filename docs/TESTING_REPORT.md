@@ -2,6 +2,93 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 4: the event system (7 December 2026)
+
+Every result below was run on 7 Dec 2026 on branch `phase4-events`, against the live Supabase project. The run was
+done one file at a time, as before; no file needed a retry. The whole-branch review's fixes came after that run; the
+checks they touch were run again afterwards (see "After the review fixes").
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **765 passed**, 1 skipped, 157 files |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **38 of 38 files, 230 tests passed** |
+| Browser tests, online (17 files) | **17 of 17 files, 41 tests passed** |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| Event rules (`tests/sql/events-ok.sql`, new) | **`ok=t`** |
+| Mission rules (`tests/sql/missions-ok.sql`) | **`ok=t`** |
+| Question-picking cost (`tests/sql/focus-ok.sql`) | **`ok=t`** |
+
+Not run, as before: `multiplayer.spec.ts`, the room server's `smoke.mjs`, and the screenshot tools.
+
+### New tests
+
+- **`tests/rls/events.test.ts`** (11, one admin and two guests, an adult and an under-13):
+  - only admins can make, schedule, end, delete, preview or report on events;
+  - saving is checked: goals, caps, items, levels, age groups, and a goal above its question count;
+  - an event's history (created, scheduled, ended) is recorded;
+  - a live event's goals, rewards, start and eligibility are locked;
+  - only drafts can be deleted, and a festival only has its dates changed;
+  - a player who joins late finishes and claims once (+50 XP, +20 gold, a leaf crown);
+  - a claim before finishing is refused;
+  - an event for older players or adults isn't shown or counted for the under-13 guest;
+  - the server's clock decides what is live;
+  - a draft is invisible to players.
+- **`tests/sql/events-ok.sql`:**
+  - the festivals moved into `events` keep their exact days;
+  - the old `festivals` name is a read-only view, and `events` can't be read directly;
+  - draft, upcoming, live and ended statuses;
+  - moving a festival's start (directly, or through `/admin`) moves its festival-long mission;
+  - the same question or lesson twice counts once;
+  - a player counts from the moment they can take part, not backwards;
+  - claims close 7 days after the end;
+  - each goal kind counts only its own activity: a topic, a subject, an island's monsters, a harvest, a story quest
+    (added after the review);
+  - names come in the language the app asks for, a played event stays on the hub after the player can no longer take
+    part, and a draft can't be claimed (added after the review).
+- **`tests/e2e/events.spec.ts`:** an admin makes a draft in `/admin`, previews it, sees it on the Event Hub, stops the
+  preview and deletes it.
+- **Unit:** the Event Hub (6), goal wording (1), the admin form's rules (5) and the events list (6).
+- **`phone-fit`** checks the Event Hub at the three phone sizes; **`a11y`** checks `/events`.
+
+### Found while building, and fixed
+
+1. **Fractions Week couldn't be finished:** the design asked for 20 right Fractions answers, but there are 8 Fractions
+   questions and each counts once. The target is 5, and the server now refuses any goal that asks for more right
+   answers than its subject or topic has questions.
+2. **A reward item that can't be bought:** the planned test reward (the herb crown) is crafted, not sold, and the server
+   refuses crafted items as rewards. The tests use the leaf crown.
+3. **The phone lobby shrank below half size** on a 694 × 296 phone with a 125% font once an Events tile was added to
+   the left menu. The tile now sits beside Missions.
+4. **Home crashed** during building (a missing icon import), found by the browser tests before any commit.
+
+### Found by the whole-branch review, and fixed
+
+1. **The Malay names and descriptions never showed:** the server picked Malay from a saved language that nothing ever
+   saves (the app keeps the language on the device). The app now sends its language with the request.
+2. **A played event vanished from the hub** once the player could no longer take part (levelled past the event's
+   highest level, or a birthday moved their age group), hiding their progress and Claim until the event ended. It now
+   stays listed; new play still doesn't count.
+3. **"Stop preview" could disappear** once a previewed event had ended, or when it was a hidden test event, leaving the
+   admin's preview stuck on. It now always shows for the event being previewed.
+4. **Untested goal kinds:** topic, subject, island, harvest and story-quest counting, and claiming a draft, now have
+   server checks (they were already working).
+5. **The guide's advice** to "limit it with the levels" meant game levels, not school levels. Corrected.
+
+### After the review fixes
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **767 passed**, 1 skipped, 157 files |
+| Type check, build, published site | **OK**, **`pages ok`** |
+| `tests/sql/events-ok.sql` | **`ok=t`** |
+| Server tests `events` and `festivals` | **20 passed** |
+| Browser tests `events`, `phone-fit` and `a11y` | **10 passed** |
+
 ## Phase 3: daily and weekly variety (6 December 2026)
 
 Every result below was run on 6 Dec 2026 on branch `phase3-variety`, against the live Supabase project, after the

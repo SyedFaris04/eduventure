@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, MessageSquareHeart, MoreHorizontal, PawPrint, Pencil, Save, ShoppingBag, Swords, Target, Volume2, VolumeX } from 'lucide-react'
+import { BarChart3, BookMarked, BookOpen, CalendarDays, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, MessageSquareHeart, MoreHorizontal, PawPrint, Pencil, Save, ShoppingBag, Swords, Target, Volume2, VolumeX } from 'lucide-react'
 import { Button, buttonClasses, FitToScreen, Modal, Panel, ProgressBar } from '../../components/ui'
 import { LanguagePicker } from '../../i18n/LanguagePicker'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
@@ -147,6 +147,9 @@ export function HomeLobby(p: LobbyProps) {
               <button type="button" className={tile} onClick={() => setSheet('missions')}>
                 <Target size={20} aria-hidden /> {t('missions.title')}
               </button>
+              <Link to="/events" className={tile}>
+                <CalendarDays size={20} aria-hidden /> {t('events.open')}
+              </Link>
               <button type="button" className={tile} onClick={() => setSheet('more')}>
                 <MoreHorizontal size={20} aria-hidden /> {t('home.more')}
               </button>

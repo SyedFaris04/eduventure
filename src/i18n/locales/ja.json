@@ -2444,5 +2444,34 @@
       "settings": "設定",
       "pet": "マイペット"
     }
+  },
+  "events": {
+    "title": "イベント",
+    "open": "イベント",
+    "live": "開催中",
+    "upcoming": "もうすぐ",
+    "past": "過去のイベント",
+    "ends": "{{date}}まで",
+    "starts": "{{date}}から",
+    "none": "いまはイベントがありません。また見に来てね。",
+    "reward": "ほうび",
+    "claim": "ほうびを受け取る",
+    "claimed": "ほうびを受け取りました",
+    "finished": "達成",
+    "notFinished": "未達成",
+    "preview": "プレビュー（あなただけに見えます）",
+    "festivalLink": "お祭りのミッション",
+    "claimFailed": "ほうびを受け取れませんでした。もう一度ためしてね。",
+    "loadFailed": "イベントを読み込めませんでした。接続を確認してね。",
+    "goal": {
+      "answer_correct": "{{target}}問正解する",
+      "answer_subject": "{{subject}}の問題に{{target}}問正解する",
+      "answer_topic": "{{topic}}の問題に{{target}}問正解する",
+      "defeat_monsters": "バトルに{{target}}回勝つ",
+      "defeat_island": "{{island}}でバトルに{{target}}回勝つ",
+      "harvest": "{{target}}回収穫する",
+      "lesson": "レッスンを{{target}}こ終える",
+      "story_quest": "ストーリーのクエストを{{target}}こ終える"
+    }
   }
 }

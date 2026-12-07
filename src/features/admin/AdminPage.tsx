@@ -8,7 +8,7 @@ import { formatAnswer } from '../battle/QuestionCard'
 import type { PublicQuestion } from '../battle/questionSchema'
 import { LessonReview } from './LessonReview'
 import { allowedActions, bulkReview, findDuplicates, reviewQuestion, useHistory, useMyRoles, useQuestionBank, type Action, type AdminQuestion, type Status } from './review'
-import { FestivalPreview } from './FestivalPreview'
+import { EventsAdmin } from './EventsAdmin'
 import { PlayerNumbers } from './PlayerNumbers'
 import { PlayerReports } from './PlayerReports'
 import { ReportedNotes } from './ReportedNotes'
@@ -126,7 +126,7 @@ export function AdminPage() {
         <p className="text-sm text-ink/70">{isAdmin ? 'Admin' : 'Educator'} · {questions.length} questions</p>
       </header>
       {isAdmin && <PlayerNumbers />}
-      {isAdmin && <FestivalPreview />}
+      {isAdmin && <EventsAdmin />}
       {(isAdmin || isModerator) && <PlayerReports />}
       {(isAdmin || isModerator) && <ReportedNotes />}
       {(isAdmin || isModerator) && <FeedbackInbox />}

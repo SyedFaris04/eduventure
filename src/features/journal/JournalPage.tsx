@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BookMarked } from 'lucide-react'
+import { ArrowLeft, BookMarked, CalendarDays } from 'lucide-react'
 import { buttonClasses, FitToScreen } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
 import { useSession } from '../authentication/useSession'
@@ -13,14 +13,17 @@ import { useAchievements } from './achievements'
 import { AchievementsView } from './AchievementsView'
 import { AchievementToast, celebrate } from './AchievementToast'
 
-type Tab = 'quests' | 'missions' | 'achievements'
+const TABS = ['quests', 'missions', 'achievements'] as const
+type Tab = (typeof TABS)[number]
 
 /** The Adventure Journal: the story's quests, the day's missions and the achievement collection in one place. */
 export function JournalPage() {
   const { t } = useTranslation()
   const short = useShortScreen()
   const uid = useSession().session?.user.id
-  const [tab, setTab] = useState<Tab>('quests')
+  // ?tab=missions opens a tab directly (the Event Hub's festival link).
+  const [params] = useSearchParams()
+  const [tab, setTab] = useState<Tab>(() => TABS.find((x) => x === params.get('tab')) ?? 'quests')
   useStory(uid)
   const story = useStoryStore((s) => s.state)
   const achievements = useAchievements(uid, celebrate)
@@ -47,8 +50,11 @@ export function JournalPage() {
           <h1 className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-1 text-2xl font-bold text-wood-dark short:py-0.5 short:text-lg">
             <BookMarked aria-hidden /> {t('journal.title')}
           </h1>
+          <Link to="/events" aria-label={t('events.open')} title={t('events.open')} className={buttonClasses('secondary', 'md', 'px-3!')}>
+            <CalendarDays size={18} aria-hidden />
+          </Link>
           <div role="tablist" className="flex gap-2 short:ms-auto">
-            {(['quests', 'missions', 'achievements'] as const).map((id) => (
+            {TABS.map((id) => (
               <button
                 key={id}
                 type="button"

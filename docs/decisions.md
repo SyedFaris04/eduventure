@@ -777,3 +777,27 @@ After the website redesign (decision #80), the owner chose the brand for the app
 - **Kept:** the Returning revision mission is still a fourth daily mission while topics are due (#29); festival
   missions are unchanged. Missions made before the change stay for their day or week.
 - **Measured:** `/admin` shows missions done per day and the kinds of activity per player per week.
+
+## 93. Events run from /admin; festivals are events too (2026-12-07)
+
+- **One `events` table** for the owner's challenges and the five festival kinds (the owner chose this over keeping
+  festivals apart). The old `festivals` table is now a read-only view of the festival rows, so the festival missions,
+  stall, decorations and preview work as before. A festival's dates are changed in `/admin` → Events, and its
+  festival-long missions move with its first day. A festival can't be made in `/admin` (its decorations and items are
+  game code), and it ends on its dates, never with End now.
+- **A challenge:** English and Malay name and description (the other five languages show the English), a start and an
+  end (server time), levels and age groups, up to 3 goals from what the game already counts, and a reward.
+- **Caps:** 3 goals, 300 XP, 150 gold and one gold-shop item (the owner's choice: XP and gold plus a keepsake). No
+  titles: a title's name is game text in 7 languages and needs a release.
+- **Counting:** triggers on the game's own records (right answers, battles won, harvests, finished lessons and story
+  quests) add one contribution per source and goal: a question, a battle, a harvest, a lesson or a quest counts once.
+  Only while the event is live and the player can take part, never backwards. No join button.
+- **Rewards:** claimed once, when every goal is reached, until 7 days after the end. A finished player keeps the claim
+  even after levelling past the event.
+- **Admin:** save, schedule, preview (the admin's own account only), end now, delete (drafts only) and report. A live
+  event's goals, rewards, start and players are locked; only its end and wording can change. Every action is written to
+  `audit_logs` as the event's history.
+- **Test events** (`test_only`) are seen and counted only for test accounts, so the automated tests run on the live
+  project without players seeing them.
+- **Guide:** [EVENT_SYSTEM.md](EVENT_SYSTEM.md).
+

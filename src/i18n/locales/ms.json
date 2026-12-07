@@ -2444,5 +2444,34 @@
       "settings": "Tetapan",
       "pet": "Haiwan peliharaan saya"
     }
+  },
+  "events": {
+    "title": "Acara",
+    "open": "Acara",
+    "live": "Sedang berlangsung",
+    "upcoming": "Akan datang",
+    "past": "Acara lalu",
+    "ends": "Hingga {{date}}",
+    "starts": "Bermula {{date}}",
+    "none": "Tiada acara sekarang. Datang lagi nanti.",
+    "reward": "Ganjaran",
+    "claim": "Tuntut ganjaran",
+    "claimed": "Ganjaran sudah dituntut",
+    "finished": "Selesai",
+    "notFinished": "Belum selesai",
+    "preview": "Pratonton (hanya anda yang nampak)",
+    "festivalLink": "Misi perayaan",
+    "claimFailed": "Ganjaran itu tidak dapat dituntut. Sila cuba lagi.",
+    "loadFailed": "Acara tidak dapat dimuatkan. Semak sambungan anda.",
+    "goal": {
+      "answer_correct": "Jawab {{target}} soalan dengan betul",
+      "answer_subject": "Jawab {{target}} soalan {{subject}} dengan betul",
+      "answer_topic": "Jawab {{target}} soalan {{topic}} dengan betul",
+      "defeat_monsters": "Menang {{target}} pertarungan",
+      "defeat_island": "Menang {{target}} pertarungan di {{island}}",
+      "harvest": "Tuai {{target}} kali",
+      "lesson": "Selesaikan {{target}} pelajaran",
+      "story_quest": "Selesaikan {{target}} misi cerita"
+    }
   }
 }

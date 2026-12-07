@@ -4,6 +4,55 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 7 Dec 2026: Phase 4 finished (the event system)
+
+**1. Current phase:** Phase 4 (the event system), on branch `phase4-events`. Design
+`docs/superpowers/specs/2026-12-07-event-system-design.md` and plan
+`docs/superpowers/plans/2026-12-07-event-system.md`, both approved by the owner.
+
+**2. Implemented this session** (decision #93, guide [EVENT_SYSTEM.md](EVENT_SYSTEM.md)):
+- **Events in the database:** challenges made in `/admin`, and the festivals, now rows in the same `events` table. The
+  old `festivals` table is a read-only view. WORKING.
+- **Goals counted by the server:** right answers (any, a subject, a topic), battles won (any, an island), harvests,
+  lessons and story quests, each source once. WORKING.
+- **Event Hub** (`/events`, from Home, the phone lobby and the Journal): on now, coming up, past, and Claim. WORKING.
+- **`/admin` → Events:** make, edit, preview, schedule, end, delete (drafts) and report, with every change in the
+  history. Festivals' dates are edited there. WORKING.
+- **Rules on the server:** caps (3 goals, 300 XP, 150 gold, one shop item), levels and age groups, a live event's goals
+  locked, a 7-day claim window. WORKING.
+- **The first event, "Fractions Week",** saved as a **draft** for 14 to 20 December. NOT published: that is the
+  owner's decision.
+- **Fixed after the whole-branch review:**
+  - the Malay names and descriptions never showed;
+  - a played event vanished from the hub once the player could no longer take part;
+  - "Stop preview" could disappear for an ended or hidden test event;
+  - server checks for every goal kind and for claiming a draft;
+  - the guide's advice on limiting an event by school level.
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 765 passed and 1 skipped (767 after the review fixes);
+- build, and `pages ok`;
+- all 38 server test files (230 tests);
+- all 17 online browser test files (41 tests);
+- offline and website browser tests, 6 passed;
+- `problems: 0`;
+- `events-ok.sql`, `missions-ok.sql` and `focus-ok.sql` all `ok=t`.
+
+**4. Left for later:**
+- topic goals depend on the player's level (players are asked questions for their own level): Fractions is mostly
+  primary, so Fractions Week is in effect for primary players;
+- event names and descriptions are in English and Malay only; the other five languages show the English;
+- noted by the review, not fixed:
+  - a goal with a target of 1 reads "Finish 1 lessons" (no plurals yet);
+  - each server-test run leaves about 8 ended test events, and the counting cost grows slowly with them;
+  - a removed admin's leftover preview still shows them the draft (no reward can be claimed from it);
+  - a live event's end or wording can't be changed if its questions are retired below a goal's target mid-event.
+
+**5. Still to do (owner):**
+- check Fractions Week (preview it), then **Schedule** it if you want it to run;
+- as before: custom SMTP, the backup check, naming moderators, the real-phone test, a lawyer's check of Privacy and
+  Terms, and the guest sign-in limit.
+
 ## Session 6 Dec 2026: Phase 3 finished (daily and weekly variety)
 
 **1. Current phase:** Phase 3 (daily and weekly variety), on branch `phase3-variety`. Design

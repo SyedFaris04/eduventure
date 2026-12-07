@@ -2444,5 +2444,34 @@
       "settings": "设置",
       "pet": "我的宠物"
     }
+  },
+  "events": {
+    "title": "活动",
+    "open": "活动",
+    "live": "进行中",
+    "upcoming": "即将开始",
+    "past": "往期活动",
+    "ends": "截至 {{date}}",
+    "starts": "{{date}} 开始",
+    "none": "现在没有活动，稍后再来看看。",
+    "reward": "奖励",
+    "claim": "领取奖励",
+    "claimed": "奖励已领取",
+    "finished": "已完成",
+    "notFinished": "未完成",
+    "preview": "预览（只有你能看到）",
+    "festivalLink": "节日任务",
+    "claimFailed": "无法领取奖励，请再试一次。",
+    "loadFailed": "无法加载活动，请检查网络连接。",
+    "goal": {
+      "answer_correct": "答对 {{target}} 道题",
+      "answer_subject": "答对 {{target}} 道{{subject}}题",
+      "answer_topic": "答对 {{target}} 道{{topic}}题",
+      "defeat_monsters": "赢得 {{target}} 场战斗",
+      "defeat_island": "在{{island}}赢得 {{target}} 场战斗",
+      "harvest": "采集 {{target}} 次",
+      "lesson": "完成 {{target}} 节课",
+      "story_quest": "完成 {{target}} 个故事任务"
+    }
   }
 }

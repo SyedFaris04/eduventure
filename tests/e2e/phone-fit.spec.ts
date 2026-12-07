@@ -264,6 +264,36 @@ test.describe('phone fit', () => {
       await page.unroute('**/rest/v1/rpc/my_topics*')
       await page.unroute('**/rest/v1/rpc/my_focus*')
 
+      // The Event Hub with plenty to show (stand-in data): a challenge with three goals, a festival, upcoming and past.
+      const goal = (idx: number, kind: string, target: number, progress: number, extra = {}) => ({ idx, kind, subject: null, topic: null, island: null, target, progress, ...extra })
+      const challenge = (id: string, name: string, status: string, over = {}) => ({
+        id, kind: 'challenge', name, description: 'A week of fractions: answer, battle and learn.', starts_at: '2026-12-13T16:00:00Z', ends_at: '2026-12-20T16:00:00Z', status,
+        objectives: [goal(1, 'answer_topic', 20, 7, { subject: 'mathematics', topic: 'Fractions' }), goal(2, 'defeat_island', 5, 2, { island: 'mathematics_mountains' }), goal(3, 'lesson', 2, 1)],
+        reward: { xp: 100, gold: 50, item: 'leaf_crown' }, complete: false, claimed: false, can_claim: false, preview: false, ...over,
+      })
+      const holiday = { id: 'year_end_2026', kind: 'festival', festival_kind: 'school_holiday', starts_at: '2026-12-04T16:00:00Z', ends_at: '2027-01-03T16:00:00Z', status: 'live', preview: false }
+      await page.route('**/rest/v1/rpc/my_events*', (route) => route.fulfill({ json: {
+        live: [challenge('fractions', 'Fractions Week', 'live'), holiday],
+        upcoming: [challenge('science', 'Science Sprint', 'upcoming', { starts_at: '2027-01-04T16:00:00Z' }), { ...holiday, id: 'cny_2027', festival_kind: 'cny', status: 'upcoming' }],
+        past: [challenge('islands', 'Island Week', 'ended', { complete: true, can_claim: true }), challenge('old', 'Old Week', 'ended')],
+      } }))
+      await page.route('**/rest/v1/rpc/my_festivals*', (route) => route.fulfill({ json: { festivals: [{ id: 'year_end_2026', kind: 'school_holiday', starts_on: '2026-12-05', ends_on: '2027-01-03', preview: false }], tokens: 0 } }))
+      await page.goto('/events')
+      await expect(page.getByText('Fractions Week')).toBeVisible()
+      await expectFits(page, `${tag} events`)
+      // A festival's links open its missions (the Journal's Missions tab) and its stall.
+      const onNow = page.getByRole('region', { name: 'On now' })
+      await onNow.getByRole('button', { name: 'Next page' }).click()
+      await expectFits(page, `${tag} events festival`)
+      await onNow.getByRole('link', { name: 'Festival missions' }).click()
+      await expect(page.getByRole('tab', { name: 'Missions' })).toHaveAttribute('aria-selected', 'true')
+      await page.goBack()
+      await onNow.getByRole('button', { name: 'Next page' }).click()
+      await onNow.getByRole('link', { name: 'Festival stall' }).click()
+      await expect(page.getByRole('tab', { name: 'Festival stall' })).toHaveAttribute('aria-selected', 'true')
+      await page.unroute('**/rest/v1/rpc/my_events*')
+      await page.unroute('**/rest/v1/rpc/my_festivals*')
+
       // The Adventure Journal: quests, missions and every page of achievements fit.
       await page.goto('/journal')
       await expect(page.getByRole('tab', { name: 'Quests' })).toBeVisible()
