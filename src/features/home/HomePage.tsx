@@ -9,7 +9,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { BarChart3, BookMarked, BookOpen, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, PawPrint, Pencil, ShoppingBag, Sparkles, Star, Swords, Volume2, VolumeX } from 'lucide-react'
+import { BarChart3, BookMarked, BookOpen, CalendarDays, ClipboardCheck, Code2, Coins, Globe2, GraduationCap, Languages, LogOut, PawPrint, Pencil, ShoppingBag, Sparkles, Star, Swords, Volume2, VolumeX } from 'lucide-react'
 import { useMyRoles } from '../admin/review'
 import { MissionsPanel } from '../missions/MissionsPanel'
 import { TitlePicker, useMyTitle } from '../character/TitlePicker'
@@ -185,6 +185,9 @@ export function HomePage() {
               </Link>
               <Link to="/journal" className={buttonClasses('secondary', 'md', 'w-full')}>
                 <BookMarked size={18} aria-hidden /> {t('journal.open')}
+              </Link>
+              <Link to="/events" className={buttonClasses('secondary', 'md', 'w-full')}>
+                <CalendarDays size={18} aria-hidden /> {t('events.open')}
               </Link>
               <Link to="/shop" className={buttonClasses('secondary', 'md', 'w-full')}>
                 <ShoppingBag size={18} aria-hidden /> {t('home.shop')}

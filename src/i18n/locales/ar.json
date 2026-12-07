@@ -2444,5 +2444,34 @@
       "settings": "الإعدادات",
       "pet": "حيواني الأليف"
     }
+  },
+  "events": {
+    "title": "الفعاليات",
+    "open": "الفعاليات",
+    "live": "جارية الآن",
+    "upcoming": "قريبًا",
+    "past": "فعاليات سابقة",
+    "ends": "حتى {{date}}",
+    "starts": "تبدأ في {{date}}",
+    "none": "لا توجد فعاليات الآن. عد قريبًا.",
+    "reward": "المكافأة",
+    "claim": "استلم المكافأة",
+    "claimed": "تم استلام المكافأة",
+    "finished": "مكتملة",
+    "notFinished": "غير مكتملة",
+    "preview": "معاينة (أنت فقط تراها)",
+    "festivalLink": "مهام المهرجان",
+    "claimFailed": "تعذّر استلام المكافأة. حاول مجددًا.",
+    "loadFailed": "تعذّر تحميل الفعاليات. تحقق من اتصالك.",
+    "goal": {
+      "answer_correct": "أجب عن {{target}} أسئلة إجابة صحيحة",
+      "answer_subject": "أجب عن {{target}} أسئلة في {{subject}} إجابة صحيحة",
+      "answer_topic": "أجب عن {{target}} أسئلة في {{topic}} إجابة صحيحة",
+      "defeat_monsters": "انتصر في {{target}} معارك",
+      "defeat_island": "انتصر في {{target}} معارك في {{island}}",
+      "harvest": "احصد {{target}} مرات",
+      "lesson": "أنهِ {{target}} دروس",
+      "story_quest": "أنهِ {{target}} مهام من القصة"
+    }
   }
 }

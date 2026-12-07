@@ -1,6 +1,6 @@
 import { playSfx } from '../../audio/engine'
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, Check, Coins, Lock, ShoppingBag, Shirt } from 'lucide-react'
@@ -42,7 +42,9 @@ export function ShopPage() {
   const short = useShortScreen()
   const festivalOn = Boolean(useFestivals(uid).data?.festivals.length)
   // Phones held sideways show one section at a time: hero items, the pet corner, the festival stall.
-  const [section, setSection] = useState<'hero' | 'pet' | 'festival'>('hero')
+  // ?section=festival opens the stall directly (the Event Hub's festival link).
+  const [params] = useSearchParams()
+  const [section, setSection] = useState<'hero' | 'pet' | 'festival'>(() => (params.get('section') === 'festival' ? 'festival' : 'hero'))
   // A festival can end while its tab is open: fall back to the hero items.
   const current = section === 'festival' && !festivalOn ? 'hero' : section
   const show = (s: 'hero' | 'pet' | 'festival') => !short || current === s

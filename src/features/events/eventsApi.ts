@@ -1,0 +1,42 @@
+import { supabase } from '../../services/supabase'
+
+export type EventGoal = { idx: number; kind: string; subject: string | null; topic: string | null; island: string | null; target: number; progress: number }
+export type GameEvent = {
+  id: string
+  kind: 'festival' | 'challenge'
+  festival_kind?: string
+  name?: string
+  description?: string
+  starts_at: string
+  ends_at: string
+  status: 'draft' | 'upcoming' | 'live' | 'ended'
+  objectives?: EventGoal[]
+  reward?: { xp: number; gold: number; item: string | null }
+  complete?: boolean
+  claimed?: boolean
+  can_claim?: boolean
+  preview?: boolean
+}
+export type MyEvents = { live: GameEvent[]; upcoming: GameEvent[]; past: GameEvent[] }
+
+export const eventsKey = (uid?: string) => ['events', uid]
+
+/** The server decides what's on, who can take part and the progress (decision #93). */
+export async function myEvents(): Promise<MyEvents> {
+  const { data, error } = await supabase!.rpc('my_events')
+  if (error) throw error
+  return data as MyEvents
+}
+
+/** Pays a finished event's reward once; the server checks completion and the 7-day window. */
+export async function claimEventReward(id: string) {
+  const { data, error } = await supabase!.rpc('claim_event_reward', { p_event: id })
+  if (error) throw error
+  return data as { xp: number; gold: number; item: string | null }
+}
+
+/** A short day and month in Malaysia time. An end is exclusive, so it shows the last day the event is on. */
+export function dayLabel(iso: string, locale: string, end = false): string {
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'Asia/Kuala_Lumpur' })
+    .format(new Date(Date.parse(iso) - (end ? 1 : 0)))
+}

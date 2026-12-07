@@ -2444,5 +2444,34 @@
       "settings": "Settings",
       "pet": "My pet"
     }
+  },
+  "events": {
+    "title": "Events",
+    "open": "Events",
+    "live": "On now",
+    "upcoming": "Coming up",
+    "past": "Past events",
+    "ends": "Until {{date}}",
+    "starts": "Starts {{date}}",
+    "none": "No events right now. Check back soon.",
+    "reward": "Reward",
+    "claim": "Claim reward",
+    "claimed": "Reward claimed",
+    "finished": "Finished",
+    "notFinished": "Not finished",
+    "preview": "Preview (only you can see this)",
+    "festivalLink": "Festival missions",
+    "claimFailed": "Couldn't claim that reward. Please try again.",
+    "loadFailed": "Couldn't load the events. Check your connection.",
+    "goal": {
+      "answer_correct": "Answer {{target}} questions correctly",
+      "answer_subject": "Answer {{target}} {{subject}} questions correctly",
+      "answer_topic": "Answer {{target}} {{topic}} questions correctly",
+      "defeat_monsters": "Win {{target}} battles",
+      "defeat_island": "Win {{target}} battles on {{island}}",
+      "harvest": "Harvest {{target}} times",
+      "lesson": "Finish {{target}} lessons",
+      "story_quest": "Finish {{target}} story quests"
+    }
   }
 }

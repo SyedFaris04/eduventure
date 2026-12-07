@@ -2444,5 +2444,34 @@
       "settings": "Réglages",
       "pet": "Mon compagnon"
     }
+  },
+  "events": {
+    "title": "Événements",
+    "open": "Événements",
+    "live": "En cours",
+    "upcoming": "À venir",
+    "past": "Événements passés",
+    "ends": "Jusqu'au {{date}}",
+    "starts": "Commence le {{date}}",
+    "none": "Aucun événement pour l'instant. Reviens bientôt.",
+    "reward": "Récompense",
+    "claim": "Récupérer la récompense",
+    "claimed": "Récompense récupérée",
+    "finished": "Terminé",
+    "notFinished": "Pas terminé",
+    "preview": "Aperçu (toi seul le vois)",
+    "festivalLink": "Missions du festival",
+    "claimFailed": "Impossible de récupérer cette récompense. Réessaie.",
+    "loadFailed": "Impossible de charger les événements. Vérifie ta connexion.",
+    "goal": {
+      "answer_correct": "Réponds juste à {{target}} questions",
+      "answer_subject": "Réponds juste à {{target}} questions de {{subject}}",
+      "answer_topic": "Réponds juste à {{target}} questions sur {{topic}}",
+      "defeat_monsters": "Gagne {{target}} combats",
+      "defeat_island": "Gagne {{target}} combats sur {{island}}",
+      "harvest": "Récolte {{target}} fois",
+      "lesson": "Termine {{target}} leçons",
+      "story_quest": "Termine {{target}} quêtes de l'histoire"
+    }
   }
 }
