@@ -1,5 +1,6 @@
-import { beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+import { rightAnswer as right } from './answers'
 
 const url = process.env.VITE_SUPABASE_URL
 const key = process.env.VITE_SUPABASE_PUBLISHABLE_KEY
@@ -30,16 +31,46 @@ const testEvent = (over: Record<string, unknown> = {}) => ({
 })
 
 type AdminEvent = { id: string; status: string; objectives: { idx: number; kind: string; target: number }[] }
-type Report = { history: { action: string }[] }
+type Report = { players: number; history: { action: string }[] }
+type Goal = { idx: number; kind: string; target: number; progress: number }
+type PlayerEvent = { id: string; kind: string; status: string; objectives?: Goal[]; complete?: boolean; claimed?: boolean; can_claim?: boolean }
+type MyEvents = { live: PlayerEvent[]; upcoming: PlayerEvent[]; past: PlayerEvent[] }
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-describe.skipIf(!url || !key || !adminEmail || !adminPassword)('events: admin', () => {
+/** One right answer in a sproutling battle; returns the battle's state. */
+async function answerRight(c: SupabaseClient) {
+  const { data: s, error } = await c.rpc('start_encounter', { p_monster: 'sproutling' })
+  if (error) throw error
+  await wait(1600)
+  const { data, error: e2 } = await c.rpc('answer_question', { p_encounter: s.encounter_id, p_answer: right(s.question.id) })
+  if (e2) throw e2
+  return data.state as { status: string }
+}
+async function winBattle(c: SupabaseClient) {
+  for (let i = 0; i < 12; i++) if ((await answerRight(c)).status === 'won') return
+  throw new Error('battle not won')
+}
+const myEvents = async (c: SupabaseClient) => {
+  const { data, error } = await c.rpc('my_events')
+  if (error) throw error
+  return data as MyEvents
+}
+const all = (m: MyEvents) => [...m.live, ...m.upcoming, ...m.past]
+
+// Two guests only: Supabase limits guest sign-ins per hour (decision #20).
+describe.skipIf(!url || !key || !adminEmail || !adminPassword)('events (live project)', () => {
   let admin: SupabaseClient
   let player: SupabaseClient
+  let child: SupabaseClient
   beforeAll(async () => {
     admin = newClient()
     const { error } = await admin.auth.signInWithPassword({ email: adminEmail!, password: adminPassword! })
     if (error) throw error
     player = await guest()
+    child = await guest(new Date().getFullYear() - 10)
+  })
+  afterAll(async () => {
+    if (main) await admin?.rpc('admin_end_event', { p_id: main.id })
   })
 
   const save = (p: object) => admin.rpc('admin_save_event', { p })
@@ -117,5 +148,73 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('events: admin', 
     expect(error).toBeNull()
     expect(await find('year_end_2027')).toMatchObject({ objectives: [], reward_xp: 0 })
     expect((await admin.rpc('admin_end_event', { p_id: 'year_end_2026' })).error?.message).toMatch(/festival's dates/)
+  })
+
+  const scheduled = async (over: Record<string, unknown> = {}) => {
+    const ev = testEvent(over)
+    expect((await save(ev)).error).toBeNull()
+    expect((await admin.rpc('admin_schedule_event', { p_id: ev.id })).error).toBeNull()
+    return ev
+  }
+  const players = async (id: string) => ((await admin.rpc('admin_event_report', { p_id: id })).data as Report).players
+
+  let main: ReturnType<typeof testEvent>
+  it('late joining: a player who starts after the event began completes it and claims once', { timeout: 120_000 }, async () => {
+    main = await scheduled({ objectives: [{ kind: 'answer_correct', target: 2 }, { kind: 'defeat_monsters', target: 1 }], reward_item: 'leaf_crown' })
+    const mine = async () => (await myEvents(player)).live.find((e) => e.id === main.id)!
+    expect((await mine()).objectives!.every((g) => g.progress === 0)).toBe(true)
+    for (let i = 0; i < 3 && !(await mine()).complete; i++) await winBattle(player)
+    const ev = await mine()
+    expect(ev.objectives!.every((g) => g.progress >= g.target)).toBe(true)
+    expect(ev).toMatchObject({ complete: true, claimed: false, can_claim: true })
+
+    const xp = async () => Number((await player.from('player_xp').select('xp').single()).data!.xp)
+    const gold = async () => Number((await player.from('player_wallets').select('gold').single()).data!.gold)
+    const [xp0, gold0] = [await xp(), await gold()]
+    const { data, error } = await player.rpc('claim_event_reward', { p_event: main.id })
+    expect(error).toBeNull()
+    expect(data).toMatchObject({ xp: 50, gold: 20, item: 'leaf_crown' })
+    expect(await xp()).toBe(xp0 + 50)
+    expect(await gold()).toBe(gold0 + 20)
+    expect((await player.from('player_items').select('item_id').eq('item_id', 'leaf_crown')).data).toHaveLength(1)
+    expect((await player.rpc('claim_event_reward', { p_event: main.id })).error?.message).toMatch(/already claimed/)
+    expect(await mine()).toMatchObject({ claimed: true, can_claim: false })
+  })
+
+  it('claim before finishing is refused', async () => {
+    expect((await child.rpc('claim_event_reward', { p_event: main.id })).error?.message).toMatch(/Not finished yet/)
+  })
+
+  it('eligibility is enforced', { timeout: 60_000 }, async () => {
+    const adults = await scheduled({ age_bands: ['adult'] })
+    const levelFive = await scheduled({ min_level: 5 })
+    const seen = all(await myEvents(child)).map((e) => e.id)
+    expect(seen).not.toContain(adults.id)
+    expect(seen).not.toContain(levelFive.id)
+    expect(seen).toContain(main.id)
+    await answerRight(child)
+    expect(await players(adults.id)).toBe(0)
+    expect((await child.rpc('claim_event_reward', { p_event: adults.id })).error?.message).toMatch(/Not your event/)
+    for (const id of [adults.id, levelFive.id]) await admin.rpc('admin_end_event', { p_id: id })
+  })
+
+  it("the server's clock decides", { timeout: 60_000 }, async () => {
+    const tomorrow = await scheduled({ starts_at: iso(24 * 3600_000), ends_at: iso(48 * 3600_000) })
+    const over = await scheduled()
+    await admin.rpc('admin_end_event', { p_id: over.id })
+    const m = await myEvents(player)
+    expect(m.upcoming.map((e) => e.id)).toContain(tomorrow.id)
+    expect(m.live.map((e) => e.id)).not.toContain(over.id)
+    await answerRight(player)
+    expect(await players(tomorrow.id)).toBe(0)
+    expect(await players(over.id)).toBe(0)
+    await admin.rpc('admin_end_event', { p_id: tomorrow.id })
+  })
+
+  it('a draft is invisible to players', async () => {
+    const draft = testEvent()
+    await save(draft)
+    expect(all(await myEvents(player)).map((e) => e.id)).not.toContain(draft.id)
+    await admin.rpc('admin_delete_event', { p_id: draft.id })
   })
 })

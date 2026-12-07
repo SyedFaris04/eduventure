@@ -11,6 +11,11 @@ declare
   v_status text;
   v_id uuid;
   v_admin uuid;
+  v_q1 text;
+  v_q2 text;
+  v_lesson text;
+  v_att uuid;
+  v_msg text;
 begin
   select x.id into u from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1;
 
@@ -68,6 +73,58 @@ begin
   end if;
   if (select starts_on || '..' || ends_on from public.festivals where id = 'cny_2027') is distinct from '2027-02-01..2027-02-20' then
     v_fails := v_fails || 'admin festival move: days'::text;
+  end if;
+
+  -- Counting from the game's own records, on live test-only challenges for this test account.
+  update public.profiles set birth_year = 2000 where id = u;
+  insert into public.player_xp (user_id, xp, level) values (u, 0, 1) on conflict (user_id) do update set xp = 0, level = 1;
+  delete from public.event_contributions where user_id = u;
+  insert into public.events (id, kind, name_en, name_ms, description_en, description_ms, starts_at, ends_at, published_at, test_only, min_level) values
+    ('test_ok_count', 'challenge', 'C', 'C', 'c', 'c', now() - interval '1 hour', now() + interval '1 hour', now(), true, 1),
+    ('test_ok_level', 'challenge', 'V', 'V', 'v', 'v', now() - interval '1 hour', now() + interval '1 hour', now(), true, 3),
+    ('test_ok_old', 'challenge', 'O', 'O', 'o', 'o', now() - interval '10 days', now() - interval '8 days', now() - interval '10 days', true, 1);
+  insert into public.event_objectives (event_id, idx, kind, target) values
+    ('test_ok_count', 1, 'answer_correct', 5), ('test_ok_count', 2, 'lesson', 5), ('test_ok_level', 1, 'answer_correct', 5),
+    ('test_ok_old', 1, 'answer_correct', 1);
+  select id into v_q1 from public.questions where status = 'published' order by id limit 1;
+  select id into v_q2 from public.questions where status = 'published' and id > v_q1 order by id limit 1;
+
+  -- Duplicates: the same question right twice counts once; the same lesson finished twice counts once.
+  insert into public.question_attempts (user_id, question_id, correct, xp_awarded, gold_awarded) values (u, v_q1, true, 0, 0), (u, v_q1, true, 0, 0);
+  if (select count(*) from public.event_contributions where event_id = 'test_ok_count' and user_id = u and idx = 1) <> 1 then
+    v_fails := v_fails || 'same question counted twice (or not at all)'::text;
+  end if;
+  select id into v_lesson from public.lessons order by id limit 1;
+  for i in 1..2 loop
+    insert into public.lesson_attempts (user_id, lesson_id) values (u, v_lesson) returning id into v_att;
+    update public.lesson_attempts set status = 'completed' where id = v_att;
+  end loop;
+  if (select count(*) from public.event_contributions where event_id = 'test_ok_count' and user_id = u and idx = 2) <> 1 then
+    v_fails := v_fails || 'same lesson counted twice (or not at all)'::text;
+  end if;
+
+  -- Eligible from now on: below the level nothing counts; after reaching it, only new play counts.
+  if exists (select 1 from public.event_contributions where event_id = 'test_ok_level' and user_id = u) then
+    v_fails := v_fails || 'counted below the level'::text;
+  end if;
+  update public.player_xp set level = 3 where user_id = u;
+  insert into public.question_attempts (user_id, question_id, correct, xp_awarded, gold_awarded) values (u, v_q2, true, 0, 0);
+  if (select count(*) from public.event_contributions where event_id = 'test_ok_level' and user_id = u) <> 1 then
+    v_fails := v_fails || 'eligible from now on: not exactly 1'::text;
+  end if;
+
+  -- The claim window: complete, but ended 8 days ago.
+  insert into public.event_contributions (event_id, user_id, idx, source) values ('test_ok_old', u, 1, 'q:' || v_q1);
+  perform set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated')::text, true);
+  begin
+    perform public.claim_event_reward('test_ok_old');
+    v_msg := 'claimed';
+  exception when others then v_msg := sqlerrm;
+  end;
+  if v_msg is distinct from 'This event is over' then v_fails := v_fails || ('claim window: ' || v_msg); end if;
+  if not exists (select 1 from jsonb_array_elements(public.my_events() -> 'past') x
+                 where x ->> 'id' = 'test_ok_old' and (x ->> 'complete')::boolean and not (x ->> 'can_claim')::boolean) then
+    v_fails := v_fails || 'claim window: past entry missing or claimable'::text;
   end if;
 
   raise exception 'events-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
