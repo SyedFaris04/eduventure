@@ -131,16 +131,16 @@ now counts both per day ("Followed a suggestion", "Back to a weak topic").
 
 ## Phase 4: event foundation (P2)
 
-**Build:**
-- **E1:**
+**Build** (status on 7 Dec; design in `docs/superpowers/specs/2026-12-07-event-system-design.md`):
+- **E1:** **Done** (decision #93):
   - an `events` model, with festivals moved into it without breaking the six scheduled ones;
   - server-controlled times, eligibility, objectives, reward caps, status and audit history;
-  - an Event Hub page;
-  - admin screens to create, schedule, preview, end and review;
-- one small first event, made entirely in `/admin`: for example a week of individual learning objectives;
-- `EVENT_SYSTEM.md`.
+  - an Event Hub page (`/events`);
+  - admin screens to create, schedule, preview, end and review (`/admin` → Events);
+- one small first event, made entirely in `/admin`: **"Fractions Week", saved as a draft** for the owner to schedule;
+- `EVENT_SYSTEM.md`. **Done.**
 
-**Done when:** the brief's event tests pass:
+**Done when:** the brief's event tests pass (**met:** the `events` server test and `tests/sql/events-ok.sql`):
 - the event starts and ends on the server's time;
 - eligibility is enforced;
 - duplicate contributions are refused;

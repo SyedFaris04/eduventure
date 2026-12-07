@@ -80,6 +80,21 @@ Each player's own daily and weekly missions (decision #92):
 - `swap_mission` allows one swap a day; `claim_mission` pays once.
 - `tests/sql/missions-ok.sql` checks the rules (one per slot, never impossible, swaps).
 
+## Events
+
+Challenges made in `/admin` and the festivals, in one `events` table (decision #93, [EVENT_SYSTEM.md](EVENT_SYSTEM.md)):
+- `festivals` is a read-only view of the festival rows (Malaysia days), so `active_festivals` and the festival code read
+  it unchanged; the `festival_moved` trigger on `events` moves festival-long missions with a festival's first day.
+- `event_status` works out draft, upcoming, live or ended from the server's clock; nothing is stored.
+- **Counting:** triggers on `question_attempts`, `encounters`, `harvest_cooldowns`, `lesson_attempts` and
+  `story_progress` call `event_count`, which adds one `event_contributions` row per source and goal (the primary key
+  refuses repeats) for live challenges the player can take part in (`event_eligible`). Each trigger first checks
+  `events_on_for`, so with no live challenge it costs one small lookup.
+- **Players:** `my_events` (the Event Hub) and `claim_event_reward` (once, within 7 days of the end; `event_rewards`).
+- **Admins:** `admin_save_event`, `admin_schedule_event`, `admin_preview_event`, `admin_end_event`,
+  `admin_delete_event`, `admin_events`, `admin_event_report`; each change is written to `audit_logs`.
+- `tests/sql/events-ok.sql` checks the festival switch-over, status, duplicates, late eligibility and the claim window.
+
 ## Players together
 
 - **Seeing each other:** the room server relays positions and emotes within an island. It checks each player's sign-in

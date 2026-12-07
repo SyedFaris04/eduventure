@@ -3,6 +3,22 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 7 December 2026: Phase 4 (event foundation)
+
+### Added
+- **Events** (decision #93): the **Event Hub** (`/events`, from Home, the phone lobby and the Journal) shows what's on
+  now with each goal's progress, what's coming up, and your past events. Finish every goal and claim the reward (XP,
+  gold, and sometimes an item) up to 7 days after the event ends. End dates only, never countdowns.
+- **For the owner:** `/admin` → **Events** to make a challenge (name and description in English and Malay, dates, who
+  can take part, up to 3 goals, a capped reward), preview it on your own account, schedule it, end it early, and see a
+  report with its history. Guide: [EVENT_SYSTEM.md](EVENT_SYSTEM.md).
+- **"Fractions Week",** the first event, is saved as a draft for the owner to check and schedule.
+
+### Changed
+- **Festivals are events too:** their dates are changed in `/admin` → Events instead of the Supabase table editor.
+  The year-end school holiday and the four scheduled festivals carry on unchanged.
+- **The festival preview** in `/admin` moved into the events list (Preview, and Reset my festival progress).
+
 ## 6 December 2026: Phase 3 (daily and weekly variety)
 
 ### Added

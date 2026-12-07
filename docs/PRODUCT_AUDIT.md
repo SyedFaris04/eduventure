@@ -124,7 +124,7 @@ are mixed in with real players in the same database.
 | Shop, gold, items | A | `shop` server test; [economy review](REWARD_ECONOMY.md) |
 | Production buildings | A (rules), B (real time) | `production` server test. Collecting after real hours have passed hasn't been checked |
 | Festivals: dates in the database, own tokens, festival missions, stall, admin preview | A | `festivals` server test (decision #41) |
-| A general event system: event hub, community goals, event objectives, admin create and schedule | D | Festivals are the only event type. They're added as table rows or migrations, with no screen for creating or editing them |
+| A general event system: event hub, community goals, event objectives, admin create and schedule | B | *Since 7 Dec (decision #93):* events with goals, capped rewards and history, made and scheduled in `/admin`, and an Event Hub; festivals are events too. Community goals come in Phase 6 |
 
 ### Pet and My island
 
@@ -282,7 +282,7 @@ Farming is closed:
 | Item | Cost if left | Suggested fix |
 |---|---|---|
 | Tests share the production database | No real measurement; sign-in limit clashes; test accounts grow by hundreds a week | **Decided 5 Dec:** keep one project and mark test accounts (decision #84) |
-| Festivals are edited in the table editor | Every event needs SQL or a migration | A general event table and an admin screen (feature E1) |
+| ~~Festivals are edited in the table editor~~ | ~~Every event needs SQL or a migration~~ | *Done 7 Dec:* `/admin` → Events (feature E1, decision #93) |
 | Timed checks for chat and duels | Database load grows with players online | Live updates through the existing room server or Supabase Realtime, when numbers justify it |
 | Mission templates don't rotate | Days feel the same | Rotation (feature D1) |
 | Supabase CLI 3.1.0 (3.5.0 available) | Minor | Update when convenient |
