@@ -70,6 +70,16 @@ describe('EventsAdmin', () => {
     expect(p.id).toMatch(/^fractions_week_/)
   })
 
+  it('each field is named by its label alone', async () => {
+    serve()
+    show()
+    fireEvent.click(await screen.findByRole('button', { name: 'New event' }))
+    const form = screen.getByRole('form', { name: 'Event form' })
+    expect(within(form).getByRole('combobox', { name: 'Activity' })).toHaveValue('answer_correct')
+    expect(within(form).getByRole('spinbutton', { name: 'Target' })).toHaveValue(10)
+    expect(within(form).getByRole('combobox', { name: 'Item' })).toHaveValue('')
+  })
+
   it("a live event's goals are read-only", async () => {
     serve()
     show()
