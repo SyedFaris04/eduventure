@@ -10,6 +10,7 @@ declare
   v_days text;
   v_status text;
   v_id uuid;
+  v_admin uuid;
 begin
   select x.id into u from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1;
 
@@ -56,6 +57,17 @@ begin
   end if;
   if (select starts_on from public.festivals where id = 'cny_2027') is distinct from '2027-01-31'::date then
     v_fails := v_fails || 'festival move: view kept the old day'::text;
+  end if;
+
+  -- The same move done in /admin: admin_save_event on a festival changes only its dates, and its missions follow.
+  select user_id into v_admin from public.admin_roles where role = 'admin' limit 1;
+  perform set_config('request.jwt.claims', json_build_object('sub', v_admin, 'role', 'authenticated')::text, true);
+  perform public.admin_save_event(jsonb_build_object('id', 'cny_2027', 'starts_at', '2027-01-31T16:00:00Z', 'ends_at', '2027-02-20T16:00:00Z'));
+  if (select period_start from public.player_missions where id = v_id) is distinct from '2027-02-01'::date then
+    v_fails := v_fails || 'admin festival move: mission stayed'::text;
+  end if;
+  if (select starts_on || '..' || ends_on from public.festivals where id = 'cny_2027') is distinct from '2027-02-01..2027-02-20' then
+    v_fails := v_fails || 'admin festival move: days'::text;
   end if;
 
   raise exception 'events-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
