@@ -99,6 +99,9 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('events (live pro
     expect((await save(testEvent({ reward_item: 'pet_marigold' }))).error?.message).toMatch(/can't be a reward/)
     expect((await save(testEvent({ objectives: [{ kind: 'answer_topic', subject_id: 'mathematics', topic: 'No such topic here', target: 5 }] })))
       .error?.message).toMatch(/can't be done/)
+    // Each question counts once, so a topic goal can't ask for more right answers than the topic has questions.
+    expect((await save(testEvent({ objectives: [{ kind: 'answer_topic', subject_id: 'mathematics', topic: 'Fractions', target: 150 }] })))
+      .error?.message).toMatch(/Only \d+ questions there/)
   })
 
   it('a draft, then scheduled, then ended, with its history', async () => {
