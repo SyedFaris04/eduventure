@@ -76,7 +76,8 @@ export function EventsAdmin() {
     }
   }
 
-  const list = (events.data ?? []).filter((e) => showTest || !e.test_only)
+  // A previewed event always shows, so its Stop preview can be reached.
+  const list = (events.data ?? []).filter((e) => showTest || !e.test_only || e.preview)
   return (
     <section aria-label="Events" className="flex flex-col gap-3 rounded-2xl border-2 border-gold bg-cream p-3 text-sm">
       <div className="flex flex-wrap items-center gap-3">
@@ -126,7 +127,7 @@ export function EventsAdmin() {
                   Schedule
                 </Button>
               )}
-              {e.status !== 'ended' && (
+              {(e.status !== 'ended' || e.preview) && (
                 <Button variant="secondary" onClick={() => act(() => call('admin_preview_event', { p_id: e.preview ? null : e.id }), e.preview ? 'Preview off.' : `Previewing ${label(e)}.`)}>
                   {e.preview ? 'Stop preview' : 'Preview'}
                 </Button>

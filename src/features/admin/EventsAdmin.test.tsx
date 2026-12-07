@@ -102,6 +102,13 @@ describe('EventsAdmin', () => {
     expect(within(form).getByLabelText('Last day')).toHaveValue('2027-01-03')
   })
 
+  it('a previewed event always offers Stop preview, even once ended or when it is a test event', async () => {
+    serve()
+    state.events.push(event({ id: 'old_preview', name_en: 'Old preview', status: 'ended', test_only: true, published_at: '2026-12-01T00:00:00+00:00', preview: true }))
+    show()
+    expect(within(await screen.findByRole('listitem', { name: 'Old preview' })).getByRole('button', { name: 'Stop preview' })).toBeInTheDocument()
+  })
+
   it('Delete only on drafts', async () => {
     serve()
     show()

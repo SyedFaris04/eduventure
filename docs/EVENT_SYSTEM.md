@@ -54,13 +54,18 @@ The hub shows end dates, never countdowns or "last chance" messages.
   goal of 20 right answers needs 20 different questions.
 - **Only while the player can take part:** play before the start, after the end, or while the player is below the
   lowest level doesn't count, and nothing is counted backwards. A player who reaches the level on day 3 counts from then.
+  A player who stops being able to take part (say, levels past the highest level) keeps the event on their hub, with
+  their progress and Claim, but new play no longer counts.
 - **No join button:** everyone who can take part counts automatically, however late they start.
+- **Story quests run out:** a player who has finished the story has no quests left, so a story-quest goal suits newer
+  players.
 - The form offers only subjects and topics that have questions (with how many), and islands with monsters. The
   server refuses a goal that can't be done, including one that asks for more right answers than the subject or topic
   has questions ("Only 8 questions there").
-- **Topics depend on the player's level:** players are only asked questions for their own school level, so a topic
-  goal can be impossible for some players. Fractions has 8 questions: 7 primary and 1 lower secondary. Check the
-  topic's questions before aiming an event at everyone, or limit it with the levels.
+- **Topics depend on the player's school level:** players are only asked questions for their own school level, so a
+  topic goal can be impossible for some players. Fractions has 8 questions: 7 primary and 1 lower secondary. Check the
+  topic's questions before aiming an event at everyone. An event can't be limited by school level (the form's levels
+  are game levels); the nearest is the "under 13" age group, roughly primary school.
 
 ### The caps
 

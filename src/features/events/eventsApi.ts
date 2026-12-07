@@ -21,9 +21,9 @@ export type MyEvents = { live: GameEvent[]; upcoming: GameEvent[]; past: GameEve
 
 export const eventsKey = (uid?: string) => ['events', uid]
 
-/** The server decides what's on, who can take part and the progress (decision #93). */
-export async function myEvents(): Promise<MyEvents> {
-  const { data, error } = await supabase!.rpc('my_events')
+/** The server decides what's on, who can take part and the progress (decision #93). Names come in Malay for 'ms', else English. */
+export async function myEvents(lang: string): Promise<MyEvents> {
+  const { data, error } = await supabase!.rpc('my_events', { p_lang: lang })
   if (error) throw error
   return data as MyEvents
 }

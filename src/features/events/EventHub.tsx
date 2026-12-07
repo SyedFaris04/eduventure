@@ -19,7 +19,7 @@ export function EventHub({ uid }: { uid?: string }) {
   const { t, i18n } = useTranslation()
   const short = useShortScreen()
   const queryClient = useQueryClient()
-  const events = useQuery({ queryKey: eventsKey(uid), enabled: Boolean(uid), queryFn: myEvents })
+  const events = useQuery({ queryKey: [...eventsKey(uid), i18n.language], enabled: Boolean(uid), queryFn: () => myEvents(i18n.language) })
   const [busy, setBusy] = useState<string | null>(null)
   const [failed, setFailed] = useState<string | null>(null)
 

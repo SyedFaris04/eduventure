@@ -22,9 +22,15 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
   locked, a 7-day claim window. WORKING.
 - **The first event, "Fractions Week",** saved as a **draft** for 14 to 20 December. NOT published: that is the
   owner's decision.
+- **Fixed after the whole-branch review:**
+  - the Malay names and descriptions never showed;
+  - a played event vanished from the hub once the player could no longer take part;
+  - "Stop preview" could disappear for an ended or hidden test event;
+  - server checks for every goal kind and for claiming a draft;
+  - the guide's advice on limiting an event by school level.
 
 **3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
-- unit 765 passed and 1 skipped;
+- unit 765 passed and 1 skipped (767 after the review fixes);
 - build, and `pages ok`;
 - all 38 server test files (230 tests);
 - all 17 online browser test files (41 tests);
@@ -35,7 +41,12 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 **4. Left for later:**
 - topic goals depend on the player's level (players are asked questions for their own level): Fractions is mostly
   primary, so Fractions Week is in effect for primary players;
-- event names and descriptions are in English and Malay only; the other five languages show the English.
+- event names and descriptions are in English and Malay only; the other five languages show the English;
+- noted by the review, not fixed:
+  - a goal with a target of 1 reads "Finish 1 lessons" (no plurals yet);
+  - each server-test run leaves about 8 ended test events, and the counting cost grows slowly with them;
+  - a removed admin's leftover preview still shows them the draft (no reward can be claimed from it);
+  - a live event's end or wording can't be changed if its questions are retired below a goal's target mid-event.
 
 **5. Still to do (owner):**
 - check Fractions Week (preview it), then **Schedule** it if you want it to run;

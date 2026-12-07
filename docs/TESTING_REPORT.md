@@ -5,7 +5,8 @@ Written for the owner. Newest phase first. Nothing is listed as passing unless i
 ## Phase 4: the event system (7 December 2026)
 
 Every result below was run on 7 Dec 2026 on branch `phase4-events`, against the live Supabase project. The run was
-done one file at a time, as before; no file needed a retry.
+done one file at a time, as before; no file needed a retry. The whole-branch review's fixes came after that run; the
+checks they touch were run again afterwards (see "After the review fixes").
 
 ### Summary
 
@@ -44,7 +45,11 @@ Not run, as before: `multiplayer.spec.ts`, the room server's `smoke.mjs`, and th
   - moving a festival's start (directly, or through `/admin`) moves its festival-long mission;
   - the same question or lesson twice counts once;
   - a player counts from the moment they can take part, not backwards;
-  - claims close 7 days after the end.
+  - claims close 7 days after the end;
+  - each goal kind counts only its own activity: a topic, a subject, an island's monsters, a harvest, a story quest
+    (added after the review);
+  - names come in the language the app asks for, a played event stays on the hub after the player can no longer take
+    part, and a draft can't be claimed (added after the review).
 - **`tests/e2e/events.spec.ts`:** an admin makes a draft in `/admin`, previews it, sees it on the Event Hub, stops the
   preview and deletes it.
 - **Unit:** the Event Hub (6), goal wording (1), the admin form's rules (5) and the events list (6).
@@ -60,6 +65,29 @@ Not run, as before: `multiplayer.spec.ts`, the room server's `smoke.mjs`, and th
 3. **The phone lobby shrank below half size** on a 694 × 296 phone with a 125% font once an Events tile was added to
    the left menu. The tile now sits beside Missions.
 4. **Home crashed** during building (a missing icon import), found by the browser tests before any commit.
+
+### Found by the whole-branch review, and fixed
+
+1. **The Malay names and descriptions never showed:** the server picked Malay from a saved language that nothing ever
+   saves (the app keeps the language on the device). The app now sends its language with the request.
+2. **A played event vanished from the hub** once the player could no longer take part (levelled past the event's
+   highest level, or a birthday moved their age group), hiding their progress and Claim until the event ended. It now
+   stays listed; new play still doesn't count.
+3. **"Stop preview" could disappear** once a previewed event had ended, or when it was a hidden test event, leaving the
+   admin's preview stuck on. It now always shows for the event being previewed.
+4. **Untested goal kinds:** topic, subject, island, harvest and story-quest counting, and claiming a draft, now have
+   server checks (they were already working).
+5. **The guide's advice** to "limit it with the levels" meant game levels, not school levels. Corrected.
+
+### After the review fixes
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **767 passed**, 1 skipped, 157 files |
+| Type check, build, published site | **OK**, **`pages ok`** |
+| `tests/sql/events-ok.sql` | **`ok=t`** |
+| Server tests `events` and `festivals` | **20 passed** |
+| Browser tests `events`, `phone-fit` and `a11y` | **10 passed** |
 
 ## Phase 3: daily and weekly variety (6 December 2026)
 

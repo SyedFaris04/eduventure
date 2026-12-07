@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter } from 'react-router'
 import i18n from 'i18next'
@@ -39,6 +39,17 @@ describe('EventHub', () => {
   })
   const serve = () =>
     state.rpc.mockImplementation(async (name: string) => (name === 'my_events' ? { data: state.events, error: null } : { data: null, error: null }))
+
+  it("asks the server for the event names in the player's language", async () => {
+    serve()
+    await i18n.changeLanguage('ms')
+    try {
+      show()
+      await waitFor(() => expect(state.rpc).toHaveBeenCalledWith('my_events', { p_lang: 'ms' }))
+    } finally {
+      await i18n.changeLanguage('en')
+    }
+  })
 
   it('shows live, upcoming and past events, with goals and progress', async () => {
     state.events = {

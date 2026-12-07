@@ -2,7 +2,8 @@
 -- "events-ok: ok=true fails=[]". The block always raises at the end, so every row it writes is rolled back.
 -- The event system (decision #93): festivals moved into events keep their days, the live one stays on, the old table
 -- is a read-only view, an event's status comes from the server's clock, and moving a festival's start moves its
--- festival-long missions.
+-- festival-long missions. Each goal kind counts only its own activity, names come in the player's language, a
+-- played event stays visible, and a draft can't be claimed.
 do $$
 declare
   u uuid;
@@ -16,6 +17,11 @@ declare
   v_lesson text;
   v_att uuid;
   v_msg text;
+  v_qf text;
+  v_qn text;
+  v_qo text;
+  v_monster text;
+  v_quest text;
 begin
   select x.id into u from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1;
 
@@ -112,6 +118,60 @@ begin
   if (select count(*) from public.event_contributions where event_id = 'test_ok_level' and user_id = u) <> 1 then
     v_fails := v_fails || 'eligible from now on: not exactly 1'::text;
   end if;
+
+  -- Each kind of goal counts only its own activity: a topic, a subject, an island's monsters, a harvest, a story quest.
+  insert into public.events (id, kind, name_en, name_ms, description_en, description_ms, starts_at, ends_at, published_at, test_only) values
+    ('test_ok_kinds', 'challenge', 'Kinds', 'Jenis', 'Every kind.', 'Setiap jenis.', now() - interval '1 hour', now() + interval '1 hour', now(), true),
+    ('test_ok_kinds2', 'challenge', 'Kinds 2', 'Jenis 2', 'More kinds.', 'Lagi jenis.', now() - interval '1 hour', now() + interval '1 hour', now(), true);
+  insert into public.event_objectives (event_id, idx, kind, subject_id, topic, island_id, target) values
+    ('test_ok_kinds', 1, 'answer_topic', 'mathematics', 'Fractions', null, 5),
+    ('test_ok_kinds', 2, 'defeat_island', null, null, 'mathematics_mountains', 5),
+    ('test_ok_kinds', 3, 'harvest', null, null, null, 5),
+    ('test_ok_kinds2', 1, 'answer_subject', 'mathematics', null, null, 5),
+    ('test_ok_kinds2', 2, 'story_quest', null, null, null, 5);
+  select id into v_qf from public.questions where status = 'published' and subject_id = 'mathematics' and topic = 'Fractions' order by id limit 1;
+  select id into v_qn from public.questions where status = 'published' and subject_id = 'mathematics' and topic <> 'Fractions' order by id limit 1;
+  select id into v_qo from public.questions where status = 'published' and subject_id <> 'mathematics' order by id limit 1;
+  insert into public.question_attempts (user_id, question_id, correct, xp_awarded, gold_awarded) values
+    (u, v_qf, true, 0, 0), (u, v_qn, true, 0, 0), (u, v_qo, true, 0, 0);
+  for v_monster in select m from (select min(id) m from public.monsters where island_id = 'mathematics_mountains'
+                                  union all select min(id) from public.monsters where island_id <> 'mathematics_mountains') x loop
+    insert into public.encounters (user_id, monster_id, monster_hp) values (u, v_monster, 10) returning id into v_id;
+    update public.encounters set status = 'won' where id = v_id;
+  end loop;
+  delete from public.harvest_cooldowns where user_id = u;
+  insert into public.harvest_cooldowns (user_id, place, x, y, ready_at) values (u, 'greenhaven', 1, 1, now() + interval '1 hour');
+  select id into v_quest from public.story_quests order by id limit 1;
+  delete from public.story_progress where user_id = u and quest_id = v_quest;
+  insert into public.story_progress (user_id, quest_id, completed_at) values (u, v_quest, now());
+  select string_agg(c.event_id || '/' || c.idx || '=' || c.n, ' ' order by c.event_id, c.idx) into v_days from (
+    select event_id, idx, count(*) n from public.event_contributions where user_id = u and event_id like 'test_ok_kinds%' group by 1, 2) c;
+  if v_days is distinct from 'test_ok_kinds/1=1 test_ok_kinds/2=1 test_ok_kinds/3=1 test_ok_kinds2/1=2 test_ok_kinds2/2=1' then
+    v_fails := v_fails || ('goal kinds: ' || coalesce(v_days, 'none'));
+  end if;
+
+  -- The hub shows an event's name and description in the language the player asks for (Malay, else English).
+  perform set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated')::text, true);
+  begin
+    select string_agg(l || ' ' || (x ->> 'name') || ' / ' || (x ->> 'description'), ' | ' order by l) into v_msg
+    from unnest(array['en', 'ms']) l, jsonb_array_elements(public.my_events(l) -> 'live') x where x ->> 'id' = 'test_ok_kinds';
+  exception when others then v_msg := sqlerrm;
+  end;
+  if v_msg is distinct from 'en Kinds / Every kind. | ms Jenis / Setiap jenis.' then v_fails := v_fails || ('language: ' || coalesce(v_msg, 'missing')); end if;
+
+  -- A player who can no longer take part (here: back below the level) still sees the event they've played in.
+  update public.player_xp set level = 1 where user_id = u;
+  if not exists (select 1 from jsonb_array_elements(public.my_events() -> 'live') x where x ->> 'id' = 'test_ok_level') then
+    v_fails := v_fails || 'played event hidden once the player can no longer take part'::text;
+  end if;
+
+  -- A draft can't be claimed.
+  begin
+    perform public.claim_event_reward('test_ok_draft');
+    v_msg := 'claimed';
+  exception when others then v_msg := sqlerrm;
+  end;
+  if v_msg is distinct from 'Not your event' then v_fails := v_fails || ('draft claim: ' || v_msg); end if;
 
   -- The claim window: complete, but ended 8 days ago.
   insert into public.event_contributions (event_id, user_id, idx, source) values ('test_ok_old', u, 1, 'q:' || v_q1);
