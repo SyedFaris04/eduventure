@@ -210,6 +210,8 @@ function accessory(a: Appearance): PartSpec[] {
       return [x('ring', '#4f9a3a', [0, 0.92, 0], [1, 0.92, 0.3], [PI / 2, 0, 0]), ...[-0.3, 0, 0.3].map((lx, i) => x('sphere', i === 1 ? '#fff6e3' : '#f48fb1', [lx, 0.98, 0.42 - Math.abs(lx) * 0.4], [0.11, 0.11, 0.07]))]
     case 'holiday_sunhat':
       return [x('cylinder', '#e8c77a', [0, 0.98, 0], [1.5, 0.04, 1.45]), x('cylinder', '#e8c77a', [0, 1.1, 0], [0.78, 0.24, 0.76]), x('ring', '#e2574c', [0, 1.02, 0], [0.8, 0.78, 0.16], [PI / 2, 0, 0])]
+    case 'explorer_hat':
+      return [x('cylinder', '#c9b27c', [0, 0.98, 0], [1.3, 0.04, 1.26]), x('dome', '#d8c38e', [0, 1.0, 0], [0.8, 0.5, 0.78]), x('ring', '#4a3b2a', [0, 1.04, 0], [0.82, 0.8, 0.14], [PI / 2, 0, 0])]
     case 'lion_dance_hat':
       return [
         x('dome', '#d8352a', [0, 1.0, 0], [0.84, 0.46, 0.82]),

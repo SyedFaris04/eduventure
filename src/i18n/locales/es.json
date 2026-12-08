@@ -387,6 +387,7 @@
       "pet_crystal_collar": "Collar de cristal",
       "pet_dye_forest": "Verde bosque",
       "holiday_sunhat": "Sombrero de vacaciones",
+      "explorer_hat": "Sombrero de explorador",
       "pet_shades": "Gafas de sol",
       "lion_dance_hat": "Gorro de danza del león",
       "pet_lantern": "Colgante de farolillo",
@@ -1552,7 +1553,8 @@
       "golden_abacus": "Ábaco de oro",
       "crystal_microscope": "Microscopio de cristal",
       "mini_robot": "Mini robot",
-      "language_scroll": "Pergamino de lenguas antiguas"
+      "language_scroll": "Pergamino de lenguas antiguas",
+      "treasure_map": "Mapa del tesoro perdido"
     },
     "heroInTheWay": "¡Apártate primero: caería encima de ti!",
     "needBoss": "Vence a {{name}}",
@@ -2181,6 +2183,10 @@
     "treasure_hunter": {
       "name": "Cazatesoros",
       "how": "Encuentra 5 cofres del tesoro escondidos."
+    },
+    "treasure_seeker": {
+      "name": "Buscador de tesoros",
+      "how": "Abre la cámara de una expedición del tesoro."
     }
   },
   "visits": {

@@ -22,7 +22,7 @@ const GOAL_NAMES: Record<GoalKind, string> = {
 const AGE_NAMES: Record<AgeBand, string> = { under13: 'Under 13', teen: '13 to 17', adult: '18 and over' }
 const STATUS_NAMES = { draft: 'Draft', upcoming: 'Upcoming', live: 'Live', ended: 'Ended' }
 const ISLANDS = BUILT_PLACES.filter((p) => !isPrivatePlace(p))
-const REWARD_ITEMS = CATALOGUE.filter((i) => !('craft' in i) && !('festival' in i))
+const REWARD_ITEMS = CATALOGUE.filter((i) => !('craft' in i) && !('festival' in i) && !('reward' in i))
 
 type Catalog = { subject: string; topic: string; questions: number }[]
 type Report = {

@@ -387,6 +387,7 @@
       "pet_crystal_collar": "Kolar kristal",
       "pet_dye_forest": "Hijau hutan",
       "holiday_sunhat": "Topi matahari cuti",
+      "explorer_hat": "Topi penjelajah",
       "pet_shades": "Cermin mata hitam",
       "lion_dance_hat": "Topi tarian singa",
       "pet_lantern": "Hiasan tanglung",
@@ -1552,7 +1553,8 @@
       "golden_abacus": "Abakus Emas",
       "crystal_microscope": "Mikroskop Kristal",
       "mini_robot": "Robot Mini",
-      "language_scroll": "Skrol Bahasa Purba"
+      "language_scroll": "Skrol Bahasa Purba",
+      "treasure_map": "Peta Harta Karun yang Hilang"
     },
     "heroInTheWay": "Ke tepi dahulu: ia akan jatuh atas anda!",
     "needBoss": "Kalahkan {{name}}",
@@ -2181,6 +2183,10 @@
     "treasure_hunter": {
       "name": "Pemburu Harta",
       "how": "Jumpa 5 peti harta karun yang tersembunyi."
+    },
+    "treasure_seeker": {
+      "name": "Pencari Harta Karun",
+      "how": "Buka bilik kebal sebuah ekspedisi harta karun."
     }
   },
   "visits": {

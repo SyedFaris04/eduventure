@@ -43,6 +43,8 @@ export const CATALOGUE = [
   { id: 'pet_bunting', slot: 'pet_neck', rarity: 'common', price: 1, festival: 'merdeka', tokens: 20 },
   { id: 'kolam_shawl', slot: 'top', rarity: 'common', price: 1, festival: 'deepavali', tokens: 30 },
   { id: 'pet_marigold', slot: 'pet_neck', rarity: 'common', price: 1, festival: 'deepavali', tokens: 20 },
+  // Event rewards (decision #94): given by an event, never sold (the price is a placeholder the shop refuses).
+  { id: 'explorer_hat', slot: 'accessory', rarity: 'rare', price: 1, reward: true },
 ] as const
 
 export type ShopItem = (typeof CATALOGUE)[number]
@@ -50,4 +52,4 @@ export type ShopItemId = ShopItem['id']
 export type Rarity = ShopItem['rarity']
 
 /** Items the hero wears (everything outside the pet corner). */
-export const HERO_ITEMS = CATALOGUE.filter((i): i is Exclude<ShopItem, { slot: `pet_${string}` }> => !i.slot.startsWith('pet_') && !('craft' in i) && !('festival' in i))
+export const HERO_ITEMS = CATALOGUE.filter((i): i is Exclude<ShopItem, { slot: `pet_${string}` }> => !i.slot.startsWith('pet_') && !('craft' in i) && !('festival' in i) && !('reward' in i))

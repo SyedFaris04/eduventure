@@ -68,6 +68,7 @@
     { "id": "golden_abacus", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "maths_explorer" },
     { "id": "crystal_microscope", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "science_explorer" },
     { "id": "mini_robot", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "tech_explorer" },
-    { "id": "language_scroll", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "language_explorer" }
+    { "id": "language_scroll", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "language_explorer" },
+    { "id": "treasure_map", "category": "museum", "cost": {}, "level": 1, "w": 1, "h": 1, "blocks": true, "achievement": "treasure_seeker" }
   ]
 }

@@ -387,6 +387,7 @@
       "pet_crystal_collar": "Crystal collar",
       "pet_dye_forest": "Forest green",
       "holiday_sunhat": "Holiday sun hat",
+      "explorer_hat": "Explorer's hat",
       "pet_shades": "Cool shades",
       "lion_dance_hat": "Lion dance hat",
       "pet_lantern": "Lantern charm",
@@ -1552,7 +1553,8 @@
       "golden_abacus": "Golden Abacus",
       "crystal_microscope": "Crystal Microscope",
       "mini_robot": "Mini Robot",
-      "language_scroll": "Ancient Language Scroll"
+      "language_scroll": "Ancient Language Scroll",
+      "treasure_map": "Lost Treasure Map"
     },
     "heroInTheWay": "Step aside first: it would land on you!",
     "needBoss": "Beat {{name}}",
@@ -2181,6 +2183,10 @@
     "treasure_hunter": {
       "name": "Treasure Hunter",
       "how": "Find 5 hidden treasure chests."
+    },
+    "treasure_seeker": {
+      "name": "Treasure Seeker",
+      "how": "Open the vault of a treasure expedition."
     }
   },
   "visits": {

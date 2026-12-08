@@ -387,6 +387,7 @@
       "pet_crystal_collar": "水晶项圈",
       "pet_dye_forest": "森林绿",
       "holiday_sunhat": "假期太阳帽",
+      "explorer_hat": "探险家帽子",
       "pet_shades": "酷炫墨镜",
       "lion_dance_hat": "舞狮帽",
       "pet_lantern": "灯笼挂饰",
@@ -1552,7 +1553,8 @@
       "golden_abacus": "金算盘",
       "crystal_microscope": "水晶显微镜",
       "mini_robot": "迷你机器人",
-      "language_scroll": "古老的语言卷轴"
+      "language_scroll": "古老的语言卷轴",
+      "treasure_map": "失落的藏宝图"
     },
     "heroInTheWay": "先让开一点：它会压到你！",
     "needBoss": "打败{{name}}",
@@ -2181,6 +2183,10 @@
     "treasure_hunter": {
       "name": "寻宝猎人",
       "how": "找到 5 个隐藏的宝箱。"
+    },
+    "treasure_seeker": {
+      "name": "寻宝者",
+      "how": "打开一次寻宝探险的宝库。"
     }
   },
   "visits": {

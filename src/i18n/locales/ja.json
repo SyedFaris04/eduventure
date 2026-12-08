@@ -387,6 +387,7 @@
       "pet_crystal_collar": "クリスタルの首輪",
       "pet_dye_forest": "森の緑",
       "holiday_sunhat": "休日の麦わら帽子",
+      "explorer_hat": "探検家の帽子",
       "pet_shades": "サングラス",
       "lion_dance_hat": "獅子舞の帽子",
       "pet_lantern": "ちょうちんチャーム",
@@ -1552,7 +1553,8 @@
       "golden_abacus": "金のそろばん",
       "crystal_microscope": "クリスタル顕微鏡",
       "mini_robot": "ミニロボット",
-      "language_scroll": "古代の言葉の巻物"
+      "language_scroll": "古代の言葉の巻物",
+      "treasure_map": "失われた宝の地図"
     },
     "heroInTheWay": "先によけてね。きみの上に置かれちゃう！",
     "needBoss": "{{name}}をたおす",
@@ -2181,6 +2183,10 @@
     "treasure_hunter": {
       "name": "トレジャーハンター",
       "how": "かくれた宝箱を5こ見つける。"
+    },
+    "treasure_seeker": {
+      "name": "宝さがし",
+      "how": "宝さがし探検の金庫を開けよう。"
     }
   },
   "visits": {

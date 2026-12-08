@@ -387,6 +387,7 @@
       "pet_crystal_collar": "Collier de cristal",
       "pet_dye_forest": "Vert forêt",
       "holiday_sunhat": "Chapeau de soleil des vacances",
+      "explorer_hat": "Casque d'explorateur",
       "pet_shades": "Lunettes de soleil",
       "lion_dance_hat": "Chapeau de danse du lion",
       "pet_lantern": "Breloque lanterne",
@@ -1552,7 +1553,8 @@
       "golden_abacus": "Boulier d’or",
       "crystal_microscope": "Microscope de cristal",
       "mini_robot": "Mini robot",
-      "language_scroll": "Parchemin des langues anciennes"
+      "language_scroll": "Parchemin des langues anciennes",
+      "treasure_map": "Carte du trésor perdu"
     },
     "heroInTheWay": "Pousse-toi d’abord : ça tomberait sur toi !",
     "needBoss": "Bats {{name}}",
@@ -2181,6 +2183,10 @@
     "treasure_hunter": {
       "name": "Chasseur de trésors",
       "how": "Trouve 5 coffres au trésor cachés."
+    },
+    "treasure_seeker": {
+      "name": "Chercheur de trésor",
+      "how": "Ouvre la salle forte d'une expédition au trésor."
     }
   },
   "visits": {

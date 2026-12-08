@@ -241,6 +241,17 @@ const MODELS: Record<string, () => Part[]> = {
     ['cylinder', m(C.wood), [0, 1.04, 0.05], [0.07, 0.6, 0.07], [0, 0, Math.PI / 2]],
     ['cylinder', m(C.wood), [0, 0.6, -0.05], [0.07, 0.6, 0.07], [0, 0, Math.PI / 2]],
   ],
+  // The Lost Treasure Expedition's map, pieced together on a stand (decision #94).
+  treasure_map: () => [
+    ...museumBase(),
+    box(C.wood, [-0.2, 0.74, -0.06], [0.05, 0.5, 0.05]),
+    box(C.wood, [0.2, 0.74, -0.06], [0.05, 0.5, 0.05]),
+    box('#ecd9a8', [0, 0.86, 0], [0.56, 0.4, 0.03], [-0.3, 0, 0]),
+    box('#b5462f', [0.1, 0.82, 0.03], [0.1, 0.03, 0.01], [-0.3, 0, 0.79]),
+    box('#b5462f', [0.1, 0.82, 0.03], [0.1, 0.03, 0.01], [-0.3, 0, -0.79]),
+    box('#6b8f5e', [-0.12, 0.92, 0.02], [0.14, 0.1, 0.01], [-0.3, 0, 0]),
+    ['cylinder', m(C.wood), [0, 1.07, -0.06], [0.05, 0.6, 0.05], [0, 0, Math.PI / 2]],
+  ],
 }
 
 export const islandModelIds = () => Object.keys(MODELS)

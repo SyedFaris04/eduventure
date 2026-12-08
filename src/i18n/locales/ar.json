@@ -387,6 +387,7 @@
       "pet_crystal_collar": "طوق كريستالي",
       "pet_dye_forest": "أخضر الغابة",
       "holiday_sunhat": "قبعة شمس للعطلة",
+      "explorer_hat": "قبعة المستكشف",
       "pet_shades": "نظارة شمسية",
       "lion_dance_hat": "قبعة رقصة الأسد",
       "pet_lantern": "حلية فانوس",
@@ -1552,7 +1553,8 @@
       "golden_abacus": "المعداد الذهبي",
       "crystal_microscope": "المجهر البلّوري",
       "mini_robot": "الروبوت الصغير",
-      "language_scroll": "لفافة اللغات القديمة"
+      "language_scroll": "لفافة اللغات القديمة",
+      "treasure_map": "خريطة الكنز المفقود"
     },
     "heroInTheWay": "ابتعد قليلًا أولًا: ستقع عليك!",
     "needBoss": "اهزم {{name}}",
@@ -2181,6 +2183,10 @@
     "treasure_hunter": {
       "name": "صائد الكنوز",
       "how": "اعثر على 5 صناديق كنز مخبّأة."
+    },
+    "treasure_seeker": {
+      "name": "باحث عن الكنز",
+      "how": "افتح خزنة رحلة البحث عن الكنز."
     }
   },
   "visits": {
