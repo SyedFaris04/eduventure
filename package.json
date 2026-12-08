@@ -20,7 +20,8 @@
     "build:site": "vite build -c vite.site.config.ts",
     "dev:site": "vite -c vite.site.config.ts",
     "gen:brand": "node --experimental-strip-types scripts/gen-brand.mts",
-    "gen:island": "node scripts/gen-island-items.mjs"
+    "gen:island": "node scripts/gen-island-items.mjs",
+    "gen:expedition": "node scripts/gen-expedition.mjs"
   },
   "dependencies": {
     "@capacitor/app": "8.1.2",
