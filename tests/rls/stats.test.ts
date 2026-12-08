@@ -7,7 +7,7 @@ const adminEmail = process.env.TEST_ADMIN_EMAIL
 const adminPassword = process.env.TEST_ADMIN_PASSWORD
 const client = () => createClient(url!, key!, { auth: { persistSession: false, autoRefreshToken: false } })
 
-type Stats = { since: string; totals: { players: number; questions: number }; days: { day: string; active: number; followed: number; returned_weak: number; missions_given: number; missions_done: number }[]; variety: { players: number; average: number | null } }
+type Stats = { since: string; totals: { players: number; questions: number }; days: { day: string; active: number; followed: number; returned_weak: number; missions_given: number; missions_done: number }[]; variety: { players: number; average: number | null }; coop: Record<'started' | 'won' | 'lost' | 'abandoned', number> & { right_per_fighter: number | null } }
 const given = (s: Stats) => s.days.reduce((n, d) => n + d.missions_given, 0)
 const playedOnShownDays = (s: Stats) => s.days.reduce((n, d) => n + d.active, 0)
 
@@ -30,6 +30,12 @@ describe.skipIf(!url || !adminEmail)('admin_stats', () => {
   beforeAll(async () => {
     const { error } = await admin.auth.signInWithPassword({ email: adminEmail!, password: adminPassword! })
     if (error) throw error
+  })
+
+  it('admin_stats has the co-op numbers', async () => {
+    const { coop } = await stats()
+    for (const k of ['started', 'won', 'lost', 'abandoned'] as const) expect(coop[k]).toBeGreaterThanOrEqual(0)
+    expect(coop.right_per_fighter === null || coop.right_per_fighter >= 0).toBe(true)
   })
 
   it('is for admins only', async () => {

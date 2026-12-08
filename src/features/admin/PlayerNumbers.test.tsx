@@ -8,6 +8,7 @@ const stats = vi.hoisted(() => ({
     totals: { players: 3, questions: 40 },
     return: { day1: { players: 2, returned: 1 }, day7: { players: 0, returned: 0 } },
     variety: { players: 2, average: 1.5 },
+    coop: { started: 4, won: 3, lost: 1, abandoned: 0, right_per_fighter: 6.5 },
     days: [
       { day: '2026-12-06', new: 2, active: 3, questions: 30, correct: 24, first_wins: 2, first_quests: 1, followed: 2, returned_weak: 1, missions_given: 6, missions_done: 4 },
       { day: '2026-12-05', new: 1, active: 1, questions: 10, correct: 5, first_wins: 1, first_quests: 0, followed: 0, returned_weak: 0, missions_given: 3, missions_done: 0 },
@@ -47,6 +48,11 @@ describe('PlayerNumbers', () => {
     expect(table.getByRole('columnheader', { name: 'Missions done' })).toBeTruthy()
     expect(within(table.getAllByRole('row')[1]).getByText('4 of 6')).toBeTruthy()
     expect(screen.getByText('Kinds of activity per player this week: 1.5 (2 players)')).toBeTruthy()
+  })
+
+  it('shows team boss fights', async () => {
+    show()
+    expect(await screen.findByText('Team boss fights: 4 started · 3 won · 1 lost · 0 abandoned · 6.5 right answers per fighter')).toBeTruthy()
   })
 
   it('shows return as a count out of the players who could have come back', async () => {
