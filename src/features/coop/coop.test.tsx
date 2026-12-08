@@ -100,6 +100,18 @@ describe('fighting a boss together', () => {
     expect(screen.queryByRole('button', { name: 'Fight together' })).toBeNull()
   })
 
+  it('the choice is made once: a party poll during a solo fight does not replace it', async () => {
+    api.mine = party({ ainaAt: 'greenhaven' })
+    useGame.setState({ boss: 'abacus_titan' })
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(<QueryClientProvider client={qc}><MemoryRouter><BossPanel /></MemoryRouter></QueryClientProvider>)
+    await waitFor(() => expect(api.rpc).toHaveBeenCalledWith('start_boss', { p_boss: 'abacus_titan' }))
+    api.mine = party() // Aina arrives on the boss's island
+    await act(() => qc.invalidateQueries())
+    await act(() => new Promise((r) => setTimeout(r, 50)))
+    expect(screen.queryByRole('button', { name: 'Fight together' })).toBeNull()
+  })
+
   it('members get a join prompt, not during a battle', async () => {
     api.mine = party({ iLead: false, fight: { id: 'f1', boss_id: 'abacus_titan', status: 'forming', forming_until: new Date(Date.now() + 20_000).toISOString(), joined: false, leader: false } })
     api.rpc.mockImplementation(async (fn: string) => ({ data: fn === 'join_coop' ? state({ status: 'forming' }) : null, error: null }))

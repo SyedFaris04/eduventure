@@ -36,11 +36,14 @@ function BossGate({ id }: { id: BossId }) {
   const { level, loaded } = usePlayerLevel()
   const party = useMyParty(useSession().session?.user.id)
   const [alone, setAlone] = useState(false)
+  // Decided once, when the boss opens: a later party poll never swaps a running solo fight for the choice.
+  const together = useRef<boolean | null>(null)
   if (!loaded || party.isLoading) return null
   const at = bossLockedAt(id, level)
   if (at) return <BossLocked boss={id} level={at} onClose={() => useGame.setState({ boss: null })} />
   // The party leader with a party member on this island may fight together (decision #95).
-  if (!alone && canFightTogether(party.data?.party ?? null, id)) return <BossChoice boss={id} onAlone={() => setAlone(true)} />
+  together.current ??= canFightTogether(party.data?.party ?? null, id)
+  if (together.current && !alone) return <BossChoice boss={id} onAlone={() => setAlone(true)} />
   return <Boss id={id} />
 }
 

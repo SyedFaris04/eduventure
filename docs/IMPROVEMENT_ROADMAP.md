@@ -186,6 +186,13 @@ wait for the owner's review.
 
 **Effort:** 8–12 sessions.
 
+**Status (8 Dec 2026): built** (decision #95), C1 and C2. **Met:** the two-device browser test (two friends party up,
+see each other, Go to leader, a party line, the Guardian together, one page reloaded mid-fight, a fighter under 3 right
+answers paid nothing); server tests for the friend and age rules inside a party, disconnecting (offline at 30 s, out of
+a fight at 60 s, the fight ending at 90 s) and the reward share. **Changed:** parties run on database functions, not
+the room server (the owner's choice). **Waiting:** the real two-phone test, for the owner
+([TESTING_REPORT.md](TESTING_REPORT.md)). E2 and E3 wait for real players (0 counted since 5 Dec).
+
 ## Phase 7: personalisation and exploration (P4)
 
 **Build:** **W1,** the small world additions: lore books, pet accessories at learning milestones, new decorations.

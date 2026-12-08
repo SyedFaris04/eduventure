@@ -128,7 +128,7 @@ function Fight({ id }: { id: string }) {
   const running = s?.status === 'active'
   const ended = s && !isOpen(s)
 
-  // Leave fight (asks first), the emotes and Close: in the boss column, so they stay on screen on sideways phones.
+  // Leave fight (asks first), the emotes, Continue and Close: in the boss column, so they stay on screen on sideways phones.
   const actions = (className: string) => (
     <div className={className}>
       {leaving ? (
@@ -153,6 +153,7 @@ function Fight({ id }: { id: string }) {
               <Smile size={18} aria-hidden />
             </Button>
           )}
+          {result && running && <Button onClick={next} className="min-h-9!">{t('battle.continue')}</Button>}
           {(ended || poll.isError) && <Button onClick={close} className="min-h-9!">{t('common.close')}</Button>}
         </div>
       )}
@@ -162,12 +163,15 @@ function Fight({ id }: { id: string }) {
   return (
     <div className="pointer-events-auto absolute inset-0 z-30 grid place-items-center overflow-y-auto bg-ink/55 p-3 short:p-1">
       <section role="dialog" aria-modal="true" aria-label={s ? t('coop.title', { boss: name }) : t('coop.titlePlain')} className="w-full max-w-xl rounded-3xl border-4 border-wood bg-cream shadow-[0_0_0_3px_var(--color-wood-dark),0_16px_40px_rgb(0_0_0/0.4)] short:flex short:max-h-full short:max-w-4xl short:overflow-hidden">
-        <header className="flex flex-wrap items-center gap-2 rounded-t-[20px] bg-gradient-to-b from-[#8fa3c7] to-[#5e7aa6] p-3 text-cream short:w-60 short:shrink-0 short:flex-col short:flex-nowrap short:items-stretch short:justify-center short:rounded-se-none short:rounded-s-[20px] short:p-2">
-          {s && (
-            <div className="flex min-w-0 flex-1 items-center gap-2 short:flex-none">
-              <Snapshot subject={{ kind: 'boss', boss: s.boss_id }} px={160} alt="" className={`size-16 shrink-0 short:size-12 ${result?.correct ? 'battle-hit' : 'hero-bob'}`} />
-              <div className="min-w-0 flex-1 space-y-1">
-                <p className="font-display text-lg font-bold short:text-base">{name}</p>
+        <header className="flex flex-col gap-2 rounded-t-[20px] bg-gradient-to-b from-[#8fa3c7] to-[#5e7aa6] p-3 text-cream short:w-60 short:shrink-0 short:rounded-se-none short:rounded-s-[20px] short:p-2">
+          {/* A full team and feed may not fit a small phone: this part scrolls, the buttons below stay on screen. */}
+          <div className="flex flex-col gap-2 short:my-auto short:min-h-0 short:overflow-y-auto">
+            {s && (
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Snapshot subject={{ kind: 'boss', boss: s.boss_id }} px={160} alt="" className={`size-16 shrink-0 short:size-12 ${result?.correct ? 'battle-hit' : 'hero-bob'}`} />
+                  <p className="min-w-0 font-display text-lg font-bold short:text-base">{name}</p>
+                </div>
                 {s.status !== 'forming' && s.status !== 'cancelled' && (
                   <ol aria-label={t('boss.roundOf', { n: s.round, total: s.rounds })} className="flex gap-1">
                     {roundKeys.map((k, i) => (
@@ -178,21 +182,28 @@ function Fight({ id }: { id: string }) {
                   </ol>
                 )}
               </div>
-            </div>
-          )}
-          {running && s && (
-            <div role="img" aria-label={t('coop.health', { n: left, total: s.need })} className="h-3 w-full overflow-hidden rounded-full border-2 border-wood-dark bg-cream/40">
-              <div className="h-full bg-danger transition-[width]" style={{ width: `${(left / s.need) * 100}%` }} />
-            </div>
-          )}
-          {s && s.fighters.length > 0 && (
-            <ul aria-label={t('coop.team')} className="flex w-full flex-col gap-0.5 text-sm font-bold short:text-xs">
-              {s.fighters.map((f) => (
-                <FighterRow key={f.public_id} f={f} someone={someone} />
-              ))}
-            </ul>
-          )}
-          {actions('w-full')}
+            )}
+            {running && s && (
+              <div role="img" aria-label={t('coop.health', { n: left, total: s.need })} className="h-3 w-full overflow-hidden rounded-full border-2 border-wood-dark bg-cream/40">
+                <div className="h-full bg-danger transition-[width]" style={{ width: `${(left / s.need) * 100}%` }} />
+              </div>
+            )}
+            {s && s.fighters.length > 0 && (
+              <ul aria-label={t('coop.team')} className="flex w-full flex-col gap-0.5 text-sm font-bold short:text-xs">
+                {s.fighters.map((f) => (
+                  <FighterRow key={f.public_id} f={f} someone={someone} />
+                ))}
+              </ul>
+            )}
+            {s && isOpen(s) && s.feed.length > 0 && (
+              <ul aria-label={t('coop.feed')} className="w-full space-y-0.5 rounded-xl bg-ink/25 px-2 py-1 text-xs font-semibold">
+                {s.feed.slice(0, 3).map((e) => (
+                  <li key={`${e.at}-${e.public_id}-${e.kind}`} className="truncate">{feedLine(e)}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {actions('w-full shrink-0')}
         </header>
 
         <div className="space-y-3 p-4 short:min-h-0 short:flex-1 short:space-y-2 short:overflow-y-auto short:p-3">
@@ -222,14 +233,6 @@ function Fight({ id }: { id: string }) {
                 </button>
               ))}
             </div>
-          )}
-
-          {s && isOpen(s) && s.feed.length > 0 && (
-            <ul aria-label={t('coop.feed')} className="space-y-0.5 rounded-xl bg-white/60 p-1.5 text-xs font-semibold text-wood-dark">
-              {s.feed.slice(0, 3).map((e) => (
-                <li key={`${e.at}-${e.public_id}-${e.kind}`}>{feedLine(e)}</li>
-              ))}
-            </ul>
           )}
 
           {s?.status === 'forming' &&
@@ -277,7 +280,6 @@ function Fight({ id }: { id: string }) {
               {result?.second_chance && <p className="text-sm font-bold text-grass-dark">{t('battle.secondChance')}</p>}
               {result && !result.correct && <MyPetCheer />}
               <MissionNotes ids={result?.missions_completed} />
-              {result && running && <Button onClick={next}>{t('battle.continue')}</Button>}
             </QuestionCard>
           )}
 

@@ -59,14 +59,30 @@ export async function clickGrid(page: Page, target: { x: number; y: number }) {
   await page.mouse.click(clamp(pt.x, 60, vp.width - 230), clamp(pt.y, 150, vp.height - 230))
 }
 
+/** The bank question on screen: a code-reading question shows its program apart, after the first blank line. */
+async function shownQuestion(page: Page) {
+  const dialog = page.locator('section[role=dialog]')
+  const lead = await dialog.locator('p.text-xl').innerText()
+  const code = dialog.locator('pre code')
+  const program = (await code.count()) ? (await code.innerText()).trim() : ''
+  const q = bank.find((x) => {
+    const [first, ...rest] = x.prompt.split('\n\n')
+    return first === lead && rest.join('\n\n').trim() === program
+  })
+  if (!q) throw new Error(`question not found in content/questions: ${lead}`)
+  return q
+}
+
+/** A multiple-choice answer button by its exact text (a page-wide name search also finds helpers like "level 8"). */
+const choice = (page: Page, text: string) =>
+  page.locator('section[role=dialog] button:has(> bdi)').filter({ has: page.getByText(text, { exact: true }) }).first()
+
 export async function answerCorrectly(page: Page) {
-  const prompt = await page.locator('section[role=dialog] p.text-xl').innerText()
-  const q = bank.find((x) => x.prompt === prompt)
-  if (!q) throw new Error(`question not found in content/questions: ${prompt}`)
+  const q = await shownQuestion(page)
   const dialog = page.locator('section[role=dialog]')
   const list = (q.options ?? []) as Opt[]
   const submit = () => dialog.getByRole('button', { name: 'Answer', exact: true }).click()
-  if (q.type === 'mcq') await page.getByRole('button', { name: list.find((o) => o.id === q.answer)!.text, exact: false }).first().click()
+  if (q.type === 'mcq') await choice(page, list.find((o) => o.id === q.answer)!.text).click()
   else if (q.type === 'true_false') await page.getByRole('button', { name: q.answer === 'true' ? /True/ : /False/ }).click()
   else if (q.type === 'multi_select') {
     for (const id of q.answer as string[]) await dialog.getByRole('button', { name: list.find((o) => o.id === id)!.text, exact: true }).click()
@@ -97,11 +113,9 @@ export async function answerCorrectly(page: Page) {
 
 /** Answers wrongly when the question type makes that easy; returns false (and does nothing) otherwise. */
 export async function answerWrongly(page: Page): Promise<boolean> {
-  const prompt = await page.locator('section[role=dialog] p.text-xl').innerText()
-  const q = bank.find((x) => x.prompt === prompt)
-  if (!q) throw new Error(`question not found in content/questions: ${prompt}`)
+  const q = await shownQuestion(page)
   const list = (q.options ?? []) as Opt[]
-  if (q.type === 'mcq') await page.getByRole('button', { name: list.find((o) => o.id !== q.answer)!.text, exact: false }).first().click()
+  if (q.type === 'mcq') await choice(page, list.find((o) => o.id !== q.answer)!.text).click()
   else if (q.type === 'true_false') await page.getByRole('button', { name: q.answer === 'true' ? /False/ : /True/ }).click()
   else if (q.type === 'numeric' || q.type === 'short_answer' || q.type === 'fill_blank') {
     await page.getByLabel('Your answer').fill('987654321')

@@ -144,7 +144,8 @@ are mixed in with real players in the same database.
 | Friends and friend chat (typed text for 13+, phrases for under-13s) | A | `friends` server test. Uses timed checks, not live updates |
 | Duels, arena, rank titles, weekly leaderboard | A (server), B (two phones) | `duels` server test. No live duel has been played between two phones |
 | Reports and moderation pages | C | Players and notes can be reported, and admins see the reports. Reporters are never told what happened |
-| Parties, co-op boss, co-op dungeon, clans | D | None exist |
+| Parties and the team boss fight | A (server), B (two phones) | `party` and `coop` server tests and the two-device browser test (decision #95). Not yet tried by two real people on two phones |
+| Co-op dungeon, clans | D | None exist |
 
 ### Parents, teachers and admin
 

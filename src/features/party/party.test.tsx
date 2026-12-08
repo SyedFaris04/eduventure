@@ -85,6 +85,13 @@ describe('the party in the app', () => {
     await waitFor(() => expect(api.rpc).toHaveBeenCalledWith('say_party', { p_line: 'ready' }))
   })
 
+  it('a line that arrives late (a slow poll, or a phone clock that is off) still shows for a moment', async () => {
+    api.mine = threeOfUs()
+    api.mine.party!.lines = [{ public_id: 'p-hafiz', name: 'Hafiz', line: 'thanks', at: new Date(Date.now() - 12_000).toISOString() }]
+    wrap(<PartyBar />)
+    expect(await screen.findByRole('status')).toHaveProperty('textContent', 'Hafiz: Thanks!')
+  })
+
   it('no line buttons for a player whose chat is off', async () => {
     api.mine = threeOfUs()
     api.mine.party!.can_say = false

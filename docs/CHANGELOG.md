@@ -3,6 +3,22 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 8 December 2026: Phase 6 (parties and the team boss fight)
+
+### Added
+- **Parties** (decision #95): invite a friend from **Friends** or the **Party** button in the world. Up to four friends
+  (each must be friends with all the others) see where each other is, tap **Go to leader** to sail to the leader's
+  island, and send ready-made party lines ("Ready!", "Come to the boss"…). Leave any time.
+- **The team boss fight:** a party leader at an island's boss can choose **Fight together**. Party members on that
+  island get 30 seconds to join. Everyone answers their own questions with their own 3 hearts, and every right answer
+  hits the one boss. A win pays each fighter with at least 3 right answers their share of the boss reward (the full
+  reward from 8 right), once a day per boss, solo or together.
+- **Better together**, a new achievement for a first team win.
+- **For the owner:** `/admin` → **Player numbers** counts team fights started, won, lost and abandoned.
+
+### Changed
+- **Privacy:** while you are in a party, its members see which island you are on (and only then).
+
 ## 8 December 2026: Phase 5 (the Lost Treasure Expedition)
 
 ### Added

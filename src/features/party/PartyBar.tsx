@@ -6,6 +6,8 @@ import { useMyParty } from './partyApi'
 import { PartyPanel } from './PartyPanel'
 
 const LINE_SHOWN_MS = 5_000
+/** A line this recent counts as new when it arrives (polls can come late, and a phone's clock can be off). */
+const LINE_NEW_MS = 120_000
 
 /** The HUD chip for the player's party: opens the party panel; a new party line shows beside it for 5 seconds. */
 export function PartyBar() {
@@ -15,15 +17,15 @@ export function PartyBar() {
   const [open, setOpen] = useState(false)
   const latest = party?.lines[0]
   const [fresh, setFresh] = useState<string | null>(null)
+  const at = latest?.at
 
+  // Shown for 5 seconds from when it arrives here, not from when it was sent.
   useEffect(() => {
-    if (!latest) return
-    const left = LINE_SHOWN_MS - (Date.now() - Date.parse(latest.at))
-    if (left <= 0) return
-    setFresh(latest.at)
-    const id = setTimeout(() => setFresh(null), left)
+    if (!at || Date.now() - Date.parse(at) > LINE_NEW_MS) return
+    setFresh(at)
+    const id = setTimeout(() => setFresh(null), LINE_SHOWN_MS)
     return () => clearTimeout(id)
-  }, [latest])
+  }, [at])
 
   if (!party) return null
   return (
