@@ -827,3 +827,38 @@ After the website redesign (decision #80), the owner chose the brand for the app
 - **The first expedition,** `lost_treasure_2026` (21 December 2026 to 3 January 2027), is a **draft** with its clues in
   review. Publishing the clues and scheduling it are the owner's decisions.
 - **Guide:** [EVENT_SYSTEM.md](EVENT_SYSTEM.md) → Expeditions.
+
+## 95. Parties and the team boss fight: friends only, the database runs it, own hearts, pay by share (2026-12-08)
+
+- **What it is** (the owner chose a boss team with "Go to leader", each player's own hearts, and "the database runs
+  everything"): friends form a party of 2 to 4, see each other on the same island, and fight an island boss together.
+  Design: `docs/superpowers/specs/2026-12-08-co-op-party-design.md`.
+- **Who can be in a party:** every member must be friends with every other member (not only with the leader), pass
+  the friend rules (decision #77: a known age, visible, not banned, not an adult guest, a parent's approval under 18),
+  and nobody may have blocked anybody else in it. Checked on invite, on accept, and on every party poll; a member who
+  stops qualifying is removed. Blocking or unfriending a member removes the one blocked or unfriended. One party at a
+  time; invitations last 2 minutes, 20 a day.
+- **The database runs it; phones poll** (about every 3 seconds for the party, every second in a fight). No room-server
+  change: parties and fights work with the room server down, and a teammate's hit shows up to a second late.
+- **Privacy exception:** while a player is in a party, the party (and only the party) sees which of the five room
+  islands they are on. It is stored only while they are in the party and deleted when they leave. The privacy page
+  says so. Everywhere else a member shows as "away".
+- **Same island, same copy:** a member arriving on the leader's island joins the leader's room copy.
+  `shortcut: a full leader copy (12 visible players) splits the party, upgrade with a room-server party slot when
+  copies fill up.` **Go to leader** sails to the leader's island, not their spot.
+- **Party lines:** eight ready-made lines shown in each reader's language, never typed text. A member whose chat level
+  is `none` (a parent's friend-chat switch off) can't send or see them. One every 3 seconds, 200 a day, deleted after a
+  day (`tidy-party`, daily).
+- **The team boss fight:** the leader starts it at the boss; members on that island have 30 seconds to join; it begins
+  on Start or by itself at 30 seconds, and is called off if nobody joined. Each fighter answers their own questions at
+  their own level with the solo rules. Every right answer is one hit; a round needs 2 hits per fighter still in when it
+  begins, never fewer than 3; four rounds as in the solo fight. Each fighter has their own 3 hearts; the team loses
+  when everyone is out. A phone that stops polling for 60 seconds is out; a fight nobody polls for 90 seconds ends with
+  nothing paid. Solo and team boss fights can't overlap.
+- **Pay by share:** only a win pays, as the solo boss does. A fighter with at least 3 right answers gets the solo
+  reward (150 XP, 80 gold) times `min(1, right / 8)`, sharing the solo fight's limit of one boss reward per boss per
+  day. Their win counts where a solo win does (story, Boss Slayer, the trophy). Under 3 right, nothing: a passive
+  member earns nothing. New achievement: **Better together** (a first team win).
+- **`/admin` → Player numbers** shows team fights started, won, lost, abandoned and right answers per fighter.
+- **Not built:** community goals (E2) and Restore the Forgotten Kingdom (E3) wait for real players (0 counted since
+  5 Dec). The real two-phone test waits for the owner ([TESTING_REPORT.md](TESTING_REPORT.md)).

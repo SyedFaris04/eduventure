@@ -35,8 +35,8 @@ const last = () => FakeSocket.all.at(-1)!
 const flush = () => vi.advanceTimersByTimeAsync(0)
 const p = (id: string, o = {}) => ({ id, name: `P ${id}`, appearance: {}, pet: null, x: 1, y: 2, battle: false, ...o })
 
-function start(blocked = new Set<string>(), token = vi.fn(async () => 'tok-1')) {
-  const client = startRoom({ url: 'ws://rooms', place: 'greenhaven', token, WebSocketImpl: FakeSocket as unknown as typeof WebSocket, blocked: () => blocked })
+function start(blocked = new Set<string>(), token = vi.fn(async () => 'tok-1'), more: { firstSlot?: number; onSlot?: (slot: number) => void } = {}) {
+  const client = startRoom({ url: 'ws://rooms', place: 'greenhaven', token, WebSocketImpl: FakeSocket as unknown as typeof WebSocket, blocked: () => blocked, ...more })
   return { client, token }
 }
 
@@ -60,6 +60,21 @@ describe('room client', () => {
     last().open()
     await flush()
     expect(token).toHaveBeenCalledTimes(2)
+  })
+
+  it('starts at firstSlot and reports the slot it joined', async () => {
+    const onSlot = vi.fn()
+    start(undefined, undefined, { firstSlot: 3, onSlot })
+    expect(last().url).toBe('ws://rooms/room/greenhaven/3')
+    last().open()
+    await flush()
+    last().receive({ t: 'welcome', you: 'ME', players: [] })
+    expect(onSlot).toHaveBeenCalledWith(3)
+    expect(useRoom.getState().slot).toBe(3)
+    last().receive({ t: 'full' })
+    last().drop(1000)
+    await flush()
+    expect(last().url).toBe('ws://rooms/room/greenhaven/4')
   })
 
   it('fills and empties the player list, and remembers whether it may emote', async () => {

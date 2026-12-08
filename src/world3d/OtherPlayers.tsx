@@ -114,7 +114,7 @@ function SendPosition({ sim, client }: { sim: WorldSim; client: RoomClient }) {
   useFrame(() => {
     const { x, y } = sim.hero.pos
     const g = useGame.getState()
-    const battle = Boolean(g.battle || g.boss)
+    const battle = Boolean(g.battle || g.boss || g.coop)
     const l = last.current
     if (Math.abs(x - l.x) < 0.05 && Math.abs(y - l.y) < 0.05 && battle === l.battle) return
     last.current = { x, y, battle }

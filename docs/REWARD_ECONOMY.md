@@ -12,6 +12,7 @@ replaces the review of 30 Nov 2026; its findings still hold, and what changed si
 | Defeating a monster | 20–55 | 8–22 | — |
 | A typical battle (about 3 right answers) | about 50–100 | about 20–40 | — |
 | A boss | 150 | 80 | The first win of the day per boss |
+| A team boss fight (won) | up to 150 | up to 80 | Your share: `min(1, right answers / 8)`, only from 3 right answers; shares the boss's daily limit |
 | A lesson | 25 | 10 | Once per lesson; replays pay nothing (they still count for missions) |
 | **Daily missions (3, chosen per player)** | **75–80** | **37–39** | Each once per day |
 | The Returning revision mission (while topics are due) | 30 | 15 | Once per day |

@@ -65,6 +65,7 @@ const mapBattleError = (message: string | undefined) =>
     : /50\/50/i.test(message ?? '') ? 'battle.helpers.fiftyFailed'
     : /nothing is due/i.test(message ?? '') ? 'review.nothingDue'
     : /time's up/i.test(message ?? '') ? 'parents.timeUp'
+    : /team fight/i.test(message ?? '') ? 'coop.errors.inTeamFight'
     : 'battle.errors.generic',
   )
 

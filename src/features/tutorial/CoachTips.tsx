@@ -22,7 +22,7 @@ export function CoachTips() {
   const prompt = useGame((s) => s.prompt?.kind ?? null)
   const moveMode = useMoveMode((s) => s.mode)
   const stickMoved = useControls((s) => Boolean(s.layout.joystick)) // no longer in the bottom-left corner
-  const paused = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.settings || s.customising || s.workbench || s.board || s.travel))
+  const paused = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.coop || s.jetty || s.settings || s.customising || s.workbench || s.board || s.travel))
   const player = useGame((s) => s.player)
   const tip = nextTip({ seen, tutorial: Boolean(story) && !story!.done.includes('gh_arrival'), supplies: story?.quest?.id === 'gh_supplies', prompt, paused })
 

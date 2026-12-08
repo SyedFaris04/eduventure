@@ -3,7 +3,7 @@
 
 /** Where privacy requests go. Empty until the owner chooses an address: the page then says so. */
 export const PRIVACY_CONTACT = ''
-export const UPDATED = '2026-12-05'
+export const UPDATED = '2026-12-08'
 
 export type Section = { title: string; items: string[] }
 export type PrivacyText = { title: string; intro: string; updated: string; contactPlanned: string; contact: string; sections: Section[] }
@@ -48,7 +48,7 @@ const en: PrivacyText = {
       title: 'Who can see it',
       items: [
         "Other players can see your hero's name and look, your camp-board notes, and, if you play in the arena, your name, title and weekly points on the leaderboard.",
-        'Your friends see when you were last online. Anyone you give your island code to can visit your island, but cannot change it.',
+        'Your friends see when you were last online. While you are in a party, its members see which island you are on; that is deleted when you leave the party. Anyone you give your island code to can visit your island, but cannot change it.',
         'A parent or guardian who links to your account sees your learning progress and play time, and can set limits.',
         "A teacher whose class you join sees your learning progress only, never your email or age.",
         'The people who run the game (admins and moderators), to fix problems and keep players safe. Feedback reaches them without your name, and the player numbers they see are totals that never name anyone.',
@@ -113,7 +113,7 @@ const ms: PrivacyText = {
       title: 'Siapa yang boleh melihatnya',
       items: [
         'Pemain lain boleh melihat nama dan rupa wira anda, nota papan kem anda, dan, jika anda bermain di arena, nama, pangkat dan mata mingguan anda di papan pendahulu.',
-        'Kawan anda melihat bila kali terakhir anda dalam talian. Sesiapa yang anda beri kod pulau anda boleh melawat pulau anda, tetapi tidak boleh mengubahnya.',
+        'Kawan anda melihat bila kali terakhir anda dalam talian. Semasa anda dalam parti, ahlinya melihat pulau mana anda berada; ini dipadam apabila anda keluar daripada parti. Sesiapa yang anda beri kod pulau anda boleh melawat pulau anda, tetapi tidak boleh mengubahnya.',
         'Ibu bapa atau penjaga yang memautkan akaun anda melihat kemajuan pembelajaran dan masa bermain anda, dan boleh menetapkan had.',
         'Guru kelas yang anda sertai hanya melihat kemajuan pembelajaran anda, bukan e-mel atau umur anda.',
         'Pengendali permainan (pentadbir dan moderator), untuk membaiki masalah dan menjaga keselamatan pemain. Maklum balas sampai kepada mereka tanpa nama anda, dan angka pemain yang mereka lihat hanyalah jumlah yang tidak pernah menamakan sesiapa.',

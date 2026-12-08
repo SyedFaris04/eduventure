@@ -110,6 +110,11 @@ Challenges made in `/admin` and the festivals, in one `events` table (decision #
   token with Supabase, and asks Supabase who may be seen (bans, parents' choices, under-13 approval).
 - **Friends, chat, duels, the arena and camp boards** are Supabase functions that the app checks on a timer (every
   4–30 seconds). Live updates are the upgrade path once enough players are online (audit item R2).
+- **Parties and team boss fights** (decision #95) are Supabase functions too: `my_party` (every 3 seconds in a party)
+  records each member's island and room copy and returns the party, its lines, invitations and any team fight;
+  `coop_state` (every second in a fight) moves the fight on (the 30-second start, 60-second outs, the 90-second end).
+  Fighters reuse `boss_runs` rows, so a qualifying win counts where a solo win does. The room client joins the
+  leader's copy when the leader is on the same island.
 
 ## Scheduled work
 
@@ -117,6 +122,8 @@ Challenges made in `/admin` and the festivals, in one `events` table (decision #
   weren't reported (decision #86).
 - `tidy-duel-practice` (pg_cron, daily at 03:25 Malaysia time) deletes duel practice rows older than 2 days
   (decision #91).
+- `tidy-party` (pg_cron, daily at 03:30 Malaysia time) deletes party lines and invitations older than a day,
+  and moves every party and open team fight on (decision #95).
 
 ## Test layers
 

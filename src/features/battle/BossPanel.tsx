@@ -13,15 +13,19 @@ import type { PublicQuestion } from './questionSchema'
 import { QuestionCard } from './QuestionCard'
 import { LevelUp, MIN_READ_MS, MissionNotes, Rewards, usePlayerLevel, useProgressRefresh } from './BattlePanel'
 import { HelperBar } from './HelperBar'
+import { useSession } from '../authentication/useSession'
+import { useMyParty } from '../party/partyApi'
+import { canFightTogether } from '../coop/coopApi'
+import { BossChoice } from '../coop/BossChoice'
 
-const GUARDIAN_ROUNDS = ['maths', 'science', 'wisdom', 'final'] as const
-const ISLAND_ROUNDS = ['r1', 'r2', 'r3', 'final'] as const
+export const GUARDIAN_ROUNDS = ['maths', 'science', 'wisdom', 'final'] as const
+export const ISLAND_ROUNDS = ['r1', 'r2', 'r3', 'final'] as const
 
 /** Level an island boss still needs, or null when the player may fight (the server checks again). */
 export const bossLockedAt = (boss: BossId, level: number) => (boss === 'guardian' || isUnlocked(level, 'boss', 'island_bosses') ? null : unlockLevel('boss', 'island_bosses'))
 
 /** Boss copy: the Guardian keeps its original texts; island bosses have their own. */
-const bossText = (boss: BossId, key: string) => (boss === 'guardian' ? `boss.${key}` : `bosses.${boss}.${key}`)
+export const bossText = (boss: BossId, key: string) => (boss === 'guardian' ? `boss.${key}` : `bosses.${boss}.${key}`)
 
 export function BossPanel() {
   const boss = useGame((s) => s.boss)
@@ -30,9 +34,17 @@ export function BossPanel() {
 
 function BossGate({ id }: { id: BossId }) {
   const { level, loaded } = usePlayerLevel()
-  if (!loaded) return null
+  const party = useMyParty(useSession().session?.user.id)
+  const [alone, setAlone] = useState(false)
+  // Decided once, when the boss opens: a later party poll never swaps a running solo fight for the choice.
+  const together = useRef<boolean | null>(null)
+  if (!loaded || party.isLoading) return null
   const at = bossLockedAt(id, level)
-  return at ? <BossLocked boss={id} level={at} onClose={() => useGame.setState({ boss: null })} /> : <Boss id={id} />
+  if (at) return <BossLocked boss={id} level={at} onClose={() => useGame.setState({ boss: null })} />
+  // The party leader with a party member on this island may fight together (decision #95).
+  together.current ??= canFightTogether(party.data?.party ?? null, id)
+  if (together.current && !alone) return <BossChoice boss={id} onAlone={() => setAlone(true)} />
+  return <Boss id={id} />
 }
 
 /** Shown instead of the fight when the player's level is too low for an island boss. */

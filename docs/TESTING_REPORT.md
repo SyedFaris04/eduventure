@@ -2,6 +2,105 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 6: parties and the team boss fight (8 December 2026)
+
+Every result below was run on 8 Dec 2026 on branch `phase6-coop`, against the live Supabase project. The server and
+online browser tests ran one file at a time. One file failed in the batch: `events.spec.ts` failed twice, and failed
+on `main` too. The cause was the test set-up, not the game: the website's dev server and the game's shared one Vite
+cache and re-bundled over each other at start, so `/login` failed to load. The website server now has its own cache,
+and `events.spec.ts` passed twice afterwards.
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **828 passed**, 1 skipped, 168 files |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **41 of 41 files, 260 tests passed** (`coop` run again after the safety fix: 8 passed) |
+| Browser tests, online (19 files) | **19 of 19 files, 44 tests passed** (`events` after the cache fix) |
+| Two-player browser tests (`npm run test:e2e:mp`, new: `coop.spec.ts`) | **2 passed** |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| Party rules (`tests/sql/party-ok.sql`, new) | **`ok=t`** |
+| Team fight rules (`tests/sql/coop-ok.sql`, new) | **`ok=t`** |
+| Event, mission and question-picking checks | **`ok=t`** each |
+
+Not run: the room server's `smoke.mjs` (no room-server change this phase) and the screenshot tools.
+
+### New tests
+
+- **`tests/e2e/coop.spec.ts`** (two browsers, a local room server): two teens approved by a parent become friends by
+  code, form a party, see each other, use Go to leader from Science Island, send "Ready!", and fight the Guardian
+  together. One player's hit shows on the other's screen within 3 seconds. One page is closed mid-fight and reopened,
+  and the fight comes back with a question. The leader wins and gets 150 XP; the friend, with 2 right answers, is
+  told they needed 3. The invitation, party panel, join prompt and fight fit 740 × 360, 640 × 300 and 844 × 390 with
+  no page scrolling, with the boss column and Continue on screen and no round name cut off, and pass axe.
+- **`tests/rls/party.test.ts`** (9) covers:
+  - who can party (not adult guests, nor players who can't have friends), and friends of everyone only;
+  - one party each and one waiting invitation per pair;
+  - party lines following each player's chat level;
+  - places kept only for the five islands and shown only to the party;
+  - a child a parent hides leaving at the next poll, leader handover, and blocking a member.
+- **`tests/rls/coop.test.ts`** (8) covers:
+  - only the leader starts, and members join;
+  - own questions and shared hits, with two right answers at once both counting;
+  - own hearts, no solo fight during a team fight, and the win paid once by share from 3 right;
+  - the leader leaving a forming fight or a running one.
+- **`tests/sql/party-ok.sql` and `coop-ok.sql`** cover:
+  - the time rules: offline at 30 s, removed at 5 min, an invitation's 2 minutes, the 30-second start, out at 60 s,
+    the end at 90 s;
+  - a party of 4 refusing a fifth (when invited and when accepting), 20 invitations a day, and the island-boss level
+    gate and play limit when joining a team fight. These were added after the review, for limits the design lists but
+    no test checked. Weakened copies of the checks reported each one;
+  - the reward share and the shared daily limit;
+  - blocks and hiding inside a running fight.
+- **Unit (24 new, plus additions)** cover:
+  - the party bar, invitations and Go to leader;
+  - joining the leader's room copy;
+  - the boss choice, join prompt and resume;
+  - the team fight panel, including a fight that was called off;
+  - the team-fight numbers in `/admin`.
+
+### Found while building, and fixed
+
+1. **A party line arriving on a slow phone never showed:** the bar measured its age from the server's clock. It now
+   shows for a moment from when the phone receives it.
+2. **A party poll during a solo boss fight swapped the panel** to "Fight together", and the server refused it. The
+   choice is now made once, when the boss opens.
+3. **On small phones the boss column cut the last round name** ("Fi…"), and a full team with a busy feed could push
+   Continue off screen. The team and feed now scroll inside the column, and the buttons stay in view.
+
+### After the review fixes
+
+A fresh reviewer read the whole branch. Each fix below first had a test that failed, then passed:
+1. **A member whose forming fight was called off** saw "Waiting for … to start the fight", while the app asked the
+   server every second. It now says the fight was called off and stops asking.
+2. **Blocks, a parent's hide and bans didn't reach a running fight.** Now a block hides each fighter from the other in
+   the team list and the feed, and a blocked, hidden or banned fighter can't send emotes. This is migration
+   `20261208100400_coop_safety.sql`.
+
+Twelve smaller review notes were left for later (listed in the tracker).
+
+### The owner's two-phone test (not run yet)
+
+Phase 6 counts as checked by people only after this passes. You need two phones held sideways, on the published
+game, and two accounts that are friends (under 18: each approved by a parent).
+
+1. On each phone, open the game and sign in. On **Friends**, each types the other's friend code and taps **Add**.
+2. On phone A, tap **Invite … to your party** beside the friend. On phone B, tap **Accept** on the pop-up.
+3. Both enter the world on Greenhaven. Each should see the other walking, and **Party (2)** at the top left.
+4. On phone B, sail to Science Island. Open **Party (2)** on phone B: phone A's player shows "Greenhaven Kampung". Tap
+   **Go to leader**: phone B sails back to Greenhaven.
+5. On phone A, open **Party (2)** and tap **Ready!**. Phone B shows "…: Ready!" for a moment.
+6. On phone A, walk to the Guardian and choose **Fight together**. On phone B, tap **Join** on the pop-up. On phone A,
+   tap **Start**.
+7. Answer on phone B. Within about a second, phone A's boss health drops and its feed says phone B hit the boss.
+8. Lock phone B for 30 seconds, then unlock it: the fight comes back on the same question.
+9. Play on to the end. Check on both phones: a player with at least 3 right answers gets the win and their share of
+   the reward; a player with fewer is told "You needed 3 right answers to share the win".
+10. Note anything that looked wrong or felt slow, with the phone model.
+
 ## Phase 5: the Lost Treasure Expedition (8 December 2026)
 
 Every result below was run on 8 Dec 2026 on branch `phase5-treasure`, against the live Supabase project. The server

@@ -1,5 +1,10 @@
 import { usePresence } from '../friends/friendsApi'
 import { DuelInvites } from '../duels/DuelInvites'
+import { PartyInvites } from '../party/PartyInvites'
+import { PartyBar } from '../party/PartyBar'
+import { CoopPanel } from '../coop/CoopPanel'
+import { CoopJoinPrompt } from '../coop/CoopJoinPrompt'
+import { CoopResume } from '../coop/CoopResume'
 import { BreakReminder } from '../parents/BreakReminder'
 import { usePlayClock } from '../parents/usePlayClock'
 import { Suspense, useEffect } from 'react'
@@ -111,6 +116,7 @@ export function WorldPage() {
           <MaterialsBar />
           <FestivalChip />
           <ExpeditionButton uid={uid} />
+          <PartyBar />
           <RoomStatus />
         </div>
         {/* These four, the map, the joystick and the action button go where the player put them (decision #79). */}
@@ -151,6 +157,7 @@ export function WorldPage() {
         <BattlePanel />
         <FinisherOverlay />
         <BossPanel />
+        <CoopPanel />
         <Slasher />
         {/* A visitor can't build on a friend's island (decision #67); the server only ever lets players change their own. */}
         {isMyIsland(place) && !visiting && <BuildPanel />}
@@ -159,6 +166,9 @@ export function WorldPage() {
         <CraftPanel />
         <ProductionPanel />
         <DuelInvites />
+        <PartyInvites />
+        <CoopJoinPrompt />
+        <CoopResume />
         <BoardPanel />
         <CoinBurst />
         <QuestReward />

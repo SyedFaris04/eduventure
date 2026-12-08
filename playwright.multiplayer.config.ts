@@ -4,7 +4,7 @@ import { defineConfig, devices } from '@playwright/test'
 // Run: npm run test:e2e:mp   (creates two guest players on the live Supabase project)
 export default defineConfig({
   testDir: 'tests/e2e',
-  testMatch: 'multiplayer.spec.ts',
+  testMatch: ['multiplayer.spec.ts', 'coop.spec.ts'],
   timeout: 300_000,
   expect: { timeout: 20_000 },
   workers: 1,

@@ -15,6 +15,12 @@ const api = vi.hoisted(() => ({
   newFriendCode: vi.fn(),
   sendMessage: vi.fn(),
   reportMessage: vi.fn(),
+  inviteToParty: vi.fn(),
+}))
+vi.mock('../party/partyApi', async (orig) => ({
+  ...(await orig<object>()),
+  useMyParty: () => ({ data: undefined }),
+  inviteToParty: api.inviteToParty,
 }))
 vi.mock('./friendsApi', async (orig) => ({
   ...(await orig<object>()),
@@ -46,6 +52,14 @@ describe('the Friends page', () => {
     api.chat = []
   })
   afterEach(() => vi.clearAllMocks())
+
+  it('each friend has an invite-to-party button', async () => {
+    api.inviteToParty.mockResolvedValue(undefined)
+    wrap(<FriendsPage />)
+    fireEvent.click(screen.getByRole('button', { name: 'Invite Aina to your party' }))
+    await vi.waitFor(() => expect(api.inviteToParty).toHaveBeenCalledWith('p-aina'))
+    expect(await screen.findByText('Invitation sent to Aina')).toBeTruthy()
+  })
 
   it('players who may not have friends are told why, with no code to share', () => {
     api.mine = { ...base(), rights: { can_friend: false, can_chat: false, can_type: false, reason: 'guest' }, code: null, friends: [] }

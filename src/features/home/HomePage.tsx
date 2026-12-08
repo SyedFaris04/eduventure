@@ -1,6 +1,7 @@
 import { withBase } from '../../app/base'
 import { FriendsLink } from '../friends/FriendsLink'
 import { DuelInvites } from '../duels/DuelInvites'
+import { PartyInvites } from '../party/PartyInvites'
 import { usePresence } from '../friends/friendsApi'
 import { AdventureSlot } from '../pet/AdventureCard'
 import { ClassesSlot } from '../teacher/MyClassesCard'
@@ -127,6 +128,7 @@ export function HomePage() {
         {signOutModal}
         <AchievementToast />
         <DuelInvites />
+        <PartyInvites />
       </>
     )
 
@@ -244,6 +246,7 @@ export function HomePage() {
       {signOutModal}
       <AchievementToast />
         <DuelInvites />
+        <PartyInvites />
     </main>
   )
 }

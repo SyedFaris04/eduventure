@@ -3,7 +3,8 @@ import { supabase } from '../../services/supabase'
 
 type Day = { day: string; new: number; active: number; questions: number; correct: number; first_wins: number; first_quests: number; followed: number; returned_weak: number; missions_given: number; missions_done: number }
 type Back = { players: number; returned: number }
-type Stats = { since: string; totals: { players: number; questions: number }; return: { day1: Back; day7: Back }; days: Day[]; variety?: { players: number; average: number | null } }
+type Coop = { started: number; won: number; lost: number; abandoned: number; right_per_fighter: number | null }
+type Stats = { since: string; totals: { players: number; questions: number }; return: { day1: Back; day7: Back }; days: Day[]; variety?: { players: number; average: number | null }; coop?: Coop }
 
 const back = (b: Back) => (b.players ? `${b.returned} of ${b.players}` : 'none yet')
 const share = (part: number, all: number) => (all ? `${Math.round((part / all) * 100)}%` : '—')
@@ -37,6 +38,12 @@ export function PlayerNumbers() {
           <p className="text-sm">
             Kinds of activity per player this week:{' '}
             {s.variety?.players ? `${s.variety.average} (${s.variety.players} players)` : 'none yet'}
+          </p>
+          <p className="text-sm">
+            Team boss fights:{' '}
+            {s.coop?.started
+              ? `${s.coop.started} started · ${s.coop.won} won · ${s.coop.lost} lost · ${s.coop.abandoned} abandoned · ${s.coop.right_per_fighter} right answers per fighter`
+              : 'none yet'}
           </p>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full text-sm">

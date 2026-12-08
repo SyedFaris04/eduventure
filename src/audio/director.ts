@@ -41,7 +41,7 @@ let started = false
 function update() {
   if (!started || useAudioSettings.getState().muted) return
   const g = useGame.getState()
-  const { mood, level } = musicFor(path, PLACE_THEME[usePlace.getState().place] ?? 'kampung', Boolean(g.battle || g.boss))
+  const { mood, level } = musicFor(path, PLACE_THEME[usePlace.getState().place] ?? 'kampung', Boolean(g.battle || g.boss || g.coop))
   const target = speaking ? Math.min(level, 0.2) : level
   // The game store changes every frame or so: only touch the audio when something it cares about changed.
   if (mood === last.mood && target === last.level) return
