@@ -55,6 +55,28 @@ Not run, as before: `multiplayer.spec.ts`, the room server's `smoke.mjs`, and th
 2. **Dig sent the wrong tile** for a player standing near a tile's edge: it now uses the tile the player stands on.
 3. **The museum test** listed the exhibits exactly and didn't know the new Treasure Map: updated.
 
+### After the review fixes
+
+A fresh reviewer read the whole branch. Each fix below first had a test that failed, then passed:
+1. **The vault showed the player's own My island builds** (and the Build button): it is private like My island, and
+   the game treated every private place as My island. A test now checks the vault loads none of them.
+2. **The hint appeared silently** after three misses: Dig now says "Nothing here. There's a hint on your Map now."
+3. **`expedition-ok.sql` would have failed** as soon as the clues were published or the expedition scheduled. A copy
+   that acted out those steps failed; the fixed check passes both now and after them.
+4. **Dig wasn't checked on phones:** the new check found Dig covering the minimap's "Enlarge map" button at
+   640 × 300, and a serious accessibility problem on the Expedition button (its name didn't match its text). Both fixed.
+5. **The door showed all year;** the spec says the hillside stays plain. It is now a boulder until the fifth fragment.
+6. **The Map didn't say where the door is:** it now names Lereng Batu, on Greenhaven's northern hillside.
+
+Run again afterwards, on 8 Dec 2026:
+- unit tests: **804 passed**, 1 skipped, 166 files;
+- the build, and **`pages ok`**;
+- `expedition.spec.ts`: **3 passed**, now with Dig checked at the three phone sizes and on desktop, and by axe;
+- `island`, `visits`, `landscape` and `phone-fit` (the My island change): **1, 1, 6 and 7 passed**;
+- `expedition-ok.sql`: **`ok=t`**, and `ok=t` again acting out the owner publishing and scheduling.
+
+Ten smaller review notes were left for later (listed in the tracker).
+
 ## Phase 4: the event system (7 December 2026)
 
 Every result below was run on 7 Dec 2026 on branch `phase4-events`, against the live Supabase project. The run was

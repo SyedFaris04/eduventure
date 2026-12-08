@@ -32,8 +32,27 @@ NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 - `problems: 0`;
 - `events-ok.sql`, `expedition-ok.sql`, `missions-ok.sql` and `focus-ok.sql` all `ok=t`.
 
+- **Fixed after the whole-branch review:**
+  - the vault showed the player's My island builds and Build button;
+  - the hint appeared without a word (Dig now says so);
+  - the door showed all year (now a boulder until the fifth fragment, as designed);
+  - the Map now says where the door is (Lereng Batu);
+  - Dig covered the minimap on the smallest phones, and the Expedition button's name didn't match its text;
+  - `expedition-ok.sql` would have failed once the clues were published.
+
 **4. Left for later:**
 - the clue wording, spots and landmarks need the owner's review before publishing (Malay included);
+- noted by the review, not fixed:
+  - if an expedition ends mid-session, Dig says "Couldn't dig" until the player leaves the world;
+  - a player who levels past an expedition's top level keeps a Dig that always fails (the first expedition has no
+    level or age limits);
+  - a live expedition's end can't be moved while a clue is back in review;
+  - rain, leaves or butterflies can appear inside the vault (it uses the village's weather);
+  - in the 7 days after the end, the Event Hub card has no way back in, and the Map shows a past end date;
+  - your own preview of the real expedition counts in its report and makes deleting that draft fail;
+  - `gen:expedition` doesn't send a clue back to review when only its subject changes, nor rename an existing event;
+  - screen readers may not announce Dig's result;
+  - a player in an old expedition's 7-day window doesn't see a new one until they open the old vault;
 - clue text is English and Malay only; the other five languages show the English;
 - `/admin`'s clue review shows one expedition; listing several waits for a second expedition.
 
