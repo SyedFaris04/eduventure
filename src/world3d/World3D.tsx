@@ -30,7 +30,10 @@ import { Water } from './Water'
 import { Decor } from './Decor'
 import { FestivalDecor } from './FestivalDecor'
 import { OtherPlayers } from './OtherPlayers'
-import { useRoomConnection } from '../features/multiplayer/useRoom'
+import { useRoom, useRoomConnection } from '../features/multiplayer/useRoom'
+import { useSession } from '../features/authentication/useSession'
+import { leaderOf, useMyParty } from '../features/party/partyApi'
+import { setPartyWhere } from '../features/party/partyWhere'
 import { decoratedKinds } from './props/festivalProps'
 import type { FestivalKind } from '../features/festival/festivalRules'
 import { THEMES } from './themes'
@@ -396,7 +399,14 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
   }, [sim, returning])
   const look = THEMES[map.theme]
   const festive = useMemo(() => decoratedKinds(map.id, festivals), [map.id, festivals])
-  const room = useRoomConnection(isPrivatePlace(map.id) ? null : map.id)
+  const roomPlace = isPrivatePlace(map.id) ? null : map.id
+  // A party member joins the leader's copy of this island (decision #95).
+  const leader = leaderOf(useMyParty(useSession().session?.user.id).data?.party ?? null)
+  const follow = leader && !leader.you && leader.place === roomPlace && leader.slot !== null ? leader.slot : undefined
+  const room = useRoomConnection(roomPlace, follow)
+  const roomSlot = useRoom((s) => s.slot)
+  useEffect(() => setPartyWhere(roomPlace, roomSlot), [roomPlace, roomSlot])
+  useEffect(() => () => setPartyWhere(null, null), [])
   // A battle panel covers the world (except while the defeat cutscene plays on it), and so does the turn-your-phone screen.
   const covered = useGame((s) => Boolean((s.battle && !s.finisher) || s.boss || s.upright))
   const level = useQuality(qualityLevel)

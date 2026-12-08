@@ -21,10 +21,12 @@ type RoomState = {
   /** Whether other players can see me (false: I still see them, but send nothing). */
   visible: boolean
   canEmote: boolean
+  /** The copy of this place joined (null until welcomed). */
+  slot: number | null
   players: Record<string, OtherPlayer>
   emotes: Record<string, { e: Emote; at: number }>
 }
-export const EMPTY_ROOM: RoomState = { status: 'off', you: null, visible: true, canEmote: true, players: {}, emotes: {} }
+export const EMPTY_ROOM: RoomState = { status: 'off', you: null, visible: true, canEmote: true, slot: null, players: {}, emotes: {} }
 export const useRoom = create<RoomState>(() => EMPTY_ROOM)
 
 let active: RoomClient | null = null
@@ -33,8 +35,15 @@ export const sendEmote = (e: Emote) => active?.sendEmote(e)
 
 /** The live room for this place, or null when multiplayer is off (no VITE_ROOMS_URL, no session). */
 /** `place` null: a private place (My island), where nobody else can be. */
-export function useRoomConnection(place: string | null): RoomClient | null {
+/** `firstSlot`: the party leader's copy here; a change moves the player there unless they are in it already. */
+export function useRoomConnection(place: string | null, firstSlot?: number): RoomClient | null {
   const uid = useSession().session?.user.id
+  const slot = useRoom((s) => s.slot)
+  // The copy to start from: reset on a new place; changed only when the leader's copy changes to one I'm not in.
+  const from = useRef({ place, slot: firstSlot ?? 0 })
+  if (from.current.place !== place) from.current = { place, slot: firstSlot ?? 0 }
+  else if (firstSlot !== undefined && firstSlot !== from.current.slot && firstSlot !== slot) from.current = { place, slot: firstSlot }
+  const start = from.current.slot
   const visible = useMyVisibility(uid).data?.visible
   const blocks = useBlocks(uid).data
   const blocked = useRef(blocks)
@@ -50,6 +59,7 @@ export function useRoomConnection(place: string | null): RoomClient | null {
       place,
       token: async () => (await supabase!.auth.getSession()).data.session?.access_token ?? null,
       blocked: () => blocked.current ?? new Set(),
+      firstSlot: start,
     })
     setClient(c)
     active = c
@@ -59,7 +69,7 @@ export function useRoomConnection(place: string | null): RoomClient | null {
       setClient(null)
     }
     // Rejoining when my own switch changes shows or hides me to the others straight away.
-  }, [place, uid, visible])
+  }, [place, uid, visible, start])
 
   // Someone I just hid disappears now, not at the next join.
   useEffect(() => {

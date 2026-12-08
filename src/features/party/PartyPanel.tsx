@@ -2,11 +2,14 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { Star, UserPlus } from 'lucide-react'
+import { Sailboat, Star, UserPlus } from 'lucide-react'
 import { Button, buttonClasses, Modal } from '../../components/ui'
 import { Snapshot } from '../../world3d/SnapshotImage'
 import { useSession } from '../authentication/useSession'
-import { leaveParty, PARTY_LINES, PartyError, partyKey, sayParty, type MyParty, type PartyLineKey } from './partyApi'
+import { useGame } from '../../game/store'
+import { usePlace } from '../../game/placeStore'
+import type { PlaceId } from '../../game/places'
+import { leaderOf, leaveParty, PARTY_LINES, PartyError, partyKey, sayParty, type MyParty, type PartyLineKey } from './partyApi'
 
 type Party = NonNullable<MyParty['party']>
 
@@ -18,6 +21,16 @@ export function PartyPanel({ party, onClose }: { party: Party; onClose: () => vo
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const someone = t('friends.someone')
+  const here = usePlace((s) => s.place)
+  const fighting = useGame((s) => Boolean(s.battle || s.boss))
+  const leader = leaderOf(party)
+  // Sailing to the leader's island (as the jetty sails); a place the party can't see (My island, a building) can't be followed.
+  const goToLeader = () => {
+    if (!leader?.place) return
+    usePlace.setState({ visiting: null })
+    useGame.setState({ jetty: false, travel: { to: leader.place as PlaceId } })
+    onClose()
+  }
 
   async function run(work: () => Promise<void>, then?: () => void) {
     setBusy(true)
@@ -75,6 +88,14 @@ export function PartyPanel({ party, onClose }: { party: Party; onClose: () => vo
                   {t(`party.line.${line}`)}
                 </Button>
               ))}
+            </div>
+          )}
+          {leader && !leader.you && leader.place !== here && (
+            <div className="flex flex-col gap-0.5">
+              <Button disabled={!leader.place || fighting} onClick={goToLeader} className="min-h-9! short:min-h-8!">
+                <Sailboat size={16} aria-hidden /> {t('party.goToLeader')}
+              </Button>
+              {!leader.place && <p className="text-xs text-wood-dark/80">{t('party.cantFollow', { name: leader.name ?? someone })}</p>}
             </div>
           )}
           {error && <p role="alert" className="text-sm font-semibold text-danger">{error}</p>}

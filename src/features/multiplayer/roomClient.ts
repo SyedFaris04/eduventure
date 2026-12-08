@@ -1,7 +1,16 @@
 import { EMPTY_ROOM, useRoom, type Emote, type OtherPlayer } from './useRoom'
 
 export type RoomClient = { sendMove(x: number, y: number, battle: boolean): void; sendEmote(e: Emote): void; stop(): void }
-type Options = { url: string; place: string; token: () => Promise<string | null>; WebSocketImpl?: typeof WebSocket; blocked: () => Set<string> }
+type Options = {
+  url: string
+  place: string
+  token: () => Promise<string | null>
+  WebSocketImpl?: typeof WebSocket
+  blocked: () => Set<string>
+  /** The copy tried first (a party member joins the leader's copy). */
+  firstSlot?: number
+  onSlot?: (slot: number) => void
+}
 
 const BACKOFF_S = [1, 2, 4, 8, 16, 30]
 const MOVE_GAP_MS = 500
@@ -10,9 +19,9 @@ const LAST_SLOT = 49
 const FINAL = new Set([4002, 4003])
 
 /** One connection to the room server for a place: joins a room with space, reconnects with backoff, and keeps useRoom current. */
-export function startRoom({ url, place, token, WebSocketImpl = WebSocket, blocked }: Options): RoomClient {
+export function startRoom({ url, place, token, WebSocketImpl = WebSocket, blocked, firstSlot = 0, onSlot }: Options): RoomClient {
   let ws: WebSocket | null = null
-  let slot = 0
+  let slot = firstSlot
   let attempt = 0
   let stopped = false
   let full = false
@@ -37,7 +46,8 @@ export function startRoom({ url, place, token, WebSocketImpl = WebSocket, blocke
       case 'welcome': {
         attempt = 0
         const players = (m.players as OtherPlayer[]).filter((p) => !hidden(p.id))
-        useRoom.setState({ status: 'online', you: m.you as string, visible: m.visible !== false, canEmote: m.can_emote !== false, players: Object.fromEntries(players.map((p) => [p.id, p])), emotes: {} })
+        useRoom.setState({ status: 'online', you: m.you as string, visible: m.visible !== false, canEmote: m.can_emote !== false, slot, players: Object.fromEntries(players.map((p) => [p.id, p])), emotes: {} })
+        onSlot?.(slot)
         break
       }
       case 'join': {
@@ -81,6 +91,7 @@ export function startRoom({ url, place, token, WebSocketImpl = WebSocket, blocke
     socket.onmessage = (e) => receive(String(e.data))
     socket.onclose = (e) => {
       if (stopped || ws !== socket) return
+      // shortcut: a full leader's copy splits the party into the next copy; reserve places for a party if that bites.
       if (full && slot < LAST_SLOT) {
         slot++
         return connect()

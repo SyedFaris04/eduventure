@@ -17,6 +17,8 @@ vi.mock('../../services/supabase', () => ({
 }))
 
 const { PartyInvites } = await import('./PartyInvites')
+const { useGame } = await import('../../game/store')
+const { usePlace } = await import('../../game/placeStore')
 const { PartyBar } = await import('./PartyBar')
 const wrap = (ui: React.ReactNode) => render(<QueryClientProvider client={new QueryClient()}><MemoryRouter>{ui}</MemoryRouter></QueryClientProvider>)
 
@@ -107,5 +109,48 @@ describe('the party in the app', () => {
     const panel = await screen.findByRole('dialog', { name: 'Party' })
     fireEvent.click(within(within(panel).getByRole('group', { name: 'Party lines' })).getByRole('button', { name: 'Thanks!' }))
     expect(await within(panel).findByText('Wait a moment before the next line.')).toBeTruthy()
+  })
+
+  it("Go to leader sails to the leader's island", async () => {
+    usePlace.setState({ place: 'greenhaven' })
+    api.mine = threeOfUs()
+    const [me, hafiz] = api.mine.party!.members
+    me.leader = false
+    hafiz.leader = true
+    hafiz.name = 'Aina'
+    wrap(<PartyBar />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Party (3)' }))
+    fireEvent.click(within(await screen.findByRole('dialog', { name: 'Party' })).getByRole('button', { name: 'Go to leader' }))
+    expect(useGame.getState().travel).toEqual({ to: 'science_island' })
+    useGame.setState({ travel: null })
+  })
+
+  it("Go to leader: disabled where the leader can't be followed or during a battle, and not shown to the leader", async () => {
+    usePlace.setState({ place: 'greenhaven' })
+    api.mine = threeOfUs()
+    const [me, hafiz] = api.mine.party!.members
+    me.leader = false
+    Object.assign(hafiz, { leader: true, name: 'Aina', place: null })
+    const { unmount } = wrap(<PartyBar />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Party (3)' }))
+    let panel = await screen.findByRole('dialog', { name: 'Party' })
+    expect((within(panel).getByRole('button', { name: 'Go to leader' }) as HTMLButtonElement).disabled).toBe(true)
+    expect(within(panel).getByText("Aina is somewhere you can't follow")).toBeTruthy()
+    unmount()
+
+    hafiz.place = 'science_island'
+    useGame.setState({ battle: {} as never })
+    const second = wrap(<PartyBar />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Party (3)' }))
+    panel = await screen.findByRole('dialog', { name: 'Party' })
+    expect((within(panel).getByRole('button', { name: 'Go to leader' }) as HTMLButtonElement).disabled).toBe(true)
+    useGame.setState({ battle: null })
+    second.unmount()
+
+    api.mine = threeOfUs()
+    wrap(<PartyBar />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Party (3)' }))
+    panel = await screen.findByRole('dialog', { name: 'Party' })
+    expect(within(panel).queryByRole('button', { name: 'Go to leader' })).toBeNull()
   })
 })
