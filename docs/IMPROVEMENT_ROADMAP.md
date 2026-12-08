@@ -166,6 +166,10 @@ now counts both per day ("Followed a suggestion", "Back to a weak topic").
 
 **Effort:** 3–5 sessions, plus clue writing.
 
+**Status (8 Dec 2026): built** (decision #94). **Met:** the browser test finishes it as a child, a teen and an
+adult, and every clue's spot, landmark and solution are checked by tests. The first expedition is a draft; its clues
+wait for the owner's review.
+
 ## Phase 6: co-op and community (P3)
 
 **Build:**

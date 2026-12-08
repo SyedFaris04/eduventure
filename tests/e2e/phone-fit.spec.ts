@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { enterWorld, newPlayer } from './helpers'
+import { enterWorld, expectFits, newPlayer } from './helpers'
 
 // Every screen on the player's path fits a phone held sideways, with no page scroll and nothing off the side
 // (spec docs/superpowers/specs/2026-11-21-phone-fit-design.md). 640 × 300 is a phone in Chrome with the address bar.
@@ -13,40 +13,6 @@ const SIZES = [
 async function phone(browser: Browser, size: { width: number; height: number }, storageState?: string) {
   const ctx = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true, storageState })
   return ctx.newPage()
-}
-
-/** The page does not scroll either way, and no box clips or scrolls its own content (a modal's body may). */
-async function expectFits(page: Page, name: string, { boxes = true, root = 'main' } = {}) {
-  await page.waitForTimeout(600)
-  const m = await page.evaluate(() => ({
-    h: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
-    w: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
-    vh: innerHeight,
-    vw: innerWidth,
-  }))
-  expect.soft(m.h, `${name}: ${m.h}px tall on a ${m.vh}px screen`).toBeLessThanOrEqual(m.vh + 1)
-  expect.soft(m.w, `${name}: ${m.w}px wide on a ${m.vw}px screen`).toBeLessThanOrEqual(m.vw + 1)
-  // Fitting by shrinking must stay readable: a fit box that shrank below half size was a layout bug (the Journal's
-  // quest list once collapsed to a tiny box).
-  const scales = await page.evaluate(() =>
-    [...document.querySelectorAll('[data-fit="content"]')].map((e) => Number(/scale\(([\d.]+)\)/.exec((e as HTMLElement).style.transform)?.[1] ?? 1)),
-  )
-  expect.soft(Math.min(1, ...scales), `${name}: shrunk to ${Math.min(1, ...scales)} to fit`).toBeGreaterThanOrEqual(0.5)
-  if (!boxes) return
-  const clipped = await page.evaluate((root) =>
-    [...document.querySelectorAll(`${root} *`)]
-      .filter((e) => {
-        const el = e as HTMLElement
-        const css = getComputedStyle(el)
-        const oy = css.overflowY
-        // A deliberate line clamp (text ending in …) is not a clipped layout.
-        if (css.webkitLineClamp && css.webkitLineClamp !== 'none') return false
-        return oy !== 'visible' && el.clientHeight > 24 && el.scrollHeight > el.clientHeight + 2 && !el.closest('dialog') && !(el instanceof HTMLSelectElement)
-      })
-      .map((e) => `${e.tagName.toLowerCase()}.${(e as HTMLElement).className.toString().split(' ').slice(0, 4).join('.')} (${(e as HTMLElement).scrollHeight}>${(e as HTMLElement).clientHeight})`),
-    root,
-  )
-  expect.soft(clipped, `${name}: boxes that clip or scroll their content`).toEqual([])
 }
 
 /** Thin progress bars still leave room for their gold fill (a thick frame once left them 0 px tall). */

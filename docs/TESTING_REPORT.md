@@ -2,6 +2,55 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 5: the Lost Treasure Expedition (8 December 2026)
+
+Every result below was run on 8 Dec 2026 on branch `phase5-treasure`, against the live Supabase project. The server
+and online browser tests ran one file at a time. Two files failed their first try: `island.spec.ts` passed on its
+retry (a passing failure), and `trophies.test.ts` failed twice on a real, stale expectation (see below), was fixed,
+and passed when run again.
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **799 passed**, 1 skipped, 165 files |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **39 of 39 files, 242 tests passed** (`trophies` after its fix) |
+| Browser tests, online (18 files) | **18 of 18 files, 44 tests passed** |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| Expedition rules (`tests/sql/expedition-ok.sql`, new) | **`ok=t`** |
+| Event rules (`tests/sql/events-ok.sql`) | **`ok=t`** |
+| Mission rules (`tests/sql/missions-ok.sql`) | **`ok=t`** |
+| Question-picking cost (`tests/sql/focus-ok.sql`) | **`ok=t`** |
+
+Not run, as before: `multiplayer.spec.ts`, the room server's `smoke.mjs`, and the screenshot tools.
+
+### New tests
+
+- **`tests/e2e/expedition.spec.ts`** (3): a child (born 2016), a teen (2011) and an adult (2000) each read their own
+  wording of all five clues, dig up the five fragments, walk through the door on Greenhaven and open the vault (the
+  Explorer's hat). For each, the Map panel and the treasure panel fit 740 × 360, 640 × 300 and 844 × 390 with no
+  scrolling, and have no serious accessibility problems. The expedition is a test-only copy, ended afterwards.
+- **`tests/rls/expedition.test.ts`** (12): only admins make, schedule and publish; a real expedition waits for every
+  clue; each age group gets its own wording; digging (the right island, the spot, 2 seconds apart, a hint after 3
+  misses); the vault opens once, with all five; the Event Hub entry; the report.
+- **`tests/sql/expedition-ok.sql`:** the new tables are closed to players; the hat is never sold; the clues arrive in
+  review and the expedition as a draft; scheduling rules and overlaps; the report's age groups; the vault's 7 days and
+  no digging after the end; a birthday mid-expedition keeps the fragments and changes the wording; a clue sent back to
+  review still plays.
+- **Unit (25 new, plus additions):** the clue file (5: one per island, every spot walkable, reachable and by its
+  landmark, every version and field filled in, the app never imports it), the Map panel (4), Dig (3), the door and
+  the vault (3), the treasure panel (2), the reload guard (3), clue review in `/admin` (2), the hat is never sold (1),
+  and additions to the world simulation, the Event Hub, the `/admin` event form and the events list.
+
+### Found while building, and fixed
+
+1. **A quick double tap on Dig** said "Not on this island" for the second tap: the pause check now comes first.
+2. **Dig sent the wrong tile** for a player standing near a tile's edge: it now uses the tile the player stands on.
+3. **The museum test** listed the exhibits exactly and didn't know the new Treasure Map: updated.
+
 ## Phase 4: the event system (7 December 2026)
 
 Every result below was run on 7 Dec 2026 on branch `phase4-events`, against the live Supabase project. The run was

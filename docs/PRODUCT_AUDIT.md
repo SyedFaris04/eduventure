@@ -445,6 +445,7 @@ How these rank is in [FEATURE_PRIORITY_MATRIX.md](FEATURE_PRIORITY_MATRIX.md), a
 - **Depends on:** E1.
 - **Risks:** clues that are too hard for younger players, so clues need versions per age band.
 - **Success:** completion rate per age band.
+- **Status (8 Dec 2026):** built in Phase 5 (decision #94); the first expedition is a draft with its clues in review.
 
 ### C1. Party (2–4 friends)
 - **What:** invite friends who were added by code, accept or decline, see each other on the same island, leave, and

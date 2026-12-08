@@ -149,3 +149,37 @@ export async function sail(page: Page, button: RegExp, to: string) {
   await page.waitForFunction((p) => (window as unknown as { __place: { getState: () => { place: string } } }).__place.getState().place === p, to, { timeout: 40_000 })
   await page.waitForFunction(() => ((window as unknown as { __game: { getState: () => GameState } }).__game.getState().player.x ?? 0) > 0, null, { timeout: 30_000 })
 }
+
+/** The page does not scroll either way, and no box clips or scrolls its own content (a modal's body may). */
+export async function expectFits(page: Page, name: string, { boxes = true, root = 'main' } = {}) {
+  await page.waitForTimeout(600)
+  const m = await page.evaluate(() => ({
+    h: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
+    w: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+    vh: innerHeight,
+    vw: innerWidth,
+  }))
+  expect.soft(m.h, `${name}: ${m.h}px tall on a ${m.vh}px screen`).toBeLessThanOrEqual(m.vh + 1)
+  expect.soft(m.w, `${name}: ${m.w}px wide on a ${m.vw}px screen`).toBeLessThanOrEqual(m.vw + 1)
+  // Fitting by shrinking must stay readable: a fit box that shrank below half size was a layout bug (the Journal's
+  // quest list once collapsed to a tiny box).
+  const scales = await page.evaluate(() =>
+    [...document.querySelectorAll('[data-fit="content"]')].map((e) => Number(/scale\(([\d.]+)\)/.exec((e as HTMLElement).style.transform)?.[1] ?? 1)),
+  )
+  expect.soft(Math.min(1, ...scales), `${name}: shrunk to ${Math.min(1, ...scales)} to fit`).toBeGreaterThanOrEqual(0.5)
+  if (!boxes) return
+  const clipped = await page.evaluate((root) =>
+    [...document.querySelectorAll(`${root} *`)]
+      .filter((e) => {
+        const el = e as HTMLElement
+        const css = getComputedStyle(el)
+        const oy = css.overflowY
+        // A deliberate line clamp (text ending in …) is not a clipped layout.
+        if (css.webkitLineClamp && css.webkitLineClamp !== 'none') return false
+        return oy !== 'visible' && el.clientHeight > 24 && el.scrollHeight > el.clientHeight + 2 && !el.closest('dialog') && !(el instanceof HTMLSelectElement)
+      })
+      .map((e) => `${e.tagName.toLowerCase()}.${(e as HTMLElement).className.toString().split(' ').slice(0, 4).join('.')} (${(e as HTMLElement).scrollHeight}>${(e as HTMLElement).clientHeight})`),
+    root,
+  )
+  expect.soft(clipped, `${name}: boxes that clip or scroll their content`).toEqual([])
+}

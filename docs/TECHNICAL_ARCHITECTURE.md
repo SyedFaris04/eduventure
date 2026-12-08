@@ -94,6 +94,15 @@ Challenges made in `/admin` and the festivals, in one `events` table (decision #
 - **Admins:** `admin_save_event`, `admin_schedule_event`, `admin_preview_event`, `admin_end_event`,
   `admin_delete_event`, `admin_events`, `admin_event_report`; each change is written to `audit_logs`.
 - `tests/sql/events-ok.sql` checks the festival switch-over, status, duplicates, late eligibility and the claim window.
+- **Expeditions** (decision #94): `events.kind = 'expedition'` with `events.expedition` naming a row of `expeditions`.
+  `expedition_clues` (content, from `content/expeditions` by `npm run gen:expedition`), `expedition_finds` (fragments)
+  and `expedition_players` (last dig, wrong digs, days dug) are closed to players. `my_expedition(p_lang)` gives the
+  current clue in the player's age group; `dig` and `open_vault` decide everything on the server. `/admin` uses
+  `admin_expedition_clues` and `admin_publish_clue`; `expedition_schedule_check` keeps a real expedition from being
+  scheduled before its clues are published or over another one. `tests/sql/expedition-ok.sql` checks these rules.
+- **The vault** is a private, hidden place (`treasure_vault` in `src/game/places.ts`): no boat, no room, no camp. The
+  door is `VAULT_DOOR` in `src/features/expedition/door.ts`; `WorldSim.vaultDoor` offers it once the player has all five
+  fragments, and `useVaultGuard` sends a player who reloads into the vault without them back to Greenhaven.
 
 ## Players together
 
