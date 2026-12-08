@@ -6,7 +6,7 @@ Written for the owner. Newest phase first. Nothing is listed as passing unless i
 
 Every result below was run on 8 Dec 2026 on branch `phase5-treasure`, against the live Supabase project. The server
 and online browser tests ran one file at a time. Two files failed their first try: `island.spec.ts` passed on its
-retry (a passing failure), and `trophies.test.ts` failed twice on a real, stale expectation (see below), was fixed,
+retry (a one-off failure), and `trophies.test.ts` failed twice on a real, stale expectation (see below), was fixed,
 and passed when run again.
 
 ### Summary
@@ -33,9 +33,13 @@ Not run, as before: `multiplayer.spec.ts`, the room server's `smoke.mjs`, and th
   wording of all five clues, dig up the five fragments, walk through the door on Greenhaven and open the vault (the
   Explorer's hat). For each, the Map panel and the treasure panel fit 740 × 360, 640 × 300 and 844 × 390 with no
   scrolling, and have no serious accessibility problems. The expedition is a test-only copy, ended afterwards.
-- **`tests/rls/expedition.test.ts`** (12): only admins make, schedule and publish; a real expedition waits for every
-  clue; each age group gets its own wording; digging (the right island, the spot, 2 seconds apart, a hint after 3
-  misses); the vault opens once, with all five; the Event Hub entry; the report.
+- **`tests/rls/expedition.test.ts`** (12):
+  - only admins manage expeditions and read clues; a test expedition is made, scheduled and ended from `/admin`;
+  - a live expedition's edits are limited, and a reward-only item can't be a challenge's reward;
+  - a miss finds nothing, the hint comes after three, and the right spot gives the fragment;
+  - another island, a clue out of order or a dig too soon is refused, and a double tap finds one fragment;
+  - the spots are never sent, and the clue matches the player's age group and language;
+  - the vault needs all five fragments and pays once, and a player who can't take part can't dig.
 - **`tests/sql/expedition-ok.sql`:** the new tables are closed to players; the hat is never sold; the clues arrive in
   review and the expedition as a draft; scheduling rules and overlaps; the report's age groups; the vault's 7 days and
   no digging after the end; a birthday mid-expedition keeps the fragments and changes the wording; a clue sent back to
