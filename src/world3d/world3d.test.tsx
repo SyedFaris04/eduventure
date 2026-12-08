@@ -13,6 +13,7 @@ vi.mock('../features/festival/festivalApi', () => ({ useFestivals: () => ({ data
 vi.mock('../features/island/islandApi', () => ({ useIslandItems: () => ({ data: undefined }) }))
 vi.mock('../features/treasure/treasureApi', () => ({ useMyChests: () => ({ data: undefined }) }))
 vi.mock('../features/production/productionApi', () => ({ useBuildings: () => ({ data: undefined }) }))
+vi.mock('../features/expedition/expeditionApi', () => ({ useExpedition: () => ({ data: undefined }) }))
 vi.mock('./World3D', () => ({
   default: () => {
     world.renders++

@@ -123,6 +123,10 @@
     "my_island": {
       "name": "Mon île",
       "blurb": "Ton île à toi, pour construire."
+    },
+    "treasure_vault": {
+      "name": "Salle du trésor",
+      "blurb": "Une salle cachée derrière une porte sur la colline de Greenhaven."
     }
   },
   "auth": {
@@ -2493,6 +2497,16 @@
     "tooFast": "Attends un instant avant de creuser à nouveau.",
     "continue": "Continuer",
     "pastFragments": "{{found}} fragments sur {{total}}",
-    "failed": "Impossible de creuser. Réessaie."
+    "failed": "Impossible de creuser. Réessaie.",
+    "reward": "Tu as trouvé le Trésor perdu !",
+    "hat": "Chapeau d'explorateur",
+    "wear": "Le porter",
+    "exhibit": "La Carte au trésor est prête pour ton musée sur Mon île.",
+    "opened": "Tu as déjà ouvert ce trésor."
+  },
+  "prompt": {
+    "vaultDoor": "Entrer dans la salle",
+    "vaultChest": "Ouvrir le trésor",
+    "vaultExit": "Retour à Greenhaven"
   }
 }

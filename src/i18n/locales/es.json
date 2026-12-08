@@ -123,6 +123,10 @@
     "my_island": {
       "name": "Mi isla",
       "blurb": "Tu propia isla para construir."
+    },
+    "treasure_vault": {
+      "name": "Cámara del tesoro",
+      "blurb": "Una sala oculta tras una puerta en la ladera de Greenhaven."
     }
   },
   "auth": {
@@ -2493,6 +2497,16 @@
     "tooFast": "Espera un momento antes de volver a cavar.",
     "continue": "Continuar",
     "pastFragments": "{{found}} de {{total}} fragmentos",
-    "failed": "No se pudo cavar. Inténtalo de nuevo."
+    "failed": "No se pudo cavar. Inténtalo de nuevo.",
+    "reward": "¡Encontraste el Tesoro Perdido!",
+    "hat": "Sombrero de explorador",
+    "wear": "Ponértelo",
+    "exhibit": "El Mapa del Tesoro está listo para tu museo en Mi isla.",
+    "opened": "Ya abriste este tesoro."
+  },
+  "prompt": {
+    "vaultDoor": "Entrar en la cámara",
+    "vaultChest": "Abrir el tesoro",
+    "vaultExit": "Volver a Greenhaven"
   }
 }

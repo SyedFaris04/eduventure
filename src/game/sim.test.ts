@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { HARVEST, parseMap } from './map'
 import { GREENHAVEN } from './maps/greenhaven'
 import { RESPAWN_MS, WorldSim } from './sim'
+import { TREASURE_VAULT } from './maps/treasure_vault'
+import { DOOR_FRONT } from '../features/expedition/door'
 
 const map = parseMap(GREENHAVEN)
 const seeded = (seed = 7) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646
@@ -196,5 +198,19 @@ describe('harvesting and the camp', () => {
     sim.tap({ x: free.x + 0.5, y: free.y + 0.5 })
     expect(sim.path.some((p) => Math.floor(p.x) === free.x && Math.floor(p.y) === free.y)).toBe(false)
   })
-})
 
+  it('the door is offered only to a player with all five fragments', () => {
+    const sim = new WorldSim(map, seeded(), { start: DOOR_FRONT })
+    sim.monsters = []
+    expect(sim.prompt()?.kind).not.toBe('vault_door')
+    sim.vaultDoor = true
+    expect(sim.prompt()).toEqual({ kind: 'vault_door' })
+  })
+
+  it('the vault offers the treasure and the way out', () => {
+    const vault = parseMap(TREASURE_VAULT)
+    const chest = vault.props.find((p) => p.kind === 'vault_chest')!
+    expect(new WorldSim(vault, seeded(), { start: { x: chest.x, y: chest.y + 1 } }).prompt()).toEqual({ kind: 'vault_chest' })
+    expect(new WorldSim(vault, seeded(), { atArrival: true }).prompt()).toEqual({ kind: 'vault_exit' })
+  })
+})

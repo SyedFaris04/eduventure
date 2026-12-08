@@ -39,7 +39,7 @@ export function JettyPanel({ returning = {} }: { returning?: Record<string, numb
         </h2>
         <p className="mt-1 text-sm font-semibold text-wood-dark/90">{t('jetty.greeting')}</p>
         <ul className="mt-3 space-y-2 short:mt-2 short:grid short:grid-cols-2 short:gap-2 short:space-y-0">
-          {(Object.keys(PLACES) as PlaceId[]).map((id) => {
+          {(Object.keys(PLACES) as PlaceId[]).filter((id) => !PLACES[id].hidden).map((id) => {
             const name = t(`regions.${id}.name`)
             return (
               <li key={id} className="flex items-center justify-between gap-2 rounded-2xl border-[3px] border-wood/40 bg-white/85 px-3 py-2 short:py-1">

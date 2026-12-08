@@ -28,7 +28,7 @@ const WIDE: Partial<Record<CodePropKind, number>> = { kampung_house: 2.2, abacus
 
 describe('code-built props', () => {
   it('covers every new prop kind', () => {
-    expect([...CODE_PROP_KINDS].sort()).toEqual(['abacus_gate', 'academy', 'fern', 'holo_tree', 'kampung_house', 'language_hall', 'letter_block', 'library_tower', 'mangrove', 'mushroom', 'neon_lamp', 'palm', 'pillar', 'pine_snow', 'robot_statue', 'scroll_tree', 'server_tower', 'signpost', 'stall', 'sundial'])
+    expect([...CODE_PROP_KINDS].sort()).toEqual(['abacus_gate', 'academy', 'fern', 'holo_tree', 'kampung_house', 'language_hall', 'letter_block', 'library_tower', 'mangrove', 'mushroom', 'neon_lamp', 'palm', 'pillar', 'pine_snow', 'robot_statue', 'scroll_tree', 'server_tower', 'signpost', 'stall', 'sundial', 'vault_chest', 'vault_exit', 'vault_lantern'])
   })
 
   for (const kind of CODE_PROP_KINDS)

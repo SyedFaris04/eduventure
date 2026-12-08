@@ -123,6 +123,10 @@
     "my_island": {
       "name": "My island",
       "blurb": "Your own island to build on."
+    },
+    "treasure_vault": {
+      "name": "Treasure Vault",
+      "blurb": "A hidden room behind a door on Greenhaven's hillside."
     }
   },
   "auth": {
@@ -2493,6 +2497,16 @@
     "tooFast": "Wait a moment before digging again.",
     "continue": "Continue",
     "pastFragments": "{{found}} of {{total}} fragments",
-    "failed": "Couldn't dig. Try again."
+    "failed": "Couldn't dig. Try again.",
+    "reward": "You found the Lost Treasure!",
+    "hat": "Explorer's hat",
+    "wear": "Wear it",
+    "exhibit": "The Treasure Map is ready for your museum on My island.",
+    "opened": "You've already opened this treasure."
+  },
+  "prompt": {
+    "vaultDoor": "Enter the vault",
+    "vaultChest": "Open the treasure",
+    "vaultExit": "Back to Greenhaven"
   }
 }

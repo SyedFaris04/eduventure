@@ -123,6 +123,10 @@
     "my_island": {
       "name": "Pulau saya",
       "blurb": "Pulau anda sendiri untuk dibina."
+    },
+    "treasure_vault": {
+      "name": "Bilik Harta Karun",
+      "blurb": "Bilik tersembunyi di sebalik pintu di lereng bukit Greenhaven."
     }
   },
   "auth": {
@@ -2493,6 +2497,16 @@
     "tooFast": "Tunggu sebentar sebelum menggali lagi.",
     "continue": "Teruskan",
     "pastFragments": "{{found}} daripada {{total}} cebisan",
-    "failed": "Tidak dapat menggali. Cuba lagi."
+    "failed": "Tidak dapat menggali. Cuba lagi.",
+    "reward": "Anda menemui Harta Karun yang Hilang!",
+    "hat": "Topi penjelajah",
+    "wear": "Pakai",
+    "exhibit": "Peta Harta Karun sedia untuk muzium anda di Pulau Saya.",
+    "opened": "Anda sudah membuka harta karun ini."
+  },
+  "prompt": {
+    "vaultDoor": "Masuk ke bilik harta",
+    "vaultChest": "Buka harta karun",
+    "vaultExit": "Kembali ke Greenhaven"
   }
 }

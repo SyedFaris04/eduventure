@@ -14,6 +14,8 @@ export type PropKind =
   | 'treasure_chest'
   // Production plots on My island (src/world3d/ProductionBuildings, decision #76)
   | 'lumber_camp' | 'stone_quarry' | 'herb_garden' | 'gold_mine'
+  // The Lost Treasure vault (src/world3d/props/vaultProps.ts, decision #94)
+  | 'vault_chest' | 'vault_exit' | 'vault_lantern'
 export type MonsterKind = 'sproutling' | 'pebblewing' | 'dinobud' | 'hornbill' | 'tapir' | 'pangolin' | 'cubelet' | 'hexowl' | 'pisnake' | 'bugsy' | 'bytebot' | 'loopy' | 'wordworm' | 'alphabat' | 'commaleon'
 export type NpcId = 'elder' | 'shopkeeper' | 'boatman' | 'teacher' | 'linguist' | 'scientist' | 'mathematician' | 'engineer' | 'poet'
 

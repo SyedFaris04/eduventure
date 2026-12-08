@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Axe, ClipboardList, Crown, Gift, Hammer, Hand, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
+import { Axe, ClipboardList, Crown, DoorOpen, Gem, Gift, Hammer, Hand, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
 import { BUILDING_ICON } from '../production/buildingIcons'
 import { pressInteract, useGame } from '../../game/store'
 import { touchScreen, useMoveMode } from './moveMode'
@@ -112,7 +112,7 @@ export function Joystick() {
 export function InteractButton() {
   const { t } = useTranslation()
   const prompt = useGame((s) => s.prompt)
-  const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.workbench || s.board || s.building))
+  const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.workbench || s.board || s.building || s.vault || s.doorFade))
   const customising = useGame((s) => s.customising)
   const spot = useSpot('action')
   if ((!prompt || busy) && !customising) return null
@@ -125,6 +125,9 @@ export function InteractButton() {
     : prompt.kind === 'building' ? t(`production.name.${prompt.id}`)
     : prompt.kind === 'harvest' ? t(`harvest.action.${prompt.material}`)
     : prompt.kind === 'board' ? t('board.prompt')
+    : prompt.kind === 'vault_door' ? t('prompt.vaultDoor')
+    : prompt.kind === 'vault_chest' ? t('prompt.vaultChest')
+    : prompt.kind === 'vault_exit' ? t('prompt.vaultExit')
     : t('harvest.useWorkbench')
   const Icon =
     !prompt ? Hand
@@ -135,6 +138,8 @@ export function InteractButton() {
     : prompt.kind === 'board' ? ClipboardList
     : prompt.kind === 'chest' ? Gift
     : prompt.kind === 'building' ? BUILDING_ICON[prompt.id]
+    : prompt.kind === 'vault_chest' ? Gem
+    : prompt.kind === 'vault_door' || prompt.kind === 'vault_exit' ? DoorOpen
     : prompt.material === 'wood' ? Axe
     : prompt.material === 'herbs' ? Leaf
     : Pickaxe

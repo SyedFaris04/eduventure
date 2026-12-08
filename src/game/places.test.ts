@@ -35,6 +35,7 @@ describe('places', () => {
     for (const id of BUILT_PLACES) {
       const map = parseMap(await PLACES[id].load!())
       expect(map.id).toBe(id)
+      if (PLACES[id].hidden) continue // the vault is reached through a door, not by boat (door.test.tsx)
       const boatman = map.npcs.find((n) => n.id === 'boatman')
       expect(boatman, id).toBeDefined()
       expect(map.cells.flat().some((c) => c.tile === 'jetty'), id).toBe(true)

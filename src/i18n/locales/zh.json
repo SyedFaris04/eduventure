@@ -123,6 +123,10 @@
     "my_island": {
       "name": "我的岛",
       "blurb": "属于你的岛，可以自由建造。"
+    },
+    "treasure_vault": {
+      "name": "宝库",
+      "blurb": "绿港村山坡上一扇门后的隐秘房间。"
     }
   },
   "auth": {
@@ -2493,6 +2497,16 @@
     "tooFast": "稍等一下再挖。",
     "continue": "继续",
     "pastFragments": "{{total}} 块碎片中找到 {{found}} 块",
-    "failed": "没能挖掘，再试一次。"
+    "failed": "没能挖掘，再试一次。",
+    "reward": "你找到了失落的宝藏！",
+    "hat": "探险家帽子",
+    "wear": "戴上",
+    "exhibit": "藏宝图已可放进你在我的岛上的博物馆。",
+    "opened": "你已经打开过这个宝藏了。"
+  },
+  "prompt": {
+    "vaultDoor": "进入宝库",
+    "vaultChest": "打开宝藏",
+    "vaultExit": "返回绿港村"
   }
 }

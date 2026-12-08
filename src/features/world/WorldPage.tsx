@@ -34,6 +34,9 @@ import { MaterialsBar } from '../harvest/MaterialsBar'
 import { FestivalChip } from '../festival/FestivalChip'
 import { ExpeditionButton, ExpeditionPanel } from '../expedition/ExpeditionPanel'
 import { DigButton } from '../expedition/DigButton'
+import { VaultPanel } from '../expedition/VaultPanel'
+import { useVaultGuard } from '../expedition/useVaultGuard'
+import { useExpedition } from '../expedition/expeditionApi'
 import { EmoteBar } from '../multiplayer/EmoteBar'
 import { PlayerCard } from '../multiplayer/PlayerCard'
 import { RoomStatus } from '../multiplayer/RoomStatus'
@@ -60,6 +63,9 @@ export function WorldPage() {
   const place = usePlace((s) => s.place)
   const visiting = usePlace((s) => s.visiting)
   const character = useMyCharacter(uid)
+  const expedition = useExpedition(uid)
+  useVaultGuard(place, expedition.data, expedition.isSuccess)
+  const doorFade = useGame((s) => s.doorFade)
   const progression = useProgression(uid)
   const title = useMyTitle(uid)
   const pet = usePet(uid)
@@ -135,6 +141,9 @@ export function WorldPage() {
         <InteractButton />
         <DigButton uid={uid} />
         <ExpeditionPanel uid={uid} />
+        <VaultPanel uid={uid} />
+        {/* Walking through the vault door (World3D's throughDoor). */}
+        <div aria-hidden className={`pointer-events-none fixed inset-0 z-40 bg-black transition-opacity duration-400 ${doorFade ? 'opacity-100' : 'opacity-0'}`} />
         <DialogueBox playerName={character.data?.name ?? ''} />
         <AreaBanner />
         <CoachTips />
