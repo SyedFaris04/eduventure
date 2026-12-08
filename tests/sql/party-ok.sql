@@ -2,13 +2,15 @@
 -- "party-ok: ok=true fails={}". The block always raises at the end, so every row it writes is rolled back.
 -- Parties (decision #95): the rules that depend on time. A member unseen for 5 minutes leaves and the member who
 -- joined first leads; a party of one ends unless an invitation is still waiting; an invitation lasts 2 minutes; a
--- member is offline after 30 seconds. The three newest test accounts are made adult account holders and friends for
--- the check (rolled back).
+-- member is offline after 30 seconds; a party holds 4 and a player sends at most 20 invitations a day. The five newest
+-- test accounts are made adult account holders and friends for the check (rolled back).
 do $$
 declare
   u1 uuid;
   u2 uuid;
   u3 uuid;
+  u4 uuid;
+  u5 uuid;
   v_fails text[] := '{}';
   v_msg text;
   v_t text;
@@ -94,6 +96,58 @@ begin
   if not coalesce((select (m ->> 'online')::boolean from jsonb_array_elements(v_j -> 'party' -> 'members') m where (m ->> 'you')::boolean), false) then
     v_fails := v_fails || 'the caller is not shown online'::text;
   end if;
+
+  -- A party holds 4: a fifth is refused when invited and when accepting an invitation that was already waiting.
+  select x.id into u4 from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1 offset 3;
+  select x.id into u5 from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1 offset 4;
+  update public.profiles set birth_year = 2000, is_guest = false, multiplayer_banned = false where id in (u4, u5);
+  delete from public.guardianships where child_id in (u4, u5);
+  update public.user_privacy_settings set visible_to_others = true where user_id in (u4, u5);
+  delete from public.player_blocks where user_id in (u4, u5) or blocked_public_id in (select public_id from public.profiles where id in (u1, u2, u3, u4, u5));
+  insert into public.friendships (user_a, user_b)
+    select least(a, b), greatest(a, b) from (values (u1, u4), (u1, u5), (u2, u4), (u2, u5), (u3, u4), (u3, u5), (u4, u5)) v(a, b) on conflict do nothing;
+  delete from public.party_members where user_id in (u1, u2, u3, u4, u5);
+  insert into public.parties (leader) values (u1) returning id into v_party;
+  insert into public.party_members (user_id, party_id) values (u1, v_party), (u2, v_party), (u3, v_party), (u4, v_party);
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'role', 'authenticated')::text, true);
+  begin
+    perform public.invite_to_party((select public_id from public.profiles where id = u5));
+    v_fails := v_fails || 'a fifth player invited'::text;
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg <> 'This party is full' then v_fails := v_fails || ('inviting a fifth: ' || v_msg); end if;
+  end;
+  insert into public.party_invites (party_id, from_user, to_user) values (v_party, u1, u5) returning id into v_inv;
+  perform set_config('request.jwt.claims', json_build_object('sub', u5, 'role', 'authenticated')::text, true);
+  begin
+    perform public.answer_party_invite(v_inv, true);
+    v_fails := v_fails || 'a fifth player joined'::text;
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg <> 'This party is full' then v_fails := v_fails || ('a fifth accepting: ' || v_msg); end if;
+  end;
+  if (select count(*) from public.party_members where party_id = v_party) <> 4 then v_fails := v_fails || 'the party is not 4'::text; end if;
+
+  -- At most 20 invitations a day.
+  delete from public.party_members where user_id in (u1, u2, u3, u4, u5);
+  delete from public.party_invites where from_user = u1;
+  insert into public.party_invites (from_user, to_user, status) select u1, u2, 'expired' from generate_series(1, 20);
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'role', 'authenticated')::text, true);
+  begin
+    perform public.invite_to_party((select public_id from public.profiles where id = u3));
+    v_fails := v_fails || 'a 21st invitation today was sent'::text;
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg <> 'Too many invitations today' then v_fails := v_fails || ('a 21st invitation: ' || v_msg); end if;
+  end;
+  delete from public.party_invites where from_user = u1;
+  begin
+    perform public.invite_to_party((select public_id from public.profiles where id = u3));
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    v_fails := v_fails || ('a first invitation refused: ' || v_msg);
+  end;
+  perform set_config('request.jwt.claims', '', true);
 
   raise exception 'party-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
 end $$;

@@ -3,8 +3,9 @@
 -- Team boss fights (decision #95): the rules that depend on time, and the share of the reward. A forming fight
 -- begins (or is called off) after 30 seconds; a fighter unseen for 60 seconds is out; a fight nobody has looked at
 -- for 90 seconds is abandoned and pays nothing; a win pays least(1, right / 8) of 150 XP and 80 gold to fighters with
--- at least 3 right answers, once per boss per day (shared with the solo fight). The three newest test accounts are
--- made adult account holders for the check (rolled back).
+-- at least 3 right answers, once per boss per day (shared with the solo fight); the safety rules inside a fight; joining's
+-- level gate and play limit. The three newest test accounts are made visible adult account holders for the check
+-- (rolled back).
 do $$
 declare
   u1 uuid;
@@ -17,12 +18,16 @@ declare
   v_xp2 bigint;
   v_xp3 bigint;
   v_r jsonb;
+  v_party uuid;
+  v_msg text;
 begin
   select x.id into u1 from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1;
   select x.id into u2 from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1 offset 1;
   select x.id into u3 from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1 offset 2;
-  update public.profiles set birth_year = 2000, is_guest = false where id in (u1, u2, u3);
+  update public.profiles set birth_year = 2000, is_guest = false, multiplayer_banned = false where id in (u1, u2, u3);
   delete from public.guardianships where child_id in (u1, u2, u3);
+  update public.user_privacy_settings set visible_to_others = true where user_id in (u1, u2, u3);
+  delete from public.player_blocks where user_id in (u1, u2, u3) or blocked_public_id in (select public_id from public.profiles where id in (u1, u2, u3));
   update public.boss_runs set status = 'fled' where user_id in (u1, u2, u3) and status = 'active';
 
   -- Players can't read or write the fight tables; the helpers aren't theirs to call.
@@ -153,6 +158,36 @@ begin
   exception when others then
     v_fails := v_fails || ('an allowed emote was refused: ' || sqlerrm);
   end;
+
+  -- Joining checks what a solo fight checks: the island-boss level gate, and the parent's play limit (a trigger on every
+  -- new boss run, so team fights included).
+  update public.boss_runs set status = 'fled' where user_id in (u1, u2, u3) and status = 'active';
+  delete from public.party_members where user_id in (u1, u2, u3);
+  insert into public.parties (leader) values (u1) returning id into v_party;
+  insert into public.party_members (user_id, party_id, place) values
+    (u1, v_party, public.coop_boss_place('abacus_titan')), (u2, v_party, public.coop_boss_place('abacus_titan'));
+  insert into public.coop_fights (party_id, boss_id, leader) values (v_party, 'abacus_titan', u1) returning id into v_fight;
+  update public.player_xp set level = 1 where user_id = u2;
+  perform set_config('request.jwt.claims', json_build_object('sub', u2, 'role', 'authenticated')::text, true);
+  begin
+    perform public.join_coop(v_fight);
+    v_fails := v_fails || 'a level 1 player joined an island boss fight'::text;
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg not like 'Reach level % to challenge this boss' then v_fails := v_fails || ('level gate: ' || v_msg); end if;
+  end;
+  update public.player_xp set level = 10 where user_id = u2;
+  begin
+    perform public.join_coop(v_fight);
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    v_fails := v_fails || ('a high-level player could not join: ' || v_msg);
+  end;
+  perform set_config('request.jwt.claims', '', true);
+  if not exists (select 1 from public.boss_runs where coop_fight = v_fight and user_id = u2) then v_fails := v_fails || 'no run after joining'::text; end if;
+  if not exists (select 1 from pg_trigger where tgname = 'boss_runs_play_limit' and tgrelid = 'public.boss_runs'::regclass and tgenabled <> 'D') then
+    v_fails := v_fails || 'the play limit does not cover boss runs'::text;
+  end if;
 
   raise exception 'coop-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
 end $$;

@@ -26,4 +26,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), heroModel],
   build: { outDir: '../dist-site', emptyOutDir: true },
   server: { port: 5175 },
+  // Its own dependency cache: the game's dev server uses node_modules/.vite, and when both start at once (the browser
+  // tests) each re-bundles over the other, so a page the game loads later fails to import.
+  cacheDir: '../node_modules/.vite-site',
 })

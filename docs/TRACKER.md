@@ -4,6 +4,54 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 8 Dec 2026: Phase 6 built (parties and the team boss fight)
+
+**1. Current phase:** Phase 6 (co-op), on branch `phase6-coop`. Design
+`docs/superpowers/specs/2026-12-08-co-op-party-design.md` and plan
+`docs/superpowers/plans/2026-12-08-co-op-party.md`, both approved by the owner.
+
+**2. Implemented this session** (decision #95):
+- **Parties of 2–4 friends** (each a friend of every other member, with the friend and age rules checked on every
+  poll): invitations from Friends or the Party panel, members' islands shown only to the party, Go to leader, eight
+  party lines, leave, offline after 30 s and removed after 5 min. WORKING.
+- **Same island, same room copy:** a member arriving on the leader's island joins the leader's copy. WORKING.
+- **The team boss fight:** Fight together at any island boss, a 30-second join window, own questions and own hearts,
+  shared hits, out after 60 s unseen, ended after 90 s, paid by share from 3 right answers (shared daily limit), and
+  the Better together achievement. WORKING.
+- **`/admin` → Player numbers:** team fights started, won, lost and abandoned, and right answers per fighter. WORKING.
+- **Privacy:** the privacy page says a party sees which island you are on. WORKING.
+- **Fixed after the whole-branch review:** a called-off fight left joined members on "Waiting for …"; blocks, a
+  parent's hide and bans now hold inside a running fight (migration `20261208100400_coop_safety.sql`).
+- **Test set-up:** the website's dev server has its own Vite cache (`events.spec.ts` failed because it and the game's
+  server re-bundled over each other at start, on `main` too).
+- Community goals (E2) and Restore the Forgotten Kingdom (E3): NOT IMPLEMENTED, waiting for real players.
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 828 passed and 1 skipped (168 files);
+- build, and `pages ok`;
+- all 41 server test files (260 tests);
+- all 19 online browser test files (44 tests);
+- the two-player tests (`npm run test:e2e:mp`), 2 passed, including the new team-fight test on two browsers;
+- offline and website browser tests, 6 passed;
+- `problems: 0`;
+- `party-ok.sql`, `coop-ok.sql`, `events-ok.sql`, `missions-ok.sql` and `focus-ok.sql` all `ok=t`.
+
+**4. Left for later:**
+- **the owner's two-phone test** (steps in [TESTING_REPORT.md](TESTING_REPORT.md)): NEEDS VERIFICATION. Phase 6
+  isn't reported as tried by real people until it passes;
+- noted by the review, not fixed:
+  - a right answer landing just after the final hit shows "This fight has ended" over the win and isn't counted;
+  - "You're out of hearts" also shows to a fighter who is out for being away or leaving;
+  - "Fight alone" after "Nobody joined" can show the together/alone choice again;
+  - the level-up after a teammate's final hit can show the wrong level;
+  - Cancel at the very moment of the 30-second start leaves the leader in the fight;
+  - the join pop-up can show a moment before the server knows the member arrived;
+  - inviting a stranger says "can't join parties" before "only friends";
+  - a blocked player's last party lines stay in the blocker's list until newer ones replace them;
+  - an unfinished solo boss run blocks team fights without saying how to end it;
+  - deleting a fight leader's account deletes the fight (the app has no account deletion);
+  - an unused room-client option, and no landscape check of the HUD with the party chip.
+
 ## Session 8 Dec 2026: Phase 5 built (the Lost Treasure Expedition)
 
 **1. Current phase:** Phase 5 (the first signature event), on branch `phase5-treasure`. Design
