@@ -2479,5 +2479,20 @@
       "lesson": "Termine {{target}} leçons",
       "story_quest": "Termine {{target}} quêtes de l'histoire"
     }
+  },
+  "expedition": {
+    "open": "Expédition",
+    "title": "Carte",
+    "fragments": "Fragments {{found}} / {{total}}",
+    "clue": "Indice {{n}} · {{island}}",
+    "hint": "Astuce",
+    "dig": "Creuser",
+    "nothing": "Rien ici.",
+    "found": "Tu as trouvé le fragment de carte {{n}} !",
+    "complete": "Les cinq fragments ! Une porte est apparue à Greenhaven.",
+    "tooFast": "Attends un instant avant de creuser à nouveau.",
+    "continue": "Continuer",
+    "pastFragments": "{{found}} fragments sur {{total}}",
+    "failed": "Impossible de creuser. Réessaie."
   }
 }

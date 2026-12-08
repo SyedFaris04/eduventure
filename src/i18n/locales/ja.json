@@ -2479,5 +2479,20 @@
       "lesson": "レッスンを{{target}}こ終える",
       "story_quest": "ストーリーのクエストを{{target}}こ終える"
     }
+  },
+  "expedition": {
+    "open": "探検",
+    "title": "地図",
+    "fragments": "かけら {{found}} / {{total}}",
+    "clue": "手がかり {{n}} · {{island}}",
+    "hint": "ヒント",
+    "dig": "掘る",
+    "nothing": "ここには何もない。",
+    "found": "地図のかけら{{n}}を見つけた！",
+    "complete": "5つのかけらがそろった！グリーンヘイブンに扉が現れた。",
+    "tooFast": "少し待ってからもう一度掘ろう。",
+    "continue": "続ける",
+    "pastFragments": "かけら {{found}}/{{total}} 個",
+    "failed": "掘れなかった。もう一度試そう。"
   }
 }

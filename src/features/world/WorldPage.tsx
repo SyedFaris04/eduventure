@@ -32,6 +32,8 @@ import { placed, useSpot } from './controls'
 import { Slasher } from '../harvest/Slasher'
 import { MaterialsBar } from '../harvest/MaterialsBar'
 import { FestivalChip } from '../festival/FestivalChip'
+import { ExpeditionButton, ExpeditionPanel } from '../expedition/ExpeditionPanel'
+import { DigButton } from '../expedition/DigButton'
 import { EmoteBar } from '../multiplayer/EmoteBar'
 import { PlayerCard } from '../multiplayer/PlayerCard'
 import { RoomStatus } from '../multiplayer/RoomStatus'
@@ -102,6 +104,7 @@ export function WorldPage() {
           <QuestTracker />
           <MaterialsBar />
           <FestivalChip />
+          <ExpeditionButton uid={uid} />
           <RoomStatus />
         </div>
         {/* These four, the map, the joystick and the action button go where the player put them (decision #79). */}
@@ -130,6 +133,8 @@ export function WorldPage() {
         </Suspense>
         <Joystick />
         <InteractButton />
+        <DigButton uid={uid} />
+        <ExpeditionPanel uid={uid} />
         <DialogueBox playerName={character.data?.name ?? ''} />
         <AreaBanner />
         <CoachTips />

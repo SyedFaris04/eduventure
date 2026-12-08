@@ -73,6 +73,8 @@ type GameState = {
   academy: 'code' | 'language' | null
   /** Another player's card is open (their public id). */
   playerCard: string | null
+  /** The expedition's Map panel is open (decision #94). */
+  expedition: boolean
 }
 
 export const useGame = create<GameState>(() => ({
@@ -106,6 +108,7 @@ export const useGame = create<GameState>(() => ({
   area: null,
   academy: null,
   playerCard: null,
+  expedition: false,
 }))
 
 // Development builds only: lets automated tests and debugging read the game state.
@@ -114,7 +117,7 @@ if (import.meta.env.DEV) (window as unknown as { __game: typeof useGame }).__gam
 /** True while a panel owns the input (dialogue, battle, boss, jetty or settings) or the phone is upright: the world pauses movement. */
 export const worldPaused = () => {
   const s = useGame.getState()
-  return Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.settings || s.customising || s.workbench || s.board || s.building || s.upright)
+  return Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.settings || s.customising || s.workbench || s.board || s.building || s.expedition || s.upright)
 }
 
 /** Hero reaction after an answer: a flinch for a wrong one, a cheer for a win. */

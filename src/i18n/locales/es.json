@@ -2479,5 +2479,20 @@
       "lesson": "Termina {{target}} lecciones",
       "story_quest": "Termina {{target}} misiones de la historia"
     }
+  },
+  "expedition": {
+    "open": "Expedición",
+    "title": "Mapa",
+    "fragments": "Fragmentos {{found}} / {{total}}",
+    "clue": "Pista {{n}} · {{island}}",
+    "hint": "Ayuda",
+    "dig": "Cavar",
+    "nothing": "Aquí no hay nada.",
+    "found": "¡Encontraste el fragmento de mapa {{n}}!",
+    "complete": "¡Los cinco fragmentos! Ha aparecido una puerta en Greenhaven.",
+    "tooFast": "Espera un momento antes de volver a cavar.",
+    "continue": "Continuar",
+    "pastFragments": "{{found}} de {{total}} fragmentos",
+    "failed": "No se pudo cavar. Inténtalo de nuevo."
   }
 }

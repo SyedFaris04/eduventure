@@ -2479,5 +2479,20 @@
       "lesson": "完成 {{target}} 节课",
       "story_quest": "完成 {{target}} 个故事任务"
     }
+  },
+  "expedition": {
+    "open": "探险",
+    "title": "地图",
+    "fragments": "碎片 {{found}} / {{total}}",
+    "clue": "线索 {{n}} · {{island}}",
+    "hint": "提示",
+    "dig": "挖掘",
+    "nothing": "这里什么也没有。",
+    "found": "你找到了地图碎片 {{n}}！",
+    "complete": "五块碎片都齐了！绿港出现了一扇门。",
+    "tooFast": "稍等一下再挖。",
+    "continue": "继续",
+    "pastFragments": "{{total}} 块碎片中找到 {{found}} 块",
+    "failed": "没能挖掘，再试一次。"
   }
 }
