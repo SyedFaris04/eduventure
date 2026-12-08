@@ -44,12 +44,27 @@ describe('eventForm', () => {
       id: 'cny_2027', kind: 'festival', festival_kind: 'cny', name_en: null, name_ms: null, description_en: null, description_ms: null,
       starts_at: '2027-01-29T16:00:00+00:00', ends_at: '2027-02-20T16:00:00+00:00', published_at: '2026-12-07T00:00:00+00:00', ended_early_at: null,
       status: 'upcoming', min_level: 1, max_level: null, age_bands: ['under13', 'teen', 'adult'], reward_xp: 0, reward_gold: 0, reward_item: null,
-      test_only: false, objectives: [], preview: false,
+      test_only: false, objectives: [], preview: false, expedition: null,
     }
     const d = draftOf(festival)
     expect(d).toMatchObject({ id: 'cny_2027', kind: 'festival', starts: '2027-01-30T00:00', ends: '2027-02-21T00:00' })
     expect(checkDraft(d)).toEqual([])
     expect(toPayload(d)).toEqual({ id: 'cny_2027', starts_at: '2027-01-29T16:00:00.000Z', ends_at: '2027-02-20T16:00:00.000Z' })
+  })
+
+  it('an expedition sends only its dates and who can take part', () => {
+    const expedition: AdminEvent = {
+      id: 'lost_treasure_2026', kind: 'expedition', festival_kind: null, name_en: 'Lost Treasure Expedition', name_ms: 'Ekspedisi Harta Karun', description_en: 'x', description_ms: 'x',
+      starts_at: '2026-12-20T16:00:00+00:00', ends_at: '2027-01-03T16:00:00+00:00', published_at: null, ended_early_at: null,
+      status: 'draft', min_level: 3, max_level: null, age_bands: ['teen', 'adult'], reward_xp: 0, reward_gold: 0, reward_item: null,
+      test_only: false, objectives: [], preview: false, expedition: 'lost_treasure',
+    }
+    const d = draftOf(expedition)
+    expect(checkDraft(d)).toEqual([])
+    expect(checkDraft({ ...d, age_bands: [] })).toEqual(['Choose at least one age group'])
+    const p = toPayload(d)
+    expect(Object.keys(p).sort()).toEqual(['age_bands', 'ends_at', 'id', 'max_level', 'min_level', 'starts_at'])
+    expect(p).toMatchObject({ id: 'lost_treasure_2026', starts_at: '2026-12-20T16:00:00.000Z', min_level: 3, age_bands: ['teen', 'adult'] })
   })
 
   it('a new id comes from the English name', () => {

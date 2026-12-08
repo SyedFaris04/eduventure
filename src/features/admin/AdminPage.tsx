@@ -9,6 +9,7 @@ import type { PublicQuestion } from '../battle/questionSchema'
 import { LessonReview } from './LessonReview'
 import { allowedActions, bulkReview, findDuplicates, reviewQuestion, useHistory, useMyRoles, useQuestionBank, type Action, type AdminQuestion, type Status } from './review'
 import { EventsAdmin } from './EventsAdmin'
+import { ExpeditionReview } from './ExpeditionReview'
 import { PlayerNumbers } from './PlayerNumbers'
 import { PlayerReports } from './PlayerReports'
 import { ReportedNotes } from './ReportedNotes'
@@ -127,6 +128,7 @@ export function AdminPage() {
       </header>
       {isAdmin && <PlayerNumbers />}
       {isAdmin && <EventsAdmin />}
+      {isReviewer && <ExpeditionReview isAdmin={isAdmin} />}
       {(isAdmin || isModerator) && <PlayerReports />}
       {(isAdmin || isModerator) && <ReportedNotes />}
       {(isAdmin || isModerator) && <FeedbackInbox />}

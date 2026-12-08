@@ -10,7 +10,7 @@ export type GoalDraft = { kind: GoalKind; subject_id: string; topic: string; isl
 export type EventDraft = {
   /** null for a new event: its id is made from the name when it is first saved. */
   id: string | null
-  kind: 'challenge' | 'festival'
+  kind: 'challenge' | 'festival' | 'expedition'
   status: string
   name_en: string
   name_ms: string
@@ -30,8 +30,10 @@ export type EventDraft = {
 /** An event as admin_events lists it. */
 export type AdminEvent = {
   id: string
-  kind: 'challenge' | 'festival'
+  kind: 'challenge' | 'festival' | 'expedition'
   festival_kind: string | null
+  /** The expedition an expedition event plays (its clues and names come from it). */
+  expedition: string | null
   name_en: string | null
   name_ms: string | null
   description_en: string | null
@@ -92,6 +94,7 @@ export function checkDraft(d: EventDraft): string[] {
   const problems: string[] = []
   if (!d.starts || !d.ends || toUtc(d.ends) <= toUtc(d.starts)) problems.push('The end must be after the start')
   if (d.kind === 'festival') return problems
+  if (d.kind !== 'expedition') {
   if ([d.name_en, d.name_ms, d.description_en, d.description_ms].some((s) => !s.trim())) problems.push('Give the event a name and a description in English and Malay')
   if (d.objectives.length === 0) problems.push('Add at least one goal')
   if (d.objectives.length > CAPS.goals) problems.push('At most 3 goals')
@@ -100,15 +103,17 @@ export function checkDraft(d: EventDraft): string[] {
     problems.push('Pick a subject, topic or island for each goal')
   }
   if (d.reward_xp < 0 || d.reward_xp > CAPS.xp || d.reward_gold < 0 || d.reward_gold > CAPS.gold) problems.push('Rewards are capped at 300 XP and 150 gold')
+  }
   if (d.age_bands.length === 0) problems.push('Choose at least one age group')
   if (d.min_level < 1 || (d.max_level !== null && d.max_level < d.min_level)) problems.push('Check the levels')
   return problems
 }
 
-/** What admin_save_event takes. A festival sends only its dates. */
+/** What admin_save_event takes. A festival sends only its dates; an expedition its dates and who can take part. */
 export function toPayload(d: EventDraft, id = d.id ?? newId(d.name_en)) {
   const times = { starts_at: toUtc(d.starts), ends_at: toUtc(d.ends) }
   if (d.kind === 'festival') return { id, ...times }
+  if (d.kind === 'expedition') return { id, ...times, min_level: d.min_level, max_level: d.max_level, age_bands: d.age_bands }
   return {
     id, name_en: d.name_en.trim(), name_ms: d.name_ms.trim(), description_en: d.description_en.trim(), description_ms: d.description_ms.trim(),
     ...times, min_level: d.min_level, max_level: d.max_level, age_bands: d.age_bands,
