@@ -2,13 +2,15 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, MessageCircle, RefreshCw, Swords, UserPlus, Users, X } from 'lucide-react'
+import { ArrowLeft, MessageCircle, RefreshCw, Swords, UserPlus, Users, UsersRound, X } from 'lucide-react'
 import { Button, buttonClasses, Paged } from '../../components/ui'
 import { useShortScreen } from '../../app/useShortScreen'
 import { useSession } from '../authentication/useSession'
 import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { FriendChat } from './FriendChat'
 import { challengeFriend, DuelError } from '../duels/duelsApi'
+import { inviteToParty, PartyError, partyKey } from '../party/partyApi'
+import { PartyInvites } from '../party/PartyInvites'
 import { DuelInvites } from '../duels/DuelInvites'
 import { addFriend, answerRequest, friendsKey, FriendsError, newFriendCode, removeFriend, useFriends, usePresence, type Friend, type FriendCard } from './friendsApi'
 
@@ -38,7 +40,7 @@ export function FriendsPage() {
       const text = ok(r)
       if (text) setNote({ ok: true, text })
     } catch (e) {
-      setNote({ ok: false, text: t(e instanceof FriendsError || e instanceof DuelError ? e.message : 'friends.errors.generic') })
+      setNote({ ok: false, text: t(e instanceof FriendsError || e instanceof DuelError || e instanceof PartyError ? e.message : 'friends.errors.generic') })
     } finally {
       setBusy(false)
       void queryClient.invalidateQueries({ queryKey: friendsKey(uid) })
@@ -142,6 +144,15 @@ export function FriendsPage() {
                   <Button variant="secondary" aria-label={t('duels.challenge', { name: nameOf(f) })} disabled={busy} onClick={() => void run(async () => navigate(`/duel/${(await challengeFriend(f.public_id)).duel_id}`), () => null)} className="px-2.5! short:min-h-8">
                     <Swords size={16} aria-hidden />
                   </Button>
+                  <Button
+                    variant="secondary"
+                    aria-label={t('party.inviteFriend', { name: nameOf(f) })}
+                    disabled={busy}
+                    onClick={() => void run(() => inviteToParty(f.public_id), () => (void queryClient.invalidateQueries({ queryKey: partyKey(uid) }), t('party.invited', { name: nameOf(f) })))}
+                    className="px-2.5! short:min-h-8"
+                  >
+                    <UsersRound size={16} aria-hidden />
+                  </Button>
                   <Button variant="secondary" aria-label={t('friends.chatWith', { name: nameOf(f) })} onClick={() => setChatWith(f.public_id)} className="px-2.5! short:min-h-8">
                     <MessageCircle size={16} aria-hidden />
                   </Button>
@@ -172,6 +183,7 @@ export function FriendsPage() {
       </div>
       {friend && <FriendChat friend={friend} onClose={() => setChatWith(null)} />}
       <DuelInvites />
+      <PartyInvites />
     </main>
   )
 }

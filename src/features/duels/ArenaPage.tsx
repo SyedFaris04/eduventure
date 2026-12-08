@@ -10,6 +10,7 @@ import { SceneBackdrop } from '../landing/SceneBackdrop'
 import { DuelError, joinArena, useLeaderboard } from './duelsApi'
 import { RankBadge } from './RankBadge'
 import { DuelInvites } from './DuelInvites'
+import { PartyInvites } from '../party/PartyInvites'
 
 const box = 'rounded-2xl border-[3px] border-wood bg-cream/95 p-3 shadow-[0_3px_0_var(--color-wood-dark)] short:p-2'
 
@@ -103,6 +104,7 @@ export function ArenaPage() {
         )}
       </div>
       <DuelInvites />
+      <PartyInvites />
     </main>
   )
 }

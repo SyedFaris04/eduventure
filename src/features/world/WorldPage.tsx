@@ -1,5 +1,7 @@
 import { usePresence } from '../friends/friendsApi'
 import { DuelInvites } from '../duels/DuelInvites'
+import { PartyInvites } from '../party/PartyInvites'
+import { PartyBar } from '../party/PartyBar'
 import { BreakReminder } from '../parents/BreakReminder'
 import { usePlayClock } from '../parents/usePlayClock'
 import { Suspense, useEffect } from 'react'
@@ -111,6 +113,7 @@ export function WorldPage() {
           <MaterialsBar />
           <FestivalChip />
           <ExpeditionButton uid={uid} />
+          <PartyBar />
           <RoomStatus />
         </div>
         {/* These four, the map, the joystick and the action button go where the player put them (decision #79). */}
@@ -159,6 +162,7 @@ export function WorldPage() {
         <CraftPanel />
         <ProductionPanel />
         <DuelInvites />
+        <PartyInvites />
         <BoardPanel />
         <CoinBurst />
         <QuestReward />
