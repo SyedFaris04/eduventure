@@ -1,0 +1,171 @@
+{
+  "_meta": {
+    "author": "Eduventure (original clues)",
+    "license": "CC BY 4.0",
+    "note": "Contains answer spots: never imported by src/ app code. Edit, then run npm run gen:expedition and push the migration. A changed clue goes back to review."
+  },
+  "id": "lost_treasure",
+  "name": { "en": "Lost Treasure Expedition", "ms": "Ekspedisi Harta Karun yang Hilang" },
+  "description": {
+    "en": "An old map was torn into five fragments and hidden across the islands. Read each clue, find the place and dig. Find all five to open the vault on Greenhaven.",
+    "ms": "Sebuah peta lama dikoyak menjadi lima cebisan dan disembunyikan di serata pulau. Baca setiap petunjuk, cari tempatnya dan gali. Jumpa kelima-limanya untuk membuka bilik kebal di Greenhaven."
+  },
+  "event": { "id": "lost_treasure_2026", "starts": "2026-12-21T00:00", "ends": "2027-01-04T00:00" },
+  "clues": [
+    {
+      "idx": 1,
+      "place": "greenhaven",
+      "spot": { "x": 17, "y": 36 },
+      "landmark": { "kind": "prop", "id": "well" },
+      "subject": "science",
+      "objective": "Recognise that water for daily use can come from underground, where rain collects as groundwater, and that a well reaches down to it.",
+      "source": "Eduventure (original clue); KSSR Sains (sources of water) and KSSM Geografi (the water cycle) (reference)",
+      "licence": "CC BY 4.0",
+      "solution": "All three versions describe the well (a bucket on a rope; reaching groundwater; a shaft below the water table). It is the only well on Greenhaven, and the spot is the tile just south of it, the side a player walking up from the jetty reaches first.",
+      "versions": {
+        "under13": {
+          "en": "Before taps, families in the kampung pulled up water in a bucket on a rope. Find where they did it and dig beside it, on the jetty side.",
+          "ms": "Sebelum ada paip, keluarga di kampung menarik air dengan baldi bertali. Cari tempat itu dan gali di sebelahnya, di sisi yang menghadap jeti.",
+          "hint_en": "Look for the well in the middle of Kampung Greenhaven, up the path from the jetty.",
+          "hint_ms": "Cari perigi di tengah Kampung Greenhaven, di hujung laluan dari jeti."
+        },
+        "teen": {
+          "en": "Rain soaks into the soil and gathers underground as groundwater. Find where the kampung reaches down to it, and dig on its jetty side.",
+          "ms": "Hujan meresap ke dalam tanah dan terkumpul sebagai air bawah tanah. Cari tempat kampung ini mencapainya, dan gali di sisinya yang menghadap jeti.",
+          "hint_en": "Look for the well in the middle of Kampung Greenhaven, up the path from the jetty.",
+          "hint_ms": "Cari perigi di tengah Kampung Greenhaven, di hujung laluan dari jeti."
+        },
+        "adult": {
+          "en": "Find where the village sinks a shaft below the water table to draw from the aquifer. Dig at its edge, facing the jetty.",
+          "ms": "Cari tempat kampung ini menggali lubang hingga ke bawah aras air bumi untuk mengambil air dari akuifer. Gali di tepinya, menghadap jeti.",
+          "hint_en": "Look for the well in the middle of Kampung Greenhaven, up the path from the jetty.",
+          "hint_ms": "Cari perigi di tengah Kampung Greenhaven, di hujung laluan dari jeti."
+        }
+      }
+    },
+    {
+      "idx": 2,
+      "place": "science_island",
+      "spot": { "x": 24, "y": 52 },
+      "landmark": { "kind": "npc", "id": "scientist" },
+      "subject": "science",
+      "objective": "Name the steps of a scientific investigation: ask a question, make a hypothesis, test it fairly and record the results.",
+      "source": "Eduventure (original clue); KSSR Sains and KSSM Sains, scientific skills and the scientific method (reference)",
+      "licence": "CC BY 4.0",
+      "solution": "All three versions describe the island's scientist (a lab coat and experiments; a hypothesis and variables; a claim no test could prove wrong is not science). The spot is the tile just south of the scientist, where a player arriving from the jetty stands to talk.",
+      "versions": {
+        "under13": {
+          "en": "In Pekan Kuching, someone in a lab coat asks questions and tests them with experiments. Find them and dig at their feet, on the jetty side.",
+          "ms": "Di Pekan Kuching, seseorang berkot makmal bertanya soalan dan mengujinya dengan eksperimen. Cari dia dan gali di kakinya, di sisi yang menghadap jeti.",
+          "hint_en": "The scientist stands in Pekan Kuching, a short walk from the jetty. Dig right beside them, on the side facing the jetty.",
+          "hint_ms": "Saintis itu berdiri di Pekan Kuching, tidak jauh dari jeti. Gali betul-betul di sebelahnya, di sisi yang menghadap jeti."
+        },
+        "teen": {
+          "en": "Find the one who makes a hypothesis, controls the variables and records the results. Dig where you stand to talk to them, coming from the jetty.",
+          "ms": "Cari orang yang membuat hipotesis, mengawal pemboleh ubah dan merekod keputusan. Gali di tempat anda berdiri untuk bercakap dengannya, dari arah jeti.",
+          "hint_en": "The scientist stands in Pekan Kuching, a short walk from the jetty. Dig right beside them, on the side facing the jetty.",
+          "hint_ms": "Saintis itu berdiri di Pekan Kuching, tidak jauh dari jeti. Gali betul-betul di sebelahnya, di sisi yang menghadap jeti."
+        },
+        "adult": {
+          "en": "Seek the one who knows that a claim no test could ever prove wrong is not science. They wait in the town by the jetty. Dig at their feet, on the jetty side.",
+          "ms": "Cari orang yang tahu bahawa dakwaan yang tidak mungkin dibuktikan salah oleh sebarang ujian bukanlah sains. Dia menunggu di pekan dekat jeti. Gali di kakinya, di sisi yang menghadap jeti.",
+          "hint_en": "The scientist stands in Pekan Kuching, a short walk from the jetty. Dig right beside them, on the side facing the jetty.",
+          "hint_ms": "Saintis itu berdiri di Pekan Kuching, tidak jauh dari jeti. Gali betul-betul di sebelahnya, di sisi yang menghadap jeti."
+        }
+      }
+    },
+    {
+      "idx": 3,
+      "place": "mathematics_mountains",
+      "spot": { "x": 22, "y": 22 },
+      "landmark": { "kind": "prop", "id": "abacus_gate" },
+      "subject": "mathematics",
+      "objective": "Use the abacus to explain place value: on each rod an upper bead is worth five and a lower bead one.",
+      "source": "Eduventure (original clue); KSSR Matematik, numbers and place value (reference)",
+      "licence": "CC BY 4.0",
+      "solution": "The Summit Gate is shaped like an abacus (the Chinese suanpan has two beads above the bar and five below; the Japanese soroban came from it). The spot is the tile just past the gate for a player walking up from the jetty; the gate tile itself also counts.",
+      "versions": {
+        "under13": {
+          "en": "Long before calculators, people here counted with beads on rods. Find the gate built like one and dig just past it.",
+          "ms": "Lama sebelum ada kalkulator, orang di sini mengira dengan manik pada batang. Cari pintu gerbang yang dibina seperti itu dan gali betul-betul selepas melaluinya.",
+          "hint_en": "Look for the big gate with beads, near the middle of the mountain.",
+          "hint_ms": "Cari pintu gerbang besar bermanik, berhampiran bahagian tengah gunung."
+        },
+        "teen": {
+          "en": "On this counting frame, each upper bead is worth five and each lower bead one. Find the gate shaped like it and dig beyond it.",
+          "ms": "Pada bingkai pengira ini, setiap manik atas bernilai lima dan setiap manik bawah bernilai satu. Cari pintu gerbang yang berbentuk seperti itu dan gali di seberangnya.",
+          "hint_en": "Look for the big gate with beads, near the middle of the mountain.",
+          "hint_ms": "Cari pintu gerbang besar bermanik, berhampiran bahagian tengah gunung."
+        },
+        "adult": {
+          "en": "Find the gate shaped like the soroban's older cousin, two beads above the bar, five below. Dig where you pass through it.",
+          "ms": "Cari pintu gerbang yang berbentuk seperti sepupu lama soroban, dua manik di atas palang, lima di bawah. Gali di tempat anda melaluinya.",
+          "hint_en": "Look for the big gate with beads, near the middle of the mountain.",
+          "hint_ms": "Cari pintu gerbang besar bermanik, berhampiran bahagian tengah gunung."
+        }
+      }
+    },
+    {
+      "idx": 4,
+      "place": "technology_city",
+      "spot": { "x": 24, "y": 39 },
+      "landmark": { "kind": "prop", "id": "robot_statue" },
+      "subject": "computer_science",
+      "objective": "Describe a robot as a machine that follows a program: it takes input from sensors, processes it and produces an output.",
+      "source": "Eduventure (original clue); KSSR Reka Bentuk dan Teknologi and KSSM Asas Sains Komputer (reference); Karel Čapek, R.U.R. (1920), for the origin of the word",
+      "licence": "CC BY 4.0",
+      "solution": "All three versions describe a robot (it follows instructions; input, process, output; the word comes from Czech 'robota' in Čapek's 1920 play R.U.R.). The spot is the tile just south of the robot statue in Neon Plaza, the side facing the jetty.",
+      "versions": {
+        "under13": {
+          "en": "This machine follows the instructions we give it, step by step. Find its giant statue in Neon Plaza and dig at its feet, on the jetty side.",
+          "ms": "Mesin ini mengikut arahan yang kita berikan, langkah demi langkah. Cari patung gergasinya di Neon Plaza dan gali di kakinya, di sisi yang menghadap jeti.",
+          "hint_en": "The robot statue stands in Neon Plaza. Dig right in front of it, on the side facing the jetty.",
+          "hint_ms": "Patung robot itu berdiri di Neon Plaza. Gali betul-betul di hadapannya, di sisi yang menghadap jeti."
+        },
+        "teen": {
+          "en": "It senses (input), decides with a program (process) and moves (output). Find its statue in the plaza and dig in front of it, on the jetty side.",
+          "ms": "Ia mengesan (input), membuat keputusan dengan atur cara (proses) dan bergerak (output). Cari patungnya di plaza dan gali di hadapannya, di sisi yang menghadap jeti.",
+          "hint_en": "The robot statue stands in Neon Plaza. Dig right in front of it, on the side facing the jetty.",
+          "hint_ms": "Patung robot itu berdiri di Neon Plaza. Gali betul-betul di hadapannya, di sisi yang menghadap jeti."
+        },
+        "adult": {
+          "en": "Its name was coined in a 1920 Czech play, from 'robota', forced labour. Find its statue in the plaza and dig at its feet, facing the jetty.",
+          "ms": "Namanya dicipta dalam sebuah drama Czech pada tahun 1920, daripada 'robota', kerja paksa. Cari patungnya di plaza dan gali di kakinya, menghadap jeti.",
+          "hint_en": "The robot statue stands in Neon Plaza. Dig right in front of it, on the side facing the jetty.",
+          "hint_ms": "Patung robot itu berdiri di Neon Plaza. Gali betul-betul di hadapannya, di sisi yang menghadap jeti."
+        }
+      }
+    },
+    {
+      "idx": 5,
+      "place": "language_kingdom",
+      "spot": { "x": 21, "y": 22 },
+      "landmark": { "kind": "prop", "id": "language_hall" },
+      "subject": "languages",
+      "objective": "Recognise that Malay has borrowed words from other languages, such as 'bahasa' from Sanskrit and 'sekolah' from Portuguese.",
+      "source": "Eduventure (original clue); KSSR and KSSM Bahasa Melayu, word origins (reference)",
+      "licence": "CC BY 4.0",
+      "solution": "All three versions point at the Language Hall ('dewan bahasa'; the hall where borrowed words are taught; the hall named for the word that came from Sanskrit bhasa). The spot is the middle of the hall's back wall, the side away from the jetty; anywhere along that wall counts.",
+      "versions": {
+        "under13": {
+          "en": "In Malay, 'dewan' means hall and 'bahasa' means language. Find the Dewan Bahasa by its English name, go round to its back wall and dig there.",
+          "ms": "Dalam bahasa Inggeris, dewan ialah 'hall' dan bahasa ialah 'language'. Cari Language Hall di kerajaan ini, pergi ke dinding belakangnya dan gali di situ.",
+          "hint_en": "The Language Hall is the big building past the Market of Words. Walk round behind it, to the side away from the jetty, and dig against its back wall.",
+          "hint_ms": "Language Hall ialah bangunan besar selepas Market of Words. Jalan ke belakangnya, di sisi yang membelakangi jeti, dan gali di dinding belakangnya."
+        },
+        "teen": {
+          "en": "Malay borrowed 'bahasa' from Sanskrit and 'sekolah' from Portuguese. Find the hall where languages are taught and dig against its back wall, away from the jetty.",
+          "ms": "Bahasa Melayu meminjam 'bahasa' daripada bahasa Sanskrit dan 'sekolah' daripada bahasa Portugis. Cari dewan tempat bahasa diajar dan gali di dinding belakangnya, membelakangi jeti.",
+          "hint_en": "The Language Hall is the big building past the Market of Words. Walk round behind it, to the side away from the jetty, and dig against its back wall.",
+          "hint_ms": "Language Hall ialah bangunan besar selepas Market of Words. Jalan ke belakangnya, di sisi yang membelakangi jeti, dan gali di dinding belakangnya."
+        },
+        "adult": {
+          "en": "The Sanskrit word for speech became the Malay word for language. Find the hall named for it and dig behind it, along the wall that faces away from the jetty.",
+          "ms": "Perkataan Sanskrit untuk pertuturan menjadi perkataan Melayu untuk bahasa. Cari dewan yang dinamakan sempena perkataan itu dan gali di belakangnya, di dinding yang membelakangi jeti.",
+          "hint_en": "The Language Hall is the big building past the Market of Words. Walk round behind it, to the side away from the jetty, and dig against its back wall.",
+          "hint_ms": "Language Hall ialah bangunan besar selepas Market of Words. Jalan ke belakangnya, di sisi yang membelakangi jeti, dan gali di dinding belakangnya."
+        }
+      }
+    }
+  ]
+}

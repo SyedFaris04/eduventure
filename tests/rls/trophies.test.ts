@@ -31,6 +31,7 @@ describe.skipIf(!url || !key)('boss trophies and the museum on My island (live p
     const { data } = await a.from('island_catalog').select('id, achievement, cost').eq('category', 'museum').order('sort')
     expect(data!.map((r) => [r.id, r.achievement])).toEqual([
       ['golden_abacus', 'maths_explorer'], ['crystal_microscope', 'science_explorer'], ['mini_robot', 'tech_explorer'], ['language_scroll', 'language_explorer'],
+      ['treasure_map', 'treasure_seeker'], // the Lost Treasure Expedition's keepsake (decision #94)
     ])
     expect((await place('golden_abacus', 6, 8)).error?.message).toMatch(/Reach the milestone first/)
     const { data: list } = await a.rpc('my_achievements')

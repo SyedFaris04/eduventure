@@ -3,6 +3,7 @@ import type { Point } from './iso'
 import { HARVEST, type GameMap, type MonsterKind } from './map'
 import { followPath, INTERACT_RANGE, screenDirToGrid, SPEED, step, tapGoal } from './movement'
 import type { Prompt } from './store'
+import { VAULT_DOOR } from '../features/expedition/door'
 
 export const RESPAWN_MS = 20_000
 const MONSTER_SPEED = 1.1 // tiles per second
@@ -39,6 +40,8 @@ export class WorldSim {
   opened = new Set<string>()
   /** Tiles taken by things built on My island ("x,y"); updated as items are placed, moved or removed. */
   extraBlocked = new Set<string>()
+  /** The player holds all five map fragments: the vault door on Greenhaven opens to them. */
+  vaultDoor = false
   readonly blocked = (x: number, y: number) => this.map.blocked(x, y) || this.extraBlocked.has(`${x},${y}`)
 
   constructor(
@@ -166,6 +169,7 @@ export class WorldSim {
     if (boss) return { kind: 'boss', id: boss.id }
     const monster = this.monsters.filter((m) => m.alive && dist(m.pos) <= INTERACT_RANGE).sort((a, b) => dist(a.pos) - dist(b.pos))[0]
     if (monster) return { kind: 'monster', id: monster.id, monster: monster.kind, returning: Boolean(monster.returning) }
+    if (this.vaultDoor && this.map.id === VAULT_DOOR.place && dist({ x: VAULT_DOOR.x + 0.5, y: VAULT_DOOR.y + 0.5 }) <= INTERACT_RANGE) return { kind: 'vault_door' }
     const near = (k: (q: GameMap['props'][number]) => boolean) =>
       this.map.props.filter((q) => k(q) && dist({ x: q.x + 0.5, y: q.y + 0.5 }) <= INTERACT_RANGE).sort((a, b) => dist({ x: a.x + 0.5, y: a.y + 0.5 }) - dist({ x: b.x + 0.5, y: b.y + 0.5 }))[0]
     // A closed chest comes before the trees and rocks around it (they hide it).
@@ -174,6 +178,8 @@ export class WorldSim {
     // A production plot is 2 × 2 tiles: measured from its middle, it can be reached from any side.
     const plot = this.map.props.find((q) => isBuilding(q.kind) && dist({ x: q.x + 1, y: q.y + 1 }) <= INTERACT_RANGE + 0.7)
     if (plot) return { kind: 'building', id: plot.kind as BuildingId }
+    const vault = near((q) => q.kind === 'vault_chest' || q.kind === 'vault_exit')
+    if (vault) return { kind: vault.kind === 'vault_chest' ? 'vault_chest' : 'vault_exit' }
     const camp = near((q) => q.kind === 'workbench' || q.kind === 'whiteboard')
     if (camp) return { kind: camp.kind === 'workbench' ? 'workbench' : 'board' }
     const node = near((q) => q.kind in HARVEST && !this.regrowing.has(`${q.x},${q.y}`))

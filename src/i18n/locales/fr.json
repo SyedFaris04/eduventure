@@ -123,6 +123,10 @@
     "my_island": {
       "name": "Mon île",
       "blurb": "Ton île à toi, pour construire."
+    },
+    "treasure_vault": {
+      "name": "Salle du trésor",
+      "blurb": "Une salle cachée derrière une porte sur la colline de Greenhaven."
     }
   },
   "auth": {
@@ -387,6 +391,7 @@
       "pet_crystal_collar": "Collier de cristal",
       "pet_dye_forest": "Vert forêt",
       "holiday_sunhat": "Chapeau de soleil des vacances",
+      "explorer_hat": "Casque d'explorateur",
       "pet_shades": "Lunettes de soleil",
       "lion_dance_hat": "Chapeau de danse du lion",
       "pet_lantern": "Breloque lanterne",
@@ -1552,7 +1557,8 @@
       "golden_abacus": "Boulier d’or",
       "crystal_microscope": "Microscope de cristal",
       "mini_robot": "Mini robot",
-      "language_scroll": "Parchemin des langues anciennes"
+      "language_scroll": "Parchemin des langues anciennes",
+      "treasure_map": "Carte du trésor perdu"
     },
     "heroInTheWay": "Pousse-toi d’abord : ça tomberait sur toi !",
     "needBoss": "Bats {{name}}",
@@ -2181,6 +2187,10 @@
     "treasure_hunter": {
       "name": "Chasseur de trésors",
       "how": "Trouve 5 coffres au trésor cachés."
+    },
+    "treasure_seeker": {
+      "name": "Chercheur de trésor",
+      "how": "Ouvre la salle forte d'une expédition au trésor."
     }
   },
   "visits": {
@@ -2473,5 +2483,31 @@
       "lesson": "Termine {{target}} leçons",
       "story_quest": "Termine {{target}} quêtes de l'histoire"
     }
+  },
+  "expedition": {
+    "open": "Expédition",
+    "title": "Carte",
+    "fragments": "Fragments {{found}} / {{total}}",
+    "clue": "Indice {{n}} · {{island}}",
+    "hint": "Astuce",
+    "dig": "Creuser",
+    "nothing": "Rien ici.",
+    "found": "Tu as trouvé le fragment de carte {{n}} !",
+    "complete": "Les cinq fragments ! Une porte s'est ouverte à Lereng Batu, sur la colline nord de Greenhaven.",
+    "tooFast": "Attends un instant avant de creuser à nouveau.",
+    "continue": "Continuer",
+    "pastFragments": "{{found}} fragments sur {{total}}",
+    "failed": "Impossible de creuser. Réessaie.",
+    "reward": "Tu as trouvé le Trésor perdu !",
+    "hat": "Chapeau d'explorateur",
+    "wear": "Le porter",
+    "exhibit": "La Carte au trésor est prête pour ton musée sur Mon île.",
+    "opened": "Tu as déjà ouvert ce trésor.",
+    "hintReady": "Rien ici. Un indice t'attend maintenant sur ta Carte."
+  },
+  "prompt": {
+    "vaultDoor": "Entrer dans la salle",
+    "vaultChest": "Ouvrir le trésor",
+    "vaultExit": "Retour à Greenhaven"
   }
 }

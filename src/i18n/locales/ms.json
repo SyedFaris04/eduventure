@@ -123,6 +123,10 @@
     "my_island": {
       "name": "Pulau saya",
       "blurb": "Pulau anda sendiri untuk dibina."
+    },
+    "treasure_vault": {
+      "name": "Bilik Harta Karun",
+      "blurb": "Bilik tersembunyi di sebalik pintu di lereng bukit Greenhaven."
     }
   },
   "auth": {
@@ -387,6 +391,7 @@
       "pet_crystal_collar": "Kolar kristal",
       "pet_dye_forest": "Hijau hutan",
       "holiday_sunhat": "Topi matahari cuti",
+      "explorer_hat": "Topi penjelajah",
       "pet_shades": "Cermin mata hitam",
       "lion_dance_hat": "Topi tarian singa",
       "pet_lantern": "Hiasan tanglung",
@@ -1552,7 +1557,8 @@
       "golden_abacus": "Abakus Emas",
       "crystal_microscope": "Mikroskop Kristal",
       "mini_robot": "Robot Mini",
-      "language_scroll": "Skrol Bahasa Purba"
+      "language_scroll": "Skrol Bahasa Purba",
+      "treasure_map": "Peta Harta Karun yang Hilang"
     },
     "heroInTheWay": "Ke tepi dahulu: ia akan jatuh atas anda!",
     "needBoss": "Kalahkan {{name}}",
@@ -2181,6 +2187,10 @@
     "treasure_hunter": {
       "name": "Pemburu Harta",
       "how": "Jumpa 5 peti harta karun yang tersembunyi."
+    },
+    "treasure_seeker": {
+      "name": "Pencari Harta Karun",
+      "how": "Buka bilik kebal sebuah ekspedisi harta karun."
     }
   },
   "visits": {
@@ -2473,5 +2483,31 @@
       "lesson": "Selesaikan {{target}} pelajaran",
       "story_quest": "Selesaikan {{target}} misi cerita"
     }
+  },
+  "expedition": {
+    "open": "Ekspedisi",
+    "title": "Peta",
+    "fragments": "Cebisan {{found}} / {{total}}",
+    "clue": "Petunjuk {{n}} · {{island}}",
+    "hint": "Pembayang",
+    "dig": "Gali",
+    "nothing": "Tiada apa-apa di sini.",
+    "found": "Anda menjumpai cebisan peta {{n}}!",
+    "complete": "Kelima-lima cebisan! Sebuah pintu telah terbuka di Lereng Batu, di lereng bukit utara Greenhaven.",
+    "tooFast": "Tunggu sebentar sebelum menggali lagi.",
+    "continue": "Teruskan",
+    "pastFragments": "{{found}} daripada {{total}} cebisan",
+    "failed": "Tidak dapat menggali. Cuba lagi.",
+    "reward": "Anda menemui Harta Karun yang Hilang!",
+    "hat": "Topi penjelajah",
+    "wear": "Pakai",
+    "exhibit": "Peta Harta Karun sedia untuk muzium anda di Pulau Saya.",
+    "opened": "Anda sudah membuka harta karun ini.",
+    "hintReady": "Tiada apa-apa di sini. Kini ada petunjuk pada Peta anda."
+  },
+  "prompt": {
+    "vaultDoor": "Masuk ke bilik harta",
+    "vaultChest": "Buka harta karun",
+    "vaultExit": "Kembali ke Greenhaven"
   }
 }

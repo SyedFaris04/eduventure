@@ -14,7 +14,7 @@ const event = (over: Partial<AdminEvent>): AdminEvent => ({
   id: 'x', kind: 'challenge', festival_kind: null, name_en: 'X', name_ms: 'X', description_en: 'x', description_ms: 'x',
   starts_at: '2026-12-13T16:00:00+00:00', ends_at: '2026-12-20T16:00:00+00:00', published_at: null, ended_early_at: null, status: 'draft',
   min_level: 1, max_level: null, age_bands: ['under13', 'teen', 'adult'], reward_xp: 100, reward_gold: 50, reward_item: 'leaf_crown', test_only: false,
-  objectives: [{ idx: 1, kind: 'answer_correct', subject_id: null, topic: null, island_id: null, target: 10 }], preview: false,
+  objectives: [{ idx: 1, kind: 'answer_correct', subject_id: null, topic: null, island_id: null, target: 10 }], preview: false, expedition: null,
   ...over,
 })
 const festival = event({ id: 'year_end_2026', kind: 'festival', festival_kind: 'school_holiday', name_en: null, name_ms: null, description_en: null, description_ms: null,
@@ -100,6 +100,35 @@ describe('EventsAdmin', () => {
     expect(within(form).queryByLabelText('Target')).toBeNull()
     expect(within(form).getByLabelText('First day')).toHaveValue('2026-12-05')
     expect(within(form).getByLabelText('Last day')).toHaveValue('2027-01-03')
+  })
+
+  it('an expedition shows its dates, levels and age groups only', async () => {
+    serve()
+    state.events.push(event({ id: 'lost_treasure_2026', kind: 'expedition', expedition: 'lost_treasure', name_en: 'Lost Treasure Expedition', objectives: [], reward_xp: 0, reward_gold: 0, reward_item: null }))
+    show()
+    fireEvent.click(within(await screen.findByRole('listitem', { name: 'Expedition: Lost Treasure Expedition' })).getByRole('button', { name: 'Edit' }))
+    const form = screen.getByRole('form', { name: 'Event form' })
+    expect(within(form).getByLabelText('Starts (Malaysia time)')).toBeInTheDocument()
+    expect(within(form).getByLabelText('Lowest level')).toBeInTheDocument()
+    expect(within(form).queryByLabelText('Name (English)')).toBeNull()
+    expect(within(form).queryByLabelText('Target')).toBeNull()
+    expect(within(form).queryByLabelText('XP')).toBeNull()
+  })
+
+  it("an expedition's report counts each age group", async () => {
+    serve()
+    state.events.push(event({ id: 'lost_treasure_2026', kind: 'expedition', expedition: 'lost_treasure', name_en: 'Lost Treasure Expedition', status: 'live', published_at: '2026-12-01T00:00:00+00:00', objectives: [] }))
+    const base = state.rpc.getMockImplementation()!
+    state.rpc.mockImplementation(async (name: string, args: unknown) =>
+      name === 'admin_event_report'
+        ? { data: { bands: [{ band: 'under13', started: 4, finished: 1, returned: 2 }, { band: 'teen', started: 0, finished: 0, returned: 0 }, { band: 'adult', started: 3, finished: 3, returned: 1 }] }, error: null }
+        : base(name, args),
+    )
+    show()
+    fireEvent.click(within(await screen.findByRole('listitem', { name: 'Expedition: Lost Treasure Expedition' })).getByRole('button', { name: 'Report' }))
+    const table = await screen.findByRole('table', { name: 'Expedition report' })
+    expect(within(table).getByRole('columnheader', { name: 'Came back' })).toBeInTheDocument()
+    expect(within(within(table).getByRole('row', { name: /Under 13/ })).getAllByRole('cell').map((c) => c.textContent)).toEqual(['Under 13', '4', '1', '2'])
   })
 
   it('a previewed event always offers Stop preview, even once ended or when it is a test event', async () => {

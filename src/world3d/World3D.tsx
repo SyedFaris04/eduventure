@@ -37,7 +37,7 @@ import { THEMES } from './themes'
 import { windGust, windTime } from './wind'
 import { Lively } from './Lively'
 import { SlashChips } from './SlashChips'
-import { isPrivatePlace } from '../game/places'
+import { isMyIsland, isPrivatePlace } from '../game/places'
 import { IslandItems } from './IslandItems'
 import { blockedTiles, type Placed } from '../features/island/rules'
 import { BuildGhost } from './BuildGhost'
@@ -45,6 +45,9 @@ import { isBuildTap } from './buildTap'
 import { QuestMarker } from './QuestMarker'
 import { KnowledgeCrystal } from './KnowledgeCrystal'
 import { TreasureChests } from './TreasureChests'
+import { VaultDoor } from './VaultDoor'
+import { DOOR_FRONT } from '../features/expedition/door'
+import { setPlace, usePlace } from '../game/placeStore'
 import { useStoryStore } from '../features/story/storyApi'
 import { storyDialogue } from '../features/story/storyRules'
 import { DefeatBurst } from './DefeatBurst'
@@ -96,6 +99,14 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       if (prompt?.kind === 'workbench') useGame.setState({ workbench: true })
       if (prompt?.kind === 'building') useGame.setState({ building: prompt.id })
       if (prompt?.kind === 'board') useGame.setState({ board: true })
+      if (prompt?.kind === 'vault_chest') useGame.setState({ vault: 'chest' })
+      // Through the vault door and back out of it: a short fade, none under reduced motion.
+      if (prompt?.kind === 'vault_door') throughDoor(() => setPlace('treasure_vault'))
+      if (prompt?.kind === 'vault_exit')
+        throughDoor(() => {
+          setPlace('greenhaven')
+          usePlace.setState({ arriving: false, resumeAt: DOOR_FRONT })
+        })
     }
     const keys = listenKeys(interact)
     keysRef.current = keys
@@ -340,11 +351,21 @@ const NO_ITEMS: Placed[] = []
 const NO_PLOTS: PlotLook[] = []
 
 /** Identity of a prompt, so the store only changes when the thing nearby changes. */
-const promptKey = (p: Prompt | null) => (!p ? '' : p.kind === 'harvest' || p.kind === 'chest' ? `${p.kind}:${p.x},${p.y}` : p.kind === 'workbench' || p.kind === 'board' ? p.kind : `${p.kind}:${p.id}`)
+const promptKey = (p: Prompt | null) => (!p ? '' : p.kind === 'harvest' || p.kind === 'chest' ? `${p.kind}:${p.x},${p.y}` : 'id' in p ? `${p.kind}:${p.id}` : p.kind)
+
+/** Walks the player through the vault door: fades the screen for 400 ms, then moves them. */
+function throughDoor(go: () => void) {
+  if (reducedMotion()) return go()
+  useGame.setState({ doorFade: true })
+  setTimeout(() => {
+    go()
+    useGame.setState({ doorFade: false })
+  }, 400)
+}
 
 const NO_FESTIVALS: FestivalKind[] = []
 
-export default function World3D({ hero, pet, returning = 0, regrowing = NONE, opened = NONE, built = NONE, festivals = NO_FESTIVALS, map, atArrival = false, startAt, island = NO_ITEMS, plots = NO_PLOTS }: { hero: Appearance; pet?: Pet | null; returning?: number; regrowing?: Set<string>; opened?: Set<string>; built?: Set<string>; festivals?: FestivalKind[]; map: GameMap; atArrival?: boolean; startAt?: { x: number; y: number }; island?: Placed[]; plots?: PlotLook[] }) {
+export default function World3D({ hero, pet, returning = 0, regrowing = NONE, opened = NONE, built = NONE, festivals = NO_FESTIVALS, map, atArrival = false, startAt, island = NO_ITEMS, plots = NO_PLOTS, vaultDoor = false }: { hero: Appearance; pet?: Pet | null; returning?: number; regrowing?: Set<string>; opened?: Set<string>; built?: Set<string>; festivals?: FestivalKind[]; map: GameMap; atArrival?: boolean; startAt?: { x: number; y: number }; island?: Placed[]; plots?: PlotLook[]; vaultDoor?: boolean }) {
   const sim = useMemo(() => {
     const s = new WorldSim(map, Math.random, { atArrival, start: startAt })
     // Development only: /dev/world?at=x,y starts the hero on that tile (for screenshots).
@@ -360,6 +381,9 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
   useEffect(() => {
     sim.opened = opened
   }, [sim, opened])
+  useEffect(() => {
+    sim.vaultDoor = vaultDoor
+  }, [sim, vaultDoor])
   // Things built on My island block walking as soon as they are placed.
   useEffect(() => {
     sim.extraBlocked = blockedTiles(island)
@@ -399,7 +423,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       <Props map={map} shadows={level !== 'low'} />
       <HarvestNodes map={map} regrowing={regrowing} built={built} shadows={level !== 'low'} />
       {island.length > 0 && <IslandItems items={island} shadows={level !== 'low'} />}
-      {isPrivatePlace(map.id) && <BuildGhost items={island} />}
+      {isMyIsland(map.id) && <BuildGhost items={island} />}
       <ProductionBuildings map={map} plots={plots} reduced={reduced} />
       {!reduced && <SlashChips />}
       {!reduced && <DefeatBurst />}
@@ -413,6 +437,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       <QuestMarker sim={sim} reduced={reduced} />
       <KnowledgeCrystal map={map} reduced={reduced} />
       <TreasureChests map={map} opened={opened} reduced={reduced} />
+      <VaultDoor map={map} open={vaultDoor} reduced={reduced} />
       <Hero sim={sim} appearance={hero} reduced={reduced} />
       <PetFollower leader={sim} pet={pet} reduced={reduced} />
       <OtherPlayers sim={sim} client={room} reduced={reduced} lowQuality={level === 'low'} />

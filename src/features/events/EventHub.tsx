@@ -83,7 +83,20 @@ export function EventHub({ uid }: { uid?: string }) {
     <article key={e.id} className={`${card} flex flex-col gap-2 short:gap-1`}>
       {heading(e)}
       {e.preview && <p className="w-fit rounded-full bg-gold px-2 text-xs font-bold text-wood-dark">{t('events.preview')}</p>}
-      {e.kind === 'festival' ? (
+      {e.kind === 'expedition' ? (
+        <>
+          {e.description && <p className="text-sm">{e.description}</p>}
+          <div>
+            <p className="text-sm font-semibold">{t('expedition.fragments', { found: e.found ?? 0, total: e.total ?? 5 })}</p>
+            <ProgressBar thin value={(e.found ?? 0) / (e.total ?? 5)} label={t('expedition.fragments', { found: e.found ?? 0, total: e.total ?? 5 })} className="h-3!" />
+          </div>
+          {e.vault_opened ? (
+            <p className="font-display font-semibold text-grass-dark">{t('events.claimed')}</p>
+          ) : (
+            <Link to="/world" className={buttonClasses('primary', 'md', 'w-fit short:py-1!')}>{t('expedition.continue')}</Link>
+          )}
+        </>
+      ) : e.kind === 'festival' ? (
         <div className="flex flex-wrap gap-2">
           <Link to="/journal?tab=missions" className={buttonClasses('secondary', 'md')}>{t('events.festivalLink')}</Link>
           <Link to="/shop?section=festival" className={buttonClasses('secondary', 'md')}>{t('festival.stall')}</Link>
@@ -114,7 +127,10 @@ export function EventHub({ uid }: { uid?: string }) {
   const smallCard = (e: GameEvent) => (
     <article key={e.id} className={`${card} flex flex-col gap-1`}>
       {heading(e)}
-      {e.status === 'ended' && (
+      {e.status === 'ended' && e.kind === 'expedition' && (
+        <p className="text-sm font-semibold">{t('expedition.pastFragments', { found: e.found ?? 0, total: e.total ?? 5 })}</p>
+      )}
+      {e.status === 'ended' && e.kind !== 'expedition' && (
         <>
           <p className="text-sm font-semibold">{e.complete ? t('events.finished') : t('events.notFinished')}</p>
           {claimArea(e)}

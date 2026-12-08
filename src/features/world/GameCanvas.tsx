@@ -17,7 +17,8 @@ import { useBuildings } from '../production/productionApi'
 import { readyToCollect } from '../../game/buildings'
 import type { PlotLook } from '../../world3d/ProductionBuildings'
 import { useIslandItems } from '../island/islandApi'
-import { isPrivatePlace } from '../../game/places'
+import { isMyIsland } from '../../game/places'
+import { useExpedition } from '../expedition/expeditionApi'
 
 // three.js and the models download only when the world opens.
 const World3D = lazy(() => import('../../world3d/World3D'))
@@ -54,22 +55,25 @@ function CurrentPlace({ hero, pet, returning }: { hero: Appearance; pet?: Pet | 
   const fest = useFestivals(uid).data
   // My island: the things this player has built there, or, when visiting a friend's island, theirs (read-only).
   const visiting = usePlace((s) => s.visiting)
-  const own = useIslandItems(isPrivatePlace(place) && !visiting ? uid : undefined).data
-  const island = visiting && isPrivatePlace(place) ? visiting.items : own
+  const own = useIslandItems(isMyIsland(place) && !visiting ? uid : undefined).data
+  const island = visiting && isMyIsland(place) ? visiting.items : own
   // Its production plots (decision #76): this player's own, with a bubble when one is worth collecting, or the owner's.
-  const mine = useBuildings(isPrivatePlace(place) && !visiting ? uid : undefined).data
+  const mine = useBuildings(isMyIsland(place) && !visiting ? uid : undefined).data
   const plots = useMemo<PlotLook[]>(
     () => (visiting ? (visiting.buildings ?? []).map((b) => ({ ...b, ready: false })) : (mine?.list ?? []).map((b) => ({ id: b.id, level: b.level, ready: readyToCollect(b) }))),
     [visiting, mine],
   )
   const festivals = useMemo(() => fest?.festivals.map((f) => f.kind), [fest])
+  // The vault door opens once the player holds all five map fragments (decision #94).
+  const vaultDoor = Boolean(useExpedition(uid).data?.complete)
   // Coming back from the Code Academy: start where the player left, not at the jetty. The spot is cleared only
   // once the world has really appeared, because the map download can make React throw the first render away.
   const resumeAt = usePlace((s) => s.resumeAt)
+  // Per place: walking out of the vault changes the place without remounting this component.
   useEffect(() => {
     if (usePlace.getState().resumeAt) usePlace.setState({ resumeAt: null })
-  }, [])
-  return <World3D key={`${place}:${visiting?.code ?? ''}`} hero={hero} pet={pet} returning={returning?.[place] ?? 0} map={map} atArrival={arriving} startAt={resumeAt ?? undefined} regrowing={regrowing} opened={opened} built={built} festivals={festivals} island={island} plots={plots} />
+  }, [place])
+  return <World3D key={`${place}:${visiting?.code ?? ''}`} hero={hero} pet={pet} returning={returning?.[place] ?? 0} map={map} atArrival={arriving} startAt={resumeAt ?? undefined} regrowing={regrowing} opened={opened} built={built} festivals={festivals} island={island} plots={plots} vaultDoor={vaultDoor} />
 }
 
 /** The 3D world, or a clear message when this device can't show it or the download failed. */

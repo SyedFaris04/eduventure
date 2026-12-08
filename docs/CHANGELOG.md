@@ -3,6 +3,18 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 8 December 2026: Phase 5 (the Lost Treasure Expedition)
+
+### Added
+- **Expeditions** (decision #94): a clue hunt across the five islands. Read each clue in the **Map** panel (its words
+  suit your age group), walk to the place it describes and tap **Dig**. Five map fragments open a door on Greenhaven's
+  hillside, and the vault behind it holds the **Explorer's hat**, the **Treasure Seeker** achievement and the
+  **Treasure Map** exhibit for your museum. A hint appears after three wrong digs.
+- **The Event Hub** shows an expedition with its fragments and a Continue button.
+- **For the owner:** `/admin` → **Expedition clues** to read and publish each clue, and the expedition in **Events**
+  (dates, levels and age groups; a report per age group). Guide: [EVENT_SYSTEM.md](EVENT_SYSTEM.md) → Expeditions.
+- **The Lost Treasure Expedition** (21 December to 3 January) is saved as a draft, its clues waiting for review.
+
 ## 7 December 2026: Phase 4 (event foundation)
 
 ### Added

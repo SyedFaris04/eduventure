@@ -22,7 +22,7 @@ const GOAL_NAMES: Record<GoalKind, string> = {
 const AGE_NAMES: Record<AgeBand, string> = { under13: 'Under 13', teen: '13 to 17', adult: '18 and over' }
 const STATUS_NAMES = { draft: 'Draft', upcoming: 'Upcoming', live: 'Live', ended: 'Ended' }
 const ISLANDS = BUILT_PLACES.filter((p) => !isPrivatePlace(p))
-const REWARD_ITEMS = CATALOGUE.filter((i) => !('craft' in i) && !('festival' in i))
+const REWARD_ITEMS = CATALOGUE.filter((i) => !('craft' in i) && !('festival' in i) && !('reward' in i))
 
 type Catalog = { subject: string; topic: string; questions: number }[]
 type Report = {
@@ -32,6 +32,8 @@ type Report = {
   objectives: { idx: number; kind: GoalKind; target: number; reached: number }[]
   history: { action: string; at: string; by: string | null; data: unknown }[]
 }
+/** An expedition's report: each age group's real players who started, finished (opened the vault) and came back. */
+type ExpeditionReport = { bands: { band: AgeBand; started: number; finished: number; returned: number }[] }
 
 async function call<T>(name: string, args?: object): Promise<T> {
   const { data, error } = await supabase!.rpc(name, args)
@@ -39,7 +41,7 @@ async function call<T>(name: string, args?: object): Promise<T> {
   return data as T
 }
 
-const label = (e: AdminEvent) => (e.kind === 'festival' ? `Festival: ${e.id}` : (e.name_en ?? e.id))
+const label = (e: AdminEvent) => (e.kind === 'festival' ? `Festival: ${e.id}` : e.kind === 'expedition' ? `Expedition: ${e.name_en ?? e.id}` : (e.name_en ?? e.id))
 const when = (iso: string) => toKl(iso).replace('T', ' ')
 const input = 'rounded-lg border-2 border-wood/40 bg-white px-2 py-1 disabled:bg-ink/5 disabled:text-ink/60'
 
@@ -137,7 +139,7 @@ export function EventsAdmin() {
                   Reset my festival progress
                 </Button>
               )}
-              {e.kind === 'challenge' && (e.status === 'live' || e.status === 'upcoming') && (
+              {e.kind !== 'festival' && (e.status === 'live' || e.status === 'upcoming') && (
                 <Button variant="secondary" onClick={() => act(() => call('admin_end_event', { p_id: e.id }), 'Ended.', `End "${label(e)}" now?`)}>
                   End now
                 </Button>
@@ -147,13 +149,13 @@ export function EventsAdmin() {
                   Delete
                 </Button>
               )}
-              {e.kind === 'challenge' && (
+              {e.kind !== 'festival' && (
                 <Button variant="secondary" aria-expanded={reportId === e.id} onClick={() => setReportId(reportId === e.id ? null : e.id)}>
                   Report
                 </Button>
               )}
             </div>
-            {reportId === e.id && <EventReport id={e.id} />}
+            {reportId === e.id && (e.kind === 'expedition' ? <ExpeditionReportTable id={e.id} /> : <EventReport id={e.id} />)}
           </li>
         ))}
       </ul>
@@ -182,6 +184,34 @@ function EventReport({ id }: { id: string }) {
           <li key={i}>{when(h.at)} · {h.action.replace('event.', '')}</li>
         ))}
       </ul>
+    </section>
+  )
+}
+
+function ExpeditionReportTable({ id }: { id: string }) {
+  const report = useQuery({ queryKey: ['admin', 'event-report', id], queryFn: () => call<ExpeditionReport>('admin_event_report', { p_id: id }) })
+  if (report.isError) return <p role="alert">{(report.error as Error).message}</p>
+  if (!report.data) return <p>Loading…</p>
+  return (
+    <section aria-label="Report" className="rounded-lg bg-cream p-2">
+      <table aria-label="Expedition report" className="text-start">
+        <thead>
+          <tr>
+            {['Age group', 'Started', 'Finished', 'Came back'].map((h) => <th key={h} className="pe-4 text-start">{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {report.data.bands.map((b) => (
+            <tr key={b.band}>
+              <td className="pe-4">{AGE_NAMES[b.band]}</td>
+              <td className="pe-4">{b.started}</td>
+              <td className="pe-4">{b.finished}</td>
+              <td className="pe-4">{b.returned}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="text-ink/70">Real players only. Finished: opened the vault. Came back: dug on two or more days.</p>
     </section>
   )
 }
@@ -223,6 +253,8 @@ function EventForm({ initial, catalog, onSave, onCancel }: { initial: EventDraft
     <form aria-label="Event form" onSubmit={submit} className="flex flex-col gap-3 rounded-xl border-2 border-wood bg-white/80 p-3">
       <h3 className="font-bold">{d.id ? `Edit ${d.kind === 'festival' ? `festival ${d.id}` : d.name_en}` : 'New event'}</h3>
       {locked && d.kind === 'challenge' && <p className="text-ink/70">This event is live: only its end and its wording can change.</p>}
+      {locked && d.kind === 'expedition' && <p className="text-ink/70">This expedition is live: only its end can change.</p>}
+      {d.kind === 'expedition' && <p className="text-ink/70">Its name, clues and rewards come from its content file; set its dates and who can take part.</p>}
 
       {d.kind === 'festival' ? (
         <div className="flex flex-wrap gap-3">
@@ -232,12 +264,14 @@ function EventForm({ initial, catalog, onSave, onCancel }: { initial: EventDraft
         </div>
       ) : (
         <>
+          {d.kind === 'challenge' && (
           <div className="grid gap-2 sm:grid-cols-2">
             {field('Name (English)', <input className={input} maxLength={80} value={d.name_en} onChange={(e) => set({ name_en: e.target.value })} />)}
             {field('Name (Malay)', <input className={input} maxLength={80} value={d.name_ms} onChange={(e) => set({ name_ms: e.target.value })} />)}
             {field('Description (English)', <textarea className={input} maxLength={240} rows={2} value={d.description_en} onChange={(e) => set({ description_en: e.target.value })} />)}
             {field('Description (Malay)', <textarea className={input} maxLength={240} rows={2} value={d.description_ms} onChange={(e) => set({ description_ms: e.target.value })} />)}
           </div>
+          )}
           <div className="flex flex-wrap gap-3">
             {field('Starts (Malaysia time)', <input type="datetime-local" className={input} disabled={locked} value={d.starts} onChange={(e) => set({ starts: e.target.value })} />)}
             {field('Ends (Malaysia time)', <input type="datetime-local" className={input} value={d.ends} onChange={(e) => set({ ends: e.target.value })} />)}
@@ -258,6 +292,8 @@ function EventForm({ initial, catalog, onSave, onCancel }: { initial: EventDraft
             ))}
           </fieldset>
 
+          {d.kind === 'challenge' && (
+          <>
           {d.objectives.map((g, i) => (
             <fieldset key={i} disabled={locked} className="flex flex-wrap items-end gap-2 rounded-lg border-2 border-wood/30 p-2">
               <legend className="font-semibold">Goal {i + 1}</legend>
@@ -307,6 +343,8 @@ function EventForm({ initial, catalog, onSave, onCancel }: { initial: EventDraft
               </select>
             ))}
           </div>
+          </>
+          )}
         </>
       )}
 

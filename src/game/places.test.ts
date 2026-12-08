@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { areaAt, parseMap } from './map'
 import { INTERACT_RANGE } from './movement'
-import { BUILT_PLACES, isPrivatePlace, PLACES } from './places'
+import { BUILT_PLACES, isMyIsland, isPrivatePlace, PLACES } from './places'
 import { loadPlace } from './placeStore'
 import { canStandBeside, reachable } from './reach.testutil'
 
@@ -30,11 +30,18 @@ describe('places', () => {
     expect(isPrivatePlace('greenhaven')).toBe(false)
   })
 
+  it("only My island holds the player's builds; the vault is private but not an island to build on", () => {
+    expect(isMyIsland('my_island')).toBe(true)
+    expect(isMyIsland('treasure_vault')).toBe(false)
+    expect(isMyIsland('greenhaven')).toBe(false)
+  })
+
   it('every built place loads and parses', async () => {
     expect(BUILT_PLACES).toContain('greenhaven')
     for (const id of BUILT_PLACES) {
       const map = parseMap(await PLACES[id].load!())
       expect(map.id).toBe(id)
+      if (PLACES[id].hidden) continue // the vault is reached through a door, not by boat (door.test.tsx)
       const boatman = map.npcs.find((n) => n.id === 'boatman')
       expect(boatman, id).toBeDefined()
       expect(map.cells.flat().some((c) => c.tile === 'jetty'), id).toBe(true)

@@ -51,6 +51,7 @@ export const GREENHAVEN: MapSource = {
     E: { tile: 'path', npc: 'elder', blocks: true },
     S: { tile: 'path', npc: 'shopkeeper', blocks: true },
     G: { tile: 'path', boss: 'guardian', blocks: true }, // Greenhaven Guardian, at the north end of the road
+    V: { tile: 'grass', blocks: true }, // the Lost Treasure vault door (src/world3d/VaultDoor, decision #94)
     Q: { tile: 'grass', prop: 'knowledge_crystal', blocks: true }, // the village's Knowledge Crystal (the story restores it)
     '1': { tile: 'grass', zone: 'sproutling' },
     '2': { tile: 'grass', zone: 'pebblewing' },
@@ -58,7 +59,7 @@ export const GREENHAVEN: MapSource = {
   },
   rows: [
     'TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT',
-    'T!.........,............,.............,............T',
+    'T!.........,............,...........V.,............T',
     'T.t.....,.t.tttt.,................,.....oo.........T',
     'T.t..tt.....tttt.........................,oo.,.....T',
     'T.....t..t..t..ttt.......a.....................o.o.T',

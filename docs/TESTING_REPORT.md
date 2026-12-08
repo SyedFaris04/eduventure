@@ -2,6 +2,81 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 5: the Lost Treasure Expedition (8 December 2026)
+
+Every result below was run on 8 Dec 2026 on branch `phase5-treasure`, against the live Supabase project. The server
+and online browser tests ran one file at a time. Two files failed their first try: `island.spec.ts` passed on its
+retry (a one-off failure), and `trophies.test.ts` failed twice on a real, stale expectation (see below), was fixed,
+and passed when run again.
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **799 passed**, 1 skipped, 165 files |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **39 of 39 files, 242 tests passed** (`trophies` after its fix) |
+| Browser tests, online (18 files) | **18 of 18 files, 44 tests passed** |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| Expedition rules (`tests/sql/expedition-ok.sql`, new) | **`ok=t`** |
+| Event rules (`tests/sql/events-ok.sql`) | **`ok=t`** |
+| Mission rules (`tests/sql/missions-ok.sql`) | **`ok=t`** |
+| Question-picking cost (`tests/sql/focus-ok.sql`) | **`ok=t`** |
+
+Not run, as before: `multiplayer.spec.ts`, the room server's `smoke.mjs`, and the screenshot tools.
+
+### New tests
+
+- **`tests/e2e/expedition.spec.ts`** (3): a child (born 2016), a teen (2011) and an adult (2000) each read their own
+  wording of all five clues, dig up the five fragments, walk through the door on Greenhaven and open the vault (the
+  Explorer's hat). For each, the Map panel and the treasure panel fit 740 × 360, 640 × 300 and 844 × 390 with no
+  scrolling, and have no serious accessibility problems. The expedition is a test-only copy, ended afterwards.
+- **`tests/rls/expedition.test.ts`** (12):
+  - only admins manage expeditions and read clues; a test expedition is made, scheduled and ended from `/admin`;
+  - a live expedition's edits are limited, and a reward-only item can't be a challenge's reward;
+  - a miss finds nothing, the hint comes after three, and the right spot gives the fragment;
+  - another island, a clue out of order or a dig too soon is refused, and a double tap finds one fragment;
+  - the spots are never sent, and the clue matches the player's age group and language;
+  - the vault needs all five fragments and pays once, and a player who can't take part can't dig.
+- **`tests/sql/expedition-ok.sql`:** the new tables are closed to players; the hat is never sold; the clues arrive in
+  review and the expedition as a draft; scheduling rules and overlaps; the report's age groups; the vault's 7 days and
+  no digging after the end; a birthday mid-expedition keeps the fragments and changes the wording; a clue sent back to
+  review still plays.
+- **Unit (25 new, plus additions):** the clue file (5: one per island, every spot walkable, reachable and by its
+  landmark, every version and field filled in, the app never imports it), the Map panel (4), Dig (3), the door and
+  the vault (3), the treasure panel (2), the reload guard (3), clue review in `/admin` (2), the hat is never sold (1),
+  and additions to the world simulation, the Event Hub, the `/admin` event form and the events list.
+
+### Found while building, and fixed
+
+1. **A quick double tap on Dig** said "Not on this island" for the second tap: the pause check now comes first.
+2. **Dig sent the wrong tile** for a player standing near a tile's edge: it now uses the tile the player stands on.
+3. **The museum test** listed the exhibits exactly and didn't know the new Treasure Map: updated.
+
+### After the review fixes
+
+A fresh reviewer read the whole branch. Each fix below first had a test that failed, then passed:
+1. **The vault showed the player's own My island builds** (and the Build button): it is private like My island, and
+   the game treated every private place as My island. A test now checks the vault loads none of them.
+2. **The hint appeared silently** after three misses: Dig now says "Nothing here. There's a hint on your Map now."
+3. **`expedition-ok.sql` would have failed** as soon as the clues were published or the expedition scheduled. A copy
+   that acted out those steps failed; the fixed check passes both now and after them.
+4. **Dig wasn't checked on phones:** the new check found Dig covering the minimap's "Enlarge map" button at
+   640 × 300, and a serious accessibility problem on the Expedition button (its name didn't match its text). Both fixed.
+5. **The door showed all year;** the spec says the hillside stays plain. It is now a boulder until the fifth fragment.
+6. **The Map didn't say where the door is:** it now names Lereng Batu, on Greenhaven's northern hillside.
+
+Run again afterwards, on 8 Dec 2026:
+- unit tests: **804 passed**, 1 skipped, 166 files;
+- the build, and **`pages ok`**;
+- `expedition.spec.ts`: **3 passed**, now with Dig checked at the three phone sizes and on desktop, and by axe;
+- `island`, `visits`, `landscape` and `phone-fit` (the My island change): **1, 1, 6 and 7 passed**;
+- `expedition-ok.sql`: **`ok=t`**, and `ok=t` again acting out the owner publishing and scheduling.
+
+Ten smaller review notes were left for later (listed in the tracker).
+
 ## Phase 4: the event system (7 December 2026)
 
 Every result below was run on 7 Dec 2026 on branch `phase4-events`, against the live Supabase project. The run was

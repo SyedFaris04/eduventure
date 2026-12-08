@@ -51,6 +51,20 @@ describe('EventHub', () => {
     }
   })
 
+  it('shows an expedition with its fragments and Continue', async () => {
+    const expedition = (over: Partial<GameEvent>): GameEvent => ({
+      id: 'lt', kind: 'expedition', name: 'Lost Treasure Expedition', description: 'Find the five fragments.',
+      starts_at: '2026-12-20T16:00:00Z', ends_at: '2027-01-03T16:00:00Z', status: 'live', preview: false,
+      found: 2, total: 5, complete: false, vault_opened: false, ...over,
+    })
+    state.events = { live: [expedition({})], upcoming: [], past: [expedition({ id: 'old', status: 'ended', found: 3 })] }
+    serve()
+    show()
+    expect(await screen.findByText('Fragments 2 / 5')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Continue' }).getAttribute('href')).toBe('/world')
+    expect(screen.getByText('3 of 5 fragments')).toBeTruthy()
+  })
+
   it('shows live, upcoming and past events, with goals and progress', async () => {
     state.events = {
       live: [challenge()],

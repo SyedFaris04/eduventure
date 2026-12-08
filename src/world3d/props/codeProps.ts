@@ -5,7 +5,7 @@ import type { Shape } from '../hero/parts'
 import { addWind } from '../wind'
 
 /** Props built from simple shapes in code (no CC0 pack has these in our style). Swap any for a model later. */
-export const CODE_PROP_KINDS = ['palm', 'kampung_house', 'stall', 'fern', 'mangrove', 'mushroom', 'pine_snow', 'pillar', 'sundial', 'abacus_gate', 'server_tower', 'neon_lamp', 'robot_statue', 'holo_tree', 'academy', 'library_tower', 'signpost', 'scroll_tree', 'letter_block', 'language_hall'] as const satisfies readonly PropKind[]
+export const CODE_PROP_KINDS = ['palm', 'kampung_house', 'stall', 'fern', 'mangrove', 'mushroom', 'pine_snow', 'pillar', 'sundial', 'abacus_gate', 'server_tower', 'neon_lamp', 'robot_statue', 'holo_tree', 'academy', 'library_tower', 'signpost', 'scroll_tree', 'letter_block', 'language_hall', 'vault_chest', 'vault_exit', 'vault_lantern'] as const satisfies readonly PropKind[]
 export type CodePropKind = (typeof CODE_PROP_KINDS)[number]
 export const isCodeProp = (k: PropKind): k is CodePropKind => (CODE_PROP_KINDS as readonly string[]).includes(k)
 
@@ -202,6 +202,30 @@ const DESIGNS: Record<CodePropKind, () => Part[]> = {
     ...([[-0.4, '#e85a4f'], [0, '#f2c14e'], [0.4, '#4fa3d9']] as const).map(([x, c]) => ['rbox', m(c), [x, 1.2, 1.34], [0.28, 0.28, 0.06]] as Part),
     ['box', m('#c9d2e3'), [-1.0, 0.9, 1.31], [0.4, 0.4, 0.04]],
     ['box', m('#c9d2e3'), [1.0, 0.9, 1.31], [0.4, 0.4, 0.04]],
+  ],
+  // The Lost Treasure (decision #94): a big gold-banded chest, lock facing south where the player stands, gold heaped on top.
+  vault_chest: () => [
+    ['rbox', m('#7a4a26'), [0, 0.3, 0], [1.1, 0.6, 0.72]],
+    ['rbox', m('#8c5a30'), [0, 0.68, 0], [1.14, 0.22, 0.76]],
+    ...([-0.38, 0.38] as const).map((x) => ['box', m('#e0b23a'), [x, 0.42, 0], [0.1, 0.84, 0.78]] as Part),
+    ['box', m('#e0b23a'), [0, 0.5, 0.38], [0.2, 0.24, 0.04]],
+    ['sphere', glow('#ffd34d'), [0, 0.84, 0], [0.5, 0.2, 0.34]],
+    ['sphere', glow('#ffe58a'), [0.22, 0.9, 0.05], [0.16, 0.16, 0.16]],
+    ['octa', glow('#5ad1e6'), [-0.2, 0.98, 0], [0.12, 0.18, 0.12]],
+  ],
+  // The way out: a stone arch in the south wall with a lit doorway facing north, into the room.
+  vault_exit: () => [
+    ['box', m('#8b8f99'), [-0.48, 0.8, 0], [0.3, 1.6, 0.5]],
+    ['box', m('#8b8f99'), [0.48, 0.8, 0], [0.3, 1.6, 0.5]],
+    ['box', m('#7a7e88'), [0, 1.72, 0], [1.3, 0.26, 0.56]],
+    ['box', glow('#ffe2a8'), [0, 0.75, -0.2], [0.66, 1.5, 0.04]],
+  ],
+  // A wall lantern on a short stone post, lit from inside.
+  vault_lantern: () => [
+    ['cylinder', m('#7a7e88'), [0, 0.45, 0], [0.24, 0.9, 0.24]],
+    ['box', m('#4a3826'), [0, 1.0, 0], [0.34, 0.06, 0.34]],
+    ['box', glow('#ffc861'), [0, 1.2, 0], [0.26, 0.34, 0.26]],
+    ['cone', m('#4a3826'), [0, 1.47, 0], [0.36, 0.2, 0.36]],
   ],
 }
 

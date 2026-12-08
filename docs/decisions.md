@@ -801,3 +801,29 @@ After the website redesign (decision #80), the owner chose the brand for the app
   project without players seeing them.
 - **Guide:** [EVENT_SYSTEM.md](EVENT_SYSTEM.md).
 
+
+## 94. The Lost Treasure Expedition: clues to five places, a door, a vault (2026-12-08)
+
+- **What it is** (the owner chose "find the place" and "a small new place"): an expedition is a kind of event. Five
+  clues, one per island, each name a spot near a landmark. The player reads the clue in the Map panel, walks there and
+  taps **Dig**; a right dig (within 1 tile of the spot) gives a map fragment and the next clue. With all five, a door
+  opens in Greenhaven's Lereng Batu hillside, leading to a small vault with the treasure.
+- **Clues are content,** like questions and lessons: `content/expeditions/*.json`, checked by tests and turned into a
+  migration by `npm run gen:expedition`. Each clue has a version per age group (under 13, 13 to 17, 18 and over) in
+  English and Malay, a hint, a written solution, a source, a licence and a learning objective. They arrive "in review"
+  and a person publishes each in `/admin`; a changed clue goes back to review. Players never read the clue table:
+  `my_expedition` sends only the current clue's words, and the hint only after 3 wrong digs.
+- **The server decides:** `dig` checks the event is on and the player can take part, the island, the spot and a
+  2-second pause between digs; `open_vault` checks all five fragments. A player's age group is worked out each time,
+  so a birthday mid-expedition changes the wording and keeps the fragments.
+- **Rewards:** the Explorer's hat (reward-only: the shop refuses to sell it, and `/admin` can't give it), the Treasure
+  Seeker achievement, and with it the Treasure Map exhibit for My island's museum. No XP or gold: the reward is the
+  keepsake. The vault stays open 7 days after the end; digging stops at the end.
+- **`/admin`:** an expedition's names come from its file; `/admin` sets only its dates, levels and age groups. A real
+  expedition is scheduled only once every clue is published, and never over another one. Its report gives each age
+  group's real players who started, finished (opened the vault) and came back (dug on 2+ days).
+- **The vault** is a private, hidden place: no boat goes there, and a player who reloads into it without the five
+  fragments (the expedition ended, or another account) is walked back to Greenhaven.
+- **The first expedition,** `lost_treasure_2026` (21 December 2026 to 3 January 2027), is a **draft** with its clues in
+  review. Publishing the clues and scheduling it are the owner's decisions.
+- **Guide:** [EVENT_SYSTEM.md](EVENT_SYSTEM.md) → Expeditions.

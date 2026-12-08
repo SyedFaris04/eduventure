@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 // The achievement rows, from every migration that adds some, in order.
-const sql = Object.values(import.meta.glob<string>('../../../supabase/migrations/*_{achievements,museum,treasure}.sql', { eager: true, query: '?raw', import: 'default' })).join('\n')
+const sql = Object.values(import.meta.glob<string>('../../../supabase/migrations/*_{achievements,museum,treasure,expedition}.sql', { eager: true, query: '?raw', import: 'default' })).join('\n')
 import en from '../../i18n/locales/en.json'
 import { initI18n } from '../../i18n'
 import { ACHIEVEMENTS, type Achievement } from './achievements'

@@ -123,6 +123,10 @@
     "my_island": {
       "name": "Mi isla",
       "blurb": "Tu propia isla para construir."
+    },
+    "treasure_vault": {
+      "name": "Cámara del tesoro",
+      "blurb": "Una sala oculta tras una puerta en la ladera de Greenhaven."
     }
   },
   "auth": {
@@ -387,6 +391,7 @@
       "pet_crystal_collar": "Collar de cristal",
       "pet_dye_forest": "Verde bosque",
       "holiday_sunhat": "Sombrero de vacaciones",
+      "explorer_hat": "Sombrero de explorador",
       "pet_shades": "Gafas de sol",
       "lion_dance_hat": "Gorro de danza del león",
       "pet_lantern": "Colgante de farolillo",
@@ -1552,7 +1557,8 @@
       "golden_abacus": "Ábaco de oro",
       "crystal_microscope": "Microscopio de cristal",
       "mini_robot": "Mini robot",
-      "language_scroll": "Pergamino de lenguas antiguas"
+      "language_scroll": "Pergamino de lenguas antiguas",
+      "treasure_map": "Mapa del tesoro perdido"
     },
     "heroInTheWay": "¡Apártate primero: caería encima de ti!",
     "needBoss": "Vence a {{name}}",
@@ -2181,6 +2187,10 @@
     "treasure_hunter": {
       "name": "Cazatesoros",
       "how": "Encuentra 5 cofres del tesoro escondidos."
+    },
+    "treasure_seeker": {
+      "name": "Buscador de tesoros",
+      "how": "Abre la cámara de una expedición del tesoro."
     }
   },
   "visits": {
@@ -2473,5 +2483,31 @@
       "lesson": "Termina {{target}} lecciones",
       "story_quest": "Termina {{target}} misiones de la historia"
     }
+  },
+  "expedition": {
+    "open": "Expedición",
+    "title": "Mapa",
+    "fragments": "Fragmentos {{found}} / {{total}}",
+    "clue": "Pista {{n}} · {{island}}",
+    "hint": "Ayuda",
+    "dig": "Cavar",
+    "nothing": "Aquí no hay nada.",
+    "found": "¡Encontraste el fragmento de mapa {{n}}!",
+    "complete": "¡Los cinco fragmentos! Se ha abierto una puerta en Lereng Batu, en la ladera norte de Greenhaven.",
+    "tooFast": "Espera un momento antes de volver a cavar.",
+    "continue": "Continuar",
+    "pastFragments": "{{found}} de {{total}} fragmentos",
+    "failed": "No se pudo cavar. Inténtalo de nuevo.",
+    "reward": "¡Encontraste el Tesoro Perdido!",
+    "hat": "Sombrero de explorador",
+    "wear": "Ponértelo",
+    "exhibit": "El Mapa del Tesoro está listo para tu museo en Mi isla.",
+    "opened": "Ya abriste este tesoro.",
+    "hintReady": "Aquí no hay nada. Ahora tienes una pista en tu Mapa."
+  },
+  "prompt": {
+    "vaultDoor": "Entrar en la cámara",
+    "vaultChest": "Abrir el tesoro",
+    "vaultExit": "Volver a Greenhaven"
   }
 }

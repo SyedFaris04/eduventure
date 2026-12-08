@@ -3,7 +3,7 @@ import { supabase } from '../../services/supabase'
 export type EventGoal = { idx: number; kind: string; subject: string | null; topic: string | null; island: string | null; target: number; progress: number }
 export type GameEvent = {
   id: string
-  kind: 'festival' | 'challenge'
+  kind: 'festival' | 'challenge' | 'expedition'
   festival_kind?: string
   name?: string
   description?: string
@@ -16,6 +16,10 @@ export type GameEvent = {
   claimed?: boolean
   can_claim?: boolean
   preview?: boolean
+  /** An expedition's fragments found, out of total, and whether its vault is open (decision #94). */
+  found?: number
+  total?: number
+  vault_opened?: boolean
 }
 export type MyEvents = { live: GameEvent[]; upcoming: GameEvent[]; past: GameEvent[] }
 

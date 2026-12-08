@@ -32,6 +32,11 @@ import { placed, useSpot } from './controls'
 import { Slasher } from '../harvest/Slasher'
 import { MaterialsBar } from '../harvest/MaterialsBar'
 import { FestivalChip } from '../festival/FestivalChip'
+import { ExpeditionButton, ExpeditionPanel } from '../expedition/ExpeditionPanel'
+import { DigButton } from '../expedition/DigButton'
+import { VaultPanel } from '../expedition/VaultPanel'
+import { useVaultGuard } from '../expedition/useVaultGuard'
+import { useExpedition } from '../expedition/expeditionApi'
 import { EmoteBar } from '../multiplayer/EmoteBar'
 import { PlayerCard } from '../multiplayer/PlayerCard'
 import { RoomStatus } from '../multiplayer/RoomStatus'
@@ -40,7 +45,7 @@ import { CraftPanel } from '../harvest/CraftPanel'
 import { ProductionPanel } from '../production/ProductionPanel'
 import { BoardPanel } from '../board/BoardPanel'
 import { BuildPanel } from '../island/BuildPanel'
-import { isPrivatePlace } from '../../game/places'
+import { isMyIsland } from '../../game/places'
 import { storySync, useStory, useStoryStore } from '../story/storyApi'
 import { QuestTracker } from '../story/QuestTracker'
 import { QuestReward } from '../story/QuestReward'
@@ -58,6 +63,9 @@ export function WorldPage() {
   const place = usePlace((s) => s.place)
   const visiting = usePlace((s) => s.visiting)
   const character = useMyCharacter(uid)
+  const expedition = useExpedition(uid)
+  useVaultGuard(place, expedition.data, expedition.isSuccess)
+  const doorFade = useGame((s) => s.doorFade)
   const progression = useProgression(uid)
   const title = useMyTitle(uid)
   const pet = usePet(uid)
@@ -102,6 +110,7 @@ export function WorldPage() {
           <QuestTracker />
           <MaterialsBar />
           <FestivalChip />
+          <ExpeditionButton uid={uid} />
           <RoomStatus />
         </div>
         {/* These four, the map, the joystick and the action button go where the player put them (decision #79). */}
@@ -130,6 +139,11 @@ export function WorldPage() {
         </Suspense>
         <Joystick />
         <InteractButton />
+        <DigButton uid={uid} />
+        <ExpeditionPanel uid={uid} />
+        <VaultPanel uid={uid} />
+        {/* Walking through the vault door (World3D's throughDoor). */}
+        <div aria-hidden className={`pointer-events-none fixed inset-0 z-40 bg-black transition-opacity duration-400 ${doorFade ? 'opacity-100' : 'opacity-0'}`} />
         <DialogueBox playerName={character.data?.name ?? ''} />
         <AreaBanner />
         <CoachTips />
@@ -139,7 +153,7 @@ export function WorldPage() {
         <BossPanel />
         <Slasher />
         {/* A visitor can't build on a friend's island (decision #67); the server only ever lets players change their own. */}
-        {isPrivatePlace(place) && !visiting && <BuildPanel />}
+        {isMyIsland(place) && !visiting && <BuildPanel />}
         <VisitBanner />
         <ChestOpener />
         <CraftPanel />

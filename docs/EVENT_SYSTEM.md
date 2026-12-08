@@ -111,6 +111,50 @@ Every change made in `/admin` is recorded in the history (the `audit_logs` table
 - **Next year's festivals** are added as new festival rows in `events` by a migration (kind `festival`, the festival
   kind, start and end at 00:00 Malaysia time, `published_at` set).
 
+## Expeditions
+
+An expedition (decision #94) is a clue hunt across the five islands: five clues, each naming a spot near a landmark.
+The player reads the clue in the **Map** panel, walks there and taps **Dig**. A right dig gives a map fragment and the
+next clue; after 3 wrong digs the clue's hint appears. With all five fragments, a door opens in Greenhaven's Lereng Batu
+hillside (the north-east, against the trees). Inside the vault, the treasure gives the Explorer's hat, the Treasure
+Seeker achievement and the Treasure Map exhibit for My island's museum.
+
+**Writing clues.** Clues live in `content/expeditions/<name>.json`, not in `/admin`. Each clue has:
+- an island, a spot (a walkable tile within 2 tiles of the landmark) and a landmark (a prop or a villager);
+- a subject and a learning objective, a source and a licence;
+- a written solution: why the words lead to that spot, for the reviewer;
+- three versions (under 13, 13 to 17, 18 and over), each with English and Malay words and a hint.
+
+Then run `npm run gen:expedition`: it checks the file and writes a migration (push it). The tests check that every spot
+is walkable, reachable from the jetty and within 2 tiles of its landmark, and that every version and field is filled in.
+
+**Reviewing and publishing.** `/admin` → **Expedition clues** lists each clue with every version, its spot, landmark,
+solution, source, licence and objective. Educators can read them; an admin presses **Publish** on each. Editing a clue
+in its file and running `gen:expedition` again sends it back to review.
+
+**Scheduling.** The expedition is a row in `/admin` → **Events** ("Expedition: <name>"). **Edit** sets only its dates,
+levels and age groups (its name, clues and rewards come from its file). **Schedule** refuses until every clue is
+published, and refuses a second expedition at the same time. Once it is live, only its end can change. **Preview** works
+with clues still in review, so you can play it first: dig on each island, walk through the door and open the vault.
+
+**After it ends:** digging stops at the end; a player with all five fragments can open the vault for 7 more days.
+
+**The report** (**Report** on its row) gives each age group's real players: started (dug at least once), finished
+(opened the vault) and came back (dug on two or more days).
+
+**The first expedition,** "Lost Treasure Expedition" (`lost_treasure_2026`), is a **draft** for 21 December 2026 to
+3 January 2027, with its five clues in review:
+
+| Clue | Island | Landmark | Subject |
+|---|---|---|---|
+| 1 | Greenhaven | the well | science |
+| 2 | Science Island | the scientist | science |
+| 3 | Mathematics Mountains | the abacus gate | mathematics |
+| 4 | Technology City | the robot statue | computer science |
+| 5 | Language Kingdom | the Language Hall | languages |
+
+Read each clue in `/admin`, publish them, check the dates, preview it, and **Schedule** it when you're ready.
+
 ## Checking an event before it starts
 
 1. Save it as a draft and **Preview** it.

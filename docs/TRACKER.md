@@ -4,6 +4,58 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 8 Dec 2026: Phase 5 built (the Lost Treasure Expedition)
+
+**1. Current phase:** Phase 5 (the first signature event), on branch `phase5-treasure`. Design
+`docs/superpowers/specs/2026-12-07-lost-treasure-design.md` and plan
+`docs/superpowers/plans/2026-12-07-lost-treasure.md`, both approved by the owner.
+
+**2. Implemented this session** (decision #94, guide [EVENT_SYSTEM.md](EVENT_SYSTEM.md) → Expeditions):
+- **Expeditions in the database:** an expedition kind of event, the clue, fragment and player tables (closed to
+  players), and `my_expedition`, `dig` and `open_vault` deciding everything on the server. WORKING.
+- **Clues as content:** `content/expeditions/lost-treasure.json` (five clues, three age-group versions each, in English
+  and Malay) and `npm run gen:expedition`. WORKING.
+- **In the game:** the Expedition button and Map panel, Dig, the Event Hub card, the door on Greenhaven, the vault, the
+  treasure panel and Wear it. WORKING.
+- **Rewards:** the Explorer's hat (reward-only), Treasure Seeker, and the Treasure Map museum exhibit. WORKING.
+- **`/admin`:** the expedition in Events (dates, levels, age groups, Schedule, End now, a report per age group) and
+  Expedition clues (read and publish). WORKING.
+- **The Lost Treasure Expedition** (21 December 2026 to 3 January 2027) is a **draft**, its five clues **in review**.
+  NOT published: reviewing the clues and scheduling it are the owner's decisions.
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 799 passed and 1 skipped (165 files);
+- build, and `pages ok`;
+- all 39 server test files (242 tests);
+- all 18 online browser test files (44 tests), including the new expedition test for a child, a teen and an adult;
+- offline and website browser tests, 6 passed;
+- `problems: 0`;
+- `events-ok.sql`, `expedition-ok.sql`, `missions-ok.sql` and `focus-ok.sql` all `ok=t`.
+
+- **Fixed after the whole-branch review:**
+  - the vault showed the player's My island builds and Build button;
+  - the hint appeared without a word (Dig now says so);
+  - the door showed all year (now a boulder until the fifth fragment, as designed);
+  - the Map now says where the door is (Lereng Batu);
+  - Dig covered the minimap on the smallest phones, and the Expedition button's name didn't match its text;
+  - `expedition-ok.sql` would have failed once the clues were published.
+
+**4. Left for later:**
+- the clue wording, spots and landmarks need the owner's review before publishing (Malay included);
+- noted by the review, not fixed:
+  - if an expedition ends mid-session, Dig says "Couldn't dig" until the player leaves the world;
+  - a player who levels past an expedition's top level keeps a Dig that always fails (the first expedition has no
+    level or age limits);
+  - a live expedition's end can't be moved while a clue is back in review;
+  - rain, leaves or butterflies can appear inside the vault (it uses the village's weather);
+  - in the 7 days after the end, the Event Hub card has no way back in, and the Map shows a past end date;
+  - your own preview of the real expedition counts in its report and makes deleting that draft fail;
+  - `gen:expedition` doesn't send a clue back to review when only its subject changes, nor rename an existing event;
+  - screen readers may not announce Dig's result;
+  - a player in an old expedition's 7-day window doesn't see a new one until they open the old vault;
+- clue text is English and Malay only; the other five languages show the English;
+- `/admin`'s clue review shows one expedition; listing several waits for a second expedition.
+
 ## Session 7 Dec 2026: Phase 4 finished (the event system)
 
 **1. Current phase:** Phase 4 (the event system), on branch `phase4-events`. Design
