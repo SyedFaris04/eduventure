@@ -86,13 +86,15 @@ async function call<T>(fn: string, args: object): Promise<T> {
 }
 
 export const coopKey = (id: string | null) => ['coop', id]
-/** The fight, polled every second while it is forming or running. */
+/** The server no longer has the fight for this player (called off, or their run removed): it is closed. */
+export const isGone = (e: unknown) => e instanceof CoopError && e.message === 'coop.errors.notFound'
+/** The fight, polled every second while it is forming or running, and never again once it is gone. */
 export const useCoopState = (id: string | null) =>
   useQuery({
     queryKey: coopKey(id),
     enabled: Boolean(id),
     queryFn: () => call<CoopState>('coop_state', { p_fight: id }),
-    refetchInterval: (q) => (isOpen(q.state.data) ? 1000 : false),
+    refetchInterval: (q) => (isOpen(q.state.data) && !isGone(q.state.error) ? 1000 : false),
     retry: false,
   })
 

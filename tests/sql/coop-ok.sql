@@ -112,5 +112,47 @@ begin
   if not coalesce((v_r ->> 'already_today')::boolean, false) or v_r ->> 'xp' <> '0' then v_fails := v_fails || ('already paid today: ' || coalesce(v_r::text, 'none')); end if;
   if (select xp from public.player_xp where user_id = u1) <> v_xp1 then v_fails := v_fails || 'already paid today: XP changed'::text; end if;
 
+  -- Safety inside a running fight (as in the party): a block between two fighters hides each from the other in the
+  -- fighters and the feed, and neither may send emotes; a fighter who no longer passes the friend rules (hidden, banned)
+  -- can't send emotes and isn't shown. A third fighter still sees everyone.
+  insert into public.coop_fights (boss_id, leader, status, round, need) values ('guardian', u1, 'active', 1, 6) returning id into v_fight;
+  insert into public.boss_runs (user_id, boss_id, coop_fight, last_seen) values
+    (u1, 'guardian', v_fight, now()), (u2, 'guardian', v_fight, now()), (u3, 'guardian', v_fight, now());
+  insert into public.coop_events (fight_id, user_id, kind, emote, created_at) values (v_fight, u2, 'emote', 'wave', now() - interval '10 seconds');
+  insert into public.player_blocks (user_id, blocked_public_id) select u1, public_id from public.profiles where id = u2;
+  v_r := public.coop_view(v_fight, u1);
+  if exists (select 1 from jsonb_array_elements(v_r -> 'fighters') x join public.profiles p on p.public_id::text = x ->> 'public_id' where p.id = u2) then
+    v_fails := v_fails || 'a blocked fighter is still listed'::text;
+  end if;
+  if exists (select 1 from jsonb_array_elements(v_r -> 'feed') x join public.profiles p on p.public_id::text = x ->> 'public_id' where p.id = u2) then
+    v_fails := v_fails || 'a blocked fighter is still in the feed'::text;
+  end if;
+  if exists (select 1 from jsonb_array_elements(public.coop_view(v_fight, u2) -> 'fighters') x join public.profiles p on p.public_id::text = x ->> 'public_id' where p.id = u1) then
+    v_fails := v_fails || 'the one blocked still sees the blocker'::text;
+  end if;
+  if jsonb_array_length(public.coop_view(v_fight, u3) -> 'fighters') <> 3 then v_fails := v_fails || 'a third fighter lost a teammate'::text; end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', u2, 'role', 'authenticated')::text, true);
+  begin
+    perform public.coop_emote(v_fight, 'cheer');
+    v_fails := v_fails || 'a blocked fighter could send an emote'::text;
+  exception when others then null;
+  end;
+  delete from public.player_blocks where user_id = u1;
+  update public.profiles set is_guest = true where id = u3; -- no longer passes the friend rules (as hidden or banned)
+  perform set_config('request.jwt.claims', json_build_object('sub', u3, 'role', 'authenticated')::text, true);
+  begin
+    perform public.coop_emote(v_fight, 'cheer');
+    v_fails := v_fails || 'a fighter who fails the friend rules could send an emote'::text;
+  exception when others then null;
+  end;
+  if jsonb_array_length(public.coop_view(v_fight, u1) -> 'fighters') <> 2 then v_fails := v_fails || 'a fighter who fails the friend rules is still listed'::text; end if;
+  update public.profiles set is_guest = false where id = u3;
+  perform set_config('request.jwt.claims', json_build_object('sub', u2, 'role', 'authenticated')::text, true);
+  begin
+    perform public.coop_emote(v_fight, 'cheer');
+  exception when others then
+    v_fails := v_fails || ('an allowed emote was refused: ' || sqlerrm);
+  end;
+
   raise exception 'coop-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
 end $$;

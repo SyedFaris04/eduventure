@@ -15,7 +15,7 @@ import { bossText, GUARDIAN_ROUNDS, ISLAND_ROUNDS } from '../battle/BossPanel'
 import { MyPetCheer } from '../pet/PetCheer'
 import { EMOTE_ICON, EMOTES, useRoom } from '../multiplayer/useRoom'
 import {
-  answerCoop, beginCoop, cancelCoop, closeFight, coopEmote, coopFifty, coopKey, CoopError, isOpen, leaveCoop, useCoopState,
+  answerCoop, beginCoop, cancelCoop, closeFight, coopEmote, coopFifty, coopKey, CoopError, isGone, isOpen, leaveCoop, useCoopState,
   type CoopEvent, type CoopResult, type CoopState,
 } from './coopApi'
 
@@ -31,7 +31,8 @@ function Fight({ id }: { id: string }) {
   const { setTotals, refreshAll } = useProgressRefresh()
   const { level, startLevel } = usePlayerLevel()
   const poll = useCoopState(id)
-  const s = poll.data
+  // A fight the server no longer has shows as called off, not as the last screen it sent.
+  const s = isGone(poll.error) ? undefined : poll.data
   const canEmote = useRoom((r) => r.canEmote)
   const [result, setResult] = useState<CoopResult | null>(null)
   const [asked, setAsked] = useState<PublicQuestion | null>(null)

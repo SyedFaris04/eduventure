@@ -15,6 +15,7 @@ vi.mock('../../world3d/SnapshotImage', () => ({ Snapshot: () => null }))
 const api = vi.hoisted(() => ({
   mine: null as unknown as MyParty,
   state: null as unknown as CoopState,
+  stateError: null as string | null,
   stateCalls: 0,
   rpc: vi.fn(),
 }))
@@ -25,7 +26,7 @@ vi.mock('../../services/supabase', () => ({
       if (fn === 'my_party') return Promise.resolve({ data: api.mine, error: null })
       if (fn === 'coop_state') {
         api.stateCalls++
-        return Promise.resolve({ data: api.state, error: null })
+        return Promise.resolve(api.stateError ? { data: null, error: { message: api.stateError } } : { data: api.state, error: null })
       }
       return api.rpc(fn, args)
     },
@@ -74,6 +75,7 @@ describe('fighting a boss together', () => {
     api.mine = party()
     api.state = state()
     api.stateCalls = 0
+    api.stateError = null
     api.rpc.mockResolvedValue({ data: null, error: null })
     usePlace.setState({ place: 'mathematics_mountains', visiting: null })
     useGame.setState({ boss: null, coop: null, battle: null })
@@ -187,6 +189,21 @@ describe('fighting a boss together', () => {
     api.state = state({ status: 'abandoned', you: you({ status: 'fled', question: null }) })
     wrap(<CoopPanel />)
     expect(await screen.findByText('The fight ended because nobody was playing')).toBeTruthy()
+  })
+
+  it('a member whose forming fight is called off is told so, and the polling stops', async () => {
+    useGame.setState({ coop: 'f1' })
+    api.state = state({ status: 'forming', fighters: [fighter({ public_id: 'p-aina', name: 'Aina', leader: true }), fighter({ public_id: 'p-me', name: 'Me', you: true })], you: you({ question: null }) })
+    wrap(<CoopPanel />)
+    expect(await screen.findByText('Waiting for Aina to start the fight.')).toBeTruthy()
+    api.stateError = 'Fight not found' // the leader cancelled or left: every run is gone
+    expect(await screen.findByText('The team fight was called off.', {}, { timeout: 3000 })).toBeTruthy()
+    expect(screen.queryByText('Waiting for Aina to start the fight.')).toBeNull()
+    const calls = api.stateCalls
+    await act(() => new Promise((r) => setTimeout(r, 2500)))
+    expect(api.stateCalls).toBe(calls)
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(useGame.getState().coop).toBeNull()
   })
 
   it('a phone that slept comes back to an ended fight', async () => {
