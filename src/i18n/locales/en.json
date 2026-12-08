@@ -2191,6 +2191,10 @@
     "treasure_seeker": {
       "name": "Treasure Seeker",
       "how": "Open the vault of a treasure expedition."
+    },
+    "better_together": {
+      "name": "Better Together",
+      "how": "Win a team boss fight with your party."
     }
   },
   "visits": {

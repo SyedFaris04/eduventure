@@ -2191,6 +2191,10 @@
     "treasure_seeker": {
       "name": "Pencari Harta Karun",
       "how": "Buka bilik kebal sebuah ekspedisi harta karun."
+    },
+    "better_together": {
+      "name": "Lebih Baik Bersama",
+      "how": "Menangi lawan bos berpasukan bersama parti anda."
     }
   },
   "visits": {

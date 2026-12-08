@@ -2191,6 +2191,10 @@
     "treasure_seeker": {
       "name": "Chercheur de trésor",
       "how": "Ouvre la salle forte d'une expédition au trésor."
+    },
+    "better_together": {
+      "name": "Mieux ensemble",
+      "how": "Gagne un combat de boss en équipe avec ton groupe."
     }
   },
   "visits": {

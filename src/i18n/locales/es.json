@@ -2191,6 +2191,10 @@
     "treasure_seeker": {
       "name": "Buscador de tesoros",
       "how": "Abre la cámara de una expedición del tesoro."
+    },
+    "better_together": {
+      "name": "Mejor juntos",
+      "how": "Gana una pelea de jefe en equipo con tu grupo."
     }
   },
   "visits": {

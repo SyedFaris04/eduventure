@@ -2191,6 +2191,10 @@
     "treasure_seeker": {
       "name": "寻宝者",
       "how": "打开一次寻宝探险的宝库。"
+    },
+    "better_together": {
+      "name": "团结更强",
+      "how": "和你的队伍一起赢得一场团队首领战。"
     }
   },
   "visits": {
