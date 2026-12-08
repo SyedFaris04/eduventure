@@ -1,8 +1,8 @@
 -- Run: npx supabase db query --remote --yes -f tests/sql/expedition-ok.sql → the run ends with the error
 -- "expedition-ok: ok=true fails={}". The block always raises at the end, so every row it writes is rolled back.
 -- The Lost Treasure Expedition (decision #94): the clue tables are closed to players, the explorer's hat is a reward
--- the shop never sells, the clues arrive for review, the expedition starts as a draft, and a live expedition is open
--- to the players it is meant for.
+-- the shop never sells, new clues arrive for review, and a live expedition is open to the players it is meant for. It
+-- holds before and after the owner publishes the clues and schedules the first expedition.
 do $$
 declare
   u uuid;
@@ -39,16 +39,17 @@ begin
   end;
   perform set_config('request.jwt.claims', '', true);
 
-  -- The clues arrive for review, and the expedition starts as a draft.
+  -- The first expedition's five clues and its event exist. A new clue arrives for review; the owner then publishes the
+  -- clues and schedules the event, so this check holds before and after (review finding: it once required the draft).
   if (select count(*) from public.expedition_clues where expedition = 'lost_treasure') <> 5 then
     v_fails := v_fails || 'lost_treasure: not 5 clues'::text;
   end if;
-  if exists (select 1 from public.expedition_clues where expedition = 'lost_treasure' and status <> 'review') then
-    v_fails := v_fails || 'lost_treasure: a clue is not in review'::text;
+  if coalesce((select column_default from information_schema.columns
+               where table_schema = 'public' and table_name = 'expedition_clues' and column_name = 'status'), '') not like '%review%' then
+    v_fails := v_fails || 'a new clue does not arrive in review'::text;
   end if;
-  if not exists (select 1 from public.events where id = 'lost_treasure_2026' and kind = 'expedition'
-                 and expedition = 'lost_treasure' and published_at is null) then
-    v_fails := v_fails || 'lost_treasure_2026: not a draft expedition'::text;
+  if not exists (select 1 from public.events where id = 'lost_treasure_2026' and kind = 'expedition' and expedition = 'lost_treasure') then
+    v_fails := v_fails || 'lost_treasure_2026: no expedition event'::text;
   end if;
 
   -- A published, live, test-only expedition is open to a test player.
@@ -61,12 +62,13 @@ begin
   -- /admin: a real expedition is scheduled only once every clue is published, and never over another one.
   perform set_config('request.jwt.claims', json_build_object('sub', (select user_id from public.admin_roles where role = 'admin' limit 1),
                                                              'role', 'authenticated')::text, true);
+  update public.expedition_clues set status = 'review' where expedition = 'lost_treasure'; -- as if just written (rolled back)
   perform public.admin_publish_clue('lost_treasure', 1);
   if (select reviewed_at from public.expedition_clues where expedition = 'lost_treasure' and idx = 1) is null then
     v_fails := v_fails || 'admin_publish_clue: no reviewed_at'::text;
   end if;
   perform public.admin_save_event(jsonb_build_object('id', 'test_ok_exp_a', 'kind', 'expedition', 'expedition', 'lost_treasure',
-    'test_only', false, 'starts_at', now() + interval '1 day', 'ends_at', now() + interval '8 days'));
+    'test_only', false, 'starts_at', now() + interval '400 days', 'ends_at', now() + interval '407 days'));
   begin
     perform public.admin_schedule_event('test_ok_exp_a');
     v_fails := v_fails || 'scheduled with clues in review'::text;
@@ -80,7 +82,7 @@ begin
     v_fails := v_fails || 'not scheduled with every clue published'::text;
   end if;
   perform public.admin_save_event(jsonb_build_object('id', 'test_ok_exp_b', 'kind', 'expedition', 'expedition', 'lost_treasure',
-    'test_only', false, 'starts_at', now() + interval '3 days', 'ends_at', now() + interval '10 days'));
+    'test_only', false, 'starts_at', now() + interval '402 days', 'ends_at', now() + interval '409 days'));
   begin
     perform public.admin_schedule_event('test_ok_exp_b');
     v_fails := v_fails || 'two expeditions at once'::text;

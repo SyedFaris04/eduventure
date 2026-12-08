@@ -86,6 +86,32 @@ async function fitsSideways(page: Page, name: string, panel: Locator) {
   await page.setViewportSize(desk)
 }
 
+/** With Dig showing: no page scroll, Dig and the Expedition button fully on screen, and Dig over no other button. */
+async function digFitsSideways(page: Page, band: string) {
+  const desk = page.viewportSize()!
+  for (const size of [...SIZES, desk]) {
+    await page.setViewportSize(size)
+    const at = `world with Dig (${band}) at ${size.width} × ${size.height}`
+    await expectFits(page, at, { boxes: false }) // the HUD's round picture crops on purpose
+    await expect(page.getByRole('button', { name: 'Dig', exact: true })).toBeInViewport({ ratio: 1 })
+    await expect(page.getByRole('button', { name: 'Expedition', exact: true })).toBeInViewport({ ratio: 1 })
+    const under = await page.evaluate(() => {
+      const buttons = [...document.querySelectorAll('button')].filter((b) => b.getClientRects().length > 0)
+      const dig = buttons.find((b) => b.textContent?.trim() === 'Dig')!.getBoundingClientRect()
+      return buttons
+        .filter((b) => b.textContent?.trim() !== 'Dig')
+        .filter((b) => {
+          const r = b.getBoundingClientRect()
+          return r.width > 0 && r.left < dig.right && r.right > dig.left && r.top < dig.bottom && r.bottom > dig.top
+        })
+        .map((b) => b.getAttribute('aria-label') ?? b.textContent?.trim())
+    })
+    expect.soft(under, `${at}: buttons under Dig`).toEqual([])
+  }
+  await page.setViewportSize(desk)
+  await audit(page, `world with Dig (${band})`)
+}
+
 async function audit(page: Page, name: string) {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).exclude('canvas').analyze()
   const bad = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${v.id} (${v.impact}): ${v.help}`)
@@ -111,6 +137,8 @@ for (const [year, band] of [['2016', 'under13'], ['2011', 'teen'], ['2000', 'adu
         await audit(page, `Map panel (${band})`)
       }
       await map.getByRole('button', { name: 'Close' }).click()
+      // Review finding: Dig (and the Expedition button) are checked on a phone held sideways too, and by axe.
+      if (clue.idx === 1) await digFitsSideways(page, band)
       await page.getByRole('button', { name: 'Dig', exact: true }).click()
       await expect(page.getByRole('status').filter({ hasText: clue.idx < 5 ? `You found map fragment ${clue.idx}!` : 'All five fragments!' })).toBeVisible()
     }

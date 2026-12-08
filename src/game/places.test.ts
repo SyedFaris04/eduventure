@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { areaAt, parseMap } from './map'
 import { INTERACT_RANGE } from './movement'
-import { BUILT_PLACES, isPrivatePlace, PLACES } from './places'
+import { BUILT_PLACES, isMyIsland, isPrivatePlace, PLACES } from './places'
 import { loadPlace } from './placeStore'
 import { canStandBeside, reachable } from './reach.testutil'
 
@@ -28,6 +28,12 @@ describe('places', () => {
     expect(Object.keys(PLACES)[0]).toBe('my_island')
     expect(isPrivatePlace('my_island')).toBe(true)
     expect(isPrivatePlace('greenhaven')).toBe(false)
+  })
+
+  it("only My island holds the player's builds; the vault is private but not an island to build on", () => {
+    expect(isMyIsland('my_island')).toBe(true)
+    expect(isMyIsland('treasure_vault')).toBe(false)
+    expect(isMyIsland('greenhaven')).toBe(false)
   })
 
   it('every built place loads and parses', async () => {

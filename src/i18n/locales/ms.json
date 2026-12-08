@@ -2493,7 +2493,7 @@
     "dig": "Gali",
     "nothing": "Tiada apa-apa di sini.",
     "found": "Anda menjumpai cebisan peta {{n}}!",
-    "complete": "Kelima-lima cebisan! Sebuah pintu telah muncul di Greenhaven.",
+    "complete": "Kelima-lima cebisan! Sebuah pintu telah terbuka di Lereng Batu, di lereng bukit utara Greenhaven.",
     "tooFast": "Tunggu sebentar sebelum menggali lagi.",
     "continue": "Teruskan",
     "pastFragments": "{{found}} daripada {{total}} cebisan",
@@ -2502,7 +2502,8 @@
     "hat": "Topi penjelajah",
     "wear": "Pakai",
     "exhibit": "Peta Harta Karun sedia untuk muzium anda di Pulau Saya.",
-    "opened": "Anda sudah membuka harta karun ini."
+    "opened": "Anda sudah membuka harta karun ini.",
+    "hintReady": "Tiada apa-apa di sini. Kini ada petunjuk pada Peta anda."
   },
   "prompt": {
     "vaultDoor": "Masuk ke bilik harta",

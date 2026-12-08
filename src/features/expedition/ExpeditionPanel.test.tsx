@@ -56,7 +56,8 @@ describe('ExpeditionPanel', () => {
     serve(expedition({ found: [1, 2, 3, 4, 5], clue: null, complete: true, can_open_vault: true }))
     useGame.setState({ expedition: true })
     show()
-    expect(await screen.findByText('All five fragments! A door has appeared on Greenhaven.')).toBeTruthy()
+    // Review finding: the door is at the far north edge of a big island, so the Map names where (Lereng Batu, the northern hillside).
+    expect(await screen.findByText("All five fragments! A door has opened in Lereng Batu, on Greenhaven's northern hillside.")).toBeTruthy()
     expect(screen.getByText('Fragments 5 / 5')).toBeTruthy()
   })
 

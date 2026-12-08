@@ -6,11 +6,11 @@ import { buttonClasses } from '../../components/ui'
 import { useGame } from '../../game/store'
 import { usePlace } from '../../game/placeStore'
 import { eventsKey } from '../events/eventsApi'
-import { digHere, expeditionKey, useExpedition } from './expeditionApi'
+import { digHere, expeditionKey, useExpedition, type Expedition } from './expeditionApi'
 
 /** Dig, on the current clue's island only. The server checks the tile; a wrong dig never says how near it was. */
 export function DigButton({ uid }: { uid?: string }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
   const place = usePlace((s) => s.place)
   const paused = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.jetty || s.workbench || s.board || s.building || s.expedition))
@@ -37,6 +37,9 @@ export function DigButton({ uid }: { uid?: string }) {
       const r = await digHere(data.id, place, Math.floor(p.x), Math.floor(p.y))
       say(r.complete ? t('expedition.complete') : r.found ? t('expedition.found', { n: r.found_count }) : t('expedition.nothing'), r.found)
       await Promise.all([queryClient.invalidateQueries({ queryKey: expeditionKey(uid) }), queryClient.invalidateQueries({ queryKey: eventsKey(uid) })])
+      // The third miss unlocks the clue's hint on the server: tell the player it is waiting on the Map.
+      const hint = queryClient.getQueryData<Expedition>([...expeditionKey(uid), i18n.language])?.clue?.hint
+      if (!r.found && hint && !data.clue?.hint) say(t('expedition.hintReady'), false)
     } catch (e) {
       say(/Too fast/.test((e as { message?: string }).message ?? '') ? t('expedition.tooFast') : t('expedition.failed'), false)
     } finally {
@@ -44,8 +47,9 @@ export function DigButton({ uid }: { uid?: string }) {
     }
   }
 
+  // On the shortest phones the minimap reaches down the right-hand column, so Dig moves to its left.
   return (
-    <div className="pointer-events-none absolute end-5 bottom-28 z-10 flex flex-col items-end gap-2 short:end-3 short:bottom-[4.5rem]">
+    <div className="pointer-events-none absolute end-5 bottom-28 z-10 flex flex-col items-end gap-2 short:end-3 short:bottom-[4.5rem] tiny:end-[8.75rem]">
       {note && (
         <p key={note.seq} role="status" className={`max-w-[16rem] rounded-2xl border-2 bg-cream/95 px-3 py-1 text-sm font-bold ${note.ok ? 'border-grass-dark text-grass-dark' : 'border-wood text-wood-dark'}`}>
           {note.text}

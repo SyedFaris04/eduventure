@@ -17,7 +17,7 @@ import { useBuildings } from '../production/productionApi'
 import { readyToCollect } from '../../game/buildings'
 import type { PlotLook } from '../../world3d/ProductionBuildings'
 import { useIslandItems } from '../island/islandApi'
-import { isPrivatePlace } from '../../game/places'
+import { isMyIsland } from '../../game/places'
 import { useExpedition } from '../expedition/expeditionApi'
 
 // three.js and the models download only when the world opens.
@@ -55,10 +55,10 @@ function CurrentPlace({ hero, pet, returning }: { hero: Appearance; pet?: Pet | 
   const fest = useFestivals(uid).data
   // My island: the things this player has built there, or, when visiting a friend's island, theirs (read-only).
   const visiting = usePlace((s) => s.visiting)
-  const own = useIslandItems(isPrivatePlace(place) && !visiting ? uid : undefined).data
-  const island = visiting && isPrivatePlace(place) ? visiting.items : own
+  const own = useIslandItems(isMyIsland(place) && !visiting ? uid : undefined).data
+  const island = visiting && isMyIsland(place) ? visiting.items : own
   // Its production plots (decision #76): this player's own, with a bubble when one is worth collecting, or the owner's.
-  const mine = useBuildings(isPrivatePlace(place) && !visiting ? uid : undefined).data
+  const mine = useBuildings(isMyIsland(place) && !visiting ? uid : undefined).data
   const plots = useMemo<PlotLook[]>(
     () => (visiting ? (visiting.buildings ?? []).map((b) => ({ ...b, ready: false })) : (mine?.list ?? []).map((b) => ({ id: b.id, level: b.level, ready: readyToCollect(b) }))),
     [visiting, mine],

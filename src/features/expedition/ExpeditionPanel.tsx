@@ -14,7 +14,6 @@ export function ExpeditionButton({ uid }: { uid?: string }) {
     <button
       type="button"
       onClick={() => useGame.setState({ expedition: true })}
-      aria-label={t('expedition.open')}
       className="pointer-events-auto flex items-center gap-2 rounded-full border-2 border-path-dark bg-cream/95 px-3 py-1 text-xs font-bold text-wood-dark"
     >
       <MapIcon size={14} className="text-path-dark" aria-hidden />

@@ -2493,7 +2493,7 @@
     "dig": "挖掘",
     "nothing": "这里什么也没有。",
     "found": "你找到了地图碎片 {{n}}！",
-    "complete": "五块碎片都齐了！绿港出现了一扇门。",
+    "complete": "五块碎片都齐了！绿港村北面山坡上的 Lereng Batu 打开了一扇门。",
     "tooFast": "稍等一下再挖。",
     "continue": "继续",
     "pastFragments": "{{total}} 块碎片中找到 {{found}} 块",
@@ -2502,7 +2502,8 @@
     "hat": "探险家帽子",
     "wear": "戴上",
     "exhibit": "藏宝图已可放进你在我的岛上的博物馆。",
-    "opened": "你已经打开过这个宝藏了。"
+    "opened": "你已经打开过这个宝藏了。",
+    "hintReady": "这里什么也没有。你的地图上现在有提示了。"
   },
   "prompt": {
     "vaultDoor": "进入宝库",

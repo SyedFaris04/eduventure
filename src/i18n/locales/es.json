@@ -2493,7 +2493,7 @@
     "dig": "Cavar",
     "nothing": "Aquí no hay nada.",
     "found": "¡Encontraste el fragmento de mapa {{n}}!",
-    "complete": "¡Los cinco fragmentos! Ha aparecido una puerta en Greenhaven.",
+    "complete": "¡Los cinco fragmentos! Se ha abierto una puerta en Lereng Batu, en la ladera norte de Greenhaven.",
     "tooFast": "Espera un momento antes de volver a cavar.",
     "continue": "Continuar",
     "pastFragments": "{{found}} de {{total}} fragmentos",
@@ -2502,7 +2502,8 @@
     "hat": "Sombrero de explorador",
     "wear": "Ponértelo",
     "exhibit": "El Mapa del Tesoro está listo para tu museo en Mi isla.",
-    "opened": "Ya abriste este tesoro."
+    "opened": "Ya abriste este tesoro.",
+    "hintReady": "Aquí no hay nada. Ahora tienes una pista en tu Mapa."
   },
   "prompt": {
     "vaultDoor": "Entrar en la cámara",

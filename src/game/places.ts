@@ -16,5 +16,7 @@ export const PLACES: Record<PlaceId, { built: boolean; private?: boolean; hidden
 }
 
 export const isPrivatePlace = (id: string) => Boolean(PLACES[id as PlaceId]?.private)
+/** The player's own island, where their builds and production plots stand (the vault is private too, but not this). */
+export const isMyIsland = (id: string) => id === 'my_island'
 
 export const BUILT_PLACES = (Object.keys(PLACES) as PlaceId[]).filter((p) => PLACES[p].built)

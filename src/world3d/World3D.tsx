@@ -37,7 +37,7 @@ import { THEMES } from './themes'
 import { windGust, windTime } from './wind'
 import { Lively } from './Lively'
 import { SlashChips } from './SlashChips'
-import { isPrivatePlace } from '../game/places'
+import { isMyIsland, isPrivatePlace } from '../game/places'
 import { IslandItems } from './IslandItems'
 import { blockedTiles, type Placed } from '../features/island/rules'
 import { BuildGhost } from './BuildGhost'
@@ -423,7 +423,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       <Props map={map} shadows={level !== 'low'} />
       <HarvestNodes map={map} regrowing={regrowing} built={built} shadows={level !== 'low'} />
       {island.length > 0 && <IslandItems items={island} shadows={level !== 'low'} />}
-      {isPrivatePlace(map.id) && <BuildGhost items={island} />}
+      {isMyIsland(map.id) && <BuildGhost items={island} />}
       <ProductionBuildings map={map} plots={plots} reduced={reduced} />
       {!reduced && <SlashChips />}
       {!reduced && <DefeatBurst />}

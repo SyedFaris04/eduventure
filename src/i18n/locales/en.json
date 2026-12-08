@@ -2493,7 +2493,7 @@
     "dig": "Dig",
     "nothing": "Nothing here.",
     "found": "You found map fragment {{n}}!",
-    "complete": "All five fragments! A door has appeared on Greenhaven.",
+    "complete": "All five fragments! A door has opened in Lereng Batu, on Greenhaven's northern hillside.",
     "tooFast": "Wait a moment before digging again.",
     "continue": "Continue",
     "pastFragments": "{{found}} of {{total}} fragments",
@@ -2502,7 +2502,8 @@
     "hat": "Explorer's hat",
     "wear": "Wear it",
     "exhibit": "The Treasure Map is ready for your museum on My island.",
-    "opened": "You've already opened this treasure."
+    "opened": "You've already opened this treasure.",
+    "hintReady": "Nothing here. There's a hint on your Map now."
   },
   "prompt": {
     "vaultDoor": "Enter the vault",

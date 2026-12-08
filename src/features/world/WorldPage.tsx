@@ -45,7 +45,7 @@ import { CraftPanel } from '../harvest/CraftPanel'
 import { ProductionPanel } from '../production/ProductionPanel'
 import { BoardPanel } from '../board/BoardPanel'
 import { BuildPanel } from '../island/BuildPanel'
-import { isPrivatePlace } from '../../game/places'
+import { isMyIsland } from '../../game/places'
 import { storySync, useStory, useStoryStore } from '../story/storyApi'
 import { QuestTracker } from '../story/QuestTracker'
 import { QuestReward } from '../story/QuestReward'
@@ -153,7 +153,7 @@ export function WorldPage() {
         <BossPanel />
         <Slasher />
         {/* A visitor can't build on a friend's island (decision #67); the server only ever lets players change their own. */}
-        {isPrivatePlace(place) && !visiting && <BuildPanel />}
+        {isMyIsland(place) && !visiting && <BuildPanel />}
         <VisitBanner />
         <ChestOpener />
         <CraftPanel />

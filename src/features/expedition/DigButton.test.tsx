@@ -65,4 +65,24 @@ describe('DigButton', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Dig' }))
     expect(await screen.findByText('Wait a moment before digging again.')).toBeTruthy()
   })
+
+  // Review finding: after three misses the server unlocks the hint, but nothing told the player it was there.
+  it('says when a miss has unlocked the hint on the Map', async () => {
+    let misses = 0
+    state.rpc.mockImplementation(async (name: string) => {
+      if (name === 'dig') return (misses++, { data: { found: false, found_count: 1, complete: false }, error: null })
+      if (name === 'my_expedition') return { data: { ...onScience, clue: { ...onScience.clue!, hint: misses >= 3 ? 'Look by the trees' : null } }, error: null }
+      return { data: null, error: null }
+    })
+    usePlace.setState({ place: 'science_island' })
+    useGame.setState({ player: { x: 10.5, y: 7.5 } })
+    show()
+    for (let i = 1; i <= 3; i++) {
+      fireEvent.click(await screen.findByRole('button', { name: 'Dig' }))
+      await waitFor(() => expect(misses).toBe(i))
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Dig' })).toBeEnabled())
+      if (i < 3) expect(screen.getByRole('status').textContent).toBe('Nothing here.')
+    }
+    expect(await screen.findByText("Nothing here. There's a hint on your Map now.")).toBeTruthy()
+  })
 })
