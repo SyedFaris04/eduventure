@@ -27,6 +27,7 @@ const threeOfUs = (): MyParty => ({
   party: {
     id: 'party-1',
     can_say: true,
+    fight: null,
     members: [
       member({ public_id: 'p-me', name: 'Me', leader: true, you: true }),
       member({ public_id: 'p-hafiz', name: 'Hafiz', place: 'science_island' }),

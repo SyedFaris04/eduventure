@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../../services/supabase'
 import type { Appearance } from '../character/appearance'
+import type { BossId } from '../../game/map'
 import { partyWhere } from './partyWhere'
 
 /** Parties (decision #95): every rule is checked on the server; this is what the client sees. */
@@ -9,8 +10,10 @@ export type PartyLineKey = (typeof PARTY_LINES)[number]
 export type PartyMember = { public_id: string; name: string | null; appearance: Appearance; leader: boolean; online: boolean; place: string | null; slot: number | null; you: boolean }
 export type PartyLine = { public_id: string; name: string | null; line: PartyLineKey; at: string }
 export type PartyInvite = { invite_id: string; from: { public_id: string; name: string | null }; expires_at: string }
+/** The party's team boss fight while it is forming or running (decision #95). */
+export type PartyFight = { id: string; boss_id: BossId; status: 'forming' | 'active'; forming_until: string; joined: boolean; leader: boolean }
 export type MyParty = {
-  party: { id: string; can_say: boolean; members: PartyMember[]; lines: PartyLine[] } | null
+  party: { id: string; can_say: boolean; fight: PartyFight | null; members: PartyMember[]; lines: PartyLine[] } | null
   invites: PartyInvite[]
 }
 

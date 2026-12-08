@@ -112,7 +112,7 @@ export function Joystick() {
 export function InteractButton() {
   const { t } = useTranslation()
   const prompt = useGame((s) => s.prompt)
-  const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.workbench || s.board || s.building || s.vault || s.doorFade))
+  const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.coop || s.workbench || s.board || s.building || s.vault || s.doorFade))
   const customising = useGame((s) => s.customising)
   const spot = useSpot('action')
   if ((!prompt || busy) && !customising) return null

@@ -63,7 +63,7 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('team boss fights
   let third: SupabaseClient
   let admin: SupabaseClient
   const ids: string[] = []
-  let pubLead: string, pubPal: string
+  let pubPal: string
   let fight: string
   const xpBefore: Record<string, number> = {}
 
@@ -82,7 +82,7 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('team boss fights
     await befriend(lead, pal)
     await befriend(lead, third)
     await befriend(pal, third)
-    ;[pubLead, pubPal] = await Promise.all([pubOf(lead), pubOf(pal)])
+    pubPal = await pubOf(pal)
     for (const c of [pal, third]) {
       await lead.rpc('invite_to_party', { p_public_id: await pubOf(c) })
       const inv = ((await c.rpc('my_party')).data as { invites: { invite_id: string }[] }).invites[0]

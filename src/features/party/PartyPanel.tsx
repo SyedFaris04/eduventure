@@ -22,7 +22,7 @@ export function PartyPanel({ party, onClose }: { party: Party; onClose: () => vo
   const [error, setError] = useState<string | null>(null)
   const someone = t('friends.someone')
   const here = usePlace((s) => s.place)
-  const fighting = useGame((s) => Boolean(s.battle || s.boss))
+  const fighting = useGame((s) => Boolean(s.battle || s.boss || s.coop))
   const leader = leaderOf(party)
   // Sailing to the leader's island (as the jetty sails); a place the party can't see (My island, a building) can't be followed.
   const goToLeader = () => {

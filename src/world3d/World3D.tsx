@@ -408,7 +408,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
   useEffect(() => setPartyWhere(roomPlace, roomSlot), [roomPlace, roomSlot])
   useEffect(() => () => setPartyWhere(null, null), [])
   // A battle panel covers the world (except while the defeat cutscene plays on it), and so does the turn-your-phone screen.
-  const covered = useGame((s) => Boolean((s.battle && !s.finisher) || s.boss || s.upright))
+  const covered = useGame((s) => Boolean((s.battle && !s.finisher) || s.boss || s.coop || s.upright))
   const level = useQuality(qualityLevel)
   const reduced = useMemo(reducedMotion, [])
   useEffect(preloadProps, [])

@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { backAction, type BackState } from './backButton'
 
-const idle: BackState = { battle: null, boss: null, playerCard: null, settings: false, customising: false, board: false, workbench: false, building: null, jetty: false, dialogue: null }
+const idle: BackState = { battle: null, boss: null, coop: null, playerCard: null, settings: false, customising: false, board: false, workbench: false, building: null, jetty: false, dialogue: null }
 
 describe('Android back button', () => {
   it('does nothing during a battle or boss fight, so a question cannot be skipped', () => {
     expect(backAction({ ...idle, battle: { monsterId: 'm1' } as never, settings: true }, '/world')).toBe('ignore')
     expect(backAction({ ...idle, boss: 'b1' as never }, '/world')).toBe('ignore')
+    expect(backAction({ ...idle, coop: 'f1' }, '/world')).toBe('ignore')
   })
 
   it('closes the top panel first', () => {

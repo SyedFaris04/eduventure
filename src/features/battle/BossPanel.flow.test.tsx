@@ -9,6 +9,7 @@ vi.mock('../character/useCharacter', () => ({ useProgression: () => progression.
 vi.mock('./BattlePanel', async (orig) => ({ ...(await orig<object>()), useProgressRefresh: () => ({ setTotals: () => undefined, refreshAll: async () => undefined }) }))
 const startBoss = vi.hoisted(() => vi.fn())
 vi.mock('./battleApi', async (orig) => ({ ...(await orig<object>()), startBoss }))
+vi.mock('../party/partyApi', async (orig) => ({ ...(await orig<object>()), useMyParty: () => ({ data: undefined, isLoading: false }) }))
 
 const { BossPanel } = await import('./BossPanel')
 
