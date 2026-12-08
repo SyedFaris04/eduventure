@@ -9,6 +9,9 @@ declare
   v_fails text[] := '{}';
   v_msg text;
   v_t text;
+  v_real uuid;
+  v_band text;
+  v_j jsonb;
 begin
   select x.id into u from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1;
 
@@ -85,6 +88,63 @@ begin
     get stacked diagnostics v_msg = message_text;
     if v_msg <> 'Another expedition is on then' then v_fails := v_fails || ('overlap: ' || v_msg); end if;
   end;
+
+  -- The report counts each age group's real players: started, finished (vault opened), came back (2+ days).
+  select x.id into v_real from auth.users x join public.profiles p on p.id = x.id
+    where coalesce(x.raw_user_meta_data ->> 'test', '') <> 'true' order by x.created_at limit 1;
+  v_band := coalesce(nullif(public.age_band_for((select birth_year from public.profiles where id = v_real)), 'unknown'), 'under13');
+  insert into public.events (id, kind, expedition, name_en, name_ms, description_en, description_ms, starts_at, ends_at, published_at)
+    values ('test_ok_rep', 'expedition', 'lost_treasure', 'R', 'R', 'r', 'r', now() - interval '3 days', now() + interval '1 day', now());
+  insert into public.expedition_finds (event_id, user_id, idx) values ('test_ok_rep', v_real, 1);
+  insert into public.expedition_players (event_id, user_id, dig_days) values ('test_ok_rep', v_real, array[current_date - 1, current_date]);
+  insert into public.event_rewards (event_id, user_id, xp, gold, item) values ('test_ok_rep', v_real, 0, 0, null);
+  select b into v_j from jsonb_array_elements(public.admin_event_report('test_ok_rep') -> 'bands') b where b ->> 'band' = v_band;
+  if v_j is distinct from jsonb_build_object('band', v_band, 'started', 1, 'finished', 1, 'returned', 1) then
+    v_fails := v_fails || ('report: ' || coalesce(v_j::text, 'no band'));
+  end if;
+
+  -- The vault stays open 7 days after the end; digging stops at the end.
+  perform set_config('request.jwt.claims', json_build_object('sub', u, 'role', 'authenticated')::text, true);
+  insert into public.events (id, kind, expedition, name_en, name_ms, description_en, description_ms, starts_at, ends_at, published_at, test_only)
+    values ('test_ok_win', 'expedition', 'lost_treasure', 'W', 'W', 'w', 'w', now() - interval '20 days', now() - interval '8 days', now() - interval '21 days', true);
+  insert into public.expedition_finds (event_id, user_id, idx) select 'test_ok_win', u, i from generate_series(1, 5) i;
+  begin
+    perform public.open_vault('test_ok_win');
+    v_fails := v_fails || 'vault opened 8 days after the end'::text;
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg <> 'This expedition is over' then v_fails := v_fails || ('vault after 8 days: ' || v_msg); end if;
+  end;
+  update public.events set ends_at = now() - interval '2 days' where id = 'test_ok_win';
+  if (public.open_vault('test_ok_win') ->> 'achievement') is distinct from 'treasure_seeker' then
+    v_fails := v_fails || 'vault shut 2 days after the end'::text;
+  end if;
+  begin
+    perform public.dig('test_ok_win', 'greenhaven', 17, 36);
+    v_fails := v_fails || 'dug after the end'::text;
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg <> 'This expedition isn''t on' then v_fails := v_fails || ('dig after the end: ' || v_msg); end if;
+  end;
+
+  -- A birthday mid-expedition changes the wording and keeps the fragments (Review Focus 4).
+  insert into public.events (id, kind, expedition, name_en, name_ms, description_en, description_ms, starts_at, ends_at, published_at, test_only)
+    values ('test_ok_bday', 'expedition', 'lost_treasure', 'B', 'B', 'b', 'b', now() - interval '60 days', now() + interval '1 day', now() - interval '61 days', true);
+  update public.profiles set birth_year = 2000 where id = u;
+  insert into public.expedition_finds (event_id, user_id, idx) values ('test_ok_bday', u, 1), ('test_ok_bday', u, 2);
+  update public.profiles set birth_year = 2011 where id = u;
+  v_j := public.my_expedition('en');
+  if v_j ->> 'id' is distinct from 'test_ok_bday' or v_j -> 'found' <> '[1, 2]'::jsonb
+     or v_j #>> '{clue,text}' is distinct from (select versions #>> '{teen,en}' from public.expedition_clues where expedition = 'lost_treasure' and idx = 3) then
+    v_fails := v_fails || ('birthday: ' || coalesce(v_j::text, 'null'));
+  end if;
+
+  -- A clue sent back to review while live still plays (Review Focus 2).
+  update public.expedition_clues set status = 'review' where expedition = 'lost_treasure' and idx = 3;
+  if public.my_expedition('en') #>> '{clue,text}' is null then v_fails := v_fails || 'clue in review: no text'::text; end if;
+  if (public.dig('test_ok_bday', 'mathematics_mountains', 22, 22) ->> 'found')::boolean is not true then
+    v_fails := v_fails || 'clue in review: dig found nothing'::text;
+  end if;
 
   raise exception 'expedition-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
 end $$;
