@@ -10,6 +10,7 @@ import { LessonReview } from './LessonReview'
 import { allowedActions, bulkReview, findDuplicates, reviewQuestion, useHistory, useMyRoles, useQuestionBank, type Action, type AdminQuestion, type Status } from './review'
 import { EventsAdmin } from './EventsAdmin'
 import { ExpeditionReview } from './ExpeditionReview'
+import { LoreReview } from './LoreReview'
 import { PlayerNumbers } from './PlayerNumbers'
 import { PlayerReports } from './PlayerReports'
 import { ReportedNotes } from './ReportedNotes'
@@ -129,6 +130,7 @@ export function AdminPage() {
       {isAdmin && <PlayerNumbers />}
       {isAdmin && <EventsAdmin />}
       {isReviewer && <ExpeditionReview isAdmin={isAdmin} />}
+      {isReviewer && <LoreReview isAdmin={isAdmin} />}
       {(isAdmin || isModerator) && <PlayerReports />}
       {(isAdmin || isModerator) && <ReportedNotes />}
       {(isAdmin || isModerator) && <FeedbackInbox />}
