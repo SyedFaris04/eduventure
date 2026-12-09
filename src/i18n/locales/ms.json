@@ -400,7 +400,12 @@
       "sparkler_wand": "Tongkat bunga api",
       "pet_bunting": "Kolar panji-panji",
       "kolam_shawl": "Selendang kolam",
-      "pet_marigold": "Kalungan bunga marigold"
+      "pet_marigold": "Kalungan bunga marigold",
+      "pet_charm_greenhaven": "Topi nelayan kecil",
+      "pet_charm_science": "Loket kanta pembesar",
+      "pet_charm_maths": "Manik sempoa",
+      "pet_charm_tech": "Ikat kepala antena",
+      "pet_charm_language": "Pena bulu pencerita"
     },
     "fromShop": "Dari kedai"
   },
@@ -2195,6 +2200,30 @@
     "better_together": {
       "name": "Lebih Baik Bersama",
       "how": "Menangi lawan bos berpasukan bersama parti anda."
+    },
+    "notebook_greenhaven": {
+      "name": "Buku Catatan Kampung Greenhaven",
+      "how": "Baca setiap halaman buku catatan penjelajah di Kampung Greenhaven."
+    },
+    "notebook_science": {
+      "name": "Buku Catatan Pulau Sains",
+      "how": "Baca setiap halaman buku catatan penjelajah di Pulau Sains."
+    },
+    "notebook_maths": {
+      "name": "Buku Catatan Pergunungan Matematik",
+      "how": "Baca setiap halaman buku catatan penjelajah di Pergunungan Matematik."
+    },
+    "notebook_tech": {
+      "name": "Buku Catatan Bandar Teknologi",
+      "how": "Baca setiap halaman buku catatan penjelajah di Bandar Teknologi."
+    },
+    "notebook_language": {
+      "name": "Buku Catatan Kerajaan Bahasa",
+      "how": "Baca setiap halaman buku catatan penjelajah di Kerajaan Bahasa."
+    },
+    "lore_keeper": {
+      "name": "Penjaga Hikayat",
+      "how": "Baca setiap halaman kelima-lima buku catatan penjelajah."
     }
   },
   "visits": {

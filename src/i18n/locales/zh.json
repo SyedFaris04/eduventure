@@ -400,7 +400,12 @@
       "sparkler_wand": "仙女棒",
       "pet_bunting": "彩旗项圈",
       "kolam_shawl": "彩粉画披肩",
-      "pet_marigold": "万寿菊花环"
+      "pet_marigold": "万寿菊花环",
+      "pet_charm_greenhaven": "小渔夫帽",
+      "pet_charm_science": "放大镜吊坠",
+      "pet_charm_maths": "算盘珠",
+      "pet_charm_tech": "天线发箍",
+      "pet_charm_language": "讲故事人的羽毛笔"
     },
     "fromShop": "来自商店"
   },
@@ -2195,6 +2200,30 @@
     "better_together": {
       "name": "团结更强",
       "how": "和你的队伍一起赢得一场团队首领战。"
+    },
+    "notebook_greenhaven": {
+      "name": "绿港甘榜笔记",
+      "how": "读完绿港甘榜探险家笔记的每一页。"
+    },
+    "notebook_science": {
+      "name": "科学岛笔记",
+      "how": "读完科学岛探险家笔记的每一页。"
+    },
+    "notebook_maths": {
+      "name": "数学山脉笔记",
+      "how": "读完数学山脉探险家笔记的每一页。"
+    },
+    "notebook_tech": {
+      "name": "科技城笔记",
+      "how": "读完科技城探险家笔记的每一页。"
+    },
+    "notebook_language": {
+      "name": "语言王国笔记",
+      "how": "读完语言王国探险家笔记的每一页。"
+    },
+    "lore_keeper": {
+      "name": "传说守护者",
+      "how": "读完全部五本探险家笔记的每一页。"
     }
   },
   "visits": {

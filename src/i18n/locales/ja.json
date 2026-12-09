@@ -400,7 +400,12 @@
       "sparkler_wand": "スパークラーの杖",
       "pet_bunting": "旗飾りの首輪",
       "kolam_shawl": "コーラムのショール",
-      "pet_marigold": "マリーゴールドの花輪"
+      "pet_marigold": "マリーゴールドの花輪",
+      "pet_charm_greenhaven": "小さな漁師の帽子",
+      "pet_charm_science": "虫めがねのペンダント",
+      "pet_charm_maths": "そろばん玉",
+      "pet_charm_tech": "アンテナカチューシャ",
+      "pet_charm_language": "語り部の羽ペン"
     },
     "fromShop": "ショップのアイテム"
   },
@@ -2195,6 +2200,30 @@
     "better_together": {
       "name": "いっしょならもっと強い",
       "how": "パーティーでチームのボス戦に勝とう。"
+    },
+    "notebook_greenhaven": {
+      "name": "グリーンヘイブン・カンポンのノート",
+      "how": "グリーンヘイブン・カンポンにある探検家のノートを全ページ読もう。"
+    },
+    "notebook_science": {
+      "name": "サイエンス島のノート",
+      "how": "サイエンス島にある探検家のノートを全ページ読もう。"
+    },
+    "notebook_maths": {
+      "name": "数学山脈のノート",
+      "how": "数学山脈にある探検家のノートを全ページ読もう。"
+    },
+    "notebook_tech": {
+      "name": "テクノロジーシティのノート",
+      "how": "テクノロジーシティにある探検家のノートを全ページ読もう。"
+    },
+    "notebook_language": {
+      "name": "ことばの王国のノート",
+      "how": "ことばの王国にある探検家のノートを全ページ読もう。"
+    },
+    "lore_keeper": {
+      "name": "伝承の守り手",
+      "how": "5冊すべての探検家のノートを全ページ読もう。"
     }
   },
   "visits": {

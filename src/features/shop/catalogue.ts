@@ -45,6 +45,12 @@ export const CATALOGUE = [
   { id: 'pet_marigold', slot: 'pet_neck', rarity: 'common', price: 1, festival: 'deepavali', tokens: 20 },
   // Event rewards (decision #94): given by an event, never sold (the price is a placeholder the shop refuses).
   { id: 'explorer_hat', slot: 'accessory', rarity: 'rare', price: 1, reward: true },
+  // Notebook rewards (decision #96): page 3 of each explorer's notebook gives its island's pet charm; never sold.
+  { id: 'pet_charm_greenhaven', slot: 'pet_hat', rarity: 'rare', price: 1, reward: true },
+  { id: 'pet_charm_science', slot: 'pet_neck', rarity: 'rare', price: 1, reward: true },
+  { id: 'pet_charm_maths', slot: 'pet_neck', rarity: 'rare', price: 1, reward: true },
+  { id: 'pet_charm_tech', slot: 'pet_hat', rarity: 'rare', price: 1, reward: true },
+  { id: 'pet_charm_language', slot: 'pet_hat', rarity: 'rare', price: 1, reward: true },
 ] as const
 
 export type ShopItem = (typeof CATALOGUE)[number]

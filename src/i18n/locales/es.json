@@ -400,7 +400,12 @@
       "sparkler_wand": "Varita de bengala",
       "pet_bunting": "Collar de banderines",
       "kolam_shawl": "Chal de kolam",
-      "pet_marigold": "Guirnalda de caléndulas"
+      "pet_marigold": "Guirnalda de caléndulas",
+      "pet_charm_greenhaven": "Sombrero de pescador",
+      "pet_charm_science": "Colgante de lupa",
+      "pet_charm_maths": "Cuentas de ábaco",
+      "pet_charm_tech": "Diadema con antena",
+      "pet_charm_language": "Pluma de cuentacuentos"
     },
     "fromShop": "De la tienda"
   },
@@ -2195,6 +2200,30 @@
     "better_together": {
       "name": "Mejor juntos",
       "how": "Gana una pelea de jefe en equipo con tu grupo."
+    },
+    "notebook_greenhaven": {
+      "name": "Cuaderno de Kampung Greenhaven",
+      "how": "Lee todas las páginas del cuaderno del explorador en Kampung Greenhaven."
+    },
+    "notebook_science": {
+      "name": "Cuaderno de Isla de las Ciencias",
+      "how": "Lee todas las páginas del cuaderno del explorador en Isla de las Ciencias."
+    },
+    "notebook_maths": {
+      "name": "Cuaderno de Montañas de las Matemáticas",
+      "how": "Lee todas las páginas del cuaderno del explorador en Montañas de las Matemáticas."
+    },
+    "notebook_tech": {
+      "name": "Cuaderno de Ciudad Tecnológica",
+      "how": "Lee todas las páginas del cuaderno del explorador en Ciudad Tecnológica."
+    },
+    "notebook_language": {
+      "name": "Cuaderno de Reino de los Idiomas",
+      "how": "Lee todas las páginas del cuaderno del explorador en Reino de los Idiomas."
+    },
+    "lore_keeper": {
+      "name": "Guardián de historias",
+      "how": "Lee todas las páginas de los cinco cuadernos de explorador."
     }
   },
   "visits": {

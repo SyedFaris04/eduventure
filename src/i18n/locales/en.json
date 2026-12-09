@@ -400,7 +400,12 @@
       "sparkler_wand": "Sparkler wand",
       "pet_bunting": "Bunting collar",
       "kolam_shawl": "Kolam shawl",
-      "pet_marigold": "Marigold garland"
+      "pet_marigold": "Marigold garland",
+      "pet_charm_greenhaven": "Little fisher's hat",
+      "pet_charm_science": "Magnifier pendant",
+      "pet_charm_maths": "Abacus beads",
+      "pet_charm_tech": "Antenna band",
+      "pet_charm_language": "Storyteller's quill"
     },
     "fromShop": "From the shop"
   },
@@ -2195,6 +2200,30 @@
     "better_together": {
       "name": "Better Together",
       "how": "Win a team boss fight with your party."
+    },
+    "notebook_greenhaven": {
+      "name": "Greenhaven Kampung Notebook",
+      "how": "Read every page of the explorer's notebook on Greenhaven Kampung."
+    },
+    "notebook_science": {
+      "name": "Science Island Notebook",
+      "how": "Read every page of the explorer's notebook on Science Island."
+    },
+    "notebook_maths": {
+      "name": "Mathematics Mountains Notebook",
+      "how": "Read every page of the explorer's notebook on Mathematics Mountains."
+    },
+    "notebook_tech": {
+      "name": "Technology City Notebook",
+      "how": "Read every page of the explorer's notebook on Technology City."
+    },
+    "notebook_language": {
+      "name": "Language Kingdom Notebook",
+      "how": "Read every page of the explorer's notebook on Language Kingdom."
+    },
+    "lore_keeper": {
+      "name": "Lore Keeper",
+      "how": "Read every page of all five explorer's notebooks."
     }
   },
   "visits": {
