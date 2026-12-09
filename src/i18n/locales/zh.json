@@ -1563,7 +1563,12 @@
       "crystal_microscope": "水晶显微镜",
       "mini_robot": "迷你机器人",
       "language_scroll": "古老的语言卷轴",
-      "treasure_map": "失落的藏宝图"
+      "treasure_map": "失落的藏宝图",
+      "keepsake_greenhaven": "舢板模型",
+      "keepsake_science": "大王花",
+      "keepsake_maths": "石算盘",
+      "keepsake_tech": "小无线电塔",
+      "keepsake_language": "词语树"
     },
     "heroInTheWay": "先让开一点：它会压到你！",
     "needBoss": "打败{{name}}",

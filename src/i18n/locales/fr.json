@@ -1563,7 +1563,12 @@
       "crystal_microscope": "Microscope de cristal",
       "mini_robot": "Mini robot",
       "language_scroll": "Parchemin des langues anciennes",
-      "treasure_map": "Carte du trésor perdu"
+      "treasure_map": "Carte du trésor perdu",
+      "keepsake_greenhaven": "Sampan miniature",
+      "keepsake_science": "Fleur de rafflésie",
+      "keepsake_maths": "Boulier de pierre",
+      "keepsake_tech": "Petite tour radio",
+      "keepsake_language": "Arbre à mots"
     },
     "heroInTheWay": "Pousse-toi d’abord : ça tomberait sur toi !",
     "needBoss": "Bats {{name}}",

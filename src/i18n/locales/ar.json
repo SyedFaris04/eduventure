@@ -1563,7 +1563,12 @@
       "crystal_microscope": "المجهر البلّوري",
       "mini_robot": "الروبوت الصغير",
       "language_scroll": "لفافة اللغات القديمة",
-      "treasure_map": "خريطة الكنز المفقود"
+      "treasure_map": "خريطة الكنز المفقود",
+      "keepsake_greenhaven": "نموذج قارب سامبان",
+      "keepsake_science": "زهرة الرافليسيا",
+      "keepsake_maths": "عدّاد حجري",
+      "keepsake_tech": "برج راديو صغير",
+      "keepsake_language": "شجرة الكلمات"
     },
     "heroInTheWay": "ابتعد قليلًا أولًا: ستقع عليك!",
     "needBoss": "اهزم {{name}}",

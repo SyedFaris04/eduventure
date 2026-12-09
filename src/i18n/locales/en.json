@@ -1563,7 +1563,12 @@
       "crystal_microscope": "Crystal Microscope",
       "mini_robot": "Mini Robot",
       "language_scroll": "Ancient Language Scroll",
-      "treasure_map": "Lost Treasure Map"
+      "treasure_map": "Lost Treasure Map",
+      "keepsake_greenhaven": "Model sampan",
+      "keepsake_science": "Rafflesia bloom",
+      "keepsake_maths": "Stone abacus",
+      "keepsake_tech": "Little radio tower",
+      "keepsake_language": "Word tree"
     },
     "heroInTheWay": "Step aside first: it would land on you!",
     "needBoss": "Beat {{name}}",

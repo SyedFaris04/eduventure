@@ -1563,7 +1563,12 @@
       "crystal_microscope": "Microscopio de cristal",
       "mini_robot": "Mini robot",
       "language_scroll": "Pergamino de lenguas antiguas",
-      "treasure_map": "Mapa del tesoro perdido"
+      "treasure_map": "Mapa del tesoro perdido",
+      "keepsake_greenhaven": "Sampán en miniatura",
+      "keepsake_science": "Flor de rafflesia",
+      "keepsake_maths": "Ábaco de piedra",
+      "keepsake_tech": "Torre de radio pequeña",
+      "keepsake_language": "Árbol de palabras"
     },
     "heroInTheWay": "¡Apártate primero: caería encima de ti!",
     "needBoss": "Vence a {{name}}",

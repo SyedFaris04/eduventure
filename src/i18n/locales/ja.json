@@ -1563,7 +1563,12 @@
       "crystal_microscope": "クリスタル顕微鏡",
       "mini_robot": "ミニロボット",
       "language_scroll": "古代の言葉の巻物",
-      "treasure_map": "失われた宝の地図"
+      "treasure_map": "失われた宝の地図",
+      "keepsake_greenhaven": "サンパンの模型",
+      "keepsake_science": "ラフレシアの花",
+      "keepsake_maths": "石のそろばん",
+      "keepsake_tech": "小さな電波塔",
+      "keepsake_language": "ことばの木"
     },
     "heroInTheWay": "先によけてね。きみの上に置かれちゃう！",
     "needBoss": "{{name}}をたおす",
