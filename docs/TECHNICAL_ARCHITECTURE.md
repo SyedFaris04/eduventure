@@ -139,8 +139,9 @@ Challenges made in `/admin` and the festivals, in one `events` table (decision #
   returns `events` (who played, took part and finished per festival, challenge or Lost Treasure in the shown days),
   `days[].level_ups` and `frame_rates`.
 - Two daily totals tables, never readable by players and holding no player id: `level_ups` (filled by the
-  `topic_mastery_level_up` trigger through `mastery_level`) and `frame_rates` (filled by `note_frame_rate`, with
-  `frame_rate_noted` for its 5-minute limit). `is_real_player` is the shared "real player" check.
+  `topic_mastery_level_up` trigger through `mastery_level`, counting the first time a topic reaches a level, kept
+  in `topic_mastery.peak_level`) and `frame_rates` (filled by `note_frame_rate`, with `frame_rate_noted` for its
+  limit of 3 readings per player per Malaysia day). `is_real_player` is the shared "real player" check.
 - In the app, `src/world3d/frameRate.ts` samples frame times beside Auto quality in the world loop and sends one
   reading per graphics level a visit; a failed send is dropped.
 

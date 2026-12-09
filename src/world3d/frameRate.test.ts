@@ -54,6 +54,11 @@ describe('frame-rate readings (decision #98)', () => {
     expect(feed(s, 20_100, 16.7, 'normal')).toEqual([{ quality: 'normal', fps: 60 }])
   })
 
+  it('a very slow phone (3 frames a second) is still read', () => {
+    const s = createFrameRateSampler()
+    expect(feed(s, 50_400, 333, 'low')).toEqual([{ quality: 'low', fps: 3 }])
+  })
+
   it('device kinds', () => {
     screenAs(true, 390, 844)
     expect(deviceKind()).toBe('phone')

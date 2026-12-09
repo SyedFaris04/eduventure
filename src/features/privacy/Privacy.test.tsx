@@ -44,7 +44,7 @@ describe('Privacy page', () => {
     expect(screen.getByText(/weekly points on the leaderboard/)).toBeTruthy()
     expect(screen.getByText(/pass through a Cloudflare server/)).toBeTruthy()
     expect(screen.getAllByText(/totals that never name anyone/).length).toBeGreaterThan(0)
-    expect(screen.getByText(/How smoothly the 3D world runs/)).toBeTruthy()
+    expect(screen.getByText(/How smoothly the 3D world runs.*whether you play on the web or in the Android app/)).toBeTruthy()
     expect(screen.getByText(/While you are in a party, its members see which island you are on/)).toBeTruthy()
   })
 })

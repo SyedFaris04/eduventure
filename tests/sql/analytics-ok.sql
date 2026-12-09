@@ -83,6 +83,13 @@ begin
     into v_after from public.level_ups where day = v_day;
   if v_after is distinct from v_before then v_fails := v_fails || 'into learning not counted'::text; end if;
 
+  -- Topic a fell back to Learning; rising to Improving again isn't a new gain (a level counts the first time only).
+  update public.topic_mastery set attempts = 6, mastery = 0.62 where user_id = u1 and topic = 'zz analytics a';
+  select array[coalesce(sum(n) filter (where level = 'improving'), 0), coalesce(sum(n) filter (where level = 'confident'), 0),
+               coalesce(sum(n) filter (where level = 'mastered'), 0)]::int[]
+    into v_after from public.level_ups where day = v_day;
+  if v_after is distinct from v_before then v_fails := v_fails || 'rise again not counted'::text; end if;
+
   -- Exploring straight to Confident counts once, for the level reached.
   insert into public.topic_mastery (user_id, subject_id, topic, attempts, correct, mastery, strength_days)
   values (u1, 'science', 'zz analytics c', 2, 2, 0.75, 3);
@@ -110,9 +117,13 @@ begin
     v_fails := v_fails || 'reading stored'::text;
   end if;
 
+  -- At most 3 readings a player a Malaysia day (the most one visit sends: one per graphics level); a 4th is dropped.
   select coalesce(sum(n), 0) into v_n from public.frame_rates where day = v_day;
-  perform public.note_frame_rate('web', 'phone', 'low', 25);
-  if (select coalesce(sum(n), 0) from public.frame_rates where day = v_day) <> v_n then v_fails := v_fails || '5 minutes'::text; end if;
+  perform public.note_frame_rate('web', 'phone', 'normal', 50);
+  perform public.note_frame_rate('web', 'phone', 'high', 50);
+  if (select coalesce(sum(n), 0) from public.frame_rates where day = v_day) <> v_n + 2 then v_fails := v_fails || '3 a day'::text; end if;
+  perform public.note_frame_rate('web', 'phone', 'high', 50);
+  if (select coalesce(sum(n), 0) from public.frame_rates where day = v_day) <> v_n + 2 then v_fails := v_fails || '4th dropped'::text; end if;
 
   for c in select * from (values (19, 'under_20'), (30, '30_44'), (45, '45_plus'), (999, '45_plus')) v(fps, band) loop
     delete from public.frame_rate_noted where user_id = u1;

@@ -151,3 +151,12 @@ Option A of three (the owner said "proceed" to my pick):
 
 The exact SQL; how festival missions are matched to a festival's dates; the sections' layout; where in the world loop
 the sampler hooks in (beside `sampleAutoQuality`).
+
+## Changed after the final review
+
+- **Level-ups:** a topic counts the first time it reaches a level (`topic_mastery.peak_level`), so a topic that falls
+  back and rises again near 60% isn't counted as progress over and over.
+- **Frame rates:** at most 3 readings per player per Malaysia day, instead of one per 5 minutes. The 5-minute rule
+  dropped the reading for the level Auto settled on, and still allowed 288 a day. A pause is a frame over 1 second
+  (as Auto quality's), not 250 ms, so the slowest phones are still read.
+- **Privacy line:** it also says whether play is on the web or in the Android app.

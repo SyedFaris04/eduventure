@@ -8,9 +8,10 @@ export type FrameReading = { platform: 'web' | 'android'; device: 'phone' | 'tab
 /**
  * Averages frames over `windowMs` of play at one graphics level, after `warmupMs` of play while the world settles.
  * A frame longer than `maxGapMs` (a hidden tab, a locked phone, the world paused under a battle) isn't play and is
- * left out. A level change starts the window again, and each level is read once.
+ * left out: over a second, as Auto quality's pause, so even a phone drawing 2 or 3 frames a second is still read.
+ * A level change starts the window again, and each level is read once.
  */
-export function createFrameRateSampler({ warmupMs = 20_000, windowMs = 30_000, maxGapMs = 250 } = {}) {
+export function createFrameRateSampler({ warmupMs = 20_000, windowMs = 30_000, maxGapMs = 1000 } = {}) {
   let warm = 0
   const read = new Set<QualityLevel>()
   let win: { level: QualityLevel; frames: number; ms: number } | null = null

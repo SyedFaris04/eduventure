@@ -34,7 +34,7 @@ const en: PrivacyText = {
         'What you write or send: camp-board notes, messages to friends, reports about other players, players you block, and feedback.',
         'Messages to friends are deleted after 30 days. A reported message is kept with the report for moderators.',
         'Feedback also keeps the screen you were on, your device type and screen size, and the game version. It never keeps your name.',
-        'How smoothly the 3D world runs on your device: frames a second, the graphics setting, and whether it is a phone, tablet or computer. It is kept only as totals that never name anyone.',
+        'How smoothly the 3D world runs on your device: frames a second, the graphics setting, whether it is a phone, tablet or computer, and whether you play on the web or in the Android app. It is kept only as totals that never name anyone.',
       ],
     },
     {
@@ -100,7 +100,7 @@ const ms: PrivacyText = {
         'Apa yang anda tulis atau hantar: nota papan kem, mesej kepada kawan, laporan tentang pemain lain, pemain yang anda sekat, dan maklum balas.',
         'Mesej kepada kawan dipadam selepas 30 hari. Mesej yang dilaporkan disimpan bersama laporannya untuk moderator.',
         'Maklum balas juga menyimpan skrin yang anda buka, jenis peranti dan saiz skrin, serta versi permainan. Ia tidak pernah menyimpan nama anda.',
-        'Sejauh mana dunia 3D berjalan lancar pada peranti anda: bingkai sesaat, tetapan grafik, dan sama ada ia telefon, tablet atau komputer. Ia disimpan hanya sebagai jumlah yang tidak pernah menamakan sesiapa.',
+        'Sejauh mana dunia 3D berjalan lancar pada peranti anda: bingkai sesaat, tetapan grafik, sama ada ia telefon, tablet atau komputer, dan sama ada anda bermain di web atau dalam aplikasi Android. Ia disimpan hanya sebagai jumlah yang tidak pernah menamakan sesiapa.',
       ],
     },
     {
