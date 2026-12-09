@@ -2,6 +2,23 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Clean-up after Phases 6 and 7 (9 December 2026)
+
+Run on branch `cleanup-6-7`, one file at a time against the live project. `party` and `landscape` failed their first
+tries and passed on retry: `party` because of the intended new wording for a stranger (its expectation was updated),
+and `landscape` under load.
+
+| Check | Result |
+|---|---|
+| Unit tests | **859 passed**, 1 skipped |
+| Build, published site | **OK**, **`pages ok`** |
+| Server tests | **42 of 42 files, 267 tests passed** |
+| Browser tests, online | **19 of 19 files, 47 tests passed** (new: the HUD with a party, in `landscape.spec.ts`) |
+| Two-player browser tests | **2 passed** |
+| Offline and website | **6 passed** |
+| Security check | **`problems: 0`** |
+| SQL checks (lore, party, team fight, events, missions, focus) | **`ok=t`** each, with new party and team-fight cases |
+
 ## Phase 7: explorer's notebooks (9 December 2026)
 
 Every result below was run on 9 Dec 2026 on branch `phase7-lore`, against the live Supabase project. The server and

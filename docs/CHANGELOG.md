@@ -3,6 +3,25 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 9 December 2026: clean-up after Phases 6 and 7
+
+### Fixed
+- **Team boss fights:**
+  - an answer just after a teammate's winning hit no longer shows an error;
+  - "You're out" says why;
+  - "Fight alone" after nobody joined starts the solo fight at once;
+  - the level-up shows after a teammate's final hit;
+  - the join pop-up no longer appears before you've really arrived;
+  - Cancel at the last second no longer leaves the leader in the fight.
+- **Parties:**
+  - inviting someone who isn't your friend only says so;
+  - a blocked player's party lines disappear.
+- **Explorer's notebooks:**
+  - an open notebook closes when you leave the world;
+  - page turns are announced to screen readers;
+  - the page's language is marked;
+  - small wording fixes.
+
 ## 9 December 2026: Phase 7 (explorer's notebooks)
 
 ### Added
