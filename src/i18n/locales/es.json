@@ -2209,27 +2209,27 @@
     },
     "notebook_greenhaven": {
       "name": "Cuaderno de Kampung Greenhaven",
-      "how": "Lee todas las páginas del cuaderno del explorador en Kampung Greenhaven."
+      "how": "Abre todas las páginas del cuaderno del explorador en Kampung Greenhaven."
     },
     "notebook_science": {
       "name": "Cuaderno de Isla de las Ciencias",
-      "how": "Lee todas las páginas del cuaderno del explorador en Isla de las Ciencias."
+      "how": "Abre todas las páginas del cuaderno del explorador en Isla de las Ciencias."
     },
     "notebook_maths": {
       "name": "Cuaderno de Montañas de las Matemáticas",
-      "how": "Lee todas las páginas del cuaderno del explorador en Montañas de las Matemáticas."
+      "how": "Abre todas las páginas del cuaderno del explorador en Montañas de las Matemáticas."
     },
     "notebook_tech": {
       "name": "Cuaderno de Ciudad Tecnológica",
-      "how": "Lee todas las páginas del cuaderno del explorador en Ciudad Tecnológica."
+      "how": "Abre todas las páginas del cuaderno del explorador en Ciudad Tecnológica."
     },
     "notebook_language": {
       "name": "Cuaderno de Reino de los Idiomas",
-      "how": "Lee todas las páginas del cuaderno del explorador en Reino de los Idiomas."
+      "how": "Abre todas las páginas del cuaderno del explorador en Reino de los Idiomas."
     },
     "lore_keeper": {
       "name": "Guardián de historias",
-      "how": "Lee todas las páginas de los cinco cuadernos de explorador."
+      "how": "Abre todas las páginas de los cinco cuadernos de explorador."
     }
   },
   "visits": {

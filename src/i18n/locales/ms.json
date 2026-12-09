@@ -2209,27 +2209,27 @@
     },
     "notebook_greenhaven": {
       "name": "Buku Catatan Kampung Greenhaven",
-      "how": "Baca setiap halaman buku catatan penjelajah di Kampung Greenhaven."
+      "how": "Buka setiap halaman buku catatan penjelajah di Kampung Greenhaven."
     },
     "notebook_science": {
       "name": "Buku Catatan Pulau Sains",
-      "how": "Baca setiap halaman buku catatan penjelajah di Pulau Sains."
+      "how": "Buka setiap halaman buku catatan penjelajah di Pulau Sains."
     },
     "notebook_maths": {
       "name": "Buku Catatan Pergunungan Matematik",
-      "how": "Baca setiap halaman buku catatan penjelajah di Pergunungan Matematik."
+      "how": "Buka setiap halaman buku catatan penjelajah di Pergunungan Matematik."
     },
     "notebook_tech": {
       "name": "Buku Catatan Bandar Teknologi",
-      "how": "Baca setiap halaman buku catatan penjelajah di Bandar Teknologi."
+      "how": "Buka setiap halaman buku catatan penjelajah di Bandar Teknologi."
     },
     "notebook_language": {
       "name": "Buku Catatan Kerajaan Bahasa",
-      "how": "Baca setiap halaman buku catatan penjelajah di Kerajaan Bahasa."
+      "how": "Buka setiap halaman buku catatan penjelajah di Kerajaan Bahasa."
     },
     "lore_keeper": {
       "name": "Penjaga Hikayat",
-      "how": "Baca setiap halaman kelima-lima buku catatan penjelajah."
+      "how": "Buka setiap halaman kelima-lima buku catatan penjelajah."
     }
   },
   "visits": {

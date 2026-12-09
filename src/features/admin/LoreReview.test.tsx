@@ -7,7 +7,7 @@ vi.mock('../../services/supabase', () => ({ supabase: { rpc: state.rpc } }))
 const { LoreReview } = await import('./LoreReview')
 
 const page = (book: string, n: number, status = 'review') => ({
-  book, place: book, writer_en: 'Dr Wani', writer_ms: 'Dr Wani', book_title_en: "Dr Wani's Rainforest Notebook", book_title_ms: 'Buku Catatan Hutan Hujan Dr Wani',
+  book, place: book, writer_en: 'Dr Wani', writer_ms: 'Doktor Wani', book_title_en: "Dr Wani's Rainforest Notebook", book_title_ms: 'Buku Catatan Hutan Hujan Dr Wani',
   page: n, title_en: `Title ${n}`, title_ms: `Tajuk ${n}`, text_en: `English words ${n}`, text_ms: `Kata Melayu ${n}`,
   facts: [{ fact: `Fact ${n}`, source: `Source ${n}` }], licence: 'CC BY 4.0', status, reviewed_at: null,
 })
@@ -39,6 +39,7 @@ describe('LoreReview', () => {
     expect(second.getByText(/Source 2/)).toBeInTheDocument()
     expect(second.getByText('In review')).toBeInTheDocument()
     expect(within(items[0]).getByText('Published')).toBeInTheDocument()
+    expect(within(items[0]).getByText(/Doktor Wani/)).toBeInTheDocument() // page 1 carries the book's writer, in both languages
   })
 
   it('Publish publishes a page, and Back to review pulls a published one', async () => {

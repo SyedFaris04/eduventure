@@ -2209,27 +2209,27 @@
     },
     "notebook_greenhaven": {
       "name": "Greenhaven Kampung Notebook",
-      "how": "Read every page of the explorer's notebook on Greenhaven Kampung."
+      "how": "Open every page of the explorer's notebook on Greenhaven Kampung."
     },
     "notebook_science": {
       "name": "Science Island Notebook",
-      "how": "Read every page of the explorer's notebook on Science Island."
+      "how": "Open every page of the explorer's notebook on Science Island."
     },
     "notebook_maths": {
       "name": "Mathematics Mountains Notebook",
-      "how": "Read every page of the explorer's notebook on Mathematics Mountains."
+      "how": "Open every page of the explorer's notebook on Mathematics Mountains."
     },
     "notebook_tech": {
       "name": "Technology City Notebook",
-      "how": "Read every page of the explorer's notebook on Technology City."
+      "how": "Open every page of the explorer's notebook on Technology City."
     },
     "notebook_language": {
       "name": "Language Kingdom Notebook",
-      "how": "Read every page of the explorer's notebook on Language Kingdom."
+      "how": "Open every page of the explorer's notebook on Language Kingdom."
     },
     "lore_keeper": {
       "name": "Lore Keeper",
-      "how": "Read every page of all five explorer's notebooks."
+      "how": "Open every page of all five explorer's notebooks."
     }
   },
   "visits": {

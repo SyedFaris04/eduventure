@@ -9,7 +9,6 @@ type Options = {
   blocked: () => Set<string>
   /** The copy tried first (a party member joins the leader's copy). */
   firstSlot?: number
-  onSlot?: (slot: number) => void
 }
 
 const BACKOFF_S = [1, 2, 4, 8, 16, 30]
@@ -19,7 +18,7 @@ const LAST_SLOT = 49
 const FINAL = new Set([4002, 4003])
 
 /** One connection to the room server for a place: joins a room with space, reconnects with backoff, and keeps useRoom current. */
-export function startRoom({ url, place, token, WebSocketImpl = WebSocket, blocked, firstSlot = 0, onSlot }: Options): RoomClient {
+export function startRoom({ url, place, token, WebSocketImpl = WebSocket, blocked, firstSlot = 0 }: Options): RoomClient {
   let ws: WebSocket | null = null
   let slot = firstSlot
   let attempt = 0
@@ -47,7 +46,6 @@ export function startRoom({ url, place, token, WebSocketImpl = WebSocket, blocke
         attempt = 0
         const players = (m.players as OtherPlayer[]).filter((p) => !hidden(p.id))
         useRoom.setState({ status: 'online', you: m.you as string, visible: m.visible !== false, canEmote: m.can_emote !== false, slot, players: Object.fromEntries(players.map((p) => [p.id, p])), emotes: {} })
-        onSlot?.(slot)
         break
       }
       case 'join': {

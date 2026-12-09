@@ -50,7 +50,7 @@ describe("the explorer's notebooks", () => {
     api.rpc.mockImplementation(async (fn: string) => (fn === 'my_lore' || fn === 'find_lore_book' ? { data: api.state, error: null } : { data: null, error: null }))
     useGame.setState({ lore: null })
     usePlace.setState({ place: 'science_island', visiting: null })
-    useLoreToast.setState({ queue: [], seen: new Set() })
+    useLoreToast.setState({ uid: 'u', queue: [], seen: new Set() })
   })
   afterEach(async () => {
     cleanup()
@@ -147,6 +147,47 @@ describe("the explorer's notebooks", () => {
     act(() => useAchievementStore.setState({ queue: [] }))
     expect(within(await screen.findByRole('status')).getByText('Magnifier pendant for your pet!')).toBeTruthy()
     expect(useLoreToast.getState().queue).toHaveLength(1)
+  })
+
+  it('leaving the world closes the open notebook, so it does not reopen by itself on return', async () => {
+    useGame.setState({ lore: { x: 27, y: 6 } })
+    const view = wrap(<LoreStandPanel />)
+    await screen.findByRole('dialog', { name: "Dr Wani's Rainforest Notebook" })
+    view.unmount()
+    expect(useGame.getState().lore).toBeNull()
+  })
+
+  it("a slow first load of the notebooks can't overwrite the find", async () => {
+    const before = state([unfound('greenhaven'), unfound('science_island'), unfound('mathematics_mountains'), unfound('technology_city'), unfound('language_kingdom')])
+    api.rpc.mockImplementation(async (fn: string) =>
+      fn === 'my_lore' ? new Promise((r) => setTimeout(() => r({ data: before, error: null }), 150)) : fn === 'find_lore_book' ? { data: api.state, error: null } : { data: null, error: null },
+    )
+    useGame.setState({ lore: { x: 27, y: 6 } })
+    wrap(<LoreStandPanel />)
+    expect(await screen.findByRole('dialog', { name: "Dr Wani's Rainforest Notebook" })).toBeTruthy()
+    await act(() => new Promise((r) => setTimeout(r, 300)))
+    expect(screen.getByRole('dialog', { name: "Dr Wani's Rainforest Notebook" })).toBeTruthy()
+  })
+
+  it("a page says which language it is in, and turning pages is announced and keeps focus", async () => {
+    wrap(<LoreTab uid="u" />)
+    fireEvent.click(await screen.findByRole('button', { name: /Dr Wani's Rainforest Notebook/ }))
+    expect(screen.getByText('I set up my tent at Kem Sains today.').closest('[lang]')?.getAttribute('lang')).toBe('en')
+    expect(screen.getByText('Page 1 of 5').getAttribute('aria-live')).toBe('polite')
+    const next = screen.getByRole('button', { name: 'Next page' })
+    for (let i = 0; i < 4; i++) fireEvent.click(next)
+    expect(screen.getByText('Page 5 of 5')).toBeTruthy()
+    expect(next.hasAttribute('disabled')).toBe(false)
+    expect(next.getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(next)
+    expect(screen.getByText('Page 5 of 5')).toBeTruthy()
+  })
+
+  it('another account on the same device starts with no pages already told', async () => {
+    useLoreToast.setState({ uid: 'someone-else', queue: [], seen: new Set(['science_island:2']) })
+    api.state = state([unfound('greenhaven'), science([{}, { new: true }]), unfound('mathematics_mountains'), unfound('technology_city'), unfound('language_kingdom')])
+    render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}><LoreWatcher uid="u" /></QueryClientProvider>)
+    await waitFor(() => expect(useLoreToast.getState().queue).toHaveLength(1))
   })
 
   it('pages and a pet charm arriving together make one notice, shown once', async () => {
