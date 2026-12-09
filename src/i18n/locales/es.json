@@ -2521,6 +2521,13 @@
       "harvest": "Recolecta {{target}} veces",
       "lesson": "Termina {{target}} lecciones",
       "story_quest": "Termina {{target}} misiones de la historia"
+    },
+    "class": {
+      "title": "Reto de clase · {{class}}",
+      "classTotal": "Tu clase: {{n}} de {{target}}",
+      "helpers": "{{n}} compañeros han ayudado",
+      "mine": "Tus respuestas correctas: {{n}} (3 para compartir el premio)",
+      "claimAfter": "Un premio de clase por semana: reclama este a partir del {{date}}"
     }
   },
   "expedition": {

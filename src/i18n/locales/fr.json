@@ -2521,6 +2521,13 @@
       "harvest": "Récolte {{target}} fois",
       "lesson": "Termine {{target}} leçons",
       "story_quest": "Termine {{target}} quêtes de l'histoire"
+    },
+    "class": {
+      "title": "Défi de classe · {{class}}",
+      "classTotal": "Ta classe : {{n}} sur {{target}}",
+      "helpers": "{{n}} camarades ont aidé",
+      "mine": "Tes bonnes réponses : {{n}} (3 pour partager la récompense)",
+      "claimAfter": "Une récompense de classe par semaine : réclame celle-ci à partir du {{date}}"
     }
   },
   "expedition": {

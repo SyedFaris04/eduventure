@@ -2521,6 +2521,13 @@
       "harvest": "Harvest {{target}} times",
       "lesson": "Finish {{target}} lessons",
       "story_quest": "Finish {{target}} story quests"
+    },
+    "class": {
+      "title": "Class challenge · {{class}}",
+      "classTotal": "Your class: {{n}} of {{target}}",
+      "helpers": "{{n}} classmates have helped",
+      "mine": "Your right answers: {{n}} (3 to share the reward)",
+      "claimAfter": "One class reward a week: claim this one from {{date}}"
     }
   },
   "expedition": {

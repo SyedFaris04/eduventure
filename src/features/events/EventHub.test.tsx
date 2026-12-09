@@ -130,6 +130,41 @@ describe('EventHub', () => {
     expect(screen.getByText(/Until (3 Jan|Jan 3)/)).toBeInTheDocument()
   })
 
+  const classChallenge = (over: Partial<GameEvent> = {}): GameEvent =>
+    challenge({ id: 'class_abc', kind: 'class', class_name: '5 Bestari', name: 'Class challenge', description: 'A challenge from your teacher.',
+      objectives: [{ idx: 1, kind: 'answer_subject', subject: 'science', topic: null, island: null, target: 15, progress: 4, mine: 4 }], reward: { xp: 100, gold: 50, item: null }, ...over })
+
+  it("a class challenge: everyone's own goal, titled with the class", async () => {
+    state.events = { live: [classChallenge()], upcoming: [], past: [] }
+    serve()
+    show()
+    const card = (await screen.findByRole('heading', { name: 'Class challenge · 5 Bestari' })).closest('article')!
+    expect(within(card).getByText('Answer 15 Science questions correctly')).toBeTruthy()
+    expect(within(card).getByText('4 / 15')).toBeTruthy()
+  })
+
+  it("a class goal: the class's total, how many have helped, and the player's own share, with no names", async () => {
+    state.events = {
+      live: [classChallenge({ objectives: [{ idx: 1, kind: 'answer_subject', subject: 'science', topic: null, island: null, target: 20, progress: 7, shared: true, mine: 2, helpers: 4 }] })],
+      upcoming: [],
+      past: [],
+    }
+    serve()
+    show()
+    const card = (await screen.findByRole('heading', { name: 'Class challenge · 5 Bestari' })).closest('article')!
+    expect(within(card).getByText('Your class: 7 of 20')).toBeTruthy()
+    expect(within(card).getByText('4 classmates have helped')).toBeTruthy()
+    expect(within(card).getByText('Your right answers: 2 (3 to share the reward)')).toBeTruthy()
+  })
+
+  it('a second class reward in a week says when it can be claimed, with no Claim button', async () => {
+    state.events = { live: [classChallenge({ complete: true, can_claim: false, claim_after: '2026-12-15T04:00:00Z' })], upcoming: [], past: [] }
+    serve()
+    show()
+    expect(await screen.findByText(/One class reward a week: claim this one from/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'Claim' })).toBeNull()
+  })
+
   it('the empty state', async () => {
     serve()
     show()

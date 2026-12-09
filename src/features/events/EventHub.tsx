@@ -45,7 +45,8 @@ export function EventHub({ uid }: { uid?: string }) {
     }
   }
 
-  const name = (e: GameEvent) => (e.kind === 'festival' ? t(`festival.name.${e.festival_kind}`) : e.name)
+  const name = (e: GameEvent) =>
+    e.kind === 'festival' ? t(`festival.name.${e.festival_kind}`) : e.kind === 'class' ? t('events.class.title', { class: e.class_name }) : e.name
   const when = (e: GameEvent) =>
     e.status === 'upcoming' ? t('events.starts', { date: dayLabel(e.starts_at, i18n.language) }) : t('events.ends', { date: dayLabel(e.ends_at, i18n.language, true) })
 
@@ -67,6 +68,7 @@ export function EventHub({ uid }: { uid?: string }) {
           {t('events.claim')}
         </Button>
       )}
+      {e.claim_after && !e.claimed && <p className="text-sm font-semibold text-wood-dark">{t('events.class.claimAfter', { date: dayLabel(e.claim_after, i18n.language) })}</p>}
       {e.claimed && <p className="font-display font-semibold text-grass-dark">{t('events.claimed')}</p>}
       {failed === e.id && <p role="alert" className="text-sm font-semibold text-danger">{t('events.claimFailed')}</p>}
     </>
@@ -103,16 +105,23 @@ export function EventHub({ uid }: { uid?: string }) {
         </div>
       ) : (
         <>
-          {e.description && <p className="text-sm">{e.description}</p>}
+          {e.description && e.kind !== 'class' && <p className="text-sm">{e.description}</p>}
           {Boolean(e.objectives?.length) && (
             <ul className="flex flex-col gap-1.5 short:gap-1">
               {e.objectives!.map((g) => (
                 <li key={g.idx}>
                   <div className="flex justify-between gap-2 text-sm font-semibold">
                     <span>{objectiveText(t, g)}</span>
-                    <span className="shrink-0">{`${g.progress} / ${g.target}`}</span>
+                    <span className="shrink-0">{g.shared ? t('events.class.classTotal', { n: g.progress, target: g.target }) : `${g.progress} / ${g.target}`}</span>
                   </div>
                   <ProgressBar thin value={g.progress / g.target} label={objectiveText(t, g)} className="h-3!" />
+                  {/* A class goal: how many have helped (never who) and the player's own share. */}
+                  {g.shared && (
+                    <p className="flex flex-wrap justify-between gap-x-2 text-xs font-semibold text-wood-dark">
+                      <span>{t('events.class.helpers', { n: g.helpers ?? 0 })}</span>
+                      <span>{t('events.class.mine', { n: g.mine ?? 0 })}</span>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>

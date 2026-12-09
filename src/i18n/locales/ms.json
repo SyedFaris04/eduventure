@@ -2521,6 +2521,13 @@
       "harvest": "Tuai {{target}} kali",
       "lesson": "Selesaikan {{target}} pelajaran",
       "story_quest": "Selesaikan {{target}} misi cerita"
+    },
+    "class": {
+      "title": "Cabaran kelas · {{class}}",
+      "classTotal": "Kelas kamu: {{n}} daripada {{target}}",
+      "helpers": "{{n}} rakan sekelas telah membantu",
+      "mine": "Jawapan betul kamu: {{n}} (3 untuk berkongsi ganjaran)",
+      "claimAfter": "Satu ganjaran kelas seminggu: tuntut yang ini mulai {{date}}"
     }
   },
   "expedition": {

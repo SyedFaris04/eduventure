@@ -2521,6 +2521,13 @@
       "harvest": "{{target}}回収穫する",
       "lesson": "レッスンを{{target}}こ終える",
       "story_quest": "ストーリーのクエストを{{target}}こ終える"
+    },
+    "class": {
+      "title": "クラスチャレンジ · {{class}}",
+      "classTotal": "クラス全体: {{target}}中{{n}}",
+      "helpers": "{{n}}人のクラスメイトが協力しました",
+      "mine": "あなたの正解数: {{n}}（ごほうびを分け合うには3問）",
+      "claimAfter": "クラスのごほうびは週に1回: これは{{date}}から受け取れます"
     }
   },
   "expedition": {

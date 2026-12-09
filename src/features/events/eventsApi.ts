@@ -1,9 +1,27 @@
 import { supabase } from '../../services/supabase'
 
-export type EventGoal = { idx: number; kind: string; subject: string | null; topic: string | null; island: string | null; target: number; progress: number }
+export type EventGoal = {
+  idx: number
+  kind: string
+  subject: string | null
+  topic: string | null
+  island: string | null
+  target: number
+  /** A class goal (shared): the class's total; otherwise the player's own count. */
+  progress: number
+  shared?: boolean
+  /** A class challenge: the player's own right answers towards it. */
+  mine?: number
+  /** A class goal: how many classmates have helped (a count, never names). */
+  helpers?: number
+}
 export type GameEvent = {
   id: string
-  kind: 'festival' | 'challenge' | 'expedition'
+  kind: 'festival' | 'challenge' | 'expedition' | 'class'
+  /** A class challenge's class (decision #97). */
+  class_name?: string
+  /** A class reward can't be claimed until then: one class reward a week. */
+  claim_after?: string
   festival_kind?: string
   name?: string
   description?: string
