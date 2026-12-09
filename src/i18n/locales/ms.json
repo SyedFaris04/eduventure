@@ -2094,7 +2094,8 @@
       "collection": "Koleksi",
       "social": "Sosial",
       "events": "Acara istimewa"
-    }
+    },
+    "lore": "Hikayat"
   },
   "achievements": {
     "first_adventure": {
@@ -2643,6 +2644,35 @@
     }
   },
   "lore": {
-    "read": "Baca"
+    "read": "Baca",
+    "notebooks": "Buku catatan penjelajah",
+    "notebookOf": "Buku catatan {{place}}",
+    "by": "Ditulis oleh {{name}}",
+    "somewhere": "Di suatu tempat di {{place}}",
+    "pagesOf": "{{n}} daripada 5 halaman",
+    "page": "Halaman {{n}} daripada 5",
+    "prev": "Halaman sebelumnya",
+    "next": "Halaman seterusnya",
+    "backToList": "Semua buku catatan",
+    "writing": "Halaman ini masih sedang ditulis.",
+    "lockedAny": "Jawab {{need}} soalan berbeza dengan betul untuk terus membaca ({{n}} setakat ini)",
+    "lockedSubject": "Jawab {{need}} soalan {{subject}} yang berbeza dengan betul untuk terus membaca ({{n}} setakat ini)",
+    "rewardPet": "Untuk haiwan peliharaan kamu: {{item}}",
+    "rewardKeepsake": "Untuk muzium kamu: {{item}}",
+    "sources": "Sumber",
+    "newPages": "Halaman buku catatan baharu: {{count}}",
+    "yourNotebooks": "Buku catatan penjelajah kamu",
+    "newPet": "{{item}} untuk haiwan peliharaan kamu!",
+    "newKeepsake": "{{item}} untuk muzium kamu!",
+    "subject": {
+      "science_island": "sains",
+      "mathematics_mountains": "matematik",
+      "technology_city": "teknologi",
+      "language_kingdom": "bahasa"
+    },
+    "errors": {
+      "notHere": "Tiada buku catatan di sini.",
+      "generic": "Buku catatan tidak dapat dibuka. Cuba lagi."
+    }
   }
 }

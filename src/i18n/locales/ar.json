@@ -2094,7 +2094,8 @@
       "collection": "المجموعة",
       "social": "اجتماعي",
       "events": "مناسبات خاصة"
-    }
+    },
+    "lore": "الحكايات"
   },
   "achievements": {
     "first_adventure": {
@@ -2643,6 +2644,35 @@
     }
   },
   "lore": {
-    "read": "اقرأ"
+    "read": "اقرأ",
+    "notebooks": "دفاتر المستكشفين",
+    "notebookOf": "دفتر {{place}}",
+    "by": "بقلم {{name}}",
+    "somewhere": "في مكان ما في {{place}}",
+    "pagesOf": "{{n}} من 5 صفحات",
+    "page": "الصفحة {{n}} من 5",
+    "prev": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "backToList": "كل الدفاتر",
+    "writing": "ما زالت هذه الصفحة قيد الكتابة.",
+    "lockedAny": "أجب إجابة صحيحة عن {{need}} سؤالًا مختلفًا لتكمل القراءة ({{n}} حتى الآن)",
+    "lockedSubject": "أجب إجابة صحيحة عن {{need}} سؤالًا مختلفًا في {{subject}} لتكمل القراءة ({{n}} حتى الآن)",
+    "rewardPet": "لحيوانك الأليف: {{item}}",
+    "rewardKeepsake": "لمتحفك: {{item}}",
+    "sources": "المصادر",
+    "newPages": "صفحات جديدة في الدفتر: {{count}}",
+    "yourNotebooks": "دفاترك",
+    "newPet": "{{item}} لحيوانك الأليف!",
+    "newKeepsake": "{{item}} لمتحفك!",
+    "subject": {
+      "science_island": "العلوم",
+      "mathematics_mountains": "الرياضيات",
+      "technology_city": "التكنولوجيا",
+      "language_kingdom": "اللغة"
+    },
+    "errors": {
+      "notHere": "لا يوجد دفتر هنا.",
+      "generic": "تعذّر فتح الدفتر. حاول مرة أخرى."
+    }
   }
 }

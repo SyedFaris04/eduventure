@@ -49,6 +49,7 @@ import { QuestMarker } from './QuestMarker'
 import { KnowledgeCrystal } from './KnowledgeCrystal'
 import { TreasureChests } from './TreasureChests'
 import { LoreStands } from './LoreStands'
+import { useLore } from '../features/lore/loreApi'
 import { VaultDoor } from './VaultDoor'
 import { DOOR_FRONT } from '../features/expedition/door'
 import { setPlace, usePlace } from '../game/placeStore'
@@ -404,6 +405,8 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
   const roomPlace = isPrivatePlace(map.id) ? null : map.id
   // A party member joins the leader's copy of this island (decision #95).
   const leader = leaderOf(useMyParty(useSession().session?.user.id).data?.party ?? null)
+  // This island's reading stand twinkles until its notebook is found (decision #96).
+  const loreFound = Boolean(useLore(useSession().session?.user.id).data?.books.find((b) => b.place === map.id)?.found)
   const follow = leader && !leader.you && leader.place === roomPlace && leader.slot !== null ? leader.slot : undefined
   const room = useRoomConnection(roomPlace, follow)
   const roomSlot = useRoom((s) => s.slot)
@@ -449,7 +452,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       <QuestMarker sim={sim} reduced={reduced} />
       <KnowledgeCrystal map={map} reduced={reduced} />
       <TreasureChests map={map} opened={opened} reduced={reduced} />
-      <LoreStands map={map} found={false} reduced={reduced} />
+      <LoreStands map={map} found={loreFound} reduced={reduced} />
       <VaultDoor map={map} open={vaultDoor} reduced={reduced} />
       <Hero sim={sim} appearance={hero} reduced={reduced} />
       <PetFollower leader={sim} pet={pet} reduced={reduced} />

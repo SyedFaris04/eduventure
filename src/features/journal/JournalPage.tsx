@@ -12,8 +12,10 @@ import { QuestList } from '../story/QuestTracker'
 import { useAchievements } from './achievements'
 import { AchievementsView } from './AchievementsView'
 import { AchievementToast, celebrate } from './AchievementToast'
+import { LoreTab } from '../lore/LoreTab'
+import { LoreToast, LoreWatcher } from '../lore/LoreToast'
 
-const TABS = ['quests', 'missions', 'achievements'] as const
+const TABS = ['quests', 'missions', 'achievements', 'lore'] as const
 type Tab = (typeof TABS)[number]
 
 /** The Adventure Journal: the story's quests, the day's missions and the achievement collection in one place. */
@@ -33,6 +35,8 @@ export function JournalPage() {
       <div className="rounded-2xl border-[3px] border-wood bg-cream/95 p-3 short:p-2">{story ? <QuestList state={story} /> : <p>{t('common.loading')}</p>}</div>
     ) : tab === 'missions' ? (
       uid && <MissionsPanel uid={uid} columns />
+    ) : tab === 'lore' ? (
+      uid && <LoreTab uid={uid} />
     ) : achievements.data ? (
       <AchievementsView list={achievements.data} />
     ) : (
@@ -72,6 +76,8 @@ export function JournalPage() {
         {short ? <FitToScreen className="flex-1">{body}</FitToScreen> : body}
       </div>
       <AchievementToast />
+      <LoreToast />
+      {uid && <LoreWatcher uid={uid} />}
     </main>
   )
 }

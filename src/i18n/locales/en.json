@@ -2094,7 +2094,8 @@
       "collection": "Collection",
       "social": "Social",
       "events": "Special events"
-    }
+    },
+    "lore": "Lore"
   },
   "achievements": {
     "first_adventure": {
@@ -2643,6 +2644,35 @@
     }
   },
   "lore": {
-    "read": "Read"
+    "read": "Read",
+    "notebooks": "Explorer's notebooks",
+    "notebookOf": "{{place}} notebook",
+    "by": "Written by {{name}}",
+    "somewhere": "Somewhere on {{place}}",
+    "pagesOf": "{{n}} of 5 pages",
+    "page": "Page {{n}} of 5",
+    "prev": "Previous page",
+    "next": "Next page",
+    "backToList": "All notebooks",
+    "writing": "This page is still being written.",
+    "lockedAny": "Answer {{need}} different questions right to read on ({{n}} so far)",
+    "lockedSubject": "Answer {{need}} different {{subject}} questions right to read on ({{n}} so far)",
+    "rewardPet": "For your pet: {{item}}",
+    "rewardKeepsake": "For your museum: {{item}}",
+    "sources": "Sources",
+    "newPages": "New notebook pages: {{count}}",
+    "yourNotebooks": "Your explorer's notebooks",
+    "newPet": "{{item}} for your pet!",
+    "newKeepsake": "{{item}} for your museum!",
+    "subject": {
+      "science_island": "science",
+      "mathematics_mountains": "maths",
+      "technology_city": "technology",
+      "language_kingdom": "language"
+    },
+    "errors": {
+      "notHere": "There's no notebook here.",
+      "generic": "Couldn't open the notebook. Try again."
+    }
   }
 }

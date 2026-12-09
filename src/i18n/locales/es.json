@@ -2094,7 +2094,8 @@
       "collection": "Colección",
       "social": "Social",
       "events": "Eventos especiales"
-    }
+    },
+    "lore": "Leyendas"
   },
   "achievements": {
     "first_adventure": {
@@ -2643,6 +2644,35 @@
     }
   },
   "lore": {
-    "read": "Leer"
+    "read": "Leer",
+    "notebooks": "Cuadernos de explorador",
+    "notebookOf": "Cuaderno de {{place}}",
+    "by": "Escrito por {{name}}",
+    "somewhere": "En algún lugar de {{place}}",
+    "pagesOf": "{{n}} de 5 páginas",
+    "page": "Página {{n}} de 5",
+    "prev": "Página anterior",
+    "next": "Página siguiente",
+    "backToList": "Todos los cuadernos",
+    "writing": "Esta página aún se está escribiendo.",
+    "lockedAny": "Responde bien {{need}} preguntas distintas para seguir leyendo (llevas {{n}})",
+    "lockedSubject": "Responde bien {{need}} preguntas distintas de {{subject}} para seguir leyendo (llevas {{n}})",
+    "rewardPet": "Para tu mascota: {{item}}",
+    "rewardKeepsake": "Para tu museo: {{item}}",
+    "sources": "Fuentes",
+    "newPages": "Páginas nuevas del cuaderno: {{count}}",
+    "yourNotebooks": "Tus cuadernos de explorador",
+    "newPet": "¡{{item}} para tu mascota!",
+    "newKeepsake": "¡{{item}} para tu museo!",
+    "subject": {
+      "science_island": "ciencias",
+      "mathematics_mountains": "matemáticas",
+      "technology_city": "tecnología",
+      "language_kingdom": "lengua"
+    },
+    "errors": {
+      "notHere": "Aquí no hay ningún cuaderno.",
+      "generic": "No se pudo abrir el cuaderno. Inténtalo de nuevo."
+    }
   }
 }

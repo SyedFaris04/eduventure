@@ -2094,7 +2094,8 @@
       "collection": "Collection",
       "social": "Social",
       "events": "Événements spéciaux"
-    }
+    },
+    "lore": "Légendes"
   },
   "achievements": {
     "first_adventure": {
@@ -2643,6 +2644,35 @@
     }
   },
   "lore": {
-    "read": "Lire"
+    "read": "Lire",
+    "notebooks": "Carnets d'explorateur",
+    "notebookOf": "Carnet de {{place}}",
+    "by": "Écrit par {{name}}",
+    "somewhere": "Quelque part à {{place}}",
+    "pagesOf": "{{n}} pages sur 5",
+    "page": "Page {{n}} sur 5",
+    "prev": "Page précédente",
+    "next": "Page suivante",
+    "backToList": "Tous les carnets",
+    "writing": "Cette page est encore en cours d'écriture.",
+    "lockedAny": "Réponds juste à {{need}} questions différentes pour lire la suite ({{n}} pour l'instant)",
+    "lockedSubject": "Réponds juste à {{need}} questions différentes de {{subject}} pour lire la suite ({{n}} pour l'instant)",
+    "rewardPet": "Pour ton compagnon : {{item}}",
+    "rewardKeepsake": "Pour ton musée : {{item}}",
+    "sources": "Sources",
+    "newPages": "Nouvelles pages de carnet : {{count}}",
+    "yourNotebooks": "Tes carnets d'explorateur",
+    "newPet": "{{item}} pour ton compagnon !",
+    "newKeepsake": "{{item}} pour ton musée !",
+    "subject": {
+      "science_island": "sciences",
+      "mathematics_mountains": "maths",
+      "technology_city": "technologie",
+      "language_kingdom": "langue"
+    },
+    "errors": {
+      "notHere": "Il n'y a pas de carnet ici.",
+      "generic": "Impossible d'ouvrir le carnet. Réessaie."
+    }
   }
 }
