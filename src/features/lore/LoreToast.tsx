@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { create } from 'zustand'
 import { BookOpen, X } from 'lucide-react'
 import { playSfx } from '../../audio/engine'
+import { useGame } from '../../game/store'
+import { useAchievementStore } from '../journal/AchievementToast'
 import { bookName, useLore, type LoreState } from './loreApi'
 
 /** Pages (and the rewards on pages 3 and 5) that one load of the notebooks opened, told as one notice. */
@@ -42,10 +44,16 @@ export function LoreWatcher({ uid }: { uid: string }) {
   return null
 }
 
-/** "New notebook pages": pops in like an achievement, then moves on by itself after a few seconds or when closed. */
+/**
+ * "New notebook pages": pops in like an achievement, then moves on by itself after a few seconds or when closed. It
+ * waits while a notebook is open (the reader covers it) and while an achievement card is showing in the same place.
+ */
 export function LoreToast() {
   const { t } = useTranslation()
-  const news = useLoreToast((s) => s.queue[0])
+  const queued = useLoreToast((s) => s.queue[0])
+  const reading = useGame((s) => Boolean(s.lore))
+  const achievement = useAchievementStore((s) => s.queue.length > 0)
+  const news = reading || achievement ? undefined : queued
   useEffect(() => {
     if (!news) return
     playSfx('victory')

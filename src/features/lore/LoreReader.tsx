@@ -48,7 +48,9 @@ export function LoreReader({ book, onBack }: { book: FoundBook; onBack?: () => v
               : t('lore.lockedSubject', { need: p.need, n: book.count, subject: t(`lore.subject.${book.id}`) })}
           </p>
         )}
-        {p.reward && (
+        {/* What reading on gives; once a page is open and published its reward was given (and announced), and the
+            line would push a long page past a small phone's screen. */}
+        {p.reward && !(p.open && p.published) && (
           <p className="flex items-center gap-1.5 text-sm font-semibold text-grass-dark short:text-xs">
             <Gift size={14} className="shrink-0" aria-hidden />
             {p.reward === 'pet'

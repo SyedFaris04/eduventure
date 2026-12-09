@@ -1,10 +1,22 @@
 {
   "book": "mathematics_mountains",
   "place": "mathematics_mountains",
-  "stand": { "x": 20, "y": 25 },
-  "landmark": { "kind": "prop", "id": "abacus_gate" },
-  "writer": { "en": "Mei Ling", "ms": "Mei Ling" },
-  "title": { "en": "Mei Ling's Mountain Log", "ms": "Log Gunung Mei Ling" },
+  "stand": {
+    "x": 20,
+    "y": 25
+  },
+  "landmark": {
+    "kind": "prop",
+    "id": "abacus_gate"
+  },
+  "writer": {
+    "en": "Mei Ling",
+    "ms": "Mei Ling"
+  },
+  "title": {
+    "en": "Mei Ling's Mountain Log",
+    "ms": "Log Gunung Mei Ling"
+  },
   "pet_item": "pet_charm_maths",
   "keepsake": "keepsake_maths",
   "achievement": "notebook_maths",
@@ -12,7 +24,10 @@
   "pages": [
     {
       "page": 1,
-      "title": { "en": "Measuring a mountain", "ms": "Mengukur gunung" },
+      "title": {
+        "en": "Measuring a mountain",
+        "ms": "Mengukur gunung"
+      },
       "text": {
         "en": "I am a surveyor. I measure land so people can build safe roads and bridges. My teacher gave me a hard task: find out how tall the peak above the Abacus Gate is, without climbing it. Malaysia's tallest mountain, Gunung Kinabalu, is about 4,095 metres high, and people measured it with tools like mine. Mathematics measures what your feet cannot reach.",
         "ms": "Saya seorang juruukur. Saya mengukur tanah supaya orang boleh membina jalan dan jambatan yang selamat. Guru saya memberi tugas yang sukar: cari ketinggian puncak di atas Gerbang Sempoa tanpa mendakinya. Gunung tertinggi di Malaysia, Gunung Kinabalu, tingginya kira-kira 4,095 meter, dan orang mengukurnya dengan alat seperti alat saya. Matematik mengukur tempat yang kaki tidak dapat sampai."
@@ -26,7 +41,10 @@
     },
     {
       "page": 2,
-      "title": { "en": "Triangles do the climbing", "ms": "Segi tiga yang mendaki" },
+      "title": {
+        "en": "Triangles do the climbing",
+        "ms": "Segi tiga yang mendaki"
+      },
       "text": {
         "en": "Here is the trick. I stand at two places exactly 100 metres apart. From each place I measure the angle up to the peak. Now I have a triangle: one side I know and two angles I know. The three angles of a triangle always add up to 180 degrees, so I can work out the rest with mathematics. The triangle does the climbing for me!",
         "ms": "Inilah caranya. Saya berdiri di dua tempat yang jaraknya tepat 100 meter. Dari setiap tempat, saya mengukur sudut ke puncak. Sekarang saya ada sebuah segi tiga: satu sisi yang saya tahu dan dua sudut yang saya tahu. Tiga sudut sebuah segi tiga sentiasa berjumlah 180 darjah, jadi saya boleh mengira selebihnya dengan matematik. Segi tiga itulah yang mendaki untuk saya!"
@@ -40,7 +58,10 @@
     },
     {
       "page": 3,
-      "title": { "en": "Colder as I climb", "ms": "Semakin tinggi, semakin sejuk" },
+      "title": {
+        "en": "Colder as I climb",
+        "ms": "Semakin tinggi, semakin sejuk"
+      },
       "text": {
         "en": "Today I walked up to the snow line to check my numbers. The higher I went, the colder the air felt. On average, air cools by about 6.5 °C for every 1,000 metres you climb. So I did the sum: 1,500 metres higher should be about 10 °C colder than the village. My thermometer agreed! I wrapped my scarf twice and drank hot ginger tea.",
         "ms": "Hari ini saya berjalan naik ke garis salji untuk menyemak angka saya. Semakin tinggi saya pergi, semakin sejuk udaranya. Secara purata, udara menyejuk kira-kira 6.5 °C bagi setiap 1,000 meter ketinggian. Jadi saya mengira: 1,500 meter lebih tinggi sepatutnya kira-kira 10 °C lebih sejuk daripada kampung. Termometer saya bersetuju! Saya melilit selendang dua kali dan minum teh halia panas."
@@ -54,7 +75,10 @@
     },
     {
       "page": 4,
-      "title": { "en": "The counting gate", "ms": "Gerbang mengira" },
+      "title": {
+        "en": "The counting gate",
+        "ms": "Gerbang mengira"
+      },
       "text": {
         "en": "Resting by the Abacus Gate, I counted its beads. A Chinese abacus, the suanpan, has two beads above the bar and five below on every rod. Each bead above is worth five, and each bead below is worth one. Skilled people can add and subtract on an abacus as fast as with a calculator. My grandmother still checks her shop money this way: click, click, click.",
         "ms": "Sambil berehat di Gerbang Sempoa, saya mengira manik-maniknya. Sempoa Cina, iaitu suanpan, ada dua manik di atas palang dan lima di bawah pada setiap batang. Setiap manik di atas bernilai lima, dan setiap manik di bawah bernilai satu. Orang yang mahir boleh menambah dan menolak dengan sempoa sepantas kalkulator. Nenek saya masih menyemak wang kedainya dengan cara ini: tik, tik, tik."
@@ -68,10 +92,13 @@
     },
     {
       "page": 5,
-      "title": { "en": "The answer", "ms": "Jawapannya" },
+      "title": {
+        "en": "The answer",
+        "ms": "Jawapannya"
+      },
       "text": {
-        "en": "With my triangle and many careful sums, I found it: the peak is about 1,600 metres above the gate. My teacher measured it years ago and got nearly the same. On the way down, a snowflake landed on my glove. It had six arms, all alike, because frozen water always builds that shape. Remember: a mistake is a clue, not the end. Check your work, and keep climbing!",
-        "ms": "Dengan segi tiga dan banyak kiraan yang teliti, saya menemuinya: puncak itu kira-kira 1,600 meter di atas gerbang. Guru saya mengukurnya bertahun-tahun dahulu dan hasilnya hampir sama. Semasa turun, sekeping kepingan salji jatuh di sarung tangan saya. Ia ada enam lengan yang serupa, kerana air beku sentiasa membina bentuk itu. Ingat: kesilapan ialah petunjuk, bukan pengakhiran. Semak kerja kamu, dan terus mendaki!"
+        "en": "With my triangle and many careful sums, I found it: the peak is about 1,600 metres above the gate. My teacher measured it years ago and got nearly the same. On the way down, a snowflake landed on my glove. It had six arms, all alike: snow crystals grow in sixes because of the way water molecules fit together as they freeze. Remember: a mistake is a clue, not the end. Check your work, and keep climbing!",
+        "ms": "Dengan segi tiga dan banyak kiraan yang teliti, saya menemuinya: puncak itu kira-kira 1,600 meter di atas gerbang. Guru saya mengukurnya bertahun-tahun dahulu dan hasilnya hampir sama. Semasa turun, sekeping kepingan salji jatuh di sarung tangan saya. Ia ada enam lengan yang serupa: hablur salji tumbuh dalam bentuk enam kerana cara molekul air bercantum ketika membeku. Ingat: kesilapan ialah petunjuk, bukan pengakhiran. Semak kerja kamu, dan terus mendaki!"
       },
       "facts": [
         {

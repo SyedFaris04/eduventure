@@ -18,6 +18,7 @@ const { LoreStandPanel } = await import('./LoreStandPanel')
 const { LoreToast, LoreWatcher, useLoreToast } = await import('./LoreToast')
 const { useGame } = await import('../../game/store')
 const { usePlace } = await import('../../game/placeStore')
+const { useAchievementStore } = await import('../journal/AchievementToast')
 
 const page = (p: Partial<LorePage> & { page: number }): LorePage => ({ open: false, published: false, need: [0, 0, 5, 15, 30, 50][p.page], new: false, ...p })
 const found = (id: string, pages: LorePage[], extra: Partial<LoreBook> = {}): LoreBook =>
@@ -84,6 +85,17 @@ describe("the explorer's notebooks", () => {
     expect(screen.getByText('Answer 5 different questions right to read on (3 so far)')).toBeTruthy()
   })
 
+  it('a published reward page leaves out the reward line (it was given), so the whole page fits a phone', async () => {
+    api.state = state([unfound('greenhaven'), science([{}, {}, { open: true, published: true, title: 'The night walker', text: 'At night my torch found a tapir.', sources: ['Smithsonian'] }, {}, {}]), unfound('mathematics_mountains'), unfound('technology_city'), unfound('language_kingdom')])
+    wrap(<LoreTab uid="u" />)
+    fireEvent.click(await screen.findByRole('button', { name: /Dr Wani's Rainforest Notebook/ }))
+    for (let i = 0; i < 2; i++) fireEvent.click(screen.getByRole('button', { name: 'Next page' }))
+    expect(screen.getByText('At night my torch found a tapir.')).toBeTruthy()
+    expect(screen.queryByText(/For your pet/)).toBeNull()
+    for (let i = 0; i < 2; i++) fireEvent.click(screen.getByRole('button', { name: 'Next page' }))
+    expect(screen.getByText(/For your museum/)).toBeTruthy()
+  })
+
   it("a page's English words read left to right in an Arabic layout", async () => {
     await i18n.changeLanguage('ar')
     wrap(<LoreTab uid="u" />)
@@ -119,6 +131,22 @@ describe("the explorer's notebooks", () => {
     useGame.setState({ lore: { x: 1, y: 1 } })
     wrap(<LoreStandPanel />)
     expect(await screen.findByText("There's no notebook here.")).toBeTruthy()
+  })
+
+  it('the notice waits while a notebook is open or an achievement card is showing', async () => {
+    useLoreToast.setState({ queue: [{ keys: ['science_island:3'], pages: 1, books: [{ id: 'science_island', title: "Dr Wani's Rainforest Notebook" }], pets: ['pet_charm_science'], keepsakes: [] }], seen: new Set() })
+    useGame.setState({ lore: { x: 27, y: 6 } })
+    useAchievementStore.setState({ queue: [] })
+    render(<LoreToast />)
+    expect(screen.queryByRole('status')).toBeNull()
+    act(() => {
+      useGame.setState({ lore: null })
+      useAchievementStore.setState({ queue: ['notebook_science'] })
+    })
+    expect(screen.queryByRole('status')).toBeNull()
+    act(() => useAchievementStore.setState({ queue: [] }))
+    expect(within(await screen.findByRole('status')).getByText('Magnifier pendant for your pet!')).toBeTruthy()
+    expect(useLoreToast.getState().queue).toHaveLength(1)
   })
 
   it('pages and a pet charm arriving together make one notice, shown once', async () => {

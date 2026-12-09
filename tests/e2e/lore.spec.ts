@@ -28,16 +28,17 @@ const SIZES = [
   { width: 640, height: 300 },
   { width: 844, height: 390 },
 ]
-// The longest page of all five notebooks, in either language (the content test caps pages at 600 characters).
+// The longest page of all five notebooks, in either language, counting its sources (they show under the words).
 const longest = (() => {
   const books = ['greenhaven', 'science_island', 'mathematics_mountains', 'technology_city', 'language_kingdom'].map(
     (b) => JSON.parse(readFileSync(`content/lore/${b}.json`, 'utf8')) as { pages: { title: { en: string; ms: string }; text: { en: string; ms: string }; facts: { source: string }[] }[] },
   )
   const all = books.flatMap((b) => b.pages.flatMap((p) => (['en', 'ms'] as const).map((l) => ({ title: p.title[l], text: p.text[l], sources: p.facts.map((f) => f.source) }))))
-  return all.sort((a, b) => b.text.length - a.text.length)[0]
+  const size = (p: { text: string; sources: string[] }) => p.text.length + p.sources.join(' · ').length
+  return all.sort((a, b) => size(b) - size(a))[0]
 })()
 
-/** Greenhaven's page 1 arrives published with the longest page's words, in this browser only. */
+/** Greenhaven's pages 1, 3 and 5 (the reward pages) arrive published with the longest page's words, in this browser only. */
 async function showLongestPage(page: Page) {
   await page.route(/\/rest\/v1\/rpc\/(my_lore|find_lore_book)/, async (route) => {
     const res = await route.fetch()
@@ -45,7 +46,7 @@ async function showLongestPage(page: Page) {
     const gh = json.books?.find((b) => b.id === 'greenhaven')
     if (gh?.found && gh.pages) {
       Object.assign(gh, { title: "Pak Hamid's Sea Diary", writer: 'Pak Hamid' })
-      Object.assign(gh.pages[0], { published: true, ...longest })
+      for (const i of [0, 2, 4]) Object.assign(gh.pages[i], { open: true, published: true, ...longest })
     }
     await route.fulfill({ response: res, json })
   })
@@ -90,9 +91,16 @@ test('a new player finds a notebook at its stand, reads it, and finds it in the 
   await expect(reader).toBeVisible({ timeout: 20_000 })
   await expect(reader.getByText(longest.text)).toBeVisible()
   await expect(reader.getByText('Page 1 of 5')).toBeVisible()
-  await fitsSideways(page, 'notebook page', reader, { dialog: true })
+  await fitsSideways(page, 'notebook page 1', reader, { dialog: true })
   await reader.getByRole('button', { name: 'Next page' }).click()
   await expect(reader.getByText(/Answer 5 different questions right to read on \(\d+ so far\)/)).toBeVisible()
+  // The reward pages, published, with the longest words: each still fits with no scrolling.
+  await reader.getByRole('button', { name: 'Next page' }).click()
+  await expect(reader.getByText('Page 3 of 5')).toBeVisible()
+  await fitsSideways(page, 'notebook page 3', reader, { dialog: true })
+  for (let i = 0; i < 2; i++) await reader.getByRole('button', { name: 'Next page' }).click()
+  await expect(reader.getByText('Page 5 of 5')).toBeVisible()
+  await fitsSideways(page, 'notebook page 5', reader, { dialog: true })
   await reader.getByRole('button', { name: 'Close' }).click()
   await expect(reader).toBeHidden()
 
