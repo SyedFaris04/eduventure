@@ -1252,8 +1252,10 @@
         "days": "Pilih 3 hari, 1 minggu atau 2 minggu.",
         "target": "Sasaran di luar julat.",
         "topic": "Subjek atau topik itu belum ada soalan.",
-        "failed": "Tidak dapat dilakukan. Cuba lagi."
-      }
+        "failed": "Tidak dapat dilakukan. Cuba lagi.",
+        "few": "Soalan di situ tidak cukup untuk sasaran itu. Pilih sasaran yang lebih rendah atau topik lain."
+      },
+      "questions": "{{topic}} ({{n}} soalan)"
     }
   },
   "classes": {
@@ -2557,7 +2559,8 @@
       "classTotal": "Kelas kamu: {{n}} daripada {{target}}",
       "helpers": "{{n}} rakan sekelas telah membantu",
       "mine": "Jawapan betul kamu: {{n}} (3 untuk berkongsi ganjaran)",
-      "claimAfter": "Satu ganjaran kelas seminggu: tuntut yang ini mulai {{date}}"
+      "claimAfter": "Satu ganjaran kelas seminggu: tuntut yang ini mulai {{date}}",
+      "cappedOut": "Kamu sudah mendapat ganjaran kelas minggu ini."
     }
   },
   "expedition": {

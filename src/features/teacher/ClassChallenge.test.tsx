@@ -10,6 +10,8 @@ const { ClassChallenge } = await import('./ClassChallenge')
 
 const CATALOG: CatalogTopic[] = [
   { subject: 'science', topic: 'Plants', questions: 12, curriculum: null },
+  { subject: 'science', topic: 'Animals', questions: 10, curriculum: null },
+  { subject: 'science', topic: 'Magnets', questions: 3, curriculum: null },
   { subject: 'mathematics', topic: 'Fractions', questions: 9, curriculum: null },
 ]
 const live = {
@@ -71,6 +73,41 @@ describe('the class challenge card', () => {
     expect(screen.getByText('4 right')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'End now' }))
     await waitFor(() => expect(state.rpc).toHaveBeenCalledWith('end_class_challenge', { p_event: 'class_abc' }))
+  })
+
+  it('only winnable topics are offered, and the target follows the questions there', async () => {
+    serve(null)
+    show(4)
+    const topic = (await screen.findByRole('combobox', { name: 'Topic' })) as HTMLSelectElement
+    // Everyone's challenge: a topic needs at least 5 questions (each counts once); Magnets has 3.
+    expect([...topic.options].map((o) => o.textContent)).toEqual(['Any topic', 'Animals (10 questions)', 'Plants (12 questions)'])
+    fireEvent.change(topic, { target: { value: 'Animals' } })
+    const target = screen.getByRole('spinbutton', { name: /Target/ }) as HTMLInputElement
+    expect(target.value).toBe('10')
+    expect(target.max).toBe('10')
+    // A class goal of 4 students: Magnets (3 × 4 = 12) is enough.
+    fireEvent.click(screen.getByRole('radio', { name: 'Class goal' }))
+    expect([...topic.options].map((o) => o.textContent)).toContain('Magnets (3 questions)')
+    fireEvent.change(topic, { target: { value: 'Magnets' } })
+    expect(target.value).toBe('12')
+    expect(target.max).toBe('12')
+  })
+
+  it('an ended challenge still shows who finished, above the form', async () => {
+    serve({ ...live, status: 'ended' })
+    show(2)
+    expect(await screen.findByText(/Last challenge/)).toBeTruthy()
+    expect(screen.getByText('Class: 7 of 20')).toBeTruthy()
+    expect(screen.getByText('Aina')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Start the challenge' })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'End now' })).toBeNull()
+  })
+
+  it('too few questions for the target is explained', async () => {
+    serve(null, { data: null, error: { message: 'Only 3 questions there: a target can be 3 at most' } })
+    show(4)
+    fireEvent.click(await screen.findByRole('button', { name: 'Start the challenge' }))
+    expect(await screen.findByText('There are not enough questions there for that target. Choose a lower target or another topic.')).toBeTruthy()
   })
 
   it("the server's refusal shows in the teacher's words", async () => {

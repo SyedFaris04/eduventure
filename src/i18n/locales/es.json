@@ -1252,8 +1252,10 @@
         "days": "Elige 3 días, 1 semana o 2 semanas.",
         "target": "El objetivo está fuera de rango.",
         "topic": "Esa asignatura o tema aún no tiene preguntas.",
-        "failed": "No se pudo hacer. Inténtalo de nuevo."
-      }
+        "failed": "No se pudo hacer. Inténtalo de nuevo.",
+        "few": "No hay suficientes preguntas ahí para ese objetivo. Elige un objetivo más bajo u otro tema."
+      },
+      "questions": "{{topic}} ({{n}} preguntas)"
     }
   },
   "classes": {
@@ -2557,7 +2559,8 @@
       "classTotal": "Tu clase: {{n}} de {{target}}",
       "helpers": "{{n}} compañeros han ayudado",
       "mine": "Tus respuestas correctas: {{n}} (3 para compartir el premio)",
-      "claimAfter": "Un premio de clase por semana: reclama este a partir del {{date}}"
+      "claimAfter": "Un premio de clase por semana: reclama este a partir del {{date}}",
+      "cappedOut": "Ya recibiste el premio de clase de esta semana."
     }
   },
   "expedition": {

@@ -1252,8 +1252,10 @@
         "days": "Choisis 3 jours, 1 semaine ou 2 semaines.",
         "target": "L'objectif est hors limites.",
         "topic": "Cette matière ou ce thème n'a pas encore de questions.",
-        "failed": "Impossible. Réessaie."
-      }
+        "failed": "Impossible. Réessaie.",
+        "few": "Il n'y a pas assez de questions pour cet objectif. Choisis un objectif plus bas ou un autre thème."
+      },
+      "questions": "{{topic}} ({{n}} questions)"
     }
   },
   "classes": {
@@ -2557,7 +2559,8 @@
       "classTotal": "Ta classe : {{n}} sur {{target}}",
       "helpers": "{{n}} camarades ont aidé",
       "mine": "Tes bonnes réponses : {{n}} (3 pour partager la récompense)",
-      "claimAfter": "Une récompense de classe par semaine : réclame celle-ci à partir du {{date}}"
+      "claimAfter": "Une récompense de classe par semaine : réclame celle-ci à partir du {{date}}",
+      "cappedOut": "Tu as déjà eu la récompense de classe de cette semaine."
     }
   },
   "expedition": {

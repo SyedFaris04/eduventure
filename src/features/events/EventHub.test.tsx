@@ -165,6 +165,15 @@ describe('EventHub', () => {
     expect(screen.queryByRole('button', { name: 'Claim' })).toBeNull()
   })
 
+  it("a finished class challenge whose claim window closes before the weekly cap lifts says this week's class reward is had", async () => {
+    state.events = { live: [classChallenge({ complete: true, can_claim: false, capped_out: true })], upcoming: [], past: [] }
+    serve()
+    show()
+    expect(await screen.findByText("You've had this week's class reward.")).toBeTruthy()
+    expect(screen.queryByText(/claim this one from/)).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Claim' })).toBeNull()
+  })
+
   it('the empty state', async () => {
     serve()
     show()

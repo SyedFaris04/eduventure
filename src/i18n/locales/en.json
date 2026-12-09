@@ -1252,8 +1252,10 @@
         "days": "Choose 3 days, 1 week or 2 weeks.",
         "target": "The target is out of range.",
         "topic": "That subject or topic has no questions yet.",
-        "failed": "Couldn't do that. Try again."
-      }
+        "failed": "Couldn't do that. Try again.",
+        "few": "There are not enough questions there for that target. Choose a lower target or another topic."
+      },
+      "questions": "{{topic}} ({{n}} questions)"
     }
   },
   "classes": {
@@ -2557,7 +2559,8 @@
       "classTotal": "Your class: {{n}} of {{target}}",
       "helpers": "{{n}} classmates have helped",
       "mine": "Your right answers: {{n}} (3 to share the reward)",
-      "claimAfter": "One class reward a week: claim this one from {{date}}"
+      "claimAfter": "One class reward a week: claim this one from {{date}}",
+      "cappedOut": "You've had this week's class reward."
     }
   },
   "expedition": {

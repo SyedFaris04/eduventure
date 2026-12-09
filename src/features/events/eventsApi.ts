@@ -22,6 +22,8 @@ export type GameEvent = {
   class_name?: string
   /** A class reward can't be claimed until then: one class reward a week. */
   claim_after?: string
+  /** Finished, but this week's class reward is had and the claim window closes before the cap lifts. */
+  capped_out?: boolean
   festival_kind?: string
   name?: string
   description?: string

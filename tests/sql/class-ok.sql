@@ -19,6 +19,9 @@ declare
   v_q text[];
   v_xp bigint;
   n int;
+  v_subject text;
+  v_topic text;
+  v_count int;
 begin
   select x.id into u1 from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1;
   select x.id into u2 from auth.users x where x.raw_user_meta_data ->> 'test' = 'true' order by x.created_at desc limit 1 offset 1;
@@ -123,6 +126,45 @@ begin
   if not exists (select 1 from jsonb_array_elements(v_j -> 'live') x where x ->> 'id' = 'class_test_each' and x ->> 'kind' = 'class') then
     v_fails := v_fails || 'a member doesn''t see the live challenge'::text;
   end if;
+
+  -- The claim-from date shows only on a finished, unclaimed card, and only if the cap lifts before the claim window
+  -- closes; otherwise the card says this week's class reward is had (u2 claimed one above).
+  insert into public.events (id, kind, class_id, name_en, name_ms, description_en, description_ms, starts_at, ends_at, published_at, reward_xp, reward_gold)
+  values ('class_test_open', 'class', v_class, 'Class challenge', 'Cabaran kelas', 'A challenge from your teacher.', 'Cabaran daripada guru kamu.',
+          now() - interval '1 hour', now() + interval '3 days', now() - interval '1 hour', 100, 50),
+         ('class_test_late', 'class', v_class, 'Class challenge', 'Cabaran kelas', 'A challenge from your teacher.', 'Cabaran daripada guru kamu.',
+          now() - interval '3 days', now() - interval '2 days', now() - interval '3 days', 100, 50);
+  insert into public.event_objectives (event_id, idx, kind, subject_id, target, shared) values
+    ('class_test_open', 1, 'answer_subject', 'science', 50, false), ('class_test_late', 1, 'answer_subject', 'science', 1, false);
+  insert into public.event_contributions (event_id, user_id, idx, source) values ('class_test_late', u2, 1, 'q:late');
+  v_j := public.event_for_player(u2, (select e from public.events e where id = 'class_test_open'), false);
+  if v_j ? 'claim_after' and v_j ->> 'claim_after' is not null then v_fails := v_fails || 'an unfinished card says when to claim'::text; end if;
+  v_j := public.event_for_player(u2, (select e from public.events e where id = 'class_test_late'), false);
+  if v_j ->> 'claim_after' is not null or not coalesce((v_j ->> 'capped_out')::boolean, false) then
+    v_fails := v_fails || ('a window closing before the cap lifts: ' || v_j::text);
+  end if;
+
+  -- A challenge must be winnable: a target above the questions there is refused (a class goal: questions × members).
+  select subject_id, topic, count(*)::int into v_subject, v_topic, v_count from public.questions
+  where status = 'published' or (coalesce((select allow_draft_questions from public.app_settings), false) and status in ('in_review', 'approved'))
+  group by subject_id, topic having count(*) < 5 order by count(*), subject_id, topic limit 1;
+  update public.events set ended_early_at = now() where class_id = v_class and ended_early_at is null;
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'role', 'authenticated')::text, true);
+  begin
+    perform public.start_class_challenge(v_class, 'each', v_subject, v_topic, 5, 7);
+    v_fails := v_fails || format('a %s-question topic took a target of 5', v_count);
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg not like 'Only % questions there%' then v_fails := v_fails || ('a too-small topic: ' || v_msg); end if;
+  end;
+  begin
+    perform public.start_class_challenge(v_class, 'together', v_subject, v_topic, 10, 7);
+    v_fails := v_fails || format('a class goal of 10 took a %s-question topic with one student', v_count);
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg not like 'Only % questions there%' then v_fails := v_fails || ('a too-small class goal: ' || v_msg); end if;
+  end;
+  perform set_config('request.jwt.claims', '', true);
 
   -- Class challenges stay out of /admin's events, and /admin can't overwrite one.
   perform set_config('request.jwt.claims', json_build_object('sub', v_admin, 'role', 'authenticated')::text, true);
