@@ -21,6 +21,7 @@ export const SCIENCE_ISLAND: MapSource = {
   ],
   legend: {
     '!': { tile: 'grass', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
+    L: { tile: 'grass', prop: 'lore_stand', blocks: true }, // an explorer's notebook on its reading stand (decision #96; the stand's tile is in the book's content file)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
     c: { tile: 'grass', prop: 'crystal', blocks: true }, // crystal rock (needs a pickaxe)
@@ -57,7 +58,7 @@ export const SCIENCE_ISLAND: MapSource = {
     'T.,t...ttt.t...tt.t.,..................o.................o.T',
     'T..tt...!tt..t..t.tt.........a..........c.o.......o........T',
     'T..t...tt.tt.t.t............................oo......o......T',
-    'T..t....t.t.,,.t.............k............,.o..........o...T',
+    'T..t....t.t.,,.t...........L.k............,.o..........o...T',
     'T..ttt...,..t..tt.tt....................o..o.....,.........T',
     'T..........ttt...,.t......n......l......o..................T',
     'T.....t.t..t.4444444..........z............,c.....oc.......T',

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Axe, ClipboardList, Crown, DoorOpen, Gem, Gift, Hammer, Hand, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
+import { Axe, BookOpen, ClipboardList, Crown, DoorOpen, Gem, Gift, Hammer, Hand, Leaf, MessageCircle, Pickaxe, Swords } from 'lucide-react'
 import { BUILDING_ICON } from '../production/buildingIcons'
 import { pressInteract, useGame } from '../../game/store'
 import { touchScreen, useMoveMode } from './moveMode'
@@ -112,7 +112,7 @@ export function Joystick() {
 export function InteractButton() {
   const { t } = useTranslation()
   const prompt = useGame((s) => s.prompt)
-  const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.coop || s.workbench || s.board || s.building || s.vault || s.doorFade))
+  const busy = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.coop || s.lore || s.workbench || s.board || s.building || s.vault || s.doorFade))
   const customising = useGame((s) => s.customising)
   const spot = useSpot('action')
   if ((!prompt || busy) && !customising) return null
@@ -122,6 +122,7 @@ export function InteractButton() {
     : prompt.kind === 'boss' ? t('world.challenge', { name: t('boss.name') })
     : prompt.kind === 'monster' ? t('world.battle', { name: t(`monsters.${prompt.monster}.name`) })
     : prompt.kind === 'chest' ? t('treasure.open')
+    : prompt.kind === 'lore' ? t('lore.read')
     : prompt.kind === 'building' ? t(`production.name.${prompt.id}`)
     : prompt.kind === 'harvest' ? t(`harvest.action.${prompt.material}`)
     : prompt.kind === 'board' ? t('board.prompt')
@@ -137,6 +138,7 @@ export function InteractButton() {
     : prompt.kind === 'workbench' ? Hammer
     : prompt.kind === 'board' ? ClipboardList
     : prompt.kind === 'chest' ? Gift
+    : prompt.kind === 'lore' ? BookOpen
     : prompt.kind === 'building' ? BUILDING_ICON[prompt.id]
     : prompt.kind === 'vault_chest' ? Gem
     : prompt.kind === 'vault_door' || prompt.kind === 'vault_exit' ? DoorOpen

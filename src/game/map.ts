@@ -12,6 +12,8 @@ export type PropKind =
   | 'knowledge_crystal'
   // Hidden treasure chests (src/world3d/TreasureChests: open once each, decision #71)
   | 'treasure_chest'
+  // Explorer's notebooks on their reading stands (src/world3d/LoreStands, decision #96)
+  | 'lore_stand'
   // Production plots on My island (src/world3d/ProductionBuildings, decision #76)
   | 'lumber_camp' | 'stone_quarry' | 'herb_garden' | 'gold_mine'
   // The Lost Treasure vault (src/world3d/props/vaultProps.ts, decision #94)

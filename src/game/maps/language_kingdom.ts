@@ -20,6 +20,7 @@ export const LANGUAGE_KINGDOM: MapSource = {
   ],
   legend: {
     '!': { tile: 'grass', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
+    L: { tile: 'cobble', prop: 'lore_stand', blocks: true }, // an explorer's notebook on its reading stand (decision #96; the stand's tile is in the book's content file)
     '@': { tile: 'grass', npc: 'poet', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
@@ -74,7 +75,7 @@ export const LANGUAGE_KINGDOM: MapSource = {
     'W...............============...===X====PP..W........v......W',
     'W...........P...============...========P...W....v....v.....W',
     'W...............====Yyy=====...========....W,....v.......,.W',
-    'W...............====yyy=====...========..P.W.......,.......W',
+    'W...............==L=yyy=====...========..P.W.......,.......W',
     'W...............====yyy=====......=......P.W............,..W',
     'W........P......============......=......P.W....v,.vv...v..W',
     'WP............P.======T=====K.....=........W....v..........W',

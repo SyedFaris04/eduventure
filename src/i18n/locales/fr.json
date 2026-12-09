@@ -2641,5 +2641,8 @@
       "inTeamFight": "Tu es dans un combat d'équipe en ce moment.",
       "generic": "Un problème est survenu. Réessaie."
     }
+  },
+  "lore": {
+    "read": "Lire"
   }
 }

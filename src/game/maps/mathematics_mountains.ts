@@ -19,6 +19,7 @@ export const MATHEMATICS_MOUNTAINS: MapSource = {
   ],
   legend: {
     '!': { tile: 'grass', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
+    L: { tile: 'snow', prop: 'lore_stand', blocks: true }, // an explorer's notebook on its reading stand (decision #96; the stand's tile is in the book's content file)
     '@': { tile: 'grass', npc: 'mathematician', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'grass', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'grass', prop: 'harvest_rock', blocks: true }, // rock node (stone)
@@ -78,7 +79,7 @@ export const MATHEMATICS_MOUNTAINS: MapSource = {
     'P*******K***PP*****K**=***8888888888888**K*P.....v.........P',
     'P*KKP*PP*****P**P****qQq**8888888888888****P...v.....v.....P',
     'P***P***K**P***P******=====888888888888****P....v..........P',
-    'P***K*********K**P*K**=*P*8888888888888P***P...v...........P',
+    'P***K*********K**P*KL*=*P*8888888888888P***P...v...........P',
     'P***P*********P**K*P**=***8888888888888****P...............P',
     'P****P****K***K*K****K=*P*PK*P***P*KKP***P*P..v.v........v.P',
     'PPK****K*******P***P**=*P*KP*****KK******K*P...............P',

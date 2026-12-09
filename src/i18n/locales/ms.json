@@ -2641,5 +2641,8 @@
       "inTeamFight": "Anda sedang dalam lawan berpasukan.",
       "generic": "Ada masalah. Cuba lagi."
     }
+  },
+  "lore": {
+    "read": "Baca"
   }
 }

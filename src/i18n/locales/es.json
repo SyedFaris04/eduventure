@@ -2641,5 +2641,8 @@
       "inTeamFight": "Estás en una pelea en equipo ahora mismo.",
       "generic": "Algo salió mal. Inténtalo de nuevo."
     }
+  },
+  "lore": {
+    "read": "Leer"
   }
 }

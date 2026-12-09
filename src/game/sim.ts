@@ -175,6 +175,8 @@ export class WorldSim {
     // A closed chest comes before the trees and rocks around it (they hide it).
     const chest = near((q) => q.kind === 'treasure_chest' && !this.opened.has(`${q.x},${q.y}`))
     if (chest) return { kind: 'chest', x: chest.x, y: chest.y }
+    const stand = near((q) => q.kind === 'lore_stand')
+    if (stand) return { kind: 'lore', x: stand.x, y: stand.y }
     // A production plot is 2 × 2 tiles: measured from its middle, it can be reached from any side.
     const plot = this.map.props.find((q) => isBuilding(q.kind) && dist({ x: q.x + 1, y: q.y + 1 }) <= INTERACT_RANGE + 0.7)
     if (plot) return { kind: 'building', id: plot.kind as BuildingId }

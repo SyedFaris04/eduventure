@@ -12,6 +12,7 @@ export type Prompt =
   | { kind: 'workbench' }
   | { kind: 'board' }
   | { kind: 'chest'; x: number; y: number }
+  | { kind: 'lore'; x: number; y: number }
   | { kind: 'building'; id: BuildingId }
   | { kind: 'vault_door' }
   | { kind: 'vault_chest' }
@@ -84,6 +85,8 @@ type GameState = {
   doorFade: boolean
   /** The team boss fight open on screen (its id, decision #95). */
   coop: string | null
+  /** An explorer's notebook opened at its reading stand (decision #96). */
+  lore: { x: number; y: number } | null
 }
 
 export const useGame = create<GameState>(() => ({
@@ -121,6 +124,7 @@ export const useGame = create<GameState>(() => ({
   vault: null,
   doorFade: false,
   coop: null,
+  lore: null,
 }))
 
 // Development builds only: lets automated tests and debugging read the game state.
@@ -129,7 +133,7 @@ if (import.meta.env.DEV) (window as unknown as { __game: typeof useGame }).__gam
 /** True while a panel owns the input (dialogue, battle, boss, jetty or settings) or the phone is upright: the world pauses movement. */
 export const worldPaused = () => {
   const s = useGame.getState()
-  return Boolean(s.dialogue || s.battle || s.boss || s.coop || s.jetty || s.settings || s.customising || s.workbench || s.board || s.building || s.expedition || s.vault || s.doorFade || s.upright)
+  return Boolean(s.dialogue || s.battle || s.boss || s.coop || s.lore || s.jetty || s.settings || s.customising || s.workbench || s.board || s.building || s.expedition || s.vault || s.doorFade || s.upright)
 }
 
 /** Hero reaction after an answer: a flinch for a wrong one, a cheer for a win. */

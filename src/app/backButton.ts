@@ -1,7 +1,7 @@
 import type { useGame } from '../game/store'
 
 type GameState = ReturnType<typeof useGame.getState>
-export type BackState = Pick<GameState, 'battle' | 'boss' | 'coop' | 'playerCard' | 'settings' | 'customising' | 'board' | 'workbench' | 'building' | 'jetty' | 'dialogue'>
+export type BackState = Pick<GameState, 'battle' | 'boss' | 'coop' | 'lore' | 'playerCard' | 'settings' | 'customising' | 'board' | 'workbench' | 'building' | 'jetty' | 'dialogue'>
 
 // Topmost first. Battles and boss fights (also team fights) are not here: back never skips or closes a question.
 const PANELS = [
@@ -13,6 +13,7 @@ const PANELS = [
   ['building', null],
   ['jetty', false],
   ['dialogue', null],
+  ['lore', null],
 ] as const
 
 /** What Android's back button does: close the top panel, go back a page, or leave the app from the first pages. */

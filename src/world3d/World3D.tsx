@@ -48,6 +48,7 @@ import { isBuildTap } from './buildTap'
 import { QuestMarker } from './QuestMarker'
 import { KnowledgeCrystal } from './KnowledgeCrystal'
 import { TreasureChests } from './TreasureChests'
+import { LoreStands } from './LoreStands'
 import { VaultDoor } from './VaultDoor'
 import { DOOR_FRONT } from '../features/expedition/door'
 import { setPlace, usePlace } from '../game/placeStore'
@@ -99,6 +100,7 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
       if (prompt?.kind === 'boss') useGame.setState({ boss: prompt.id })
       if (prompt?.kind === 'harvest') useGame.setState((s) => ({ slashReq: { x: prompt.x, y: prompt.y, material: prompt.material, seq: (s.slashReq?.seq ?? 0) + 1 } }))
       if (prompt?.kind === 'chest') useGame.setState((s) => ({ chestReq: { x: prompt.x, y: prompt.y, seq: (s.chestReq?.seq ?? 0) + 1 } }))
+      if (prompt?.kind === 'lore') useGame.setState({ lore: { x: prompt.x, y: prompt.y } })
       if (prompt?.kind === 'workbench') useGame.setState({ workbench: true })
       if (prompt?.kind === 'building') useGame.setState({ building: prompt.id })
       if (prompt?.kind === 'board') useGame.setState({ board: true })
@@ -354,7 +356,7 @@ const NO_ITEMS: Placed[] = []
 const NO_PLOTS: PlotLook[] = []
 
 /** Identity of a prompt, so the store only changes when the thing nearby changes. */
-const promptKey = (p: Prompt | null) => (!p ? '' : p.kind === 'harvest' || p.kind === 'chest' ? `${p.kind}:${p.x},${p.y}` : 'id' in p ? `${p.kind}:${p.id}` : p.kind)
+const promptKey = (p: Prompt | null) => (!p ? '' : p.kind === 'harvest' || p.kind === 'chest' || p.kind === 'lore' ? `${p.kind}:${p.x},${p.y}` : 'id' in p ? `${p.kind}:${p.id}` : p.kind)
 
 /** Walks the player through the vault door: fades the screen for 400 ms, then moves them. */
 function throughDoor(go: () => void) {
@@ -447,6 +449,7 @@ export default function World3D({ hero, pet, returning = 0, regrowing = NONE, op
       <QuestMarker sim={sim} reduced={reduced} />
       <KnowledgeCrystal map={map} reduced={reduced} />
       <TreasureChests map={map} opened={opened} reduced={reduced} />
+      <LoreStands map={map} found={false} reduced={reduced} />
       <VaultDoor map={map} open={vaultDoor} reduced={reduced} />
       <Hero sim={sim} appearance={hero} reduced={reduced} />
       <PetFollower leader={sim} pet={pet} reduced={reduced} />

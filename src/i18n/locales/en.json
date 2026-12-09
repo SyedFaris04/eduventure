@@ -2641,5 +2641,8 @@
       "inTeamFight": "You're in a team fight right now.",
       "generic": "Something went wrong. Try again."
     }
+  },
+  "lore": {
+    "read": "Read"
   }
 }
