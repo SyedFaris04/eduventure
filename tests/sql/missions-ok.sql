@@ -26,6 +26,11 @@ begin
   select ap.user_id into v_other from public.academic_profiles ap join auth.users x on x.id = ap.user_id
   where x.raw_user_meta_data ->> 'test' = 'true' and ap.user_id <> u order by x.created_at desc limit 1;
   update public.profiles set birth_year = 2000, multiplayer_banned = false where id in (u, v_other);
+  -- The newest test accounts may have hidden themselves (the two-player test) or lost a parent's approval: make both
+  -- visible adults with no blocks between them, so visiting is possible (rolled back).
+  delete from public.guardianships where child_id in (u, v_other);
+  update public.user_privacy_settings set visible_to_others = true where user_id in (u, v_other);
+  delete from public.player_blocks where user_id in (u, v_other) or blocked_public_id in (select public_id from public.profiles where id in (u, v_other));
   update public.academic_profiles set level_id = 'primary', subject_ids = array['mathematics', 'science'] where user_id = u;
   delete from public.friendships where u in (user_a, user_b);
   v_today := public.local_today(u);
