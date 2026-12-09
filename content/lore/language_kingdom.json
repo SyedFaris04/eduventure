@@ -1,0 +1,88 @@
+{
+  "book": "language_kingdom",
+  "place": "language_kingdom",
+  "stand": { "x": 18, "y": 24 },
+  "landmark": { "kind": "prop", "id": "language_hall" },
+  "writer": { "en": "Mak Senah", "ms": "Mak Senah" },
+  "title": { "en": "Mak Senah's Book of Words", "ms": "Buku Kata-Kata Mak Senah" },
+  "pet_item": "pet_charm_language",
+  "keepsake": "keepsake_language",
+  "achievement": "notebook_language",
+  "licence": "CC BY 4.0 (original text, Eduventure; the pantun on page 2 is traditional)",
+  "pages": [
+    {
+      "page": 1,
+      "title": { "en": "A house of stories", "ms": "Rumah cerita" },
+      "text": {
+        "en": "Come and sit, child. I am Mak Senah, and I have told stories in the Language Kingdom since I was your age. Long ago, many stories were never written down. They lived in people's memories and travelled from mouth to ear. Some were copied by hand, like the famous Hikayat Hang Tuah, which UNESCO now keeps on its Memory of the World list. I write mine here, so they will not be lost.",
+        "ms": "Mari duduk, nak. Saya Mak Senah, dan saya sudah bercerita di Kerajaan Bahasa sejak sebaya kamu. Dahulu, banyak cerita tidak pernah ditulis. Cerita-cerita itu hidup dalam ingatan orang dan berpindah dari mulut ke telinga. Ada yang disalin dengan tangan, seperti Hikayat Hang Tuah yang terkenal, yang kini disimpan UNESCO dalam senarai Ingatan Dunia. Saya menulis cerita saya di sini, supaya tidak hilang."
+      },
+      "facts": [
+        {
+          "fact": "The Hikayat Hang Tuah, a classic Malay epic once copied by hand, is inscribed on UNESCO's Memory of the World Register (2001).",
+          "source": "UNESCO Memory of the World, \"Hikayat Hang Tuah\" (unesco.org)"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": { "en": "Four lines that rhyme", "ms": "Empat baris berirama" },
+      "text": {
+        "en": "My favourite poem is the pantun. It has four lines that rhyme a-b-a-b. The first two lines give a hint from nature, and the last two say what you really mean. Listen: 'Pisang emas dibawa belayar, / Masak sebiji di atas peti; / Hutang emas boleh dibayar, / Hutang budi dibawa mati.' A debt of gold can be paid, but we carry a debt of kindness all our lives.",
+        "ms": "Puisi kegemaran saya ialah pantun. Ia ada empat baris dengan rima a-b-a-b. Dua baris pertama ialah pembayang daripada alam, dan dua baris terakhir ialah maksud sebenar. Dengar: 'Pisang emas dibawa belayar, / Masak sebiji di atas peti; / Hutang emas boleh dibayar, / Hutang budi dibawa mati.' Hutang emas boleh dibayar, tetapi budi orang kita kenang seumur hidup."
+      },
+      "facts": [
+        {
+          "fact": "The pantun is a Malay poetic form, usually four lines rhyming a-b-a-b, inscribed on UNESCO's Representative List of the Intangible Cultural Heritage of Humanity in 2020.",
+          "source": "UNESCO Intangible Cultural Heritage, \"Pantun\" (ich.unesco.org)"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": { "en": "Words that travel", "ms": "Kata-kata yang mengembara" },
+      "text": {
+        "en": "Words are travellers. Malay has borrowed words from Sanskrit, Arabic, Portuguese and English. 'Bendera' (flag) and 'meja' (table) arrived with Portuguese sailors. Words travel the other way too: English took 'orangutan' from the Malay 'orang hutan', which means 'person of the forest'. Every time you speak, you carry a little piece of history in your mouth.",
+        "ms": "Kata-kata ialah pengembara. Bahasa Melayu meminjam perkataan daripada bahasa Sanskrit, Arab, Portugis dan Inggeris. 'Bendera' dan 'meja' datang bersama pelaut Portugis. Kata-kata juga mengembara ke arah lain: bahasa Inggeris mengambil 'orangutan' daripada perkataan Melayu 'orang hutan', yang bermaksud orang dari hutan. Setiap kali kamu bercakap, kamu membawa sedikit sejarah di mulut kamu."
+      },
+      "facts": [
+        {
+          "fact": "Malay has loanwords from Sanskrit, Arabic, Portuguese, Dutch and English; bendera (from Portuguese bandeira) and meja (from Portuguese mesa) are examples.",
+          "source": "Encyclopaedia Britannica, \"Malay language\" (britannica.com)"
+        },
+        {
+          "fact": "The English word orangutan comes from Malay orang (person) and hutan (forest).",
+          "source": "Merriam-Webster Dictionary, \"orangutan\", etymology (merriam-webster.com)"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": { "en": "Two ways to write", "ms": "Dua cara menulis" },
+      "text": {
+        "en": "Malay can be written in two scripts. Rumi uses the same letters as English, like the letters on this page. Jawi uses letters based on Arabic and is written from right to left. My grandfather wrote his letters in Jawi, and I learned to read them so I could hear his voice again. Knowing two scripts is like having two keys to the same house.",
+        "ms": "Bahasa Melayu boleh ditulis dalam dua tulisan. Tulisan Rumi menggunakan huruf yang sama seperti bahasa Inggeris, seperti huruf di halaman ini. Tulisan Jawi menggunakan huruf berasaskan huruf Arab dan ditulis dari kanan ke kiri. Datuk saya menulis surat-suratnya dalam Jawi, dan saya belajar membacanya supaya dapat mendengar suaranya semula. Mengenal dua tulisan seperti mempunyai dua kunci untuk rumah yang sama."
+      },
+      "facts": [
+        {
+          "fact": "Malay is written in the Latin alphabet (Rumi) and also in Jawi, a script based on Arabic letters that is written from right to left.",
+          "source": "Encyclopaedia Britannica, \"Malay language\" (britannica.com)"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": { "en": "So many voices", "ms": "Begitu banyak suara" },
+      "text": {
+        "en": "This is my last page. Did you know there are about 7,000 languages in the world? Malaysia alone has more than 130! At the market I hear Malay, Chinese, Tamil, English, Iban and Kadazandusun, all mixed together like a happy song. Each language is a different way of seeing the world. Learn one new word today, and you open a new window.",
+        "ms": "Inilah halaman terakhir saya. Tahukah kamu, terdapat kira-kira 7,000 bahasa di dunia? Malaysia sahaja ada lebih daripada 130! Di pasar, saya mendengar bahasa Melayu, Cina, Tamil, Inggeris, Iban dan Kadazandusun, bercampur seperti lagu yang riang. Setiap bahasa ialah cara yang berbeza untuk melihat dunia. Belajarlah satu perkataan baharu hari ini, dan kamu membuka sebuah jendela baharu."
+      },
+      "facts": [
+        {
+          "fact": "About 7,000 languages are spoken in the world today, and Malaysia has more than 130 living languages.",
+          "source": "Ethnologue: Languages of the World (SIL International), \"How many languages are there in the world?\" and the Malaysia country page (ethnologue.com)"
+        }
+      ]
+    }
+  ]
+}
