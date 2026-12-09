@@ -2209,27 +2209,27 @@
     },
     "notebook_greenhaven": {
       "name": "Buku Catatan Kampung Greenhaven",
-      "how": "Baca setiap halaman buku catatan penjelajah di Kampung Greenhaven."
+      "how": "Buka setiap halaman buku catatan penjelajah di Kampung Greenhaven."
     },
     "notebook_science": {
       "name": "Buku Catatan Pulau Sains",
-      "how": "Baca setiap halaman buku catatan penjelajah di Pulau Sains."
+      "how": "Buka setiap halaman buku catatan penjelajah di Pulau Sains."
     },
     "notebook_maths": {
       "name": "Buku Catatan Pergunungan Matematik",
-      "how": "Baca setiap halaman buku catatan penjelajah di Pergunungan Matematik."
+      "how": "Buka setiap halaman buku catatan penjelajah di Pergunungan Matematik."
     },
     "notebook_tech": {
       "name": "Buku Catatan Bandar Teknologi",
-      "how": "Baca setiap halaman buku catatan penjelajah di Bandar Teknologi."
+      "how": "Buka setiap halaman buku catatan penjelajah di Bandar Teknologi."
     },
     "notebook_language": {
       "name": "Buku Catatan Kerajaan Bahasa",
-      "how": "Baca setiap halaman buku catatan penjelajah di Kerajaan Bahasa."
+      "how": "Buka setiap halaman buku catatan penjelajah di Kerajaan Bahasa."
     },
     "lore_keeper": {
       "name": "Penjaga Hikayat",
-      "how": "Baca setiap halaman kelima-lima buku catatan penjelajah."
+      "how": "Buka setiap halaman kelima-lima buku catatan penjelajah."
     }
   },
   "visits": {
@@ -2627,6 +2627,7 @@
     "nobodyJoinedText": "Tiada yang menyertai kali ini. Anda masih boleh berlawan seorang diri.",
     "calledOff": "Lawan berpasukan dibatalkan.",
     "youAreOut": "Nyawa anda sudah habis. Sorakkan pasukan anda!",
+    "youAreOutAway": "Kamu sudah keluar daripada pertarungan ini. Sorakkan pasukan kamu!",
     "needed3": "Anda perlu 3 jawapan betul untuk berkongsi kemenangan",
     "lost": "Pasukan anda kalah kali ini",
     "abandoned": "Lawan tamat kerana tiada yang bermain",
@@ -2636,7 +2637,7 @@
       "notHere": "Pergi ke pulau bos dahulu.",
       "nobodyHere": "Tiada ahli parti anda di pulau ini.",
       "alreadyFighting": "Parti anda sedang berlawan.",
-      "finishSolo": "Habiskan lawan bos anda dahulu.",
+      "finishSolo": "Kamu ada pertarungan bos yang belum selesai. Pergi ke bos itu untuk menamatkannya atau keluar dahulu.",
       "notFound": "Lawan berpasukan itu sudah tamat.",
       "tooLate": "Sudah terlambat untuk menyertai lawan ini.",
       "waitForFriend": "Tunggu seorang kawan menyertai.",

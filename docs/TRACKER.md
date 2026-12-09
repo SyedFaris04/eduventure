@@ -4,6 +4,39 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 9 Dec 2026: clean-up after Phases 6 and 7
+
+**1. What:** the small issues the Phase 6 and 7 reviews left for later, on branch `cleanup-6-7` (the owner's choice:
+"clean up first and then continue phase 8").
+
+**2. Fixed** (each with a test that failed first):
+- **Team fights:**
+  - a right answer landing just after the win shows the win, not an error;
+  - "out" says why (hearts, or away/left);
+  - "Fight alone" after "Nobody joined" goes straight to the solo fight;
+  - the level-up after a teammate's final hit;
+  - the join pop-up waits for the server to know the player arrived;
+  - Cancel at the moment of the 30-second start takes the leader out;
+  - an unfinished solo fight's refusal says how to end it.
+- **Parties:**
+  - a stranger hears only "Only friends can be invited";
+  - a blocked player's party lines are gone for the blocker;
+  - the unused room option is removed;
+  - a landscape check of the HUD with a party.
+- **Notebooks:**
+  - leaving the world closes an open notebook;
+  - a slow first load can't overwrite a find;
+  - pages carry their language for screen readers;
+  - page turns are announced and keep focus;
+  - notices start fresh for another account;
+  - `/admin` shows the Malay writer;
+  - each notebook is counted once per achievement check;
+  - clearer Arabic and achievement wording.
+- **Not done:** a fight leader's deleted account deleting the fight, since the app has no account deletion.
+
+**3. Tested and passed:** unit 859; build and `pages ok`; all 42 server test files (267 tests); all 19 online browser
+test files (47 tests); two-player 2; offline and website 6; `problems: 0`; every SQL check `ok=t`.
+
 ## Session 9 Dec 2026: Phase 7 built (explorer's notebooks)
 
 **1. Current phase:** Phase 7 (W1, the small world additions), on branch `phase7-lore`. Design

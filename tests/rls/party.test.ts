@@ -78,7 +78,8 @@ describe.skipIf(!url || !key || !adminEmail || !adminPassword)('parties (live pr
 
   it("adult guests can't party, and players who can't have friends can't be invited", async () => {
     expect(await err(invite(adultGuest, pubA))).toMatch(/cannot join parties/)
-    expect(await err(invite(teenA, await pubOf(adultGuest)))).toMatch(/can't join parties/)
+    // A stranger hears only that they aren't friends, never why else they couldn't join (decision #95, clean-up).
+    expect(await err(invite(teenA, await pubOf(adultGuest)))).toMatch(/Only friends can be invited/)
     expect((await myParty(teenA)).party).toBeNull()
   })
 

@@ -28,7 +28,8 @@ export function loreNews(s: LoreState, skip: ReadonlySet<string>): LoreNews | nu
   return news.pages ? news : null
 }
 
-export const useLoreToast = create<{ queue: LoreNews[]; seen: Set<string> }>(() => ({ queue: [], seen: new Set() }))
+/** Per account: signing in as someone else on the same device starts again with nothing told. */
+export const useLoreToast = create<{ uid: string | null; queue: LoreNews[]; seen: Set<string> }>(() => ({ uid: null, queue: [], seen: new Set() }))
 /** Pages told some other way (the reader just opened page 1 at the stand): no notice for them. */
 export const markLoreSeen = (keys: string[]) => useLoreToast.setState((s) => ({ seen: new Set([...s.seen, ...keys]) }))
 const next = () => useLoreToast.setState((s) => ({ queue: s.queue.slice(1) }))
@@ -36,6 +37,9 @@ const next = () => useLoreToast.setState((s) => ({ queue: s.queue.slice(1) }))
 /** Watches the player's notebooks (refreshed after every battle) and queues one notice per load that opened pages. */
 export function LoreWatcher({ uid }: { uid: string }) {
   const { data } = useLore(uid)
+  useEffect(() => {
+    if (useLoreToast.getState().uid !== uid) useLoreToast.setState({ uid, queue: [], seen: new Set() })
+  }, [uid])
   useEffect(() => {
     if (!data) return
     const news = loreNews(data, useLoreToast.getState().seen)

@@ -235,3 +235,31 @@ for (const size of [{ width: 740, height: 360 }, { width: 640, height: 300 }])
     for (const [what, el] of [['the result', dialog.getByText('2 of 3 right')], ['Focus on this', dialog.getByRole('button', { name: /Focus on this/ })]] as const)
       await expectInView(page, `${size.width}×${size.height} end card: ${what}`, el)
   })
+
+// The world HUD with a party (decision #95): the Party button stays on screen and clear of the joystick and the map.
+test('the HUD with a party fits a sideways phone', async ({ page }) => {
+  test.setTimeout(240_000)
+  await newPlayer(page)
+  const member = (n: number, extra: object) => ({ public_id: `00000000-0000-0000-0000-00000000000${n}`, name: ['Me', 'Aina', 'Ben'][n], appearance: {}, leader: n === 0, online: true, place: 'greenhaven', slot: 0, you: n === 0, ...extra })
+  await page.route('**/rest/v1/rpc/my_party*', (r) =>
+    r.fulfill({ json: { party: { id: 'p1', can_say: true, fight: null, members: [member(0, {}), member(1, { place: 'science_island' }), member(2, { online: false })], lines: [] }, invites: [] } }),
+  )
+  await enterWorld(page)
+  for (const size of [{ width: 740, height: 360 }, { width: 640, height: 300 }]) {
+    await page.setViewportSize(size)
+    await page.waitForTimeout(800)
+    const at = `${size.width} × ${size.height}`
+    const party = page.getByRole('button', { name: 'Party (3)' })
+    await expect.soft(party, at).toBeInViewport({ ratio: 1 })
+    const p = (await party.boundingBox())!
+    for (const other of [page.getByTestId('stick-pad'), page.getByRole('button', { name: 'Enlarge map', exact: true })]) {
+      const o = await other.first().boundingBox()
+      if (!o) continue
+      const overlap = p.x < o.x + o.width && o.x < p.x + p.width && p.y < o.y + o.height && o.y < p.y + p.height
+      expect.soft(overlap, `${at}: the Party button overlaps another control`).toBe(false)
+    }
+    const scroll = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+    expect.soft(scroll, `${at}: the page scrolls`).toBeLessThanOrEqual(1)
+    await page.screenshot({ path: `test-results/landscape-party-${size.width}x${size.height}.png` })
+  }
+})

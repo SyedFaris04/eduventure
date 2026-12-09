@@ -32,10 +32,20 @@ export function BossPanel() {
   return boss ? <BossGate key={boss} id={boss} /> : null
 }
 
+// "Fight alone" after a team fight nobody joined: the next boss panel for that boss skips the together-or-alone choice.
+let aloneOnce: BossId | null = null
+export function openBossAlone(id: BossId) {
+  aloneOnce = id
+  useGame.setState({ coop: null, boss: id })
+}
+
 function BossGate({ id }: { id: BossId }) {
   const { level, loaded } = usePlayerLevel()
   const party = useMyParty(useSession().session?.user.id)
-  const [alone, setAlone] = useState(false)
+  const [alone, setAlone] = useState(() => aloneOnce === id)
+  useEffect(() => {
+    if (aloneOnce === id) aloneOnce = null
+  }, [id])
   // Decided once, when the boss opens: a later party poll never swaps a running solo fight for the choice.
   const together = useRef<boolean | null>(null)
   if (!loaded || party.isLoading) return null

@@ -72,7 +72,11 @@ export function LoreReview({ isAdmin }: { isAdmin: boolean }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="flex-1 font-bold">
                     {p.book_title_en} · Page {p.page}
-                    {p.page === 1 && <span className="font-normal text-ink/70"> (with the book's title and writer: {p.writer_en} / {p.book_title_ms})</span>}
+                    {p.page === 1 && (
+                      <span className="font-normal text-ink/70">
+                        {' '}(with the book's title and writer: {p.book_title_en} / {p.book_title_ms}, {p.writer_en} / {p.writer_ms})
+                      </span>
+                    )}
                   </span>
                   <span className={`rounded-full px-2 py-0.5 text-xs font-bold ${STATUS[p.status][1]}`}>{STATUS[p.status][0]}</span>
                   {isAdmin && (

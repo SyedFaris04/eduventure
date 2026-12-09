@@ -2209,27 +2209,27 @@
     },
     "notebook_greenhaven": {
       "name": "Cuaderno de Kampung Greenhaven",
-      "how": "Lee todas las páginas del cuaderno del explorador en Kampung Greenhaven."
+      "how": "Abre todas las páginas del cuaderno del explorador en Kampung Greenhaven."
     },
     "notebook_science": {
       "name": "Cuaderno de Isla de las Ciencias",
-      "how": "Lee todas las páginas del cuaderno del explorador en Isla de las Ciencias."
+      "how": "Abre todas las páginas del cuaderno del explorador en Isla de las Ciencias."
     },
     "notebook_maths": {
       "name": "Cuaderno de Montañas de las Matemáticas",
-      "how": "Lee todas las páginas del cuaderno del explorador en Montañas de las Matemáticas."
+      "how": "Abre todas las páginas del cuaderno del explorador en Montañas de las Matemáticas."
     },
     "notebook_tech": {
       "name": "Cuaderno de Ciudad Tecnológica",
-      "how": "Lee todas las páginas del cuaderno del explorador en Ciudad Tecnológica."
+      "how": "Abre todas las páginas del cuaderno del explorador en Ciudad Tecnológica."
     },
     "notebook_language": {
       "name": "Cuaderno de Reino de los Idiomas",
-      "how": "Lee todas las páginas del cuaderno del explorador en Reino de los Idiomas."
+      "how": "Abre todas las páginas del cuaderno del explorador en Reino de los Idiomas."
     },
     "lore_keeper": {
       "name": "Guardián de historias",
-      "how": "Lee todas las páginas de los cinco cuadernos de explorador."
+      "how": "Abre todas las páginas de los cinco cuadernos de explorador."
     }
   },
   "visits": {
@@ -2627,6 +2627,7 @@
     "nobodyJoinedText": "Nadie se unió esta vez. Aún puedes luchar solo.",
     "calledOff": "La pelea en equipo se canceló.",
     "youAreOut": "Te quedaste sin corazones. ¡Anima a tu equipo!",
+    "youAreOutAway": "Estás fuera de este combate. ¡Anima a tu equipo!",
     "needed3": "Necesitabas 3 respuestas correctas para compartir la victoria",
     "lost": "Tu equipo perdió esta vez",
     "abandoned": "La pelea terminó porque nadie estaba jugando",
@@ -2636,7 +2637,7 @@
       "notHere": "Ve primero a la isla del jefe.",
       "nobodyHere": "Nadie de tu grupo está en esta isla.",
       "alreadyFighting": "Tu grupo ya está luchando.",
-      "finishSolo": "Termina primero tu pelea contra el jefe.",
+      "finishSolo": "Tienes un combate contra un jefe sin terminar. Ve hasta ese jefe para terminarlo o abandonarlo primero.",
       "notFound": "Esa pelea en equipo ha terminado.",
       "tooLate": "Es demasiado tarde para unirse a esta pelea.",
       "waitForFriend": "Espera a que se una un amigo.",

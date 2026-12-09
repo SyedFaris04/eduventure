@@ -26,13 +26,21 @@ export function LoreStandPanel() {
     // The reader shows page 1 right away: no "new page" notice for it.
     markLoreSeen([`${place}:1`])
     findLoreBook(place, req.x, req.y, i18n.language).then(
-      (data) => live && queryClient.setQueryData(loreKey(uid, i18n.language), data),
+      async (data) => {
+        if (!live) return
+        // A first load still on its way would otherwise land after the find and put the book back to unfound.
+        const key = loreKey(uid, i18n.language)
+        await queryClient.cancelQueries({ queryKey: key })
+        queryClient.setQueryData(key, data)
+      },
       (e: unknown) => live && setError(e instanceof LoreError ? e.message : 'lore.errors.generic'),
     )
     return () => {
       live = false
     }
   }, [req, place, uid, i18n.language, queryClient])
+  // Leaving the world closes the notebook, so coming back (perhaps to another island) doesn't reopen it by itself.
+  useEffect(() => () => useGame.setState({ lore: null }), [])
 
   if (!req) return null
   const close = () => useGame.setState({ lore: null })

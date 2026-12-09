@@ -26,6 +26,8 @@ export function CoopJoinPrompt() {
   const [error, setError] = useState<string | null>(null)
   const fight = party?.fight
   if (!fight || fight.status !== 'forming' || fight.joined || fight.leader || busy || visiting || here !== BOSS_PLACE[fight.boss_id]) return null
+  // Joining checks the island the server last heard from this player: wait for that poll after arriving.
+  if (party?.members.find((m) => m.you)?.place !== BOSS_PLACE[fight.boss_id]) return null
   if (notNow === fight.id || wasClosed(fight.id)) return null
   const label = t('coop.joinPrompt', { name: leaderOf(party)?.name ?? t('friends.someone'), boss: t(bossText(fight.boss_id, 'name')) })
 

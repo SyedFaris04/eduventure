@@ -149,5 +149,36 @@ begin
   end;
   perform set_config('request.jwt.claims', '', true);
 
+  -- A stranger is told only that they aren't friends, whatever else is true of them (hidden, banned, waiting for a parent).
+  delete from public.friendships where user_a = least(u1, u5) and user_b = greatest(u1, u5);
+  update public.user_privacy_settings set visible_to_others = false where user_id = u5;
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'role', 'authenticated')::text, true);
+  begin
+    perform public.invite_to_party((select public_id from public.profiles where id = u5));
+    v_fails := v_fails || 'a hidden stranger was invited'::text;
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    if v_msg <> 'Only friends can be invited' then v_fails := v_fails || ('inviting a hidden stranger said: ' || v_msg); end if;
+  end;
+  perform set_config('request.jwt.claims', '', true);
+  update public.user_privacy_settings set visible_to_others = true where user_id = u5;
+
+  -- A blocked player's party lines are gone from the blocker's party (blocking also removes them from it).
+  delete from public.party_members where user_id in (u1, u2, u3, u4, u5);
+  delete from public.party_invites where from_user in (u1, u2, u3, u4, u5) or to_user in (u1, u2, u3, u4, u5);
+  insert into public.parties (leader) values (u1) returning id into v_party;
+  insert into public.party_members (user_id, party_id) values (u1, v_party), (u2, v_party), (u3, v_party);
+  insert into public.party_lines (party_id, user_id, line) values (v_party, u2, 'ready'), (v_party, u3, 'thanks');
+  insert into public.player_blocks (user_id, blocked_public_id) select u1, public_id from public.profiles where id = u2;
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'role', 'authenticated')::text, true);
+  v_j := public.my_party(null, null);
+  perform set_config('request.jwt.claims', '', true);
+  if exists (select 1 from jsonb_array_elements(v_j -> 'party' -> 'lines') x where x ->> 'public_id' = (select public_id::text from public.profiles where id = u2)) then
+    v_fails := v_fails || 'a blocked player''s party line is still shown'::text;
+  end if;
+  if not exists (select 1 from jsonb_array_elements(v_j -> 'party' -> 'lines') x where x ->> 'public_id' = (select public_id::text from public.profiles where id = u3)) then
+    v_fails := v_fails || ('the other member''s line went too: ' || coalesce(v_j::text, 'null'));
+  end if;
+
   raise exception 'party-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
 end $$;

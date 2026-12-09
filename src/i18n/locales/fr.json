@@ -2209,27 +2209,27 @@
     },
     "notebook_greenhaven": {
       "name": "Carnet de Kampung Greenhaven",
-      "how": "Lis toutes les pages du carnet d'explorateur de Kampung Greenhaven."
+      "how": "Ouvre toutes les pages du carnet d'explorateur de Kampung Greenhaven."
     },
     "notebook_science": {
       "name": "Carnet de Île des Sciences",
-      "how": "Lis toutes les pages du carnet d'explorateur de Île des Sciences."
+      "how": "Ouvre toutes les pages du carnet d'explorateur de Île des Sciences."
     },
     "notebook_maths": {
       "name": "Carnet de Montagnes des Mathématiques",
-      "how": "Lis toutes les pages du carnet d'explorateur de Montagnes des Mathématiques."
+      "how": "Ouvre toutes les pages du carnet d'explorateur de Montagnes des Mathématiques."
     },
     "notebook_tech": {
       "name": "Carnet de Cité Technologique",
-      "how": "Lis toutes les pages du carnet d'explorateur de Cité Technologique."
+      "how": "Ouvre toutes les pages du carnet d'explorateur de Cité Technologique."
     },
     "notebook_language": {
       "name": "Carnet de Royaume des Langues",
-      "how": "Lis toutes les pages du carnet d'explorateur de Royaume des Langues."
+      "how": "Ouvre toutes les pages du carnet d'explorateur de Royaume des Langues."
     },
     "lore_keeper": {
       "name": "Gardien des légendes",
-      "how": "Lis toutes les pages des cinq carnets d'explorateur."
+      "how": "Ouvre toutes les pages des cinq carnets d'explorateur."
     }
   },
   "visits": {
@@ -2627,6 +2627,7 @@
     "nobodyJoinedText": "Personne n'a rejoint cette fois. Tu peux toujours combattre seul.",
     "calledOff": "Le combat d'équipe a été annulé.",
     "youAreOut": "Tu n'as plus de cœurs. Encourage ton équipe !",
+    "youAreOutAway": "Tu es hors de ce combat. Encourage ton équipe !",
     "needed3": "Il te fallait 3 bonnes réponses pour partager la victoire",
     "lost": "Ton équipe a perdu cette fois",
     "abandoned": "Le combat s'est arrêté car personne ne jouait",
@@ -2636,7 +2637,7 @@
       "notHere": "Va d'abord sur l'île du boss.",
       "nobodyHere": "Personne de ton groupe n'est sur cette île.",
       "alreadyFighting": "Ton groupe combat déjà.",
-      "finishSolo": "Termine d'abord ton combat de boss.",
+      "finishSolo": "Tu as un combat de boss inachevé. Va voir ce boss pour le finir ou l'abandonner d'abord.",
       "notFound": "Ce combat d'équipe est terminé.",
       "tooLate": "Trop tard pour rejoindre ce combat.",
       "waitForFriend": "Attends qu'un ami rejoigne.",

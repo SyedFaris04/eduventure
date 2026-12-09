@@ -11,7 +11,7 @@ import type { PublicQuestion } from '../battle/questionSchema'
 import { QuestionCard } from '../battle/QuestionCard'
 import { HelperBar } from '../battle/HelperBar'
 import { LevelUp, MIN_READ_MS, MissionNotes, Rewards, usePlayerLevel, useProgressRefresh } from '../battle/BattlePanel'
-import { bossText, GUARDIAN_ROUNDS, ISLAND_ROUNDS } from '../battle/BossPanel'
+import { bossText, GUARDIAN_ROUNDS, ISLAND_ROUNDS, openBossAlone } from '../battle/BossPanel'
 import { MyPetCheer } from '../pet/PetCheer'
 import { EMOTE_ICON, EMOTES, useRoom } from '../multiplayer/useRoom'
 import {
@@ -99,7 +99,9 @@ function Fight({ id }: { id: string }) {
       playSfx(r.correct ? 'correct' : 'wrong')
       reactToAnswer(r.correct, r.state.status === 'won')
     } catch (e) {
-      setError(e instanceof CoopError ? e.message : 'coop.errors.generic')
+      // An answer that lands just after a teammate's final hit: the fight is over, and the poll shows the result.
+      const key = e instanceof CoopError ? e.message : 'coop.errors.generic'
+      if (key !== 'coop.errors.ended') setError(key)
       void poll.refetch()
     } finally {
       setBusy(false)
@@ -262,7 +264,7 @@ function Fight({ id }: { id: string }) {
                   <Button
                     onClick={() => {
                       closeFight(id)
-                      useGame.setState({ coop: null, boss: s.boss_id })
+                      openBossAlone(s.boss_id)
                     }}
                   >
                     {t('coop.alone')}
@@ -272,7 +274,7 @@ function Fight({ id }: { id: string }) {
             </div>
           )}
 
-          {running && s?.you && s.you.status !== 'active' && !result && <p className="text-sm font-bold text-wood-dark">{t('coop.youAreOut')}</p>}
+          {running && s?.you && s.you.status !== 'active' && !result && <p className="text-sm font-bold text-wood-dark">{t(s.you.hearts === 0 ? 'coop.youAreOut' : 'coop.youAreOutAway')}</p>}
           {running && s?.you?.status === 'active' && !result && question && (
             <HelperBar level={level} helpers={s.you.helpers} question={question} onFifty={() => void fifty()} busy={busy} />
           )}
@@ -297,7 +299,7 @@ function Fight({ id }: { id: string }) {
                       ) : (
                         s.you.reward && <Rewards xp={s.you.reward.xp} gold={s.you.reward.gold} />
                       )}
-                      {s.you.reward?.leveled_up && result && <LevelUp level={result.totals.level} from={startLevel} />}
+                      {s.you.reward?.leveled_up && <LevelUp level={Math.max(level, result?.totals.level ?? 0)} from={startLevel} />}
                     </div>
                   ) : (
                     <p className="font-semibold">{t('coop.needed3')}</p>
