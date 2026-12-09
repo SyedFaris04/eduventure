@@ -2627,6 +2627,7 @@
     "nobodyJoinedText": "Nadie se unió esta vez. Aún puedes luchar solo.",
     "calledOff": "La pelea en equipo se canceló.",
     "youAreOut": "Te quedaste sin corazones. ¡Anima a tu equipo!",
+    "youAreOutAway": "Estás fuera de este combate. ¡Anima a tu equipo!",
     "needed3": "Necesitabas 3 respuestas correctas para compartir la victoria",
     "lost": "Tu equipo perdió esta vez",
     "abandoned": "La pelea terminó porque nadie estaba jugando",

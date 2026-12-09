@@ -2627,6 +2627,7 @@
     "nobodyJoinedText": "Personne n'a rejoint cette fois. Tu peux toujours combattre seul.",
     "calledOff": "Le combat d'équipe a été annulé.",
     "youAreOut": "Tu n'as plus de cœurs. Encourage ton équipe !",
+    "youAreOutAway": "Tu es hors de ce combat. Encourage ton équipe !",
     "needed3": "Il te fallait 3 bonnes réponses pour partager la victoire",
     "lost": "Ton équipe a perdu cette fois",
     "abandoned": "Le combat s'est arrêté car personne ne jouait",

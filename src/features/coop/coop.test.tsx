@@ -206,6 +206,62 @@ describe('fighting a boss together', () => {
     expect(useGame.getState().coop).toBeNull()
   })
 
+  it('a right answer that lands just after the final hit shows the win, not an error', async () => {
+    useGame.setState({ coop: 'f1' })
+    api.rpc.mockImplementation(async (fn: string) => (fn === 'answer_coop' ? { data: null, error: { message: 'This fight has ended' } } : { data: null, error: null }))
+    wrap(<CoopPanel />)
+    fireEvent.click(await screen.findByRole('button', { name: /4/ }))
+    await waitFor(() => expect(api.rpc).toHaveBeenCalledWith('answer_coop', expect.anything()), { timeout: 3000 })
+    await act(() => new Promise((r) => setTimeout(r, 50)))
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('out of the fight: out of hearts, or out for being away (hearts left)', async () => {
+    useGame.setState({ coop: 'f1' })
+    api.state = state({ you: you({ status: 'out', hearts: 0, question: null }) })
+    wrap(<CoopPanel />)
+    expect(await screen.findByText("You're out of hearts. Cheer your team on!")).toBeTruthy()
+    cleanup()
+    api.state = state({ you: you({ status: 'out', hearts: 3, question: null }) })
+    wrap(<CoopPanel />)
+    expect(await screen.findByText("You're out of this fight. Cheer your team on!")).toBeTruthy()
+  })
+
+  it("Fight alone after nobody joined goes straight to the solo fight, even with the party still there", async () => {
+    useGame.setState({ coop: 'f1', boss: null })
+    api.state = state({ status: 'cancelled', nobody_joined: true, fighters: [], feed: [], you: null })
+    wrap(
+      <>
+        <CoopPanel />
+        <BossPanel />
+      </>,
+    )
+    fireEvent.click(await screen.findByRole('button', { name: 'Fight alone' }))
+    await waitFor(() => expect(api.rpc).toHaveBeenCalledWith('start_boss', { p_boss: 'abacus_titan' }))
+    expect(screen.queryByRole('button', { name: 'Fight together' })).toBeNull()
+  })
+
+  it("the level-up shows when a teammate's answer won the fight", async () => {
+    useGame.setState({ coop: 'f1' })
+    api.state = state({ status: 'won', you: you({ status: 'won', won: true, question: null, reward: { xp: 150, gold: 80, share: 1, already_today: false, leveled_up: true } }) })
+    wrap(<CoopPanel />)
+    expect(await screen.findByText('Level up! You are now level 9.')).toBeTruthy()
+  })
+
+  it("no join prompt until the server knows the player is on the boss's island", async () => {
+    api.mine = party({ iLead: false, fight: { id: 'f7', boss_id: 'abacus_titan', status: 'forming', forming_until: new Date(Date.now() + 20_000).toISOString(), joined: false, leader: false } })
+    api.mine.party!.members[0] = { ...api.mine.party!.members[0], place: 'greenhaven' } // still sailing, by the server's last poll
+    const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+    render(<QueryClientProvider client={qc}><MemoryRouter><CoopJoinPrompt /></MemoryRouter></QueryClientProvider>)
+    await waitFor(() => expect(qc.getQueryState(['party', 'u'])?.status).toBe('success'))
+    await act(() => new Promise((r) => setTimeout(r, 50)))
+    expect(screen.queryByRole('alertdialog')).toBeNull()
+    const p = api.mine.party!
+    api.mine = { ...api.mine, party: { ...p, members: [{ ...p.members[0], place: 'mathematics_mountains' }, ...p.members.slice(1)] } } // the next poll has arrived
+    await act(() => qc.invalidateQueries())
+    expect(await screen.findByRole('alertdialog', { name: 'Aina is fighting the Abacus Titan' })).toBeTruthy()
+  })
+
   it('a phone that slept comes back to an ended fight', async () => {
     api.mine = party({ fight: null })
     useGame.setState({ coop: 'f1' })

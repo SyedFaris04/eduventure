@@ -2627,6 +2627,7 @@
     "nobodyJoinedText": "Nobody joined this time. You can still fight on your own.",
     "calledOff": "The team fight was called off.",
     "youAreOut": "You're out of hearts. Cheer your team on!",
+    "youAreOutAway": "You're out of this fight. Cheer your team on!",
     "needed3": "You needed 3 right answers to share the win",
     "lost": "Your team lost this time",
     "abandoned": "The fight ended because nobody was playing",
