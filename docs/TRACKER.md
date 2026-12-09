@@ -4,6 +4,55 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 9 Dec 2026: Phase 8 built (class challenges)
+
+**1. Current phase:** Phase 8 (classroom events), on branch `phase8-classes`. Design
+`docs/superpowers/specs/2026-12-09-class-challenges-design.md` and plan
+`docs/superpowers/plans/2026-12-09-class-challenges.md`. The owner left the design calls to me ("it up to you") and
+approved the design.
+
+**2. Implemented this session** (decision #97):
+- **Class challenges on the Teacher page:** a teacher sets one of their classes a challenge:
+  - **Everyone's challenge:** each student answers 5–50 right;
+  - **Class goal:** the class answers 10–2000 right together.
+  - A subject, an optional topic, and 3, 7 or 14 days. One at a time per class; **End now** stops it. WORKING.
+- **Counting by the server:** right answers in that subject or topic, from the start, by current members of the
+  unarchived class. WORKING.
+- **Reward:** 100 XP and 50 gold, claimed in the Event Hub. A class goal pays students with 3 or more right answers. One
+  class reward per student a week. WORKING.
+- **Students see it in the Event Hub:** the class's name, their own count and, for a class goal, the class total and
+  how many have helped. Never another child's name. WORKING.
+- **The teacher's card:** each student's progress and the class total. The last challenge's results stay above the
+  form after it ends. WORKING.
+- **`/admin` → Player numbers:** challenges started and rewards claimed. WORKING.
+- **Fixed after the whole-branch review:**
+  - a target could be more than the questions in a topic, so nobody could finish;
+  - a "claim from" date showed on unfinished cards, or after the claim window closed;
+  - the teacher lost the results when a challenge ended.
+- **Also fixed:** two out-of-date SQL checks (`missions-ok` picked a hidden account; `festival-moved` had written to
+  the festivals view since the events phase).
+- **No real class has used it yet:** NEEDS VERIFICATION with a real teacher and class.
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 872 passed and 1 skipped (173 files);
+- build, and `pages ok`;
+- all 43 server test files (270 tests);
+- all 20 online browser test files (49 tests), with the new `classChallenge.spec.ts`;
+- two-player tests, 2 passed;
+- offline and website, 6 passed;
+- `problems: 0`;
+- `class-ok.sql` and the team fight, event, expedition, focus, notebook, mission, party and festival checks all pass;
+  `names-ok` and `text-ok` report `wrong: 0`.
+
+**4. Left for later** (noted by the review, not fixed):
+- a student whose class is archived, or who is removed, after finishing sees "Finished" with no Claim and no reason;
+- "1 classmates have helped": the helpers line counts the student and has no singular;
+- counting looks through every event ever made on each right answer while any class challenge is live (fine now;
+  add date filters and an index before many schools join);
+- deleting a teacher's account in the Supabase dashboard fails once a student claimed their challenge's reward (the
+  app has no account deletion);
+- a typing detail in the event goal type (harmless).
+
 ## Session 9 Dec 2026: clean-up after Phases 6 and 7
 
 **1. What:** the small issues the Phase 6 and 7 reviews left for later, on branch `cleanup-6-7` (the owner's choice:

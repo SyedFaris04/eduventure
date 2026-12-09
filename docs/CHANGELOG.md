@@ -11,6 +11,8 @@ Changes players, parents, teachers or the owner can notice, newest first. The fu
   - or a **class goal** (the class reaches a total together).
 - **For students,** it's in the Event Hub with their progress. A class goal shows the class total and how many
   classmates have helped, never who. Finishing gives 100 XP and 50 gold, one class reward a week.
+- **Only winnable challenges:** the form offers only topics with enough questions, each with its count, and a
+  target can't be more than the questions there. After a challenge ends, its results stay on the card.
 - **For the owner:** `/admin` → Player numbers counts class challenges.
 
 ## 9 December 2026: clean-up after Phases 6 and 7

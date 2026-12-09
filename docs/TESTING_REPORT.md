@@ -2,6 +2,72 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 8: class challenges (9 December 2026)
+
+Every result below was run on 9 Dec 2026 on branch `phase8-classes`, against the live Supabase project. The server
+and online browser tests ran one file at a time.
+`teach` (server) and `world` (browser) failed their first try and passed when run again 20 minutes later. The runner
+keeps no first-try output, so the cause isn't known; in earlier phases the hourly guest sign-in limit and a busy machine
+did the same.
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **872 passed**, 1 skipped, 173 files |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **43 of 43 files, 270 tests passed** (new: `classChallenge.test.ts`) |
+| Browser tests, online (new: `classChallenge.spec.ts`) | **20 of 20 files, 49 tests passed** |
+| Two-player browser tests (`npm run test:e2e:mp`) | **2 passed** |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| Class challenge rules (`tests/sql/class-ok.sql`, new) | **`ok=t`** |
+| Team fight, event, expedition, focus, notebook, mission and party checks | **`ok=t`** each |
+| Festival start moved (`tests/sql/festival-moved.sql`, updated) | **`moved=t`** |
+| Names and notes filter (`names-ok`, `text-ok`) | **`wrong: 0`** each |
+
+### New tests
+
+- **`tests/e2e/classChallenge.spec.ts`** (2):
+  - The owner's account makes a class on `/teacher`, a new teen joins it, and the teacher starts a **Class goal** →
+    "Class: 0 of 10". The pupil answers right → the Event Hub shows "Your class: 1 of 10" and "Your right answers: 1
+    (3 to share the reward)". It fits 740 × 360, 640 × 300 and 844 × 390 and passes axe. The teacher's card shows
+    "Class: 1 of 10". The test ends the challenge, archives the class and removes the child.
+  - The teacher's card with 30 stand-in students, and the form, fit the three phone sizes and pass axe.
+- **`tests/rls/classChallenge.test.ts`** (3): the limits; one challenge at a time per class; a child's card has no
+  other children's names or ids; a right answer counts; only the teacher can end it, and it then leaves the live list.
+- **`tests/sql/class-ok.sql`** (rolled back):
+  - only members of an unarchived class count, and only from the start;
+  - both kinds' counting, "mine" and helpers; a class goal pays only students with 3 or more;
+  - ending early; the weekly cap and its claim date; a removed student;
+  - `/admin`'s events list and editor leave class challenges alone;
+  - a topic with too few questions is refused for both kinds.
+- **Unit:** the teacher's card and form (only winnable topics, the target follows the questions there, the last
+  challenge's results, every refusal in plain words), the Event Hub's class card and the `/admin` numbers line.
+
+### Found while building, and fixed
+
+1. **Class challenges never counted:** the answer trigger's quick "is any event on?" check only looked for owner
+   challenges. Re-created.
+2. **A class goal's target was capped at 200** by the goals table. Shared goals may now go to 2000.
+3. **`missions-ok.sql` stopped** because it picked a hidden test account as the friend to visit. Its set-up now makes
+   both accounts visible.
+4. **`festival-moved.sql` had failed since the events phase:** festivals became a read-only view of events. It now
+   moves the event's start, as `/admin` does; moved progress is kept.
+
+### After the review fixes
+
+A fresh reviewer read the whole branch. Each fix below first had a test that failed, then passed:
+1. **Unwinnable challenges:** a target could be more than the questions in a topic (each question counts once), so
+   nobody could finish. The server now refuses it, and the form offers only topics with enough questions, with their
+   counts, and caps the target.
+2. **A misleading claim date:** "claim from" showed on unfinished cards, and could fall after the claim window closed.
+   It now shows only when it helps; otherwise the card says this week's class reward is had.
+3. **Results lost at the end:** the teacher's card now keeps the last challenge's results above the form.
+
+Five smaller review notes were left for later (listed in the tracker).
+
 ## Clean-up after Phases 6 and 7 (9 December 2026)
 
 Run on branch `cleanup-6-7`, one file at a time against the live project. `party` and `landscape` failed their first
