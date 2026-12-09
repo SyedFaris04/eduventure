@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Capacitor } from '@capacitor/core'
@@ -14,6 +14,7 @@ import { saveReturnTo } from '../parents/pendingCode'
 import type { TopicRow } from '../learning/mastery'
 import { MasteryGrid } from './MasteryGrid'
 import { masteryCsv, type GridStudent } from './masteryCsv'
+import { ClassChallenge } from './ClassChallenge'
 
 export type TeacherClass = { id: string; name: string; school: string | null; code: string; members: number }
 export type CatalogTopic = { subject: string; topic: string; questions: number; curriculum: { system: string; subject: string; years: number[] } | null }
@@ -36,6 +37,8 @@ type ViewProps = {
   onDeleteQuest: (id: string) => void
   onRemoveStudent: (id: string) => void
   onArchive: (id: string) => void
+  /** The selected class's challenge card (decision #97). */
+  challenge?: ReactNode
 }
 
 const inAWeek = () => new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10)
@@ -173,6 +176,8 @@ export function TeacherView(p: ViewProps) {
             </ul>
           )}
 
+          {p.challenge}
+
           <div role="tablist" className="flex gap-2">
             {(['students', 'mastery'] as const).map((id) => (
               <button
@@ -309,6 +314,7 @@ export function TeacherPage() {
               () => setSelected(null),
             )
           }
+          challenge={selected ? <ClassChallenge key={selected} classId={selected} studentCount={report.data?.students.length ?? 0} catalog={catalog.data ?? []} /> : undefined}
         />
       </div>
     </main>

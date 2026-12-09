@@ -154,6 +154,7 @@ are mixed in with real players in the same database.
 |---|---|---|
 | Parent weekly report | A | `parents` server test. It shows minutes and days played, streak, questions, right answers, lessons, three strong topics, three topics to practise, and the TP level per topic. The six mastery levels per subject aren't shown |
 | Teacher classes: class code, sharing on WhatsApp, topic and TP quests with due dates, a report per student | A | `classes` server test |
+| Class challenges: everyone's challenge or class goal, in the Event Hub, one class reward a week | A (server), C (use) | `classChallenge` server test, `class-ok.sql`, the browser test (decision #97). No real class has used it yet |
 | Teacher mastery overview and export | D | The class report has days, questions, right answers and quest progress per student, but no topics or mastery, and no export |
 | Admin: question and lesson review, feedback inbox, player and note reports, festival preview | A | `review` and `feedback` server tests |
 | Admin statistics | C | *Player numbers since 5 Dec (decision #85)* |

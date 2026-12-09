@@ -12,6 +12,7 @@ replaces the review of 30 Nov 2026; its findings still hold, and what changed si
 | Defeating a monster | 20–55 | 8–22 | — |
 | A typical battle (about 3 right answers) | about 50–100 | about 20–40 | — |
 | A boss | 150 | 80 | The first win of the day per boss |
+| A class challenge | 100 | 50 | One class challenge reward per student per 7 days (a class goal pays students with at least 3 right answers towards it) |
 | An explorer's notebook | 0 | 0 | Items only: page 3's pet charm and the finished book's museum keepsake, once each |
 | A team boss fight (won) | up to 150 | up to 80 | Your share: `min(1, right answers / 8)`, only from 3 right answers; shares the boss's daily limit |
 | A lesson | 25 | 10 | Once per lesson; replays pay nothing (they still count for missions) |

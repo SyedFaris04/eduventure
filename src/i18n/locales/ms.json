@@ -1224,7 +1224,39 @@
     "csv": "Muat turun CSV",
     "noMastery": "Belum ada penguasaan: murid perlu menjawab soalan dahulu",
     "subject": "Subjek",
-    "csvOnWeb": "Untuk memuat turun CSV, buka halaman guru dalam pelayar web."
+    "csvOnWeb": "Untuk memuat turun CSV, buka halaman guru dalam pelayar web.",
+    "challenge": {
+      "title": "Cabaran kelas",
+      "kind": "Jenis cabaran",
+      "each": "Cabaran setiap murid",
+      "together": "Matlamat kelas",
+      "subject": "Subjek",
+      "topic": "Topik",
+      "anyTopic": "Mana-mana topik",
+      "target": "Sasaran (jawapan betul)",
+      "length": "Tempoh",
+      "days3": "3 hari",
+      "days7": "1 minggu",
+      "days14": "2 minggu",
+      "reward": "Setiap murid yang selesai mendapat 100 XP dan 50 emas (satu ganjaran kelas seminggu). Dalam matlamat kelas, murid perlu 3 jawapan betul untuk berkongsi ganjaran.",
+      "start": "Mulakan cabaran",
+      "until": "hingga {{date}}",
+      "classTotal": "Kelas: {{n}} daripada {{target}}",
+      "right": "{{n}} betul",
+      "done": "Selesai",
+      "end": "Tamatkan sekarang",
+      "last": "Cabaran terakhir",
+      "endedOn": "tamat {{date}}",
+      "errors": {
+        "oneLive": "Kelas ini sudah ada cabaran yang sedang berjalan.",
+        "days": "Pilih 3 hari, 1 minggu atau 2 minggu.",
+        "target": "Sasaran di luar julat.",
+        "topic": "Subjek atau topik itu belum ada soalan.",
+        "failed": "Tidak dapat dilakukan. Cuba lagi.",
+        "few": "Soalan di situ tidak cukup untuk sasaran itu. Pilih sasaran yang lebih rendah atau topik lain."
+      },
+      "questions": "{{topic}} ({{n}} soalan)"
+    }
   },
   "classes": {
     "title": "Kelas saya",
@@ -2521,6 +2553,14 @@
       "harvest": "Tuai {{target}} kali",
       "lesson": "Selesaikan {{target}} pelajaran",
       "story_quest": "Selesaikan {{target}} misi cerita"
+    },
+    "class": {
+      "title": "Cabaran kelas · {{class}}",
+      "classTotal": "Kelas kamu: {{n}} daripada {{target}}",
+      "helpers": "{{n}} rakan sekelas telah membantu",
+      "mine": "Jawapan betul kamu: {{n}} (3 untuk berkongsi ganjaran)",
+      "claimAfter": "Satu ganjaran kelas seminggu: tuntut yang ini mulai {{date}}",
+      "cappedOut": "Kamu sudah mendapat ganjaran kelas minggu ini."
     }
   },
   "expedition": {

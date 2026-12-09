@@ -125,6 +125,14 @@ Challenges made in `/admin` and the festivals, in one `events` table (decision #
   content files by `src/game/lore.test.ts`). A finished book is an achievement, which unlocks its museum keepsake.
   Decision #96.
 
+## Class challenges
+
+- An event with `kind = 'class'` and a `class_id` (decision #97). `event_eligible` lets the class's current members
+  take part; a `shared` objective counts the class's contributions together; `event_for_player` adds the class name,
+  the player's own count, the helpers' count and `claim_after` (the weekly cap); `claim_event_reward` enforces
+  membership and one class reward a week. Teachers use `start_class_challenge`, `end_class_challenge` and
+  `class_challenge`.
+
 ## Scheduled work
 
 - `tidy-friend-messages` (pg_cron, daily at 03:20 Malaysia time) deletes friend messages older than 30 days that
