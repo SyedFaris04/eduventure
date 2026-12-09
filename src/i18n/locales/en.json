@@ -1224,7 +1224,37 @@
     "csv": "Download CSV",
     "noMastery": "No mastery yet: students need to answer questions first",
     "subject": "Subject",
-    "csvOnWeb": "To download a CSV, open the teacher page in a web browser."
+    "csvOnWeb": "To download a CSV, open the teacher page in a web browser.",
+    "challenge": {
+      "title": "Class challenge",
+      "kind": "Kind of challenge",
+      "each": "Everyone's challenge",
+      "together": "Class goal",
+      "subject": "Subject",
+      "topic": "Topic",
+      "anyTopic": "Any topic",
+      "target": "Target (right answers)",
+      "length": "Length",
+      "days3": "3 days",
+      "days7": "1 week",
+      "days14": "2 weeks",
+      "reward": "Each student who finishes gets 100 XP and 50 gold (one class reward a week). In a class goal, a student needs 3 right answers to share it.",
+      "start": "Start the challenge",
+      "until": "until {{date}}",
+      "classTotal": "Class: {{n}} of {{target}}",
+      "right": "{{n}} right",
+      "done": "Done",
+      "end": "End now",
+      "last": "Last challenge",
+      "endedOn": "ended {{date}}",
+      "errors": {
+        "oneLive": "This class already has a challenge on.",
+        "days": "Choose 3 days, 1 week or 2 weeks.",
+        "target": "The target is out of range.",
+        "topic": "That subject or topic has no questions yet.",
+        "failed": "Couldn't do that. Try again."
+      }
+    }
   },
   "classes": {
     "title": "My classes",

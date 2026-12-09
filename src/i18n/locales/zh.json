@@ -1224,7 +1224,37 @@
     "csv": "下载 CSV",
     "noMastery": "暂无掌握数据：学生需要先回答问题",
     "subject": "科目",
-    "csvOnWeb": "要下载 CSV，请在网页浏览器中打开教师页面。"
+    "csvOnWeb": "要下载 CSV，请在网页浏览器中打开教师页面。",
+    "challenge": {
+      "title": "班级挑战",
+      "kind": "挑战类型",
+      "each": "每位学生的挑战",
+      "together": "班级目标",
+      "subject": "科目",
+      "topic": "主题",
+      "anyTopic": "任何主题",
+      "target": "目标（答对题数）",
+      "length": "时长",
+      "days3": "3天",
+      "days7": "1周",
+      "days14": "2周",
+      "reward": "完成的每位学生获得100 XP和50金币（每周一次班级奖励）。在班级目标中，学生需答对3题才能分享奖励。",
+      "start": "开始挑战",
+      "until": "直到{{date}}",
+      "classTotal": "班级：{{n}} / {{target}}",
+      "right": "答对{{n}}题",
+      "done": "完成",
+      "end": "立即结束",
+      "last": "上次挑战",
+      "endedOn": "于{{date}}结束",
+      "errors": {
+        "oneLive": "这个班级已有进行中的挑战。",
+        "days": "请选择3天、1周或2周。",
+        "target": "目标超出范围。",
+        "topic": "该科目或主题还没有题目。",
+        "failed": "无法完成，请再试一次。"
+      }
+    }
   },
   "classes": {
     "title": "我的班级",

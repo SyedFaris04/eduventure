@@ -1224,7 +1224,37 @@
     "csv": "Télécharger le CSV",
     "noMastery": "Pas encore de maîtrise : les élèves doivent d'abord répondre à des questions",
     "subject": "Matière",
-    "csvOnWeb": "Pour télécharger un CSV, ouvre la page enseignant dans un navigateur web."
+    "csvOnWeb": "Pour télécharger un CSV, ouvre la page enseignant dans un navigateur web.",
+    "challenge": {
+      "title": "Défi de classe",
+      "kind": "Type de défi",
+      "each": "Défi pour chaque élève",
+      "together": "Objectif de classe",
+      "subject": "Matière",
+      "topic": "Thème",
+      "anyTopic": "N'importe quel thème",
+      "target": "Objectif (bonnes réponses)",
+      "length": "Durée",
+      "days3": "3 jours",
+      "days7": "1 semaine",
+      "days14": "2 semaines",
+      "reward": "Chaque élève qui le termine gagne 100 XP et 50 pièces d'or (une récompense de classe par semaine). Pour un objectif de classe, il faut 3 bonnes réponses pour la partager.",
+      "start": "Lancer le défi",
+      "until": "jusqu'au {{date}}",
+      "classTotal": "Classe : {{n}} sur {{target}}",
+      "right": "{{n}} justes",
+      "done": "Fini",
+      "end": "Terminer maintenant",
+      "last": "Dernier défi",
+      "endedOn": "terminé le {{date}}",
+      "errors": {
+        "oneLive": "Cette classe a déjà un défi en cours.",
+        "days": "Choisis 3 jours, 1 semaine ou 2 semaines.",
+        "target": "L'objectif est hors limites.",
+        "topic": "Cette matière ou ce thème n'a pas encore de questions.",
+        "failed": "Impossible. Réessaie."
+      }
+    }
   },
   "classes": {
     "title": "Mes classes",

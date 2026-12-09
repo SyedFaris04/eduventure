@@ -127,6 +127,7 @@ const router = createBrowserRouter([
         { path: '/dev/world', ...page(async () => (await import('../world3d/WorldLab')).default) },
         { path: '/dev/board', ...page(async () => (await import('../features/board/BoardLab')).default) },
         { path: '/dev/mastery', ...page(async () => (await import('../features/teacher/MasteryLab')).default) },
+        { path: '/dev/class-challenge', ...page(async () => (await import('../features/teacher/ClassChallengeLab')).default) },
       ]
     : []),
   { path: '*', element: <NotFound /> },

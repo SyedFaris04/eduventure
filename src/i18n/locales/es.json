@@ -1224,7 +1224,37 @@
     "csv": "Descargar CSV",
     "noMastery": "Aún no hay dominio: el alumnado debe responder preguntas primero",
     "subject": "Asignatura",
-    "csvOnWeb": "Para descargar un CSV, abre la página del profesorado en un navegador web."
+    "csvOnWeb": "Para descargar un CSV, abre la página del profesorado en un navegador web.",
+    "challenge": {
+      "title": "Reto de clase",
+      "kind": "Tipo de reto",
+      "each": "Reto para cada alumno",
+      "together": "Meta de la clase",
+      "subject": "Asignatura",
+      "topic": "Tema",
+      "anyTopic": "Cualquier tema",
+      "target": "Objetivo (respuestas correctas)",
+      "length": "Duración",
+      "days3": "3 días",
+      "days7": "1 semana",
+      "days14": "2 semanas",
+      "reward": "Cada alumno que lo termine gana 100 XP y 50 de oro (un premio de clase por semana). En una meta de clase, hacen falta 3 respuestas correctas para compartirlo.",
+      "start": "Empezar el reto",
+      "until": "hasta el {{date}}",
+      "classTotal": "Clase: {{n}} de {{target}}",
+      "right": "{{n}} correctas",
+      "done": "Hecho",
+      "end": "Terminar ahora",
+      "last": "Último reto",
+      "endedOn": "terminó el {{date}}",
+      "errors": {
+        "oneLive": "Esta clase ya tiene un reto en marcha.",
+        "days": "Elige 3 días, 1 semana o 2 semanas.",
+        "target": "El objetivo está fuera de rango.",
+        "topic": "Esa asignatura o tema aún no tiene preguntas.",
+        "failed": "No se pudo hacer. Inténtalo de nuevo."
+      }
+    }
   },
   "classes": {
     "title": "Mis clases",
