@@ -886,3 +886,22 @@ After the website redesign (decision #80), the owner chose the brand for the app
 - **In the game:** the Read prompt at a stand, the reader (one page at a time, no scrolling at 640 × 300), Journal →
   Lore (unfound books show only their island), and one notice per load when pages, a charm or a keepsake arrive.
 - **The 25 pages are in review.** Publishing them is the owner's step ([TESTING_REPORT.md](TESTING_REPORT.md)).
+
+## 97. Class challenges: teachers set a class's aim; the game writes it; one class reward a week (2026-12-09)
+
+- **What it is** (the owner left the calls to me: "it's up to you"): Phase 8's classroom events, built ready for schools
+  before any are approached (on 9 Dec no real students were in any class). A class's teacher sets a **class challenge**
+  from the Teacher page in about two minutes: **everyone's challenge** (each student N different right answers in a
+  subject or topic) or a **class goal** (M together; a student shares it with at least 3 of their own). 3, 7 or 14
+  days from now; one live per class; End now, no edits.
+- **No free text:** the teacher picks kind, subject, topic, target and length; the game writes the name and goal in all
+  7 languages, so nothing needs moderating or translating.
+- **Built on events (decision #93):** an event with `kind = 'class'` and the class's id. Members of the (unarchived)
+  class take part (under-18s join only after a parent approves, decision #35); counting is the event trigger's, each
+  question once, only while live; claims until 7 days after the end. A student who leaves stops counting, loses the
+  card and can't claim. Class challenges stay out of `/admin` → Events, which can't edit one.
+- **Privacy:** students see their own progress, and for a class goal the total and *how many* classmates helped,
+  never names or rankings. Teachers see only their own class's members by character name, as before.
+- **Rewards:** 100 XP and 50 gold; **one class challenge reward per student per 7 days** across all classes, so making
+  classes can't farm XP; a second finished challenge says when it can be claimed.
+- **`/admin` → Player numbers** counts class challenges started and their rewards claimed.

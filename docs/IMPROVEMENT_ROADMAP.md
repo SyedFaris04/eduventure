@@ -211,6 +211,9 @@ restoration goal. Teachers can see only their own approved students.
 
 **Effort:** 3–5 sessions.
 
+**Status (9 Dec 2026): built** (decision #97) as class challenges: everyone's challenge or a class goal, set by the
+class's teacher, in the Event Hub for the class's members, one class reward a week. **Waiting:** a real class to use it.
+
 ## Phase 9: analytics and optimisation
 
 **Build:**

@@ -3,6 +3,16 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 9 December 2026: Phase 8 (class challenges)
+
+### Added
+- **Class challenges** (decision #97): on the Teacher page, set your class a challenge in a couple of taps:
+  - **everyone's challenge** (each student answers N questions right in a subject or topic);
+  - or a **class goal** (the class reaches a total together).
+- **For students,** it's in the Event Hub with their progress. A class goal shows the class total and how many
+  classmates have helped, never who. Finishing gives 100 XP and 50 gold, one class reward a week.
+- **For the owner:** `/admin` → Player numbers counts class challenges.
+
 ## 9 December 2026: clean-up after Phases 6 and 7
 
 ### Fixed
