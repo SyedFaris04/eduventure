@@ -1,7 +1,7 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 // The achievement rows, from every migration that adds some, in order.
-const sql = Object.values(import.meta.glob<string>('../../../supabase/migrations/*_{achievements,museum,treasure,expedition,coop,lore}.sql', { eager: true, query: '?raw', import: 'default' })).join('\n')
+const sql = Object.values(import.meta.glob<string>('../../../supabase/migrations/*_{achievements,museum,treasure,expedition,coop,lore,lore_achievements}.sql', { eager: true, query: '?raw', import: 'default' })).join('\n')
 import en from '../../i18n/locales/en.json'
 import { initI18n } from '../../i18n'
 import { ACHIEVEMENTS, type Achievement } from './achievements'
@@ -18,8 +18,9 @@ describe('achievements', () => {
   afterEach(() => useAchievementStore.setState({ queue: [] }))
 
   it('match the database, in order', () => {
-    const rows = [...sql.matchAll(/\('(\w+)', '(\w+)', (\d+), (\d+)\)/g)].map((m) => ({ id: m[1], category: m[2], goal: Number(m[3]) }))
-    expect(ACHIEVEMENTS).toEqual(rows)
+    // A later migration may restate a row (on conflict … do update): the last one for an id wins; order is by sort.
+    const rows = new Map([...sql.matchAll(/\('(\w+)', '(\w+)', (\d+), (\d+)\)/g)].map((m) => [m[1], { id: m[1], category: m[2], goal: Number(m[3]), sort: Number(m[4]) }]))
+    expect(ACHIEVEMENTS).toEqual([...rows.values()].sort((a, b) => a.sort - b.sort).map(({ id, category, goal }) => ({ id, category, goal })))
   })
 
   it('each has a name and says how to earn it', () => {
