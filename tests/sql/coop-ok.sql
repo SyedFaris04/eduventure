@@ -189,5 +189,15 @@ begin
     v_fails := v_fails || 'the play limit does not cover boss runs'::text;
   end if;
 
+  -- Cancel tapped just after the 30-second start (a race): the leader leaves the running fight, which goes on.
+  update public.boss_runs set status = 'fled' where user_id in (u1, u2, u3) and status = 'active';
+  insert into public.coop_fights (boss_id, leader, status, round, need) values ('guardian', u1, 'active', 1, 4) returning id into v_fight;
+  insert into public.boss_runs (user_id, boss_id, coop_fight, last_seen) values (u1, 'guardian', v_fight, now()), (u2, 'guardian', v_fight, now());
+  perform set_config('request.jwt.claims', json_build_object('sub', u1, 'role', 'authenticated')::text, true);
+  perform public.cancel_coop(v_fight);
+  perform set_config('request.jwt.claims', '', true);
+  if (select status from public.boss_runs where coop_fight = v_fight and user_id = u1) <> 'out' then v_fails := v_fails || 'Cancel after the start left the leader in the fight'::text; end if;
+  if (select status from public.coop_fights where id = v_fight) <> 'active' then v_fails := v_fails || 'Cancel after the start ended the fight for the others'::text; end if;
+
   raise exception 'coop-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
 end $$;

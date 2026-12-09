@@ -2637,7 +2637,7 @@
       "notHere": "Ve primero a la isla del jefe.",
       "nobodyHere": "Nadie de tu grupo está en esta isla.",
       "alreadyFighting": "Tu grupo ya está luchando.",
-      "finishSolo": "Termina primero tu pelea contra el jefe.",
+      "finishSolo": "Tienes un combate contra un jefe sin terminar. Ve hasta ese jefe para terminarlo o abandonarlo primero.",
       "notFound": "Esa pelea en equipo ha terminado.",
       "tooLate": "Es demasiado tarde para unirse a esta pelea.",
       "waitForFriend": "Espera a que se una un amigo.",

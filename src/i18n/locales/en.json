@@ -2637,7 +2637,7 @@
       "notHere": "Go to the boss's island first.",
       "nobodyHere": "Nobody in your party is on this island.",
       "alreadyFighting": "Your party is already fighting.",
-      "finishSolo": "Finish your boss fight first.",
+      "finishSolo": "You have a boss fight you didn't finish. Walk to that boss to finish it or leave it first.",
       "notFound": "That team fight has ended.",
       "tooLate": "Too late to join this fight.",
       "waitForFriend": "Wait for a friend to join.",

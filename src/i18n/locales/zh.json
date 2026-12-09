@@ -2637,7 +2637,7 @@
       "notHere": "请先去首领所在的岛。",
       "nobodyHere": "你的队伍里没有人在这个岛上。",
       "alreadyFighting": "你的队伍已经在战斗了。",
-      "finishSolo": "请先完成你的首领战。",
+      "finishSolo": "你有一场没打完的首领战。请先去那个首领那里打完或退出。",
       "notFound": "那场团队战已经结束。",
       "tooLate": "现在加入这场战斗太晚了。",
       "waitForFriend": "请等待一位朋友加入。",
