@@ -32,6 +32,9 @@ describe.skipIf(!url || !key)('boss trophies and the museum on My island (live p
     expect(data!.map((r) => [r.id, r.achievement])).toEqual([
       ['golden_abacus', 'maths_explorer'], ['crystal_microscope', 'science_explorer'], ['mini_robot', 'tech_explorer'], ['language_scroll', 'language_explorer'],
       ['treasure_map', 'treasure_seeker'], // the Lost Treasure Expedition's keepsake (decision #94)
+      // The explorer's notebooks' keepsakes, each needing its finished notebook (decision #96)
+      ['keepsake_greenhaven', 'notebook_greenhaven'], ['keepsake_science', 'notebook_science'], ['keepsake_maths', 'notebook_maths'],
+      ['keepsake_tech', 'notebook_tech'], ['keepsake_language', 'notebook_language'],
     ])
     expect((await place('golden_abacus', 6, 8)).error?.message).toMatch(/Reach the milestone first/)
     const { data: list } = await a.rpc('my_achievements')

@@ -20,6 +20,7 @@ export const TECHNOLOGY_CITY: MapSource = {
   ],
   legend: {
     '!': { tile: 'metal', prop: 'treasure_chest', blocks: true }, // a hidden treasure chest (decision #71; supabase treasure_chests)
+    Q: { tile: 'circuit', prop: 'lore_stand', blocks: true }, // an explorer's notebook on its reading stand (decision #96; the stand's tile is in the book's content file)
     '@': { tile: 'metal', npc: 'engineer', blocks: true }, // story chapter NPC by the jetty path (decision #68)
     t: { tile: 'metal', prop: 'harvest_tree', blocks: true }, // harvest tree (wood)
     o: { tile: 'metal', prop: 'harvest_rock', blocks: true }, // rock node (stone)
@@ -73,7 +74,7 @@ export const TECHNOLOGY_CITY: MapSource = {
     'V...............============...========....V.....v.........V',
     'V...............============..V===X====....V...............V',
     'V..............H============...========...VV....v..........V',
-    'V...........H...====Yyy=====..H========....V......vv.v.....V',
+    'V...........H...==Q=Yyy=====..H========....V......vv.v.....V',
     'V...............====yyy=====...========....V..........v....V',
     'V....V..........====yyy=====......=..H.....V...v....v.v....V',
     'V.............H.============.H....=......V.V.....v.........V',

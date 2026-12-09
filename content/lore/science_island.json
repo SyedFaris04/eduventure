@@ -1,0 +1,88 @@
+{
+  "book": "science_island",
+  "place": "science_island",
+  "stand": { "x": 27, "y": 6 },
+  "landmark": { "kind": "prop", "id": "workbench" },
+  "writer": { "en": "Dr Wani", "ms": "Dr Wani" },
+  "title": { "en": "Dr Wani's Rainforest Notebook", "ms": "Buku Catatan Hutan Hujan Dr Wani" },
+  "pet_item": "pet_charm_science",
+  "keepsake": "keepsake_science",
+  "achievement": "notebook_science",
+  "licence": "CC BY 4.0 (original text, Eduventure)",
+  "pages": [
+    {
+      "page": 1,
+      "title": { "en": "Day one in the rainforest", "ms": "Hari pertama di hutan hujan" },
+      "text": {
+        "en": "I set up my tent at Kem Sains today. The trees here grow so tall that only spots of sunlight reach the ground. This forest is very old: the rainforests of Borneo are thought to be about 130 million years old, older than the Amazon. My job is simple to say and hard to do. Notice everything, write it down, and always ask why.",
+        "ms": "Hari ini saya memasang khemah di Kem Sains. Pokok-pokok di sini tumbuh begitu tinggi sehingga hanya tompok cahaya matahari sampai ke tanah. Hutan ini sangat tua: hutan hujan Borneo dipercayai berusia kira-kira 130 juta tahun, lebih tua daripada hutan Amazon. Tugas saya mudah disebut tetapi sukar dibuat. Perhatikan semuanya, catatkan, dan sentiasa bertanya mengapa."
+      },
+      "facts": [
+        {
+          "fact": "Borneo's rainforests are estimated to be about 130 million years old, older than the Amazon.",
+          "source": "WWF, \"Heart of Borneo\" (wwf.panda.org)"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": { "en": "The giant flower", "ms": "Bunga gergasi" },
+      "text": {
+        "en": "Today I smelled it before I saw it: a rafflesia in bloom, as wide as a car tyre! Rafflesia has no leaves, no stem and no roots of its own. It lives inside a jungle vine and takes its food from it, like a secret guest. The bloom smells like rotting meat. Yuck! But flies love it, and they carry its pollen to the next flower.",
+        "ms": "Hari ini saya menghidunya sebelum melihatnya: sekuntum rafflesia sedang mekar, selebar tayar kereta! Rafflesia tiada daun, tiada batang dan tiada akar sendiri. Ia hidup di dalam pokok menjalar di hutan dan mengambil makanan daripadanya, seperti tetamu rahsia. Bunganya berbau seperti daging busuk. Eee! Tetapi lalat sukakannya, dan lalat itulah yang membawa debunganya ke bunga lain."
+      },
+      "facts": [
+        {
+          "fact": "Rafflesia arnoldii has the largest single flower, up to about 1 metre across; Rafflesia is a parasite of Tetrastigma vines with no leaves, stems or roots.",
+          "source": "Encyclopaedia Britannica, \"Rafflesia\" (britannica.com)"
+        },
+        {
+          "fact": "Rafflesia flowers smell of rotting flesh, which attracts the carrion flies that pollinate them.",
+          "source": "Encyclopaedia Britannica, \"Rafflesia\" (britannica.com)"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": { "en": "The night walker", "ms": "Pengembara malam" },
+      "text": {
+        "en": "At night my torch found a Malayan tapir drinking at the waterfall pool. Its body is black at the front and back and white in the middle, as if it wears a blanket. In the moonlight that pattern breaks up its shape, so a hunting tiger sees only shadows and pale rocks. A baby tapir looks different: brown with white spots and stripes, like a little watermelon!",
+        "ms": "Pada waktu malam, lampu suluh saya menjumpai seekor tapir sedang minum di kolam air terjun. Badannya hitam di depan dan di belakang, dan putih di tengah, seperti memakai selimut. Dalam cahaya bulan, corak itu mengaburkan bentuknya, jadi harimau yang memburu hanya nampak bayang-bayang dan batu pucat. Anak tapir pula berbeza: coklat dengan bintik dan jalur putih, seperti tembikai kecil!"
+      },
+      "facts": [
+        {
+          "fact": "The Malayan tapir's black-and-white colouring camouflages it at night; calves are born brown with white spots and stripes.",
+          "source": "Smithsonian's National Zoo and Conservation Biology Institute, \"Malayan tapir\" (nationalzoo.si.edu)"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": { "en": "Rain that goes round", "ms": "Hujan yang berpusing" },
+      "text": {
+        "en": "It rained again this afternoon, the fourth day in a row. Where does all this water come from? The sun warms the rivers and the leaves, and water rises into the air as invisible vapour. High up, it cools into tiny drops that make clouds. When the drops grow heavy, they fall as rain, and the forest drinks again. Round and round: the water cycle.",
+        "ms": "Petang tadi hujan lagi, hari keempat berturut-turut. Dari mana datangnya semua air ini? Matahari memanaskan sungai dan daun, lalu air naik ke udara sebagai wap yang tidak kelihatan. Di tempat tinggi, wap itu menyejuk menjadi titisan halus yang membentuk awan. Apabila titisan menjadi berat, ia turun sebagai hujan, dan hutan minum semula. Berpusing dan berpusing: kitaran air."
+      },
+      "facts": [
+        {
+          "fact": "In the water cycle, water evaporates (and plants give off vapour), condenses into clouds and falls as precipitation.",
+          "source": "U.S. Geological Survey, Water Science School, \"The Water Cycle\" (usgs.gov)"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": { "en": "Why we protect it", "ms": "Mengapa kita melindunginya" },
+      "text": {
+        "en": "My notebook is almost full. In one month I saw a rafflesia, a tapir, a rhinoceros hornbill and a shy pangolin rolled into a ball. Pangolins are the only mammals covered in scales, and so many have been hunted that they are now in great danger. A forest is not just trees. It is home to thousands of living things. Look closely, ask why, and help protect it.",
+        "ms": "Buku catatan saya hampir penuh. Dalam sebulan, saya melihat rafflesia, tapir, burung enggang badak dan seekor tenggiling pemalu yang bergulung seperti bola. Tenggiling ialah satu-satunya mamalia yang badannya bersisik, dan terlalu banyak yang diburu sehingga kini ia sangat terancam. Hutan bukan sekadar pokok. Ia rumah bagi beribu-ribu hidupan. Perhatikan dengan teliti, tanya mengapa, dan bantu melindunginya."
+      },
+      "facts": [
+        {
+          "fact": "Pangolins are the only mammals covered in scales; the Sunda pangolin (Manis javanica) is listed as Critically Endangered.",
+          "source": "IUCN Red List of Threatened Species, \"Manis javanica (Sunda Pangolin)\" (iucnredlist.org)"
+        }
+      ]
+    }
+  ]
+}

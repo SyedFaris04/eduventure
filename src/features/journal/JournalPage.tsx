@@ -12,8 +12,10 @@ import { QuestList } from '../story/QuestTracker'
 import { useAchievements } from './achievements'
 import { AchievementsView } from './AchievementsView'
 import { AchievementToast, celebrate } from './AchievementToast'
+import { LoreTab } from '../lore/LoreTab'
+import { LoreToast, LoreWatcher } from '../lore/LoreToast'
 
-const TABS = ['quests', 'missions', 'achievements'] as const
+const TABS = ['quests', 'missions', 'achievements', 'lore'] as const
 type Tab = (typeof TABS)[number]
 
 /** The Adventure Journal: the story's quests, the day's missions and the achievement collection in one place. */
@@ -27,12 +29,16 @@ export function JournalPage() {
   useStory(uid)
   const story = useStoryStore((s) => s.state)
   const achievements = useAchievements(uid, celebrate)
+  // Kept here: the phone layout below remounts the tab's content when the screen size changes.
+  const [notebook, setNotebook] = useState<string | null>(null)
 
   const body =
     tab === 'quests' ? (
       <div className="rounded-2xl border-[3px] border-wood bg-cream/95 p-3 short:p-2">{story ? <QuestList state={story} /> : <p>{t('common.loading')}</p>}</div>
     ) : tab === 'missions' ? (
       uid && <MissionsPanel uid={uid} columns />
+    ) : tab === 'lore' ? (
+      uid && <LoreTab uid={uid} open={notebook} onOpen={setNotebook} />
     ) : achievements.data ? (
       <AchievementsView list={achievements.data} />
     ) : (
@@ -48,7 +54,7 @@ export function JournalPage() {
             <ArrowLeft size={18} className="rtl:rotate-180" aria-hidden />
           </Link>
           <h1 className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-1 text-2xl font-bold text-wood-dark short:py-0.5 short:text-lg">
-            <BookMarked aria-hidden /> {t('journal.title')}
+            <BookMarked aria-hidden /> <span className="short:sr-only">{t('journal.title')}</span>
           </h1>
           <Link to="/events" aria-label={t('events.open')} title={t('events.open')} className={buttonClasses('secondary', 'md', 'px-3!')}>
             <CalendarDays size={18} aria-hidden />
@@ -72,6 +78,8 @@ export function JournalPage() {
         {short ? <FitToScreen className="flex-1">{body}</FitToScreen> : body}
       </div>
       <AchievementToast />
+      <LoreToast />
+      {uid && <LoreWatcher uid={uid} />}
     </main>
   )
 }

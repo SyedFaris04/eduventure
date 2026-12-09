@@ -57,6 +57,8 @@ import { QuestReward } from '../story/QuestReward'
 import { CoachTips } from '../tutorial/CoachTips'
 import { VisitBanner } from '../visits/VisitBanner'
 import { ChestOpener } from '../treasure/ChestOpener'
+import { LoreStandPanel } from '../lore/LoreStandPanel'
+import { LoreToast, LoreWatcher } from '../lore/LoreToast'
 import { useAchievements } from '../journal/achievements'
 import { AchievementToast, celebrate } from '../journal/AchievementToast'
 
@@ -163,6 +165,7 @@ export function WorldPage() {
         {isMyIsland(place) && !visiting && <BuildPanel />}
         <VisitBanner />
         <ChestOpener />
+        <LoreStandPanel />
         <CraftPanel />
         <ProductionPanel />
         <DuelInvites />
@@ -173,6 +176,8 @@ export function WorldPage() {
         <CoinBurst />
         <QuestReward />
         <AchievementToast />
+        <LoreToast />
+        {uid && <LoreWatcher uid={uid} />}
         <PlayerCard />
         <BreakReminder minutes={sessionMinutes} />
         {settingsOpen && <WorldSettings onClose={() => setSettingsOpen(false)} />}

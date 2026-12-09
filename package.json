@@ -21,7 +21,8 @@
     "dev:site": "vite -c vite.site.config.ts",
     "gen:brand": "node --experimental-strip-types scripts/gen-brand.mts",
     "gen:island": "node scripts/gen-island-items.mjs",
-    "gen:expedition": "node scripts/gen-expedition.mjs"
+    "gen:expedition": "node scripts/gen-expedition.mjs",
+    "gen:lore": "node scripts/gen-lore.mjs"
   },
   "dependencies": {
     "@capacitor/app": "8.1.2",

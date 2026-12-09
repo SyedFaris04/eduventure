@@ -118,6 +118,21 @@ const HATS: Record<string, Part[]> = {
     ['cone', '#b03a2e', [0.06, 0.1, 0], [0.12, 0.16, 0.1], [0, 0, -0.5]],
     ['cylinder', '#f2c14e', [0, -0.04, 0], [0.285, 0.03, 0.225]],
   ],
+  // The explorer's notebooks' charms (decision #96): a fisher's hat, an antenna band and a storyteller's quill.
+  pet_charm_greenhaven: [
+    ['cone', '#d8b878', [0, 0.05, 0], [0.36, 0.1, 0.36]],
+    ['cylinder', '#8a5a32', [0, 0, 0], [0.2, 0.02, 0.2]],
+  ],
+  pet_charm_tech: [
+    ['cylinder', '#37474f', [0, 0, 0], [0.28, 0.04, 0.22]],
+    ...[-0.08, 0.08].map((x): Part => ['cylinder', '#90a4ae', [x, 0.09, 0], [0.015, 0.16, 0.015]]),
+    ...[-0.08, 0.08].map((x): Part => ['sphere', '*#4dd0e1', [x, 0.18, 0], [0.045, 0.045, 0.045]]),
+  ],
+  pet_charm_language: [
+    ['cylinder', '#e57373', [0, 0, 0], [0.27, 0.03, 0.21]],
+    ['cone', '#f5f5f5', [0.09, 0.1, -0.02], [0.05, 0.24, 0.02], [0, 0, -0.5]],
+    ['cylinder', '#3e2723', [0.04, 0.01, -0.02], [0.012, 0.06, 0.012], [0, 0, -0.5]],
+  ],
 }
 const NECKS: Record<string, Part[]> = {
   pet_lantern: [
@@ -149,6 +164,17 @@ const NECKS: Record<string, Part[]> = {
   pet_bell: [
     ['cylinder', '#d32f2f', [0, 0, 0], [0.32, 0.05, 0.28]],
     ['sphere', '#f2c14e', [0, -0.06, 0.15], [0.07, 0.07, 0.07]],
+  ],
+  // The explorer's notebooks' charms (decision #96): a magnifier pendant and abacus beads.
+  pet_charm_science: [
+    ['cylinder', '#5d4037', [0, 0, 0], [0.32, 0.04, 0.28]],
+    ['cylinder', '#b0bec5', [0, -0.1, 0.15], [0.1, 0.02, 0.1], [PI / 2, 0, 0]],
+    ['cylinder', '#b3e5fc', [0, -0.1, 0.16], [0.08, 0.01, 0.08], [PI / 2, 0, 0]],
+    ['box', '#5d4037', [0, -0.18, 0.15], [0.02, 0.07, 0.02]],
+  ],
+  pet_charm_maths: [
+    ['cylinder', '#8d6e63', [0, 0, 0], [0.33, 0.03, 0.29]],
+    ...[0, 1, 2, 3, 4, 5, 6, 7].map((i): Part => ['sphere', i % 2 ? '#42a5f5' : '#ef5350', [Math.cos((i * 2 * PI) / 8) * 0.16, -0.01, Math.sin((i * 2 * PI) / 8) * 0.14], [0.055, 0.05, 0.055]]),
   ],
 }
 

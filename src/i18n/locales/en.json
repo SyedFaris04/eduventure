@@ -400,7 +400,12 @@
       "sparkler_wand": "Sparkler wand",
       "pet_bunting": "Bunting collar",
       "kolam_shawl": "Kolam shawl",
-      "pet_marigold": "Marigold garland"
+      "pet_marigold": "Marigold garland",
+      "pet_charm_greenhaven": "Little fisher's hat",
+      "pet_charm_science": "Magnifier pendant",
+      "pet_charm_maths": "Abacus beads",
+      "pet_charm_tech": "Antenna band",
+      "pet_charm_language": "Storyteller's quill"
     },
     "fromShop": "From the shop"
   },
@@ -1558,7 +1563,12 @@
       "crystal_microscope": "Crystal Microscope",
       "mini_robot": "Mini Robot",
       "language_scroll": "Ancient Language Scroll",
-      "treasure_map": "Lost Treasure Map"
+      "treasure_map": "Lost Treasure Map",
+      "keepsake_greenhaven": "Model sampan",
+      "keepsake_science": "Rafflesia bloom",
+      "keepsake_maths": "Stone abacus",
+      "keepsake_tech": "Little radio tower",
+      "keepsake_language": "Word tree"
     },
     "heroInTheWay": "Step aside first: it would land on you!",
     "needBoss": "Beat {{name}}",
@@ -2089,7 +2099,8 @@
       "collection": "Collection",
       "social": "Social",
       "events": "Special events"
-    }
+    },
+    "lore": "Lore"
   },
   "achievements": {
     "first_adventure": {
@@ -2195,6 +2206,30 @@
     "better_together": {
       "name": "Better Together",
       "how": "Win a team boss fight with your party."
+    },
+    "notebook_greenhaven": {
+      "name": "Greenhaven Kampung Notebook",
+      "how": "Read every page of the explorer's notebook on Greenhaven Kampung."
+    },
+    "notebook_science": {
+      "name": "Science Island Notebook",
+      "how": "Read every page of the explorer's notebook on Science Island."
+    },
+    "notebook_maths": {
+      "name": "Mathematics Mountains Notebook",
+      "how": "Read every page of the explorer's notebook on Mathematics Mountains."
+    },
+    "notebook_tech": {
+      "name": "Technology City Notebook",
+      "how": "Read every page of the explorer's notebook on Technology City."
+    },
+    "notebook_language": {
+      "name": "Language Kingdom Notebook",
+      "how": "Read every page of the explorer's notebook on Language Kingdom."
+    },
+    "lore_keeper": {
+      "name": "Lore Keeper",
+      "how": "Read every page of all five explorer's notebooks."
     }
   },
   "visits": {
@@ -2611,6 +2646,38 @@
       "chatOff": "Emotes are off for you.",
       "inTeamFight": "You're in a team fight right now.",
       "generic": "Something went wrong. Try again."
+    }
+  },
+  "lore": {
+    "read": "Read",
+    "notebooks": "Explorer's notebooks",
+    "notebookOf": "{{place}} notebook",
+    "by": "Written by {{name}}",
+    "somewhere": "Somewhere on {{place}}",
+    "pagesOf": "{{n}} of 5 pages",
+    "page": "Page {{n}} of 5",
+    "prev": "Previous page",
+    "next": "Next page",
+    "backToList": "All notebooks",
+    "writing": "This page is still being written.",
+    "lockedAny": "Answer {{need}} different questions right to read on ({{n}} so far)",
+    "lockedSubject": "Answer {{need}} different {{subject}} questions right to read on ({{n}} so far)",
+    "rewardPet": "For your pet: {{item}}",
+    "rewardKeepsake": "For your museum: {{item}}",
+    "sources": "Sources",
+    "newPages": "New notebook pages: {{count}}",
+    "yourNotebooks": "Your explorer's notebooks",
+    "newPet": "{{item}} for your pet!",
+    "newKeepsake": "{{item}} for your museum!",
+    "subject": {
+      "science_island": "science",
+      "mathematics_mountains": "maths",
+      "technology_city": "technology",
+      "language_kingdom": "language"
+    },
+    "errors": {
+      "notHere": "There's no notebook here.",
+      "generic": "Couldn't open the notebook. Try again."
     }
   }
 }

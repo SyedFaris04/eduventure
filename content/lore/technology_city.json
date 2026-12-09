@@ -1,0 +1,111 @@
+{
+  "book": "technology_city",
+  "place": "technology_city",
+  "stand": {
+    "x": 18,
+    "y": 23
+  },
+  "landmark": {
+    "kind": "prop",
+    "id": "academy"
+  },
+  "writer": {
+    "en": "Ravi",
+    "ms": "Ravi"
+  },
+  "title": {
+    "en": "Ravi's Invention Book",
+    "ms": "Buku Ciptaan Ravi"
+  },
+  "pet_item": "pet_charm_tech",
+  "keepsake": "keepsake_tech",
+  "achievement": "notebook_tech",
+  "licence": "CC BY 4.0 (original text, Eduventure)",
+  "pages": [
+    {
+      "page": 1,
+      "title": {
+        "en": "My workshop",
+        "ms": "Bengkel saya"
+      },
+      "text": {
+        "en": "Welcome to my invention book! My workshop above the shop is full of wires, screws and broken radios. Today I opened an old radio to see how it works. Inside, a piece of metal called an antenna catches invisible radio waves flying through the air. Radio waves travel at the speed of light, fast enough to go around the whole Earth more than seven times in one second!",
+        "ms": "Selamat datang ke buku ciptaan saya! Bengkel saya di atas kedai penuh dengan wayar, skru dan radio rosak. Hari ini saya membuka sebuah radio lama untuk melihat cara ia berfungsi. Di dalamnya, sekeping logam yang dipanggil antena menangkap gelombang radio yang tidak kelihatan di udara. Gelombang radio bergerak sepantas cahaya, cukup laju untuk mengelilingi Bumi lebih daripada tujuh kali dalam satu saat!"
+      },
+      "facts": [
+        {
+          "fact": "Radio waves are electromagnetic waves that travel at the speed of light, about 300,000 km per second (Earth's circumference is about 40,000 km).",
+          "source": "NASA Science, \"Radio Waves\" (science.nasa.gov)"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": {
+        "en": "Ones and zeros",
+        "ms": "Satu dan sifar"
+      },
+      "text": {
+        "en": "My big sister explained computers to me. Inside, everything is made of tiny switches that are either on or off. On means 1 and off means 0. Using only these two digits, called binary, a computer can store words, music, pictures and games. In the code most computers use, the letter A is 01000001. I wrote my name in ones and zeros on the workshop wall. It is very long!",
+        "ms": "Kakak saya menerangkan tentang komputer kepada saya. Di dalamnya, semuanya dibina daripada suis kecil yang sama ada hidup atau mati. Hidup bermaksud 1 dan mati bermaksud 0. Dengan dua digit ini sahaja, yang dipanggil binari, komputer boleh menyimpan perkataan, muzik, gambar dan permainan. Dalam kod yang digunakan kebanyakan komputer, huruf A ialah 01000001. Saya menulis nama saya dalam satu dan sifar di dinding bengkel. Panjangnya!"
+      },
+      "facts": [
+        {
+          "fact": "Computers store data as binary digits (0 and 1); in ASCII the capital letter A is 65, or 01000001 in binary.",
+          "source": "Encyclopaedia Britannica, \"ASCII\" (britannica.com)"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": {
+        "en": "The first programmer",
+        "ms": "Pengatur cara pertama"
+      },
+      "text": {
+        "en": "Today I read about Ada Lovelace. In 1843, long before anyone built a computer, she wrote steps for a machine designed by Charles Babbage, so it could work out a series of numbers. Many people call her the first computer programmer. A program is just a list of clear steps. I wrote one for my robot: move, turn, move, wave. It waved at the cat!",
+        "ms": "Hari ini saya membaca tentang Ada Lovelace. Pada tahun 1843, lama sebelum komputer dibina, dia menulis langkah-langkah untuk mesin yang direka oleh Charles Babbage, supaya mesin itu boleh mengira satu siri nombor. Ramai orang menggelarnya pengatur cara komputer yang pertama. Atur cara hanyalah senarai langkah yang jelas. Saya menulis satu untuk robot saya: gerak, pusing, gerak, lambai. Robot itu melambai kepada kucing!"
+      },
+      "facts": [
+        {
+          "fact": "In 1843 Ada Lovelace published notes on Charles Babbage's Analytical Engine that included a method for calculating Bernoulli numbers, often called the first computer program.",
+          "source": "Encyclopaedia Britannica, \"Ada Lovelace\" (britannica.com)"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": {
+        "en": "A real bug",
+        "ms": "Pepijat sebenar"
+      },
+      "text": {
+        "en": "My robot stopped working today. My sister laughed: 'You have a bug!' That word is older than you think. In 1947, people working on a big computer at Harvard found a real moth stuck inside it. They taped the moth into their logbook with a note: 'First actual case of bug being found.' My bug was a loose wire, not a moth. I fixed it with patience and a magnifying glass.",
+        "ms": "Robot saya berhenti berfungsi hari ini. Kakak saya ketawa: 'Ada pepijat!' Perkataan itu lebih lama daripada yang kamu sangka. Pada tahun 1947, orang yang bekerja dengan sebuah komputer besar di Harvard menemui seekor kupu-kupu yang tersangkut di dalamnya. Mereka melekatkan kupu-kupu itu di dalam buku log dengan nota: 'Kes pertama pepijat sebenar ditemui.' Pepijat saya hanyalah wayar longgar. Saya membaikinya dengan sabar dan kanta pembesar."
+      },
+      "facts": [
+        {
+          "fact": "In 1947 operators of the Harvard Mark II computer found a moth in a relay and taped it into the logbook as the 'first actual case of bug being found'.",
+          "source": "Smithsonian National Museum of American History, \"Log Book With Computer Bug\" (americanhistory.si.edu)"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": {
+        "en": "Space above Malaysia",
+        "ms": "Angkasa di atas Malaysia"
+      },
+      "text": {
+        "en": "My biggest dream is to build a satellite. In 1996 Malaysia launched its first one, MEASAT-1, high above the Earth to carry television and telephone signals. One day, maybe, a Malaysian satellite will carry my invention too. Until then, I keep asking two questions: how does it work, and how could it work better? Those questions start every invention. Now it is your turn!",
+        "ms": "Impian terbesar saya ialah membina satelit. Pada tahun 1996, Malaysia melancarkan satelit pertamanya, MEASAT-1, tinggi di atas Bumi untuk membawa isyarat televisyen dan telefon. Mungkin suatu hari nanti, satelit Malaysia akan membawa ciptaan saya juga. Sehingga itu, saya terus bertanya dua soalan: bagaimana ia berfungsi, dan bagaimana ia boleh berfungsi dengan lebih baik? Soalan itulah permulaan setiap ciptaan. Kini giliran kamu!"
+      },
+      "facts": [
+        {
+          "fact": "MEASAT-1, Malaysia's first satellite, was launched in January 1996 to carry television and telecommunications signals.",
+          "source": "MEASAT Global Berhad, company history (measat.com)"
+        }
+      ]
+    }
+  ]
+}

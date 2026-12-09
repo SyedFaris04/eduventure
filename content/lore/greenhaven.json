@@ -1,0 +1,111 @@
+{
+  "book": "greenhaven",
+  "place": "greenhaven",
+  "stand": {
+    "x": 13,
+    "y": 33
+  },
+  "landmark": {
+    "kind": "prop",
+    "id": "knowledge_crystal"
+  },
+  "writer": {
+    "en": "Pak Hamid",
+    "ms": "Pak Hamid"
+  },
+  "title": {
+    "en": "Pak Hamid's Sea Diary",
+    "ms": "Diari Laut Pak Hamid"
+  },
+  "pet_item": "pet_charm_greenhaven",
+  "keepsake": "keepsake_greenhaven",
+  "achievement": "notebook_greenhaven",
+  "licence": "CC BY 4.0 (original text, Eduventure)",
+  "pages": [
+    {
+      "page": 1,
+      "title": {
+        "en": "A boat called Bintang",
+        "ms": "Perahu bernama Bintang"
+      },
+      "text": {
+        "en": "My name is Hamid. For forty years I have fished from Greenhaven's jetty in my little boat, Bintang. My house stands on wooden stilts, like most old kampung houses, so the floor stays dry when the river rises and cool breezes blow underneath. Every morning I check the sky before I check my nets. I am writing this diary for whoever finds it next. Keep it safe, and learn the sea with me.",
+        "ms": "Nama saya Hamid. Sudah empat puluh tahun saya menangkap ikan dari jeti Greenhaven dengan perahu kecil saya, Bintang. Rumah saya berdiri di atas tiang kayu, seperti kebanyakan rumah kampung lama, supaya lantainya kering ketika sungai naik dan angin sejuk bertiup di bawahnya. Setiap pagi saya melihat langit dahulu, baru melihat jaring. Saya menulis diari ini untuk sesiapa yang menjumpainya. Jagalah ia baik-baik, dan belajarlah tentang laut bersama saya."
+      },
+      "facts": [
+        {
+          "fact": "Traditional Malay kampung houses are raised on stilts, which keeps them above floods and lets air flow underneath to cool them.",
+          "source": "Lim Jee Yuan, The Malay House: Rediscovering Malaysia's Indigenous Shelter System (Institut Masyarakat, Penang, 1987)"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "title": {
+        "en": "Two high tides",
+        "ms": "Dua kali air pasang"
+      },
+      "text": {
+        "en": "The sea breathes in and out. Twice a day the water climbs high up the jetty posts, and twice a day it slides away again. These are the tides. The Moon's pull makes the ocean bulge on two sides of the Earth at once, and as the Earth turns, our shore passes through both bulges every day. So I tie Bintang with a long rope. She can rise and fall with the water without pulling free.",
+        "ms": "Laut seperti bernafas, masuk dan keluar. Dua kali sehari air naik tinggi di tiang jeti, dan dua kali sehari air surut semula. Inilah air pasang dan air surut. Tarikan Bulan membuat air laut membonjol di dua belah Bumi serentak, dan ketika Bumi berputar, pantai kita melalui kedua-dua bonjolan itu setiap hari. Jadi saya mengikat Bintang dengan tali yang panjang. Perahu itu boleh naik dan turun bersama air tanpa terlepas."
+      },
+      "facts": [
+        {
+          "fact": "Tides are caused mainly by the Moon's gravity; most coasts have two high tides and two low tides each day as the Earth rotates.",
+          "source": "NOAA National Ocean Service, \"What causes tides?\" (oceanservice.noaa.gov)"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "title": {
+        "en": "The monsoon comes",
+        "ms": "Musim tengkujuh tiba"
+      },
+      "text": {
+        "en": "In November the wind turns and blows from the north-east. The old fishermen call it musim tengkujuh. For weeks the rain falls hard and the waves grow tall, so we pull our boats onto the sand and mend our nets instead. It is not a sad time. The rain fills the rivers and the paddy fields, and the whole kampung shares food while we wait for calm seas.",
+        "ms": "Pada bulan November, angin bertukar arah dan bertiup dari timur laut. Nelayan tua memanggilnya musim tengkujuh. Berminggu-minggu hujan turun lebat dan ombak menjadi tinggi, jadi kami menarik perahu ke pasir dan membaiki jaring. Ini bukan masa yang sedih. Hujan mengisi sungai dan sawah padi, dan seluruh kampung berkongsi makanan sementara menunggu laut tenang."
+      },
+      "facts": [
+        {
+          "fact": "The Northeast Monsoon, from about November to March, brings heavy rain to the east coast of Peninsular Malaysia.",
+          "source": "Malaysian Meteorological Department (MetMalaysia), \"General Climate of Malaysia\" (met.gov.my)"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "title": {
+        "en": "The mangrove wall",
+        "ms": "Tembok bakau"
+      },
+      "text": {
+        "en": "After a big storm I walked along the shore. Where people had cut down the mangroves, the sand was washed away. But where the mangroves still stood, the land was safe. Their tangled roots slow the waves like a wall, and baby fish hide between them. Now the children of Greenhaven and I plant one mangrove seedling every week. Small hands, strong roots.",
+        "ms": "Selepas ribut besar, saya berjalan di sepanjang pantai. Di tempat orang menebang pokok bakau, pasirnya dihanyutkan. Tetapi di tempat bakau masih berdiri, tanahnya selamat. Akarnya yang berselirat memperlahankan ombak seperti tembok, dan anak ikan bersembunyi di celah-celahnya. Kini saya dan kanak-kanak Greenhaven menanam satu anak pokok bakau setiap minggu. Tangan kecil, akar yang kuat."
+      },
+      "facts": [
+        {
+          "fact": "Mangrove roots reduce the energy of waves, protect coasts from erosion and shelter young fish.",
+          "source": "UN Environment Programme, The Importance of Mangroves to People: A Call to Action (2014)"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "title": {
+        "en": "Bintang's next sailor",
+        "ms": "Pelaut baharu Bintang"
+      },
+      "text": {
+        "en": "My eyes are tired now, so tomorrow my granddaughter takes Bintang out for the first time. I taught her to read the clouds, the tides and the wind. I also taught her this: take only the fish you need, and let the young ones go, so the sea stays full for the next fisher. If you have read every page, you know the sea a little too. Selamat belayar!",
+        "ms": "Mata saya sudah letih, jadi esok cucu perempuan saya akan membawa Bintang ke laut buat kali pertama. Saya mengajarnya membaca awan, air pasang dan angin. Saya juga mengajarnya ini: ambil ikan yang perlu sahaja, dan lepaskan anak ikan, supaya laut tetap penuh untuk nelayan seterusnya. Jika kamu sudah membaca setiap halaman, kamu juga sedikit mengenali laut. Selamat belayar!"
+      },
+      "facts": [
+        {
+          "fact": "When fish are caught faster than they can breed, stocks fall; letting young fish grow helps fish populations recover.",
+          "source": "FAO, The State of World Fisheries and Aquaculture 2022 (fao.org)"
+        }
+      ]
+    }
+  ]
+}

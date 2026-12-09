@@ -3,6 +3,17 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 9 December 2026: Phase 7 (explorer's notebooks)
+
+### Added
+- **Explorer's notebooks** (decision #96): every island has an islander's notebook on a reading stand beside a
+  landmark. Walk up and tap **Read** for page 1; the other four pages open as you answer different questions right in
+  that island's subjects (5, 15, 30 and 50). Read them in the Journal's new **Lore** tab.
+- **Rewards for learning:** page 3 of each notebook gives your pet a charm from that island; finishing a notebook adds
+  its keepsake to your Knowledge Museum. Finish all five for **Lore Keeper**.
+- **For the owner:** `/admin` → **Lore pages** to read each page in English and Malay with its sources, and publish it
+  (or send it back to review). Players see a page's words only once it is published; all 25 are waiting.
+
 ## 8 December 2026: Phase 6 (parties and the team boss fight)
 
 ### Added

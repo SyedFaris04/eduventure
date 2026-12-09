@@ -400,7 +400,12 @@
       "sparkler_wand": "Baguette cierge magique",
       "pet_bunting": "Collier de fanions",
       "kolam_shawl": "Châle kolam",
-      "pet_marigold": "Guirlande de soucis"
+      "pet_marigold": "Guirlande de soucis",
+      "pet_charm_greenhaven": "Chapeau de pêcheur",
+      "pet_charm_science": "Pendentif loupe",
+      "pet_charm_maths": "Perles d'abaque",
+      "pet_charm_tech": "Bandeau antenne",
+      "pet_charm_language": "Plume de conteur"
     },
     "fromShop": "De la boutique"
   },
@@ -1558,7 +1563,12 @@
       "crystal_microscope": "Microscope de cristal",
       "mini_robot": "Mini robot",
       "language_scroll": "Parchemin des langues anciennes",
-      "treasure_map": "Carte du trésor perdu"
+      "treasure_map": "Carte du trésor perdu",
+      "keepsake_greenhaven": "Sampan miniature",
+      "keepsake_science": "Fleur de rafflésie",
+      "keepsake_maths": "Boulier de pierre",
+      "keepsake_tech": "Petite tour radio",
+      "keepsake_language": "Arbre à mots"
     },
     "heroInTheWay": "Pousse-toi d’abord : ça tomberait sur toi !",
     "needBoss": "Bats {{name}}",
@@ -2089,7 +2099,8 @@
       "collection": "Collection",
       "social": "Social",
       "events": "Événements spéciaux"
-    }
+    },
+    "lore": "Légendes"
   },
   "achievements": {
     "first_adventure": {
@@ -2195,6 +2206,30 @@
     "better_together": {
       "name": "Mieux ensemble",
       "how": "Gagne un combat de boss en équipe avec ton groupe."
+    },
+    "notebook_greenhaven": {
+      "name": "Carnet de Kampung Greenhaven",
+      "how": "Lis toutes les pages du carnet d'explorateur de Kampung Greenhaven."
+    },
+    "notebook_science": {
+      "name": "Carnet de Île des Sciences",
+      "how": "Lis toutes les pages du carnet d'explorateur de Île des Sciences."
+    },
+    "notebook_maths": {
+      "name": "Carnet de Montagnes des Mathématiques",
+      "how": "Lis toutes les pages du carnet d'explorateur de Montagnes des Mathématiques."
+    },
+    "notebook_tech": {
+      "name": "Carnet de Cité Technologique",
+      "how": "Lis toutes les pages du carnet d'explorateur de Cité Technologique."
+    },
+    "notebook_language": {
+      "name": "Carnet de Royaume des Langues",
+      "how": "Lis toutes les pages du carnet d'explorateur de Royaume des Langues."
+    },
+    "lore_keeper": {
+      "name": "Gardien des légendes",
+      "how": "Lis toutes les pages des cinq carnets d'explorateur."
     }
   },
   "visits": {
@@ -2611,6 +2646,38 @@
       "chatOff": "Les gestes sont désactivés pour toi.",
       "inTeamFight": "Tu es dans un combat d'équipe en ce moment.",
       "generic": "Un problème est survenu. Réessaie."
+    }
+  },
+  "lore": {
+    "read": "Lire",
+    "notebooks": "Carnets d'explorateur",
+    "notebookOf": "Carnet de {{place}}",
+    "by": "Écrit par {{name}}",
+    "somewhere": "Quelque part à {{place}}",
+    "pagesOf": "{{n}} pages sur 5",
+    "page": "Page {{n}} sur 5",
+    "prev": "Page précédente",
+    "next": "Page suivante",
+    "backToList": "Tous les carnets",
+    "writing": "Cette page est encore en cours d'écriture.",
+    "lockedAny": "Réponds juste à {{need}} questions différentes pour lire la suite ({{n}} pour l'instant)",
+    "lockedSubject": "Réponds juste à {{need}} questions différentes de {{subject}} pour lire la suite ({{n}} pour l'instant)",
+    "rewardPet": "Pour ton compagnon : {{item}}",
+    "rewardKeepsake": "Pour ton musée : {{item}}",
+    "sources": "Sources",
+    "newPages": "Nouvelles pages de carnet : {{count}}",
+    "yourNotebooks": "Tes carnets d'explorateur",
+    "newPet": "{{item}} pour ton compagnon !",
+    "newKeepsake": "{{item}} pour ton musée !",
+    "subject": {
+      "science_island": "sciences",
+      "mathematics_mountains": "maths",
+      "technology_city": "technologie",
+      "language_kingdom": "langue"
+    },
+    "errors": {
+      "notHere": "Il n'y a pas de carnet ici.",
+      "generic": "Impossible d'ouvrir le carnet. Réessaie."
     }
   }
 }

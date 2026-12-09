@@ -400,7 +400,12 @@
       "sparkler_wand": "スパークラーの杖",
       "pet_bunting": "旗飾りの首輪",
       "kolam_shawl": "コーラムのショール",
-      "pet_marigold": "マリーゴールドの花輪"
+      "pet_marigold": "マリーゴールドの花輪",
+      "pet_charm_greenhaven": "小さな漁師の帽子",
+      "pet_charm_science": "虫めがねのペンダント",
+      "pet_charm_maths": "そろばん玉",
+      "pet_charm_tech": "アンテナカチューシャ",
+      "pet_charm_language": "語り部の羽ペン"
     },
     "fromShop": "ショップのアイテム"
   },
@@ -1558,7 +1563,12 @@
       "crystal_microscope": "クリスタル顕微鏡",
       "mini_robot": "ミニロボット",
       "language_scroll": "古代の言葉の巻物",
-      "treasure_map": "失われた宝の地図"
+      "treasure_map": "失われた宝の地図",
+      "keepsake_greenhaven": "サンパンの模型",
+      "keepsake_science": "ラフレシアの花",
+      "keepsake_maths": "石のそろばん",
+      "keepsake_tech": "小さな電波塔",
+      "keepsake_language": "ことばの木"
     },
     "heroInTheWay": "先によけてね。きみの上に置かれちゃう！",
     "needBoss": "{{name}}をたおす",
@@ -2089,7 +2099,8 @@
       "collection": "コレクション",
       "social": "なかま",
       "events": "特別イベント"
-    }
+    },
+    "lore": "伝承"
   },
   "achievements": {
     "first_adventure": {
@@ -2195,6 +2206,30 @@
     "better_together": {
       "name": "いっしょならもっと強い",
       "how": "パーティーでチームのボス戦に勝とう。"
+    },
+    "notebook_greenhaven": {
+      "name": "グリーンヘイブン・カンポンのノート",
+      "how": "グリーンヘイブン・カンポンにある探検家のノートを全ページ読もう。"
+    },
+    "notebook_science": {
+      "name": "サイエンス島のノート",
+      "how": "サイエンス島にある探検家のノートを全ページ読もう。"
+    },
+    "notebook_maths": {
+      "name": "数学山脈のノート",
+      "how": "数学山脈にある探検家のノートを全ページ読もう。"
+    },
+    "notebook_tech": {
+      "name": "テクノロジーシティのノート",
+      "how": "テクノロジーシティにある探検家のノートを全ページ読もう。"
+    },
+    "notebook_language": {
+      "name": "ことばの王国のノート",
+      "how": "ことばの王国にある探検家のノートを全ページ読もう。"
+    },
+    "lore_keeper": {
+      "name": "伝承の守り手",
+      "how": "5冊すべての探検家のノートを全ページ読もう。"
     }
   },
   "visits": {
@@ -2611,6 +2646,38 @@
       "chatOff": "エモートはオフになっています。",
       "inTeamFight": "今チーム戦の最中です。",
       "generic": "問題が起きました。もう一度ためしてね。"
+    }
+  },
+  "lore": {
+    "read": "読む",
+    "notebooks": "探検家のノート",
+    "notebookOf": "{{place}}のノート",
+    "by": "書いた人：{{name}}",
+    "somewhere": "{{place}}のどこか",
+    "pagesOf": "5ページ中{{n}}ページ",
+    "page": "{{n}} / 5ページ",
+    "prev": "前のページ",
+    "next": "次のページ",
+    "backToList": "ノート一覧",
+    "writing": "このページはまだ書かれているところです。",
+    "lockedAny": "ちがう問題に{{need}}問正解すると続きが読めます（今{{n}}問）",
+    "lockedSubject": "{{subject}}のちがう問題に{{need}}問正解すると続きが読めます（今{{n}}問）",
+    "rewardPet": "ペットへ：{{item}}",
+    "rewardKeepsake": "博物館へ：{{item}}",
+    "sources": "出典",
+    "newPages": "新しいノートのページ：{{count}}",
+    "yourNotebooks": "あなたの探検家のノート",
+    "newPet": "ペットに{{item}}！",
+    "newKeepsake": "博物館に{{item}}！",
+    "subject": {
+      "science_island": "理科",
+      "mathematics_mountains": "算数",
+      "technology_city": "テクノロジー",
+      "language_kingdom": "ことば"
+    },
+    "errors": {
+      "notHere": "ここにはノートがありません。",
+      "generic": "ノートを開けませんでした。もう一度試してね。"
     }
   }
 }

@@ -200,6 +200,10 @@ The island showcase and competitions wait for staffed moderation.
 
 **Effort:** 2–4 sessions.
 
+**Status (9 Dec 2026): built** (decision #96) as one loop: explorer's notebooks found at reading stands, pages opened by
+learning, a pet charm at page 3 and a museum keepsake for a finished book. **Waiting:** the owner's review of the 25
+pages in `/admin` ([TESTING_REPORT.md](TESTING_REPORT.md)).
+
 ## Phase 8: classroom events (P5)
 
 **Build:** teacher-created class challenges on the event framework: a weekly subject challenge, or a class

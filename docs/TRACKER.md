@@ -4,6 +4,52 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 9 Dec 2026: Phase 7 built (explorer's notebooks)
+
+**1. Current phase:** Phase 7 (W1, the small world additions), on branch `phase7-lore`. Design
+`docs/superpowers/specs/2026-12-09-lore-books-design.md` and plan `docs/superpowers/plans/2026-12-09-lore-books.md`,
+both approved by the owner.
+
+**2. Implemented this session** (decision #96):
+- **Five explorer's notebooks**, one per place, on reading stands beside landmarks; five pages each in English and
+  Malay, every fact with its source. WORKING.
+- **Pages by learning:** page 1 when found; pages 2–5 at 5, 15, 30 and 50 different right answers in the island's
+  subjects (Greenhaven: any), counted by the server from the whole answer history. WORKING.
+- **Rewards:** five pet charms (page 3, reward-only), five museum keepsakes (a finished book), the notebook
+  achievements and Lore Keeper. WORKING.
+- **Journal → Lore,** the reader and one notice per load of new pages and rewards. WORKING.
+- **`/admin` → Lore pages:** read, publish, or send back to review. WORKING.
+- **The 25 pages are in review:** NOT published. Publishing them is the owner's step.
+- **Fixed after the whole-branch review:**
+  - the new-pages notice was hidden under the reader or over the achievement card;
+  - the reward pages might not fit a phone;
+  - three corrections to the notebook text.
+- **Also fixed:** the Journal's achievements fit phones again (the notebook achievements are under "collection", and
+  the heading is icon-only on phones).
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 850 passed and 1 skipped (172 files);
+- build, and `pages ok`;
+- all 42 server test files (267 tests);
+- all 19 online browser test files (46 tests);
+- two-player tests, 2 passed;
+- offline and website, 6 passed;
+- `problems: 0`;
+- `lore-ok.sql` and the party, team fight, event, mission and focus checks all `ok=t`.
+
+**4. Left for later:**
+- **the owner's review of the 25 pages** (steps in [TESTING_REPORT.md](TESTING_REPORT.md)): NEEDS VERIFICATION;
+- noted by the review, not fixed:
+  - web Back with a notebook open can reopen it on return (or say "There's no notebook here" after a trip);
+  - a slow first notebook load can overwrite a find (the panel stays on Loading…);
+  - page text has no `lang` attribute for screen readers in other languages;
+  - notices already shown aren't reset on sign-out (a second account on a shared tablet could miss one);
+  - `/admin` doesn't show the Malay writer name on page 1's row;
+  - achievement counting checks each notebook twice per call;
+  - turning a page isn't announced to screen readers, and Next disables under keyboard focus on page 5;
+  - the Arabic locked-page lines need the plural for 3–10, and the notebook achievements say "Read every page" though
+    pages count once reached.
+
 ## Session 8 Dec 2026: Phase 6 built (parties and the team boss fight)
 
 **1. Current phase:** Phase 6 (co-op), on branch `phase6-coop`. Design

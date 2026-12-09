@@ -400,7 +400,12 @@
       "sparkler_wand": "عصا الشرارات",
       "pet_bunting": "طوق الرايات",
       "kolam_shawl": "شال كولام",
-      "pet_marigold": "إكليل القطيفة"
+      "pet_marigold": "إكليل القطيفة",
+      "pet_charm_greenhaven": "قبعة صياد صغيرة",
+      "pet_charm_science": "قلادة عدسة مكبرة",
+      "pet_charm_maths": "خرزات العداد",
+      "pet_charm_tech": "عصابة الهوائي",
+      "pet_charm_language": "ريشة الراوي"
     },
     "fromShop": "من المتجر"
   },
@@ -1558,7 +1563,12 @@
       "crystal_microscope": "المجهر البلّوري",
       "mini_robot": "الروبوت الصغير",
       "language_scroll": "لفافة اللغات القديمة",
-      "treasure_map": "خريطة الكنز المفقود"
+      "treasure_map": "خريطة الكنز المفقود",
+      "keepsake_greenhaven": "نموذج قارب سامبان",
+      "keepsake_science": "زهرة الرافليسيا",
+      "keepsake_maths": "عدّاد حجري",
+      "keepsake_tech": "برج راديو صغير",
+      "keepsake_language": "شجرة الكلمات"
     },
     "heroInTheWay": "ابتعد قليلًا أولًا: ستقع عليك!",
     "needBoss": "اهزم {{name}}",
@@ -2089,7 +2099,8 @@
       "collection": "المجموعة",
       "social": "اجتماعي",
       "events": "مناسبات خاصة"
-    }
+    },
+    "lore": "الحكايات"
   },
   "achievements": {
     "first_adventure": {
@@ -2195,6 +2206,30 @@
     "better_together": {
       "name": "معًا أفضل",
       "how": "اربح معركة زعيم جماعية مع فريقك."
+    },
+    "notebook_greenhaven": {
+      "name": "دفتر كامبونغ غرينهيفن",
+      "how": "اقرأ كل صفحات دفتر المستكشف في كامبونغ غرينهيفن."
+    },
+    "notebook_science": {
+      "name": "دفتر جزيرة العلوم",
+      "how": "اقرأ كل صفحات دفتر المستكشف في جزيرة العلوم."
+    },
+    "notebook_maths": {
+      "name": "دفتر جبال الرياضيات",
+      "how": "اقرأ كل صفحات دفتر المستكشف في جبال الرياضيات."
+    },
+    "notebook_tech": {
+      "name": "دفتر مدينة التكنولوجيا",
+      "how": "اقرأ كل صفحات دفتر المستكشف في مدينة التكنولوجيا."
+    },
+    "notebook_language": {
+      "name": "دفتر مملكة اللغات",
+      "how": "اقرأ كل صفحات دفتر المستكشف في مملكة اللغات."
+    },
+    "lore_keeper": {
+      "name": "حارس الحكايات",
+      "how": "اقرأ كل صفحات دفاتر المستكشفين الخمسة."
     }
   },
   "visits": {
@@ -2611,6 +2646,38 @@
       "chatOff": "التعبيرات متوقفة لك.",
       "inTeamFight": "أنت في معركة جماعية الآن.",
       "generic": "حدث خطأ. حاول مرة أخرى."
+    }
+  },
+  "lore": {
+    "read": "اقرأ",
+    "notebooks": "دفاتر المستكشفين",
+    "notebookOf": "دفتر {{place}}",
+    "by": "بقلم {{name}}",
+    "somewhere": "في مكان ما في {{place}}",
+    "pagesOf": "{{n}} من 5 صفحات",
+    "page": "الصفحة {{n}} من 5",
+    "prev": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "backToList": "كل الدفاتر",
+    "writing": "ما زالت هذه الصفحة قيد الكتابة.",
+    "lockedAny": "أجب إجابة صحيحة عن {{need}} سؤالًا مختلفًا لتكمل القراءة ({{n}} حتى الآن)",
+    "lockedSubject": "أجب إجابة صحيحة عن {{need}} سؤالًا مختلفًا في {{subject}} لتكمل القراءة ({{n}} حتى الآن)",
+    "rewardPet": "لحيوانك الأليف: {{item}}",
+    "rewardKeepsake": "لمتحفك: {{item}}",
+    "sources": "المصادر",
+    "newPages": "صفحات جديدة في الدفتر: {{count}}",
+    "yourNotebooks": "دفاترك",
+    "newPet": "{{item}} لحيوانك الأليف!",
+    "newKeepsake": "{{item}} لمتحفك!",
+    "subject": {
+      "science_island": "العلوم",
+      "mathematics_mountains": "الرياضيات",
+      "technology_city": "التكنولوجيا",
+      "language_kingdom": "اللغة"
+    },
+    "errors": {
+      "notHere": "لا يوجد دفتر هنا.",
+      "generic": "تعذّر فتح الدفتر. حاول مرة أخرى."
     }
   }
 }

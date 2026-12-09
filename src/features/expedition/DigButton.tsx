@@ -13,7 +13,7 @@ export function DigButton({ uid }: { uid?: string }) {
   const { t, i18n } = useTranslation()
   const queryClient = useQueryClient()
   const place = usePlace((s) => s.place)
-  const paused = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.coop || s.jetty || s.workbench || s.board || s.building || s.expedition))
+  const paused = useGame((s) => Boolean(s.dialogue || s.battle || s.boss || s.coop || s.lore || s.jetty || s.workbench || s.board || s.building || s.expedition))
   const data = useExpedition(uid).data
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<{ text: string; ok: boolean; seq: number } | null>(null)

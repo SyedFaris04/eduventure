@@ -146,6 +146,7 @@ are mixed in with real players in the same database.
 | Reports and moderation pages | C | Players and notes can be reported, and admins see the reports. Reporters are never told what happened |
 | Parties and the team boss fight | A (server), B (two phones) | `party` and `coop` server tests and the two-device browser test (decision #95). Not yet tried by two real people on two phones |
 | Co-op dungeon, clans | D | None exist |
+| Explorer's notebooks (lore, pet charms, museum keepsakes) | A (server), C (content) | `lore` server test, `lore-ok.sql`, the browser test (decision #96). The 25 pages wait for the owner's review |
 
 ### Parents, teachers and admin
 
@@ -513,7 +514,7 @@ How these rank is in [FEATURE_PRIORITY_MATRIX.md](FEATURE_PRIORITY_MATRIX.md), a
 - **Success:** the owner can see real day-7 return and questions per session.
 
 ### W1. Small world additions
-**Later.** These are lore books on each island that open journal pages, pet accessories earned at learning
+**Built 9 Dec 2026 (decision #96)** as explorer's notebooks. Originally: **Later.** These are lore books on each island that open journal pages, pet accessories earned at learning
 milestones, and new island decorations. Each is S, but none fixes a weak link.
 
 ---

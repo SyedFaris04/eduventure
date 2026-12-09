@@ -54,7 +54,7 @@ export function useProgressRefresh() {
   const uid = session?.user.id
   return {
     setTotals: (totals: { xp: number; level: number; gold: number }) => queryClient.setQueryData(['progression', uid], { xp: Number(totals.xp), level: totals.level, gold: Number(totals.gold) }),
-    refreshAll: () => Promise.all(['progression', 'missions', 'streak', 'library', 'mastery', 'returning', 'story', 'achievements'].map((k) => queryClient.invalidateQueries({ queryKey: [k, uid] }))),
+    refreshAll: () => Promise.all(['progression', 'missions', 'streak', 'library', 'mastery', 'returning', 'story', 'achievements', 'lore'].map((k) => queryClient.invalidateQueries({ queryKey: [k, uid] }))),
   }
 }
 
