@@ -29,6 +29,8 @@ export function JournalPage() {
   useStory(uid)
   const story = useStoryStore((s) => s.state)
   const achievements = useAchievements(uid, celebrate)
+  // Kept here: the phone layout below remounts the tab's content when the screen size changes.
+  const [notebook, setNotebook] = useState<string | null>(null)
 
   const body =
     tab === 'quests' ? (
@@ -36,7 +38,7 @@ export function JournalPage() {
     ) : tab === 'missions' ? (
       uid && <MissionsPanel uid={uid} columns />
     ) : tab === 'lore' ? (
-      uid && <LoreTab uid={uid} />
+      uid && <LoreTab uid={uid} open={notebook} onOpen={setNotebook} />
     ) : achievements.data ? (
       <AchievementsView list={achievements.data} />
     ) : (

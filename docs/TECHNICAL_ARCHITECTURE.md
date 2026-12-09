@@ -116,6 +116,15 @@ Challenges made in `/admin` and the festivals, in one `events` table (decision #
   Fighters reuse `boss_runs` rows, so a qualifying win counts where a solo win does. The room client joins the
   leader's copy when the leader is on the same island.
 
+## Explorer's notebooks
+
+- `content/lore/*.json` → `npm run gen:lore` → `lore_books` and `lore_pages` (in review until the owner publishes in
+  `/admin`). `my_lore(p_lang)` counts different right answers per book from `question_attempts`, records newly opened
+  pages in `lore_opened` (so each is reported new once) and gives page 3's pet charm; it sends a page's words only when
+  it is open and published. `find_lore_book` records a find at a stand (`lore_stand` map props, kept in step with the
+  content files by `src/game/lore.test.ts`). A finished book is an achievement, which unlocks its museum keepsake.
+  Decision #96.
+
 ## Scheduled work
 
 - `tidy-friend-messages` (pg_cron, daily at 03:20 Malaysia time) deletes friend messages older than 30 days that

@@ -862,3 +862,27 @@ After the website redesign (decision #80), the owner chose the brand for the app
 - **`/admin` → Player numbers** shows team fights started, won, lost, abandoned and right answers per fighter.
 - **Not built:** community goals (E2) and Restore the Forgotten Kingdom (E3) wait for real players (0 counted since
   5 Dec). The real two-phone test waits for the owner ([TESTING_REPORT.md](TESTING_REPORT.md)).
+
+## 96. Explorer's notebooks: found by exploring, opened by learning, reviewed before anyone reads them (2026-12-09)
+
+- **What it is** (the owner chose "make the islands feel alive and reward learning", option B "find, then learn to read
+  on", explorer's notebooks, "reviewed first" and content files): each of the five places has an islander's notebook
+  on a reading stand beside a landmark: Pak Hamid's Sea Diary (Greenhaven), Dr Wani's Rainforest Notebook, Mei Ling's
+  Mountain Log, Ravi's Invention Book and Mak Senah's Book of Words. Five pages each, in English and Malay; the other
+  languages show the English. Every fact names its source.
+- **Pages:** page 1 when the book is found (Read at its stand); pages 2 to 5 at 5, 15, 30 and 50 **different** questions
+  answered right in the book's subjects (the island's `subject_ids`; Greenhaven: any subject), counted by the server
+  from the whole answer history (battles, bosses, team fights; not lessons or duels). Past learning opens pages at once.
+- **Rewards:** page 3 gives the island's pet charm (reward-only: never sold, `/admin` can't give it); a finished book is
+  an achievement (`notebook_*`) that unlocks the island's keepsake in the Knowledge Museum, like the other exhibits;
+  all five is **Lore Keeper**. No XP or gold. Rewards follow the milestones, not the review.
+- **Reviewed first:** pages come from `content/lore/*.json` through `npm run gen:lore` in review. The owner publishes
+  each in `/admin` → Lore pages, or sends a published page back to review to pull a wrong fact; a page whose words
+  change goes back to review by itself. The server sends a page's words only while it is open **and** published; a
+  book's title and writer go with its page 1.
+- **The server decides:** `my_lore` records newly opened pages (each reported new once) and gives page 3's charm;
+  `find_lore_book` checks the place and tile. It can't see where the player stands, like the treasure chests: a script
+  could "find" every book from anywhere, but that only gives first pages; everything else needs learning.
+- **In the game:** the Read prompt at a stand, the reader (one page at a time, no scrolling at 640 × 300), Journal →
+  Lore (unfound books show only their island), and one notice per load when pages, a charm or a keepsake arrive.
+- **The 25 pages are in review.** Publishing them is the owner's step ([TESTING_REPORT.md](TESTING_REPORT.md)).

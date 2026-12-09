@@ -16,14 +16,24 @@ export function LoreReader({ book, onBack }: { book: FoundBook; onBack?: () => v
   const anySubject = book.id === 'greenhaven'
   return (
     <div className="flex flex-col gap-2 short:gap-1">
-      {book.writer && <p className="text-sm font-semibold text-wood-dark short:text-xs">{t('lore.by', { name: book.writer })}</p>}
-      <article className="flex min-h-0 flex-col gap-1.5 rounded-2xl border-2 border-wood/40 bg-[#fbf6e9] p-3 short:gap-1 short:p-2">
+      {/* The writer and the page turner share one row, so a full page still fits a small phone held sideways. */}
+      <div className="flex items-center gap-2">
+        <p className="min-w-0 flex-1 text-sm font-semibold text-wood-dark short:text-xs">{book.writer && t('lore.by', { name: book.writer })}</p>
+        <Button variant="secondary" className="min-h-9! px-3! short:min-h-8!" aria-label={t('lore.prev')} disabled={i === 0} onClick={() => setI((n) => n - 1)}>
+          <ChevronLeft size={18} className="rtl:rotate-180" aria-hidden />
+        </Button>
+        <span className="text-sm font-bold whitespace-nowrap text-wood-dark short:text-xs">{t('lore.page', { n: p.page })}</span>
+        <Button variant="secondary" className="min-h-9! px-3! short:min-h-8!" aria-label={t('lore.next')} disabled={i >= book.pages.length - 1} onClick={() => setI((n) => n + 1)}>
+          <ChevronRight size={18} className="rtl:rotate-180" aria-hidden />
+        </Button>
+      </div>
+      <article className="flex min-h-0 flex-col gap-1.5 rounded-2xl border-2 border-wood/40 bg-[#fbf6e9] p-3 short:gap-0.5 short:p-1.5">
         {p.open && p.published ? (
           <>
-            <h3 dir="auto" className="font-display text-lg font-bold text-wood-dark short:text-base">{p.title}</h3>
-            <p dir="auto" className="leading-snug short:text-sm short:leading-tight">{p.text}</p>
+            <h3 dir="auto" className="font-display text-lg font-bold text-wood-dark short:text-sm short:leading-tight">{p.title}</h3>
+            <p dir="auto" className="leading-snug short:text-[13px] short:leading-tight">{p.text}</p>
             {p.sources && p.sources.length > 0 && (
-              <p dir="auto" className="text-xs text-wood-dark/80 short:text-[11px] short:leading-tight">
+              <p dir="auto" className="text-xs text-wood-dark/80 short:text-[10px] short:leading-tight">
                 <span className="font-bold">{t('lore.sources')}:</span> {p.sources.join(' · ')}
               </p>
             )}
@@ -47,15 +57,6 @@ export function LoreReader({ book, onBack }: { book: FoundBook; onBack?: () => v
           </p>
         )}
       </article>
-      <div className="flex items-center justify-between gap-2">
-        <Button variant="secondary" className="min-h-9! px-3!" aria-label={t('lore.prev')} disabled={i === 0} onClick={() => setI((n) => n - 1)}>
-          <ChevronLeft size={18} className="rtl:rotate-180" aria-hidden />
-        </Button>
-        <span className="text-sm font-bold text-wood-dark">{t('lore.page', { n: p.page })}</span>
-        <Button variant="secondary" className="min-h-9! px-3!" aria-label={t('lore.next')} disabled={i >= book.pages.length - 1} onClick={() => setI((n) => n + 1)}>
-          <ChevronRight size={18} className="rtl:rotate-180" aria-hidden />
-        </Button>
-      </div>
       {onBack && (
         <Button variant="secondary" onClick={onBack} className="min-h-9! self-start">
           {t('lore.backToList')}

@@ -4,11 +4,16 @@ import { BookOpen, MapPin } from 'lucide-react'
 import { bookName, openPages, useLore } from './loreApi'
 import { LoreReader } from './LoreReader'
 
-/** Journal → Lore: the five explorer's notebooks. Found ones open in the reader; the rest say only which island. */
-export function LoreTab({ uid }: { uid: string }) {
+/**
+ * Journal → Lore: the five explorer's notebooks. Found ones open in the reader; the rest say only which island. The
+ * Journal may keep which notebook is open (its phone layout remounts the tab when the screen size changes).
+ */
+export function LoreTab({ uid, open: shown, onOpen }: { uid: string; open?: string | null; onOpen?: (id: string | null) => void }) {
   const { t } = useTranslation()
   const lore = useLore(uid)
-  const [open, setOpen] = useState<string | null>(null)
+  const [own, setOwn] = useState<string | null>(null)
+  const open = shown === undefined ? own : shown
+  const setOpen = onOpen ?? setOwn
   if (!lore.data) return <p className="font-display">{lore.isError ? t('lore.errors.generic') : t('common.loading')}</p>
   const book = lore.data.books.find((b) => b.id === open)
   if (book?.found)
