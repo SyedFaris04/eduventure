@@ -133,6 +133,17 @@ Challenges made in `/admin` and the festivals, in one `events` table (decision #
   membership and one class reward a week. Teachers use `start_class_challenge`, `end_class_challenge` and
   `class_challenge`.
 
+## The owner's numbers (Phase 9)
+
+- `admin_stats` (admins only) counts real players afresh on each call (decision #85) and, since decision #98, also
+  returns `events` (who played, took part and finished per festival, challenge or Lost Treasure in the shown days),
+  `days[].level_ups` and `frame_rates`.
+- Two daily totals tables, never readable by players and holding no player id: `level_ups` (filled by the
+  `topic_mastery_level_up` trigger through `mastery_level`) and `frame_rates` (filled by `note_frame_rate`, with
+  `frame_rate_noted` for its 5-minute limit). `is_real_player` is the shared "real player" check.
+- In the app, `src/world3d/frameRate.ts` samples frame times beside Auto quality in the world loop and sends one
+  reading per graphics level a visit; a failed send is dropped.
+
 ## Scheduled work
 
 - `tidy-friend-messages` (pg_cron, daily at 03:20 Malaysia time) deletes friend messages older than 30 days that

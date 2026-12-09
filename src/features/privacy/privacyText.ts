@@ -3,7 +3,7 @@
 
 /** Where privacy requests go. Empty until the owner chooses an address: the page then says so. */
 export const PRIVACY_CONTACT = ''
-export const UPDATED = '2026-12-08'
+export const UPDATED = '2026-12-09'
 
 export type Section = { title: string; items: string[] }
 export type PrivacyText = { title: string; intro: string; updated: string; contactPlanned: string; contact: string; sections: Section[] }
@@ -12,7 +12,7 @@ const en: PrivacyText = {
   title: 'Privacy',
   intro:
     'EDUVENTURE is a learning game made in Malaysia. This page says, in plain words, what the game keeps about you and why. It is for the beta and will be checked again before the public launch.',
-  updated: 'Last updated: 5 December 2026',
+  updated: 'Last updated: 9 December 2026',
   contactPlanned: 'An address for privacy requests is being set up before the public launch.',
   contact: 'Privacy requests: {{contact}}',
   sections: [
@@ -34,6 +34,7 @@ const en: PrivacyText = {
         'What you write or send: camp-board notes, messages to friends, reports about other players, players you block, and feedback.',
         'Messages to friends are deleted after 30 days. A reported message is kept with the report for moderators.',
         'Feedback also keeps the screen you were on, your device type and screen size, and the game version. It never keeps your name.',
+        'How smoothly the 3D world runs on your device: frames a second, the graphics setting, and whether it is a phone, tablet or computer. It is kept only as totals that never name anyone.',
       ],
     },
     {
@@ -77,7 +78,7 @@ const ms: PrivacyText = {
   title: 'Privasi',
   intro:
     'EDUVENTURE ialah permainan pembelajaran buatan Malaysia. Halaman ini menerangkan dengan bahasa mudah apa yang disimpan oleh permainan tentang anda dan sebabnya. Ia untuk versi beta dan akan disemak semula sebelum pelancaran awam.',
-  updated: 'Kemas kini terakhir: 5 Disember 2026',
+  updated: 'Kemas kini terakhir: 9 Disember 2026',
   contactPlanned: 'Alamat untuk permintaan privasi sedang disediakan sebelum pelancaran awam.',
   contact: 'Permintaan privasi: {{contact}}',
   sections: [
@@ -99,6 +100,7 @@ const ms: PrivacyText = {
         'Apa yang anda tulis atau hantar: nota papan kem, mesej kepada kawan, laporan tentang pemain lain, pemain yang anda sekat, dan maklum balas.',
         'Mesej kepada kawan dipadam selepas 30 hari. Mesej yang dilaporkan disimpan bersama laporannya untuk moderator.',
         'Maklum balas juga menyimpan skrin yang anda buka, jenis peranti dan saiz skrin, serta versi permainan. Ia tidak pernah menyimpan nama anda.',
+        'Sejauh mana dunia 3D berjalan lancar pada peranti anda: bingkai sesaat, tetapan grafik, dan sama ada ia telefon, tablet atau komputer. Ia disimpan hanya sebagai jumlah yang tidak pernah menamakan sesiapa.',
       ],
     },
     {

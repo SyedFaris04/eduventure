@@ -3,6 +3,16 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 9 December 2026: Phase 9 (the owner's numbers)
+
+### Added
+- **For the owner,** `/admin` → Player numbers has three more parts (decision #98):
+  - **Events:** for each festival, challenge or Lost Treasure, who took part out of who played during it, and who
+    finished;
+  - **Learning gains:** topics that moved up to Improving, Confident or Mastered each day, and per player;
+  - **Frame rates:** how smoothly the 3D world runs on players' own phones, tablets and computers, by graphics setting.
+- **Privacy page:** says the game counts how smoothly the 3D world runs, as totals that never name anyone.
+
 ## 9 December 2026: Phase 8 (class challenges)
 
 ### Added
