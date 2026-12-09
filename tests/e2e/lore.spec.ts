@@ -107,7 +107,8 @@ test('a new player finds a notebook at its stand, reads it, and finds it in the 
   // The Journal's Lore tab: the found notebook, and the others only by island.
   await page.goto('/journal')
   await page.getByRole('tab', { name: 'Lore' }).click()
-  await expect(page.getByRole('button', { name: /Pak Hamid's Sea Diary.*1 of 5 pages/ })).toBeVisible({ timeout: 15_000 })
+  // Pages 1, 3 and 5 arrive open (the swapped-in reply above).
+  await expect(page.getByRole('button', { name: /Pak Hamid's Sea Diary.*3 of 5 pages/ })).toBeVisible({ timeout: 15_000 })
   await expect(page.getByText('Somewhere on Science Island')).toBeVisible()
   await fitsSideways(page, 'journal lore', page.getByRole('list', { name: "Explorer's notebooks" }))
   await page.getByRole('button', { name: /Pak Hamid's Sea Diary/ }).click()

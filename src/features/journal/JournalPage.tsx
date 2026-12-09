@@ -54,7 +54,7 @@ export function JournalPage() {
             <ArrowLeft size={18} className="rtl:rotate-180" aria-hidden />
           </Link>
           <h1 className="flex items-center gap-2 rounded-full bg-cream/90 px-4 py-1 text-2xl font-bold text-wood-dark short:py-0.5 short:text-lg">
-            <BookMarked aria-hidden /> {t('journal.title')}
+            <BookMarked aria-hidden /> <span className="short:sr-only">{t('journal.title')}</span>
           </h1>
           <Link to="/events" aria-label={t('events.open')} title={t('events.open')} className={buttonClasses('secondary', 'md', 'px-3!')}>
             <CalendarDays size={18} aria-hidden />

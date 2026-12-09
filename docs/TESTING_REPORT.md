@@ -2,6 +2,95 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 7: explorer's notebooks (9 December 2026)
+
+Every result below was run on 9 Dec 2026 on branch `phase7-lore`, against the live Supabase project. The server and
+online browser tests ran one file at a time. During the batch, a video call on this computer and two of my own
+overlapping runs slowed the machine: `story`, `visits`, `a11y`, `treasure` and `expedition` timed out or found their
+port taken. Each passed when run again on its own. `trophies` failed twice on a real, stale expectation (see below),
+was fixed and passed.
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **850 passed**, 1 skipped, 172 files |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **42 of 42 files, 267 tests passed** (`trophies` after its fix) |
+| Browser tests, online (19 files, new: `lore.spec.ts`) | **19 of 19 files, 46 tests passed** |
+| Two-player browser tests (`npm run test:e2e:mp`) | **2 passed** (a name-tag "removeChild" console message again, as in Phase 6; harmless) |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| Notebook rules (`tests/sql/lore-ok.sql`, new) | **`ok=t`** |
+| Party, team fight, event, mission and question-picking checks | **`ok=t`** each |
+
+### New tests
+
+- **`tests/e2e/lore.spec.ts`** (2):
+  - A new player starts beside Greenhaven's stand, taps **Read**, sees page 1 and page 2's progress line, then finds
+    the notebook in the Journal's **Lore** tab, with the other four shown only by island.
+  - The longest page of all 25 (text and sources, Mathematics page 5 in Malay) is swapped in as published on pages 1,
+    3 and 5, in this browser's network reply only. Each fits 740 × 360, 640 × 300 and 844 × 390 with no scrolling and
+    passes axe; so do the Lore tab and the notebook in the Journal.
+  - The owner's `/admin` lists all 25 pages for review. Nothing is published.
+- **`tests/rls/lore.test.ts`** (7):
+  - five unfound notebooks that say only where they are;
+  - a find only at the stand: page 1 opens, and the rest wait for 5, 15, 30 and 50;
+  - a page reported new once, and two loads at once agree;
+  - no words before a page is open and published;
+  - admin calls refused to players, and the charms never sold.
+- **`tests/sql/lore-ok.sql`** (rolled back), with answers and publishing faked inside the transaction:
+  - different right answers counted, while repeats, wrong answers and other subjects aren't (Greenhaven counts any);
+  - the pet charm owned once from page 3, the finished book's achievement, and Lore Keeper;
+  - Malay text sent once published, and hidden again when sent back to review;
+  - a changed page or book back in review.
+- **Unit** covers:
+  - the content files: 5 books × 5 pages, both languages, a source for every fact, and the app never reads them;
+  - the stands on the maps and the Read prompt;
+  - the Lore tab, the reader and the stand panel;
+  - one notice per load, which waits for an open notebook or an achievement card;
+  - a published reward page leaving out its reward line;
+  - the `/admin` review list, the charm models, the keepsakes and the Back button.
+
+### Found while building, and fixed
+
+1. **`my_lore` failed on every call:** its alias for a page's facts (`x`) resolved to the stand's `x` column. Fixed in
+   a follow-up migration.
+2. **Existing tests needed the new items:** the pet-model test (every pet hat or collar needs a model), the pet item
+   count and the museum's exhibit list.
+3. **The reader didn't fit 640 × 300 with the longest page.** The page turner now shares the writer's row, and page
+   text is 13px on small phones.
+4. **The Journal lost the open notebook when the screen size changed.** The Journal now keeps it.
+5. **The Journal's achievements shrank below half size on phones.** Five more rows under "learning", and a fourth tab
+   wrapping the header at 640 px, were the cause. The notebook achievements now sit under "collection", and on phones
+   the heading shows only its icon (its words stay for screen readers).
+
+### After the review fixes
+
+A fresh reviewer read the whole branch. Each fix below first had a test that failed, then passed:
+1. **The new-pages notice could go unseen.** It was hidden under the open notebook, or covered the achievement card it
+   arrives with. It now waits for both.
+2. **Reward pages might not fit a phone once published.** An open, published page leaves out its reward line (the
+   reward was already given), and the browser test now checks pages 1, 3 and 5 with the longest words.
+3. **Three corrections to my own notebook text:**
+   - two tidal bulges, so two high tides a day;
+   - why snowflakes grow in sixes, without "always";
+   - *kupu-kupu*, not *rama-rama*, for the Harvard moth in Malay.
+
+Eight smaller review notes were left for later (listed in the tracker).
+
+### The owner's review of the notebooks (not done yet)
+
+No player sees a notebook page's words until you publish it.
+1. Open `/admin` and scroll to **Lore pages**. Each of the 25 pages shows its English and Malay text, the fact each
+   source supports, the source and the licence.
+2. Check each fact against its source, and the Malay against the English. Page 1's row also shows the book's title
+   and writer, which are published with it.
+3. Tap **Publish** for each page you're happy with. Leave the rest in review.
+4. To change a page, edit its file in `content/lore/`, run `npm run gen:lore` and push. A changed page goes back to
+   review. If a published page turns out wrong, **Back to review** hides its words at once.
+
 ## Phase 6: parties and the team boss fight (8 December 2026)
 
 Every result below was run on 8 Dec 2026 on branch `phase6-coop`, against the live Supabase project. The server and
