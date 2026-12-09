@@ -104,7 +104,7 @@ from anywhere, but that only gives five first pages; everything else still needs
   stage by `buildPet`). Reward-only (`shop_items.reward_only`): the shop refuses to sell it and `/admin` can't give it.
 - **Page 5 → a decoration** of that island for My island (5 new items in `content/island-items.json`, in the Knowledge
   Museum category, each with a model in `islandProps.ts`), earned like the museum's achievement exhibits.
-- **Bookworm**, a new achievement: finish all five books.
+- **Lore Keeper**, a new achievement: finish all five books. ("Bookworm" is taken: it is the 20-lessons achievement.)
 - Rewards follow the milestones, not the review: an unpublished page still gives its reward when its milestone is
   reached. Each reward is given once, by the server.
 - No XP or gold: the learning already paid; the keepsakes are the reward.
@@ -114,7 +114,9 @@ from anywhere, but that only gives five first pages; everything else still needs
 - `npm run gen:lore` writes the pages into a new migration with the status `in_review`; a page whose text or sources
   change goes back to review.
 - `/admin` → **Lore pages** lists every page (both languages, the sources) with **Publish**, beside Expedition clues.
-- An open page that isn't published shows "This page is still being written" in place of its text.
+- An open page that isn't published shows "This page is still being written" in place of its text. A book's title and
+  writer are reviewed with its page 1 (they show once page 1 is published).
+- `/admin` can also send a published page back to review, to pull a wrong fact.
 
 ### What players see
 
@@ -132,7 +134,8 @@ New tables reached only through `security definer` functions: the books (place, 
 English and Malay, sources, status), and each player's finds and rewards given. Functions for: the player's lore
 (`my_lore`: books, found or not, each page's state, progress, and text only for open and published pages, in the
 player's language), finding a book, and the admin's list and publish. Rewards are given inside those functions when a
-milestone has been reached, idempotently. `achievement_progress` gains Bookworm.
+milestone has been reached, idempotently. `achievement_progress` gains Lore Keeper and one achievement per finished
+book, which the keepsakes use to unlock, as museum exhibits already do.
 
 ## Done when
 
@@ -142,10 +145,11 @@ milestone has been reached, idempotently. `achievement_progress` gains Bookworm.
 - **Server tests:** a find needs the right place and tile; pages open at 5, 15, 30 and 50 different right answers in the
   book's subjects (Greenhaven: any), past answers count, a repeated question counts once; locked and unpublished text is
   never sent; each reward is given once, only after the find and the milestone, and can't be bought or given in
-  `/admin`; Bookworm; only admins read and publish pages.
-- **A browser test:** find a book, read page 1, see a locked page's progress, and (with the milestones reached) the pet
-  accessory and the decoration earned; the book reader and the Lore tab fit 740 × 360, 640 × 300 and 844 × 390 with no
-  page scrolling and pass axe; the owner's `/admin` publishes a page.
+  `/admin`; Lore Keeper; only admins read and publish pages. Milestones, rewards and publishing are checked in a SQL
+  check that rolls everything back, because the tests run on the live database.
+- **A browser test:** find a book, read page 1, see a locked page's progress; the book reader and the Lore tab fit
+  740 × 360, 640 × 300 and 844 × 390 with no page scrolling and pass axe; the owner's `/admin` lists the pages for
+  review. (It doesn't reach milestones or publish: that would change live data.)
 - Every existing suite passes.
 
 ## Calls I made (the owner can overrule)
@@ -156,7 +160,7 @@ milestone has been reached, idempotently. `achievement_progress` gains Bookworm.
 3. Pages open only after the book is found; past learning opens them at once.
 4. Rewards are given at their milestones even before the page text is published.
 5. The decorations join the Knowledge Museum category.
-6. A Bookworm achievement for finishing all five books.
+6. A Lore Keeper achievement for finishing all five books.
 7. No XP or gold from books.
 8. Pages in English and Malay; the other languages show the English.
 9. The Lore tab shows unfound books with only their island, as a hint to explore.
