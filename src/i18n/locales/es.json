@@ -159,10 +159,12 @@
     "checkEmailGuardian": "Enviamos un enlace a {{email}}. Un padre, madre o tutor debe abrirlo para confirmar la cuenta.",
     "under13Notice": "Los jugadores menores de 13 años necesitan a un padre, madre o tutor. Pídele que escriba su propio correo abajo y marque la casilla.",
     "guardianConsent": "Soy el padre, la madre o el tutor de este jugador y acepto que use Eduventure.",
+    "captchaCancel": "Cancelar",
     "errors": {
       "invalid": "El correo y la contraseña no coinciden.",
       "notConfirmed": "Primero confirma tu correo. Busca el enlace en tu bandeja de entrada.",
       "rateLimit": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
+      "captcha": "No pudimos comprobar que eres una persona. Revisa tu conexión y vuelve a intentarlo.",
       "anonDisabled": "El modo invitado está desactivado en el servidor. Propietario: activa los inicios de sesión anónimos en Supabase (Authentication → Sign In / Providers).",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
       "emailNotAuthorized": "Todavía no podemos enviar correos a esa dirección. Propietario: configura un SMTP propio en Supabase (Authentication → Emails) para que los correos lleguen a todos."
@@ -2557,7 +2559,7 @@
     "class": {
       "title": "Reto de clase · {{class}}",
       "classTotal": "Tu clase: {{n}} de {{target}}",
-      "helpers": "{{n}} compañeros han ayudado",
+      "helpers": "Jugadores que han ayudado: {{n}}",
       "mine": "Tus respuestas correctas: {{n}} (3 para compartir el premio)",
       "claimAfter": "Un premio de clase por semana: reclama este a partir del {{date}}",
       "cappedOut": "Ya recibiste el premio de clase de esta semana."

@@ -159,10 +159,12 @@
     "checkEmailGuardian": "我们已向 {{email}} 发送了链接。需要家长或监护人打开它来确认账号。",
     "under13Notice": "13 岁以下的玩家需要家长或监护人。请让他们在下方填写自己的邮箱并勾选方框。",
     "guardianConsent": "我是这位玩家的家长或监护人，同意其使用 Eduventure。",
+    "captchaCancel": "取消",
     "errors": {
       "invalid": "邮箱和密码不匹配。",
       "notConfirmed": "请先确认邮箱，在收件箱中查找链接。",
       "rateLimit": "尝试次数过多，请等一分钟再试。",
+      "captcha": "无法确认你是真人。请检查网络连接后再试。",
       "anonDisabled": "服务器已关闭游客模式。管理员：请在 Supabase（Authentication → Sign In / Providers）中开启匿名登录。",
       "generic": "出了点问题，请重试。",
       "emailNotAuthorized": "暂时无法向该地址发送邮件。管理员：请在 Supabase（Authentication → Emails）中设置自定义 SMTP，让注册邮件能发给所有人。"
@@ -2557,7 +2559,7 @@
     "class": {
       "title": "班级挑战 · {{class}}",
       "classTotal": "你的班级：{{n}} / {{target}}",
-      "helpers": "已有{{n}}位同学出力",
+      "helpers": "已出力的玩家：{{n}}位",
       "mine": "你答对的题数：{{n}}（答对3题即可分享奖励）",
       "claimAfter": "每周只能领取一次班级奖励：这次可在{{date}}后领取",
       "cappedOut": "你已领取本周的班级奖励。"

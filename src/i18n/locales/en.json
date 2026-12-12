@@ -159,10 +159,12 @@
     "checkEmailGuardian": "We sent a link to {{email}}. A parent or guardian needs to open it to confirm the account.",
     "under13Notice": "Players under 13 need a parent or guardian. Please ask them to enter their own email below and tick the box.",
     "guardianConsent": "I am this player's parent or guardian, and I agree to them using Eduventure.",
+    "captchaCancel": "Cancel",
     "errors": {
       "invalid": "That email and password don't match.",
       "notConfirmed": "Please confirm your email first. Look for the link in your inbox.",
       "rateLimit": "Too many tries. Please wait a minute and try again.",
+      "captcha": "We couldn't check that you're a person. Check your connection and try again.",
       "anonDisabled": "Guest play is switched off on the server. Owner: enable anonymous sign-ins in Supabase (Authentication → Sign In / Providers).",
       "generic": "Something went wrong. Please try again.",
       "emailNotAuthorized": "We can't send email to that address yet. Owner: set up custom SMTP in Supabase (Authentication → Emails) so sign-up emails reach everyone."
@@ -2557,7 +2559,7 @@
     "class": {
       "title": "Class challenge · {{class}}",
       "classTotal": "Your class: {{n}} of {{target}}",
-      "helpers": "{{n}} classmates have helped",
+      "helpers": "Players who have helped: {{n}}",
       "mine": "Your right answers: {{n}} (3 to share the reward)",
       "claimAfter": "One class reward a week: claim this one from {{date}}",
       "cappedOut": "You've had this week's class reward."

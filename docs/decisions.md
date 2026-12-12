@@ -934,3 +934,40 @@ After the website redesign (decision #80), the owner chose the brand for the app
   runs, by device kind, setting and web or Android app, as totals that never name anyone.
 - **Not built:** live updates for chat and duels (R2) wait until players online justify them, and need a room-server
   deploy by the owner. Frame-rate improvements wait for readings from real phones.
+
+## 99. The CAPTCHA is built in but switched off until launch day; Turnstile runs only when a sign-in needs it (2026-12-12)
+
+- **Why now:** Phase 10, release as the website plus the APK (owner's choice, no Google Play for now). Decision #88
+  puts a CAPTCHA on sign-ins at the public launch. Until this change the app sent no CAPTCHA token, so switching
+  Supabase's protection on would have stopped every sign-in.
+- **What:** `captchaToken()` (`src/features/authentication/captcha.ts`) runs a Cloudflare Turnstile widget only when
+  a sign-in needs a token:
+  - It is invisible unless Cloudflare wants a click. Then the box shows centred over a dimmed screen.
+  - It is fresh and single-use for each attempt, and it is removed afterwards.
+
+  Guest start, sign-up, log-in and the password reset email pass the token, which are the four calls Supabase
+  protects. A check that fails, can't load or times out shows "We couldn't check that you're a person", and
+  Supabase's `captcha_failed` shows the same message.
+- **Switched off by default:** with no `VITE_TURNSTILE_SITE_KEY`, nothing loads and the calls are unchanged. So the
+  tests and today's players see no difference. On launch day, in order:
+  1. the tests move to a separate project;
+  2. the owner creates the widget;
+  3. the public site key ships as a GitHub variable, and a check confirms sign-ins still work (Supabase ignores the
+     check while its protection is off);
+  4. the secret goes into Supabase.
+
+  Shipping the site key first matters: with protection on, a page without the check fails every sign-in.
+
+  The steps are in RELEASE_CHECKLIST part D. Only the site key, which is public, goes in the build. The secret stays
+  in Supabase.
+- **While Cloudflare asks for a click:** the page behind is blocked, because a tap there could start a second sign-in
+  under the first. A Cancel button ends the attempt. A script that hasn't loaded after 15 seconds ends it too.
+- **The APK:** `server.allowNavigation` lists `challenges.cloudflare.com`. Capacitor sends any other host to the
+  external browser, and an installed APK can't be fixed after launch.
+- **Not a widget on each form:** that would change four screens, add a 65 px box to tight phone layouts, and need a
+  reset after each failed try.
+- **One widget for web and app:** the APK opens the live site, so one hostname (`syedfaris04.github.io`) covers both.
+  Cloudflare supports Turnstile in Android WebViews.
+- **Privacy:** the privacy page says that signing in may run a Cloudflare check. Cloudflare sees the IP address and
+  browser details, and we learn only whether the check passed.
+

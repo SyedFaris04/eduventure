@@ -5,7 +5,8 @@
   "server": {
     "url": "https://syedfaris04.github.io/eduventure/play/",
     "errorPath": "offline.html",
-    "androidScheme": "https"
+    "androidScheme": "https",
+    "allowNavigation": ["challenges.cloudflare.com"]
   },
   "android": { "backgroundColor": "#8ed1ff" },
   "plugins": {

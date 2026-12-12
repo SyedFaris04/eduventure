@@ -2,6 +2,81 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 10: release preparation (12 December 2026)
+
+Every result below was run on 12 Dec 2026 on branch `phase10-release`, against the live Supabase project. The server
+and online browser tests ran one file at a time.
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **895 passed**, 1 skipped, 176 files. The same with `VITE_TURNSTILE_SITE_KEY` set |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **44 of 44 files, 274 tests passed** |
+| Browser tests, online | **20 of 20 files, 49 tests passed** (two of them on their own; see below) |
+| Two-player browser tests (`npm run test:e2e:mp`) | **2 passed** |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| Every feature check (analytics, class, team fight, events, expedition, focus, notebooks, missions, party) | **`ok=t`** each |
+| Festival start moved (`festival-moved.sql`) | **`moved=t`** |
+| Names and notes filter (`names-ok`, `text-ok`) | **`wrong: 0`** each |
+
+### Retries and reruns
+
+- **Passed on their second try** (20 minutes later):
+  - `pet` (server);
+  - `phone-fit`;
+  - `expedition`.
+
+  The runner keeps no first-try output. In earlier phases the cause was the hourly guest sign-in limit.
+- **`island`** ran out of its 5-minute limit twice in the batch, at its last step, the reload. The whole file took
+  6.5 minutes, against 1.9 minutes on 9 Dec. Run on its own afterwards, it passed in 1.9 minutes. This branch changes
+  no island or world code.
+- **`events`:**
+  - The first try failed, and the runner didn't keep the reason.
+  - The second try then found two "E2E check event" drafts, because the first try had left its own behind, and
+    failed in its clean-up.
+  - Both leftover drafts were deleted: unpublished, never seen by players.
+  - Run on its own afterwards, it passed in 20 seconds.
+
+### New tests
+
+- **`src/features/authentication/captcha.test.ts`:**
+  - no site key: nothing loads and nothing is added to the page;
+  - a token comes back and the widget is removed;
+  - a widget error fails the attempt and removes the widget;
+  - a script that fails to load fails the attempt, and the next attempt tries again;
+  - while Cloudflare asks for a click, the page behind is blocked and Cancel ends the attempt;
+  - a script that neither loads nor fails gives up after 15 seconds.
+- **`auth.test.ts`:**
+  - log-in and guest start send the token;
+  - a failed check shows "We couldn't check that you're a person" and never calls the server;
+  - Supabase's `captcha_failed` maps to the same message;
+  - the guest-start tests no longer hang when a site key is set.
+- **`src/app/native.test.ts`:** the APK keeps Cloudflare's check inside the app (`allowNavigation`).
+- **`EventHub.test.tsx`:** "Players who have helped: 4".
+- **`coop.test.tsx`:** the reading-pause test now times from before the render. It had failed once under load,
+  1503 ms against 1550 ms, though the game's code was right. With the pause removed, it still fails.
+
+### Checked in a real browser, with Cloudflare's script and test keys (740 × 360)
+
+These are Cloudflare's test keys, not the owner's real ones, and desktop Chromium, not a phone.
+
+- **Always passes:** the guest start sends the token to Supabase and reaches onboarding.
+- **Always blocks:** the message shows, the button works again, nothing is left on screen, and nothing is sent to
+  Supabase.
+- **Forces a click:**
+  - the box shows centred over a dimmed screen, in English and in Arabic (right to left), with Cancel under it;
+  - in English, a tap on the page behind did nothing (not tried in Arabic);
+  - Cancel shows the message and makes Start usable again.
+
+### Not tested
+
+- The real Turnstile keys and Supabase's protection switched on: launch day, RELEASE_CHECKLIST part D.
+- Turnstile inside the APK on a real phone: part D steps 4 and 6.
+
 ## Phase 9: the owner's numbers (9 December 2026)
 
 Every result below was run on 9 Dec 2026 on branch `phase9-analytics`, against the live Supabase project. The server

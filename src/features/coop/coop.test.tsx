@@ -156,6 +156,8 @@ describe('fighting a boss together', () => {
   it('the fight shows the shared health, every fighter and the feed', async () => {
     useGame.setState({ coop: 'f1' })
     api.rpc.mockImplementation(async (fn: string) => ({ data: fn === 'answer_coop' ? { correct: true, correct_answer: 'a', explanation: '', wrong_reason: null, missions_completed: [], second_chance: false, totals: { xp: 1, level: 1, gold: 1 }, reward: null, state: state({ progress: 3 }) } : null, error: null }))
+    // Timed from before the render: the panel's reading pause starts when the question shows, never earlier.
+    const shown = Date.now()
     wrap(<CoopPanel />)
     expect(await screen.findByLabelText('Boss health: 4 of 6')).toBeTruthy()
     const team = screen.getByRole('list', { name: 'Team' })
@@ -165,10 +167,9 @@ describe('fighting a boss together', () => {
     expect(within(rows[1]).getByText('2 right')).toBeTruthy()
     expect(within(rows[2]).getByText('out')).toBeTruthy()
     expect(screen.getByText('Hafiz hit the boss!')).toBeTruthy()
-    const shown = Date.now()
     fireEvent.click(screen.getByRole('button', { name: /4/ }))
     await waitFor(() => expect(api.rpc).toHaveBeenCalledWith('answer_coop', { p_fight: 'f1', p_answer: { choice: 'a' } }), { timeout: 3000 })
-    expect(Date.now() - shown).toBeGreaterThanOrEqual(MIN_READ_MS - 50)
+    expect(Date.now() - shown).toBeGreaterThanOrEqual(MIN_READ_MS)
   })
 
   it('after the fight: your share, or why not', async () => {

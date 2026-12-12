@@ -159,10 +159,12 @@
     "checkEmailGuardian": "Kami telah menghantar pautan ke {{email}}. Ibu bapa atau penjaga perlu membukanya untuk mengesahkan akaun.",
     "under13Notice": "Pemain bawah 13 tahun memerlukan ibu bapa atau penjaga. Minta mereka masukkan e-mel mereka sendiri di bawah dan tandakan kotak.",
     "guardianConsent": "Saya ibu bapa atau penjaga pemain ini, dan saya bersetuju dia menggunakan Eduventure.",
+    "captchaCancel": "Batal",
     "errors": {
       "invalid": "E-mel dan kata laluan tidak sepadan.",
       "notConfirmed": "Sila sahkan e-mel anda dahulu. Cari pautan dalam peti masuk anda.",
       "rateLimit": "Terlalu banyak cubaan. Sila tunggu seminit dan cuba lagi.",
+      "captcha": "Kami tidak dapat menyemak bahawa anda manusia. Semak sambungan anda dan cuba lagi.",
       "anonDisabled": "Main sebagai tetamu dimatikan pada pelayan. Pemilik: hidupkan log masuk tanpa nama dalam Supabase (Authentication → Sign In / Providers).",
       "generic": "Ada sesuatu yang tidak kena. Sila cuba lagi.",
       "emailNotAuthorized": "Kami belum dapat menghantar e-mel ke alamat itu. Pemilik: sediakan SMTP tersuai dalam Supabase (Authentication → Emails) supaya e-mel pendaftaran sampai kepada semua."
@@ -2557,7 +2559,7 @@
     "class": {
       "title": "Cabaran kelas · {{class}}",
       "classTotal": "Kelas kamu: {{n}} daripada {{target}}",
-      "helpers": "{{n}} rakan sekelas telah membantu",
+      "helpers": "Pemain yang telah membantu: {{n}}",
       "mine": "Jawapan betul kamu: {{n}} (3 untuk berkongsi ganjaran)",
       "claimAfter": "Satu ganjaran kelas seminggu: tuntut yang ini mulai {{date}}",
       "cappedOut": "Kamu sudah mendapat ganjaran kelas minggu ini."

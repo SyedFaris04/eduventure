@@ -159,10 +159,12 @@
     "checkEmailGuardian": "{{email}} にリンクを送りました。保護者の方が開いてアカウントを確認する必要があります。",
     "under13Notice": "13歳未満のプレイヤーには保護者が必要です。保護者の方に、下に自分のメールアドレスを入力してチェックを入れてもらってください。",
     "guardianConsent": "私はこのプレイヤーの保護者であり、Eduventure の利用に同意します。",
+    "captchaCancel": "キャンセル",
     "errors": {
       "invalid": "メールアドレスとパスワードが一致しません。",
       "notConfirmed": "先にメールを確認してください。受信箱のリンクを開いてください。",
       "rateLimit": "試行回数が多すぎます。1分待ってからもう一度お試しください。",
+      "captcha": "人であることを確認できませんでした。接続を確認して、もう一度お試しください。",
       "anonDisabled": "サーバーでゲストプレイがオフになっています。管理者：Supabase（Authentication → Sign In / Providers）で匿名サインインを有効にしてください。",
       "generic": "問題が発生しました。もう一度お試しください。",
       "emailNotAuthorized": "このアドレスにはまだメールを送れません。管理者：Supabase（Authentication → Emails）でカスタム SMTP を設定すると、登録メールが全員に届きます。"
@@ -2557,7 +2559,7 @@
     "class": {
       "title": "クラスチャレンジ · {{class}}",
       "classTotal": "クラス全体: {{target}}中{{n}}",
-      "helpers": "{{n}}人のクラスメイトが協力しました",
+      "helpers": "協力したプレイヤー：{{n}}人",
       "mine": "あなたの正解数: {{n}}（ごほうびを分け合うには3問）",
       "claimAfter": "クラスのごほうびは週に1回: これは{{date}}から受け取れます",
       "cappedOut": "今週のクラスのごほうびはもう受け取りました。"
