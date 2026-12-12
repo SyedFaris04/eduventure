@@ -16,6 +16,11 @@ vi.mock('../audio/engine', () => ({ setAway: (h: boolean) => void away.push(h) }
 const config = JSON.parse(readFileSync('capacitor.config.json', 'utf8'))
 
 describe('Android app shell', () => {
+  it("keeps Cloudflare's sign-in check inside the app instead of opening it in Chrome", () => {
+    // Capacitor hands any other host to the external browser (decision #99).
+    expect(config.server.allowNavigation).toContain('challenges.cloudflare.com')
+  })
+
   it('never keeps the splash screen up forever (no internet, or the game fails before it can hide it)', () => {
     expect(config.plugins.SplashScreen.launchAutoHide).toBe(true)
     expect(config.plugins.SplashScreen.launchShowDuration).toBeLessThanOrEqual(10_000)

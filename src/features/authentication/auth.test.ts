@@ -59,7 +59,12 @@ describe('login schema', () => {
 })
 
 describe('startGuest', () => {
-  beforeEach(() => signInAnonymously.mockReset())
+  // These tests are about the calls without the CAPTCHA, even when .env.local has a site key.
+  beforeEach(() => {
+    signInAnonymously.mockReset()
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', '')
+  })
+  afterEach(() => vi.unstubAllEnvs())
 
   it('explains where to switch guest play on when it is disabled', async () => {
     signInAnonymously.mockResolvedValue({

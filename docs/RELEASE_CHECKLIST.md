@@ -38,7 +38,7 @@ Owner items show ⏳ until the owner reports them done: the repository can't see
 | Friend messages really deleted after 30 days | ✅ Daily job since 5 Dec (decision #86) |
 | Security review | ✅ [SECURITY_REVIEW.md](SECURITY_REVIEW.md), `problems: 0` on 12 Dec |
 | Multiplayer room server deployed | ✅ Live on Cloudflare (owner deploys changes) |
-| CAPTCHA on sign-in | ✅ The app is ready (decision #99); ⏳ **at launch**: part D steps 1–5 |
+| CAPTCHA on sign-in | ✅ The app is ready (decision #99); ⏳ **at launch**: part D steps 1–6 |
 | Separate test project for the automated tests | ⏳ **At launch**, before the CAPTCHA (part D step 1) |
 | Custom SMTP for sign-up and reset emails | ⏳ Owner (Supabase → Authentication → Emails → SMTP) |
 | Backups checked and one restore tried | ⏳ Owner (Supabase → Database → Backups) |
@@ -98,44 +98,47 @@ each step, write ✅, ❌ or a short note. Anything ❌ becomes a bug to fix.
 
 ## D. Launch day
 
-Do these in order. Steps 1–5 belong together (decision #88): the CAPTCHA would stop the automated tests, so they move
-first.
+Do these in order. Steps 1–6 belong together (decision #88). The CAPTCHA would stop the automated tests, so the
+tests move first. The site key ships before the secret is switched on: Supabase ignores the check while its
+protection is off, but once it is on, a page without the check fails every sign-in.
 
-1. **Test project.** Create a second Supabase project (free) and push the migrations to it:
-   `npx supabase link --project-ref <test-ref>`, then `npx supabase db push`, then link the live project again. Then
-   point the tests at it:
-   - **Server tests:** put the test project's `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in
-     `.env.test.local`. The server tests read that file after `.env.local`, so they move. Make the test admin account
-     there too.
-   - **Browser tests:** these start the dev server, which reads only `.env.local`, so they still reach the live
-     project. Ask Claude to switch them, which is a small change to `playwright.config.ts`.
-   - **The two-player test and `server/rooms/smoke.mjs`** sign in on the live project, so they fail once the CAPTCHA
-     is on. Run them before step 3, or point a test copy of the room server at the test project.
+1. **Test project.** Create a second Supabase project (free), then ask Claude to move the tests onto it. That
+   involves:
+   - pushing every migration there;
+   - turning on anonymous sign-ins, which a new project has off;
+   - publishing its questions, which arrive as "in review" (your approvals live in the live project);
+   - making the admin, teacher and parent test accounts and the admin role;
+   - pointing the server tests (`.env.test.local`), the browser tests (`playwright.config.ts`) and the six browser
+     tests with their own admin connection at it, together.
 
-   Run one server test and one browser test to see them pass on the test project.
+   The two-player test and `server/rooms/smoke.mjs` sign in on the live project, so run them before step 5 or give
+   them a test copy of the room server. Finish when one server test and one browser test pass on the test project.
 2. **Turnstile widget.** Cloudflare dashboard → Turnstile → Add widget:
    - hostname `syedfaris04.github.io`;
    - mode **Managed**.
 
    This gives a **site key** (public) and a **secret key** (private). The APK opens the same site, so one widget
    covers both.
-3. **Secret into Supabase.** On the live project: Authentication → Attack Protection → enable CAPTCHA protection,
-   provider **Turnstile**, and paste the **secret** key. From now on, sign-ins without a check fail.
-4. **Site key into the build.** GitHub → the repository → Settings → Secrets and variables → Actions → Variables →
-   `VITE_TURNSTILE_SITE_KEY` = the site key. Then re-run the latest Release workflow (or push), and wait for it to
-   finish. For local play against the live project, add the same line to `.env.local`.
-5. **Check it.**
-   - On the website in a private window: start as a guest, sign up, log in, and ask for a password reset.
-   - Do the same in the APK.
-   - Each works. If Cloudflare shows its box, it is centred and fits the phone sideways.
-   - If any of these fail, turn CAPTCHA protection off again in Supabase (step 3). Players can sign in at once
-     while you look.
-6. **Contact address.** Put the privacy-request address in `PRIVACY_CONTACT` (`src/features/privacy/privacyText.ts`)
+3. **Site key into the build.** GitHub → the repository → Settings → Secrets and variables → Actions → Variables →
+   New variable `VITE_TURNSTILE_SITE_KEY` = the site key. Then Actions → Release → Run workflow (on `main`), and wait
+   until it finishes and the APK is attached to the release.
+4. **Check before switching on.** In a private window on the website: start as a guest and log in. Both work as
+   before, and a Cloudflare check may run. Install the new APK and do the same.
+5. **Secret into Supabase.** On the live project: Authentication → Attack Protection → enable CAPTCHA protection,
+   provider **Turnstile**, and paste the **secret** key. From now on, a sign-in without a passed check fails.
+6. **Check it.**
+   - On the website (private window) and in the new APK: start as a guest, sign up, log in, and ask for a password
+     reset. Each works.
+   - If Cloudflare shows its box, it is centred, fits the phone sideways, and has a Cancel button.
+   - If any fail, turn CAPTCHA protection off again (step 5). Players can sign in at once while you look.
+   - **After this,** signing in works only on the website and in the APK, because the widget allows only
+     `syedfaris04.github.io`. For local play and the dev server, point `.env.local` at the test project.
+7. **Contact address.** Put the privacy-request address in `PRIVACY_CONTACT` (`src/features/privacy/privacyText.ts`)
    and push it.
-7. **Emails.** Turn on custom SMTP (part B), then sign up with a fresh address to see the email arrive.
-8. **Share the links.** Website: https://syedfaris04.github.io/eduventure/. APK:
+8. **Emails.** Turn on custom SMTP (part B), then sign up with a fresh address to see the email arrive.
+9. **Share the links.** Website: https://syedfaris04.github.io/eduventure/. APK:
    https://github.com/SyedFaris04/eduventure/releases/latest/download/eduventure.apk.
-9. **First days.** Each day, open `/admin`:
+10. **First days.** Each day, open `/admin`:
    - Player numbers (real players, frame rates);
    - the report queue;
    - player feedback.

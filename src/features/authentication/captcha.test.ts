@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { fireEvent, within } from '@testing-library/react'
 import { captchaToken } from './captcha'
 
 type Opts = Record<string, unknown> & { [k: string]: unknown }
@@ -24,6 +25,7 @@ describe('captchaToken', () => {
     before = document.body.children.length
   })
   afterEach(() => {
+    vi.useRealTimers()
     vi.unstubAllEnvs()
     delete window.turnstile
     document.head.querySelectorAll('script').forEach((s) => s.remove())
@@ -70,5 +72,30 @@ describe('captchaToken', () => {
     fakeTurnstile((o) => call(o, 'callback', 'tok2'))
     document.head.querySelector('script')!.dispatchEvent(new Event('load'))
     await expect(second).resolves.toBe('tok2')
+  })
+
+  it('while Cloudflare asks for a click, the page behind is blocked and Cancel ends the attempt', async () => {
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'site-key')
+    const t = fakeTurnstile((o) => call(o, 'before-interactive-callback'))
+    const attempt = captchaToken()
+    const settled = expect(attempt).rejects.toThrow()
+    await vi.waitFor(() => expect(document.body.children.length).toBe(before + 1))
+    const overlay = document.body.lastElementChild as HTMLElement
+    expect(overlay.classList.contains('pointer-events-none')).toBe(false) // taps can't reach the page behind
+    fireEvent.click(within(overlay).getByRole('button'))
+    await settled
+    expect(t.remove).toHaveBeenCalledWith('w1')
+    expect(document.body.children.length).toBe(before)
+  })
+
+  it('gives up when the script neither loads nor fails, and tries again next time', async () => {
+    vi.useFakeTimers()
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'site-key')
+    const settled = expect(captchaToken()).rejects.toThrow()
+    await vi.advanceTimersByTimeAsync(15_000)
+    await settled
+    expect(document.head.querySelector('script[src*="turnstile"]')).toBeNull()
+    void captchaToken().catch(() => {})
+    expect(document.head.querySelectorAll('script[src*="turnstile"]').length).toBe(1)
   })
 })
