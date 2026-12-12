@@ -59,10 +59,10 @@ export async function enterWorldMs(page: Page) {
 }
 
 // The answers come from the question files, like the e2e tests (the app never ships them).
-type Opt = { id: string; text: string }
+export type Opt = { id: string; text: string }
 type Q = { prompt: string; type: string; subject: string; answer: unknown; options?: Opt[] | { left: Opt[]; right: Opt[] } }
 const dir = new URL('../../../../content/questions/', import.meta.url)
-const bank = readdirSync(dir)
+export const bank = readdirSync(dir)
   .filter((f) => f.endsWith('.json'))
   .flatMap((f) => (JSON.parse(readFileSync(new URL(f, dir), 'utf8')) as { questions: Q[] }).questions)
 

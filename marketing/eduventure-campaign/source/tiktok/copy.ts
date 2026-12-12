@@ -44,7 +44,7 @@ export const TT = {
   },
 }
 
-// Videos 5–10 (the owner's second brief, Dec 2026): music and on-screen text only, no voice-over. The headlines are
+// Videos 5–10 (the owner's second brief, Dec 2026): Malay voice-over, music and on-screen text. The headlines are
 // the brief's lines in Malay; the small labels name what is really on screen (game terms from ms.json).
 export const TT2 = {
   t5: {
@@ -101,5 +101,97 @@ export const TT2 = {
     before: 'SEBELUM · 21 NOV 2026',
     after: 'KINI · 12 DIS 2026',
     end: ['CUBA & KONGSI MAKLUM BALAS ANDA', 'LAMAN UTAMA → HANTAR MAKLUM BALAS'] as [string, string],
+  },
+}
+
+// Videos 11–20 (the owner's third brief, Dec 2026): Malay voice-over, music and on-screen text. The headlines are the
+// brief's lines in Malay; the labels name what is really on screen (game terms from ms.json). The brief's tagline
+// "An Adventure Beyond the Classroom" is "Pengembaraan Melangkaui Bilik Darjah".
+const FREE = 'MAIN PERCUMA DI WEB & ANDROID'
+export const TT3 = {
+  tagline: 'PENGEMBARAAN MELANGKAUI *BILIK DARJAH.*',
+  t11: {
+    hook: 'SETIAP PENGEMBARAAN HEBAT *BERMULA DI SUATU TEMPAT.*',
+    world: 'DUNIA BAHARU *MENANTI ANDA.*',
+    quest: 'TEROKA. BELAJAR. *SELESAIKAN MISI ANDA.*',
+    story: 'KISAH ANDA *BARU BERMULA.*',
+    steps: ['MISI PERTAMA · TOK ROWAN', 'MISI SELESAI'],
+    end: ['PENGEMBARAAN MELANGKAUI BILIK DARJAH', 'MULAKAN PENGEMBARAAN ANDA HARI INI'] as [string, string],
+  },
+  t12: {
+    hook: 'SETIAP PENGEMBARAAN BERMULA *DENGAN SEORANG PEMAIN.*',
+    shared: 'TAPI PENGEMBARAAN TERBAIK *DIKONGSI BERSAMA.*',
+    together: 'BERFIKIR BERSAMA. BELAJAR BERSAMA. *BERKEMBANG BERSAMA.*',
+    team: 'KAWAN ANDA. PASUKAN ANDA. *PENGEMBARAAN ANDA.*',
+    labels: { add: 'TAMBAH KAWAN DENGAN KOD', party: 'JEMPUTAN PARTI', boss: 'LAWAN BOS BERSAMA', four: '4 PEMAIN · 4 PERANTI' },
+    end: ['PENGEMBARAAN LEBIH SERONOK BERSAMA', FREE] as [string, string],
+  },
+  t13: {
+    hook: 'RASA ANDA *TAHU SEMUANYA?*',
+    test: 'UJI *ILMU ANDA.*',
+    counts: 'SETIAP JAWAPAN *PENTING.*',
+    improve: 'CABAR DIRI ANDA. *TINGKATKAN KEMAHIRAN.*',
+    labels: { duel: 'DUEL KAWAN · 3 NYAWA', first: 'JAWAPAN BETUL PERTAMA MENANG', arena: 'GELARAN DARIPADA RATING ELO', board: 'PAPAN PENDAHULU MINGGUAN' },
+    end: ['SEJAUH MANA ILMU ANDA BOLEH MEMBAWA ANDA?', FREE] as [string, string],
+  },
+  t14: {
+    hook: 'SETIAP PENGEMBARA *ADA KISAHNYA.*',
+    express: 'TONJOLKAN *DIRI ANDA.*',
+    yours: 'JADIKAN WATAK ANDA *MILIK ANDA.*',
+    journey: 'IDENTITI ANDA. *PERJALANAN ANDA.*',
+    labels: { body: 'BADAN & WARNA KULIT', hair: 'RAMBUT', outfit: 'PAKAIAN', gear: 'KELENGKAPAN', crown: 'GANJARAN MISI: MAHKOTA DAUN', free: 'SEMUA PILIHAN PERCUMA' },
+    end: ['SIAPAKAH ANDA AKAN JADI?', FREE] as [string, string],
+  },
+  t15: {
+    hook: 'BAGAIMANA JIKA BELAJAR *TERASA BERBALOI?*',
+    think: 'FIKIR *BAIK-BAIK.*',
+    progress: 'SETIAP CABARAN *MEMBAWA KEMAJUAN.*',
+    forward: 'PELAJARI SESUATU YANG BAHARU. *TERUS MARA.*',
+    labels: { reward: '+XP · +EMAS', unlock: 'NAIK TAHAP · BUKA KUNCI BAHARU', pet: 'HAIWAN PELIHARAAN MEMBESAR BERSAMA ANDA', topics: 'KEMAJUAN SETIAP TOPIK', wear: 'PAKAI GANJARAN ANDA' },
+    end: ['JADIKAN SETIAP PELAJARAN BERMAKNA', FREE] as [string, string],
+  },
+  t16: {
+    hook: 'DI SEBALIK SETIAP *SUDUT...*',
+    discover: '...ADA SESUATU *UNTUK DITEMUI.*',
+    possible: 'DUNIA YANG PENUH *KEMUNGKINAN.*',
+    next: 'PENEMUAN SETERUSNYA *MENANTI ANDA.*',
+    places: { kampung: 'KAMPUNG GREENHAVEN', maths: 'PERGUNUNGAN MATEMATIK', science: 'PULAU SAINS', language: 'KERAJAAN BAHASA', tech: 'BANDAR TEKNOLOGI' },
+    end: ['TEROKA MELANGKAUI KEBIASAAN', FREE] as [string, string],
+  },
+  t17: {
+    hook: 'BAGAIMANA JIKA BELAJAR *BOLEH LEBIH SERONOK?*',
+    welcome: 'SELAMAT DATANG KE CARA BAHARU *MENEROKA ILMU.*',
+    explore: 'BELAJAR *SAMBIL MENEROKA.*',
+    subjects: 'TEMUI *PELBAGAI SUBJEK.*',
+    further: 'ILMU MEMBAWA ANDA *LEBIH JAUH.*',
+    where: 'DI MANA PEMBELAJARAN *BERTEMU PENGEMBARAAN.*',
+    end: ['DI MANA PEMBELAJARAN BERTEMU PENGEMBARAAN', FREE] as [string, string],
+  },
+  t18: {
+    hook: 'HARI BAHARU. *PENGEMBARAAN BAHARU.*',
+    challenge: 'SAHUT CABARAN *BAHARU.*',
+    daily: 'BELAJAR SEDIKIT *SETIAP HARI.*',
+    steps: 'LANGKAH KECIL. *KEMAJUAN SEBENAR.*',
+    labels: { missions: 'MISI HARI INI', rest: 'ADA HARI REHAT · TANPA TEKANAN' },
+    end: ['PENGEMBARAAN ANDA MENANTI', FREE] as [string, string],
+  },
+  t19: {
+    hook: 'SETIAP PENGEMBARA *BERBEZA.*',
+    meet: 'KENALI *PEMAIN LAIN.*',
+    help: 'KONGSI IDEA. *BANTU-MEMBANTU.*',
+    respect: 'BERMAIN DENGAN HORMAT. *BELAJAR BERSAMA.*',
+    one: 'SATU DUNIA. *PELBAGAI PENGEMBARAAN.*',
+    labels: { looks: 'PILIH RUPA ANDA', chat: 'SEMBANG DENGAN KAWAN', party: 'PARTI · LAWAN BOS BERSAMA', safety: 'SEMBUNYIKAN · LAPORKAN' },
+    end: ['SATU DUNIA. PELBAGAI PENGEMBARAAN.', FREE] as [string, string],
+  },
+  t20: {
+    hook: 'BAGAIMANA JIKA BELAJAR *MENJADI PENGEMBARAAN?*',
+    explore: 'TEROKA DUNIA *PENUH KEMUNGKINAN.*',
+    discover: 'TEMUI ILMU *MELALUI PERMAINAN.*',
+    build: 'CIPTA. MAJU. *CAPAI.*',
+    share: 'KONGSI *PENGEMBARAAN INI.*',
+    way: 'MAIN *CARA ANDA.*',
+    labels: { desktop: 'KOMPUTER', phone: 'TELEFON' },
+    end: ['TEROKA. BELAJAR. MAIN.', 'PENGEMBARAAN ANDA BERMULA DI SINI'] as [string, string],
   },
 }

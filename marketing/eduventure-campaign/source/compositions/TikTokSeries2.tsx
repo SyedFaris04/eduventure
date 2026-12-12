@@ -17,9 +17,9 @@ import VO from '../voiceover/tt2.json'
 const HEAD_Y = 400
 const TAG_ROOM = 55
 const CHIP_Y = 1265 // labels sit low, just above the subtitles (which sit above TikTok's caption area)
-type ClipProps = { src: string; from?: number; rate?: number; zoom?: [number, number]; focus?: [number, number]; whip?: boolean; lift?: number; card?: { scale: number; y: number } }
+export type ClipProps = { src: string; from?: number; rate?: number; zoom?: [number, number]; focus?: [number, number]; whip?: boolean; lift?: number; card?: { scale: number; y: number } }
 
-function Cuts({ at, cuts }: { at: number; cuts: [number, ClipProps][] }) {
+export function Cuts({ at, cuts }: { at: number; cuts: [number, ClipProps][] }) {
   let f = at
   return (
     <>
@@ -37,7 +37,7 @@ function Cuts({ at, cuts }: { at: number; cuts: [number, ClipProps][] }) {
 }
 
 /** A headline; `room` leaves space for tags drawn separately (Tags) above it. */
-function Head({ from, len, text, tag, room = false, size = 92, delay = 2 }: { from: number; len: number; text: string; tag?: string; room?: boolean; size?: number; delay?: number }) {
+export function Head({ from, len, text, tag, room = false, size = 92, delay = 2 }: { from: number; len: number; text: string; tag?: string; room?: boolean; size?: number; delay?: number }) {
   return (
     <Sequence from={from} durationInFrames={len}>
       <TopShade />
@@ -48,7 +48,7 @@ function Head({ from, len, text, tag, room = false, size = 92, delay = 2 }: { fr
 }
 
 /** Small labels, one per stretch: [from, frames, text]. */
-function Labels({ items, y = CHIP_Y }: { items: [number, number, string][]; y?: number }) {
+export function Labels({ items, y = CHIP_Y }: { items: [number, number, string][]; y?: number }) {
   return (
     <>
       {items.map(([from, len, text]) => (
@@ -61,7 +61,7 @@ function Labels({ items, y = CHIP_Y }: { items: [number, number, string][]; y?: 
 }
 
 /** The voice lines, their subtitles (hidden from `subsUntil`, the end card) and the music, which dips under the voice. */
-function Frame({ vo, music, from = 0, total, subsUntil, children }: { vo: VoiceLine[]; music: string; from?: number; total: number; subsUntil: number; children: ReactNode }) {
+export function Frame({ vo, music, from = 0, total, subsUntil, children }: { vo: VoiceLine[]; music: string; from?: number; total: number; subsUntil: number; children: ReactNode }) {
   return (
     <VoiceCtx.Provider value={vo}>
       <AbsoluteFill style={{ backgroundColor: C.ink }}>
@@ -76,7 +76,7 @@ function Frame({ vo, music, from = 0, total, subsUntil, children }: { vo: VoiceL
   )
 }
 
-function End({ at, props, lines }: { at: number; props: CampaignProps; lines: [string, string] }) {
+export function End({ at, props, lines }: { at: number; props: CampaignProps; lines: [string, string] }) {
   return (
     <Sequence from={at}>
       <Flash />
@@ -227,7 +227,7 @@ export function T7Anywhere(props: CampaignProps) {
 }
 
 /** Top tags, one per stretch: [from, frames, text] (subject names, as video 2 does). */
-function Tags({ items }: { items: [number, number, string][] }) {
+export function Tags({ items }: { items: [number, number, string][] }) {
   return (
     <>
       {items.map(([from, len, text]) => (

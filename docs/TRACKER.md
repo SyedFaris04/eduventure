@@ -4,6 +4,34 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 12–13 Dec 2026: TikTok videos 11–20 (Malay, voice-over)
+
+**1. What:** the owner's third video brief (ten "professional gaming advertisement" videos, 25–40 s, real gameplay,
+nothing invented), in Malay with a Malay voice-over as asked, on branch `tiktok-series-3`. All in
+`marketing/eduventure-campaign/`; no game code changed.
+
+**2. Made:**
+- **Footage:** `source/recording/tt-v11-together.capture.ts` films four test players on four devices: a friend duel
+  (both screens), the Arena page, the character creator, the four meeting in Greenhaven, a player card's hide and
+  report options (nothing sent) and today's missions. WORKING (three runs; the last passed).
+- **Videos:** `source/compositions/TikTokSeries3.tsx` (`T11-Quest` … `T20-Flagship`), new effects in
+  `source/components/TikTok3.tsx` (light opening, morning tint, two screens side by side, the drawn study desk),
+  words in `TT3` (`source/tiktok/copy.ts`). Voice: 55 Malay lines in `source/voiceover/tt3.json`, files in
+  `assets/audio/vo/tt3/`. WORKING (rendered and measured).
+- **Not shown because not built:** clans, a day–night cycle, an Elo number (the Arena shows rank titles).
+- **Docs:** `storyboards/tiktok-series-3.md` (claims and timings), `captions/tiktok-series-3.md` (days 21–39, AI
+  labels), production report section 10.
+
+**3. Tested and passed:** all ten rendered by `render-all.mjs`: 1080 × 1920, 30 fps, H.264/AAC, 31–40 s, true peak
+≤ −2.1 dBTP, loudness −16.7 to −19.3 LUFS, no black frames. Half-size previews were checked at every voice line and
+the overlaps found were fixed; the voice was measured in the final mix. Campaign type-check, `npm run build` and
+`npm test` pass.
+
+**4. Not done / found:** nobody has listened to it or checked the Malay as a native speaker. The voice comes from
+Edge's free read-aloud service. Bug seen while filming, NEEDS VERIFICATION: tapping another player's name tag
+(`src/world3d/OtherPlayers.tsx`) seems to also trigger the ground's tap-to-move (`src/world3d/World3D.tsx`), so your
+hero walks while the card opens. The four test accounts stay (marked as test accounts; their guardian link removed).
+
 ## Session 12 Dec 2026: Malay voice-over for TikTok videos 5–10
 
 **1. What:** the owner asked "add the malay voice-over too" for videos 5–10, on branch `tiktok-voice-2`. All in
