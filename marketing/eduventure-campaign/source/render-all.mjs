@@ -1,6 +1,6 @@
 // Renders the campaign videos with Remotion, copies each to every platform folder, then checks them with the FFmpeg
 // and FFprobe that ship with Remotion: size, frame rate, codecs, duration, true peak (clipping) and black frames.
-// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM ...] [--check]   (none: all eight; --check: only check existing exports)
+// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 T2 T3 T4 ...] [--check]   (none: all; --check: only check existing exports)
 import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -19,6 +19,11 @@ const VIDEOS = {
   'B-BM': { id: 'B-Learning-BM', file: 'eduventure-B-learning-BM', seconds: [20, 30] },
   'C-BM': { id: 'C-RPG-BM', file: 'eduventure-C-rpg-BM', seconds: [20, 30] },
   'D-BM': { id: 'D-Community-BM', file: 'eduventure-D-community-BM', seconds: [15, 25] },
+  // TikTok series (Dec 2026), Malay; 25 to 30 s each
+  T1: { id: 'T1-Reveal', file: 'eduventure-tiktok-1-pengembaraan-bermula', seconds: [25, 30] },
+  T2: { id: 'T2-Learning', file: 'eduventure-tiktok-2-belajar-jadi-pengembaraan', seconds: [25, 30] },
+  T3: { id: 'T3-Friends', file: 'eduventure-tiktok-3-main-bersama-kawan', seconds: [25, 30] },
+  T4: { id: 'T4-Start', file: 'eduventure-tiktok-4-mulakan-sekarang', seconds: [25, 30] },
 }
 const PLATFORMS = ['tiktok', 'instagram', 'youtube-shorts', 'threads']
 const args = process.argv.slice(2)

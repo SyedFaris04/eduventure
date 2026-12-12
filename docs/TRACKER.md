@@ -4,6 +4,29 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 12 Dec 2026: four Malay TikTok videos
+
+**1. What:** the owner's TikTok brief ("make video for me to make people play my games and i want to post it on
+tiktok"): four 9:16 videos of 27–29 s in Malaysian Malay (voice-over and subtitles), on branch `tiktok-videos`. All in
+`marketing/eduventure-campaign/`; no game code changed.
+
+**2. Made:**
+- **The videos:** 1 the reveal, 2 learning through battles, 3 playing with friends, 4 how to start (website, "Main
+  percuma", the APK). Exports in `marketing/eduventure-campaign/exports/tiktok/eduventure-tiktok-1…4-*.mp4` (not in
+  git). WORKING.
+- **Real footage only:** new recording scripts (`source/recording/tt-*.capture.ts`) recorded the game in Malay against
+  the live project and room server, plus the live website. The friends recording uses two teen test accounts
+  approved by the owner's admin account (guests can't add friends), unlinked afterwards; two left by an interrupted
+  run were unlinked by hand the same way.
+- **Docs:** storyboards and claim sources (`storyboards/tiktok-series.md`), posting guide with day-1/3/5/7 captions,
+  pinned comments and hashtags (`captions/tiktok-series.md`), production report section 8, voice credit.
+
+**3. Tested and passed:** each video renders at 1080 × 1920, 30 fps, H.264/AAC, 27–29 s, true peak ≤ −1.2 dBTP, no
+black frames (`render-all.mjs` checks); contact sheets checked for overlaps; links checked HTTP 200 on 12 Dec.
+
+**4. Not done:** nobody has listened to the videos or read the Malay as a native speaker; both are on the pre-post
+checklist. The voice is Edge's read-aloud voice (licence caveat in `asset-credits.md`).
+
 ## Session 12 Dec 2026: the last Phase 8 items fixed
 
 **1. What:** the two items left open by the session below, on branch `cleanup-8b` (the owner asked: "fix the

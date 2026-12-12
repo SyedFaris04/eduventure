@@ -171,9 +171,66 @@ unchanged.
 
 **Exports:**
 ```
-C:\dev\eduventure\marketing\eduventure-campaign\exports	iktok\eduventure-A-main-trailer-BM.mp4
-C:\dev\eduventure\marketing\eduventure-campaign\exports	iktok\eduventure-B-learning-BM.mp4
-C:\dev\eduventure\marketing\eduventure-campaign\exports	iktok\eduventure-C-rpg-BM.mp4
-C:\dev\eduventure\marketing\eduventure-campaign\exports	iktok\eduventure-D-community-BM.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-A-main-trailer-BM.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-B-learning-BM.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-C-rpg-BM.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-D-community-BM.mp4
 ```
 The same files are in `exports\instagram`, `youtube-shorts` and `threads`.
+
+## 8. TikTok series (added 2026-12-12)
+The owner's brief: four Malay videos of 25–30 s for TikTok (also Reels and Shorts), posted on days 1, 3, 5 and 7, built
+only from real, working features. The plan, the shot lists and what each claim rests on are in
+`storyboards/tiktok-series.md`; the captions, pinned comments and the pre-post checklist are in
+`captions/tiktok-series.md`.
+
+**How it was made:**
+- **Footage:** all new, recorded on 12 Dec 2026 by `source/recording/tt-*.capture.ts` from the game's Malay interface
+  (the recording browser's language is `ms-MY`), against the live Supabase project and the live room server.
+  - Solo play, islands, battles, level-up, the pet, Code Academy and the Language Hall: `tt-solo`.
+  - Two players on two devices (friend code, chat, party, waving, the Guardian fought together): `tt-friends`. Guests
+    can't add friends, so its two accounts are teenagers approved by the owner's admin account as their parent (as in
+    `tests/e2e/coop.spec.ts`), and are unlinked afterwards.
+  - The live website (`Main percuma` → loading → `Mulakan Pengembaraan`, the APK button): `tt-site`.
+  - A phone held sideways, using the game's "tap to walk" setting: `tt-phone`.
+  - Cinematic island shots from the game's own world lab: `tt-lab`.
+- **Voice and subtitles:** `source/voiceover/tt.json`, generated with `node source/voiceover/tts.mjs --edge
+  --data=tt.json`. Each voice line is also the subtitle shown while it plays.
+- **Compositions:** `source/compositions/TikTokSeries.tsx` (`T1-Reveal`, `T2-Learning`, `T3-Friends`, `T4-Start`). All
+  on-screen words are in `source/tiktok/copy.ts`.
+- **Rendering:** `node source/render-all.mjs T1 T2 T3 T4`.
+
+**Checks (2026-12-12, all passed):**
+
+| Video | Duration | Size | Loudness | True peak | Black frames |
+|---|---|---|---|---|---|
+| T1 Pengembaraan bermula | 27.01 s | 18.9 MB | -17.8 LUFS | -1.2 dBTP | none |
+| T2 Belajar jadi pengembaraan | 28.50 s | 17.5 MB | -17.3 LUFS | -1.2 dBTP | none |
+| T3 Main bersama kawan | 28.01 s | 17.9 MB | -18.1 LUFS | -2.7 dBTP | none |
+| T4 Mulakan sekarang | 29.01 s | 17.8 MB | -18.4 LUFS | -1.3 dBTP | none |
+
+All four are 1080 × 1920, 30 fps, H.264 (yuv420p) with AAC audio. Stills and contact sheets of every second were
+checked for overlaps (headline, tag, subtitles, game panels).
+
+**Exports:**
+```
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-1-pengembaraan-bermula.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-2-belajar-jadi-pengembaraan.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-3-main-bersama-kawan.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-4-mulakan-sekarang.mp4
+```
+The same files are in `exports\instagram`, `youtube-shorts` and `threads`.
+
+**Limits:**
+- **Not listened to.** The mix was measured, not heard. Watch each video once with sound on before posting.
+- **Malay review.** The Malay subtitles, headlines and captions need a native speaker's read before posting.
+- **The voice's licence caveat** in asset-credits.md applies (Edge's read-aloud service). The end cards say the voice
+  is AI-generated; turn on TikTok's AI-generated content label too.
+- **English inside the game.** The questions and lessons shown are in English: the question bank and the Code
+  Academy are written in English, and the Language Hall clip teaches English. The game's menus are in Malay.
+- **Weather.** The meeting shot in video 3 is in the rain: the kampung's real weather at that moment (the friends
+  recording didn't override it, as the solo one did).
+- **The friends feature** needs an account: guests can't add friends, and under-18s need a parent's approval first.
+  The day-5 pinned comment says so.
+- **No AI-generated images or video were used.** The cinematic shots are the game's own 3D islands.
+

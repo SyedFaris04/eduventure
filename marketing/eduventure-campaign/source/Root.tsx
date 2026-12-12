@@ -3,6 +3,7 @@ import { campaignProps, DEFAULT_PROPS } from './components/EndCard'
 import { MAIN_FRAMES, MainTrailer } from './compositions/MainTrailer'
 import { COMMUNITY_FRAMES, CommunityVideo, LEARNING_FRAMES, LearningVideo, RPG_FRAMES, RpgVideo } from './compositions/ShortVideos'
 import { FPS, H, W } from './styles/theme'
+import { T1_FRAMES, T2_FRAMES, T3_FRAMES, T4_FRAMES, T1Reveal, T2Learning, T3Friends, T4Start } from './compositions/TikTokSeries'
 
 // Wait for the game's fonts (Fredoka, Nunito) before any frame is captured.
 const fonts = delayRender('Loading fonts')
@@ -25,6 +26,11 @@ export function Root() {
       <Composition id="B-Learning-BM" component={LearningVideo} durationInFrames={LEARNING_FRAMES} {...common} defaultProps={BM} />
       <Composition id="C-RPG-BM" component={RpgVideo} durationInFrames={RPG_FRAMES} {...common} defaultProps={BM} />
       <Composition id="D-Community-BM" component={CommunityVideo} durationInFrames={COMMUNITY_FRAMES} {...common} defaultProps={BM} />
+      {/* TikTok series (Dec 2026): Malay voice-over, subtitles and on-screen text; post on days 1, 3, 5 and 7. */}
+      <Composition id="T1-Reveal" component={T1Reveal} durationInFrames={T1_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T2-Learning" component={T2Learning} durationInFrames={T2_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T3-Friends" component={T3Friends} durationInFrames={T3_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T4-Start" component={T4Start} durationInFrames={T4_FRAMES} {...common} defaultProps={BM} />
     </>
   )
 }
