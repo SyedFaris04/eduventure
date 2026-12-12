@@ -54,6 +54,7 @@ Each source page was checked on 2026-11-21 and listed only CC0. The Kenney packs
 |---|---|
 | Voice | Microsoft neural voice **ms-MY-OsmanNeural** (male, Malaysian Malay), generated 2026-11-21 through Microsoft Edge's free read-aloud service with the open-source `edge-tts` tool (7.3.1), by `source/voiceover/tts.mjs --edge` |
 | Script | Written for this campaign (`scripts/bm-voiceover.md`, `source/voiceover/ms.json`) |
+| TikTok series (Dec 2026) | The same voice and tool, generated 2026-12-12 by `node source/voiceover/tts.mjs --edge --data=tt.json`; script in `source/voiceover/tt.json`, files in `assets/audio/vo/tt/` |
 
 **Licence caveat:** Edge's read-aloud service is meant for reading text in the browser. Using its audio in adverts
 isn't clearly covered by Microsoft's terms, and `edge-tts` is unofficial. This was the owner's informed choice, made

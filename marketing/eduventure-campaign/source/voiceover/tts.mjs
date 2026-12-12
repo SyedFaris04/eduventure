@@ -3,7 +3,9 @@
 // (git-ignored, never committed). Writes assets/audio/vo/ms/<video>-<nn>.mp3 and fills in source/voiceover/ms.json
 // (file, seconds, start, rateUsed). Silence is trimmed; a line starts at 'at' or right after the line before. Set
 // 'rate' on a line to force a speed; otherwise +5%, or +10% if the video's lines run past its end.
-// Usage: node source/voiceover/tts.mjs [A B C D] [--edge] [--measure]
+// Usage: node source/voiceover/tts.mjs [A B C D] [--edge] [--measure] [--data=tt.json]
+// --data: another line file in source/voiceover (default ms.json); its 'dir' names the folder under assets/audio/vo/
+// and its 'total' gives each video's length in frames.
 // --edge: no Azure account; uses Microsoft Edge's free read-aloud service through edge-tts (same Osman voice), from
 // marketing/eduventure-campaign/.venv (python -m venv .venv && .venv/Scripts/python -m pip install edge-tts).
 // Unofficial: its terms don't clearly cover adverts, so prefer Azure once that works.
@@ -14,8 +16,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('../../', import.meta.url))
-const dataPath = `${root}source/voiceover/ms.json`
-const outDir = `${root}assets/audio/vo/ms/`
+const dataPath = `${root}source/voiceover/${process.argv.find((a) => a.startsWith('--data='))?.slice(7) ?? 'ms.json'}`
 const FFPROBE = `${root}node_modules/@remotion/compositor-win32-x64-msvc/ffprobe.exe`
 const TOTAL = { A: 1290, B: 750, C: 750, D: 600 } // composition lengths in frames (30 fps)
 
@@ -88,13 +89,16 @@ function schedule(lines) {
 }
 
 const data = JSON.parse(readFileSync(dataPath, 'utf8'))
+const dir = data.dir ?? 'ms'
+const outDir = `${root}assets/audio/vo/${dir}/`
 mkdirSync(outDir, { recursive: true })
 const letters = process.argv.slice(2).filter((a) => !a.startsWith('--'))
-const wanted = letters.length ? letters : ['A', 'B', 'C', 'D']
+const wanted = letters.length ? letters : Object.keys(data).filter((k) => Array.isArray(data[k]))
 const problems = []
 for (const v of wanted) {
   const lines = data[v]
-  const limit = TOTAL[v] - 12 // the voice ends at least 0.4 s before the video does
+  const total = data.total?.[v] ?? TOTAL[v]
+  const limit = total - 12 // the voice ends at least 0.4 s before the video does
   // A brisk trailer read (+5%); if the lines still run past the end, read the whole video at +10%. Never faster.
   for (const rate of ['+5%', '+10%']) {
     for (const [i, line] of lines.entries()) {
@@ -103,7 +107,7 @@ for (const v of wanted) {
         if (!existsSync(outDir + name)) continue
       } else await speak(line.text, data.voice, line.rate ?? rate, outDir + name)
       const seconds = measureOnly ? duration(outDir + name) : trim(outDir + name)
-      Object.assign(line, { file: `audio/vo/ms/${name}`, seconds: Math.round(seconds * 100) / 100, rateUsed: measureOnly ? undefined : line.rate ?? rate })
+      Object.assign(line, { file: `audio/vo/${dir}/${name}`, seconds: Math.round(seconds * 100) / 100, rateUsed: measureOnly ? undefined : line.rate ?? rate })
     }
     if (schedule(lines) <= limit || measureOnly) break
   }
@@ -113,7 +117,7 @@ for (const v of wanted) {
     console.log(`${v}-${String(i + 1).padStart(2, '0')}  at ${(l.start / 30).toFixed(2)} s${late ? ` (+${(late / 30).toFixed(2)} s late)` : ''}  ${l.seconds.toFixed(2)} s  ${l.rateUsed ?? ''}  ${l.text}`)
   }
   const ok = end <= limit
-  console.log(`${ok ? '✓' : '✗'} ${v}: the voice ends at ${(end / 30).toFixed(2)} s of ${(TOTAL[v] / 30).toFixed(2)} s\n`)
+  console.log(`${ok ? '✓' : '✗'} ${v}: the voice ends at ${(end / 30).toFixed(2)} s of ${(total / 30).toFixed(2)} s\n`)
   if (!ok) problems.push(`${v}: the voice runs ${((end - limit) / 30).toFixed(2)} s too long — shorten some lines`)
 }
 writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n')

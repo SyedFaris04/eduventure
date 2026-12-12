@@ -1,0 +1,195 @@
+{
+  "_about": "TikTok series (Dec 2026): Malaysian Malay voice-over, also shown as the subtitles. 'at' is the frame (30 fps) where a line should start. 'file', 'seconds' and 'start' are filled in by: node source/voiceover/tts.mjs --edge --data=tt.json",
+  "voice": "ms-MY-OsmanNeural",
+  "dir": "tt",
+  "total": {
+    "T1": 810,
+    "T2": 855,
+    "T3": 840,
+    "T4": 870
+  },
+  "T1": [
+    {
+      "at": 10,
+      "text": "Macam mana kalau belajar bukan sekadar baca buku dan jawab soalan?",
+      "file": "audio/vo/tt/T1-01.mp3",
+      "seconds": 3.82,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 165,
+      "text": "Selamat datang ke EDUVENTURE, tempat ilmu jadi satu pengembaraan.",
+      "file": "audio/vo/tt/T1-02.mp3",
+      "seconds": 3.77,
+      "rateUsed": "+5%",
+      "start": 165
+    },
+    {
+      "at": 300,
+      "text": "Teroka dunia yang luas, dan temui cabaran baharu.",
+      "file": "audio/vo/tt/T1-03.mp3",
+      "seconds": 2.83,
+      "rateUsed": "+5%",
+      "start": 300
+    },
+    {
+      "at": 560,
+      "text": "Mulakan perjalanan anda hari ini.",
+      "file": "audio/vo/tt/T1-04.mp3",
+      "seconds": 2.14,
+      "rateUsed": "+5%",
+      "start": 560
+    },
+    {
+      "at": 712,
+      "text": "Ikuti kami, dan terokai EDUVENTURE!",
+      "file": "audio/vo/tt/T1-05.mp3",
+      "seconds": 2.33,
+      "rateUsed": "+5%",
+      "start": 712
+    }
+  ],
+  "T2": [
+    {
+      "at": 8,
+      "text": "Siapa kata belajar itu membosankan?",
+      "file": "audio/vo/tt/T2-01.mp3",
+      "seconds": 1.97,
+      "rateUsed": "+10%",
+      "start": 8
+    },
+    {
+      "at": 125,
+      "text": "Dalam EDUVENTURE, anda belajar sambil meneroka.",
+      "file": "audio/vo/tt/T2-02.mp3",
+      "seconds": 2.81,
+      "rateUsed": "+10%",
+      "start": 125
+    },
+    {
+      "at": 225,
+      "text": "Lawan raksasa dengan menjawab soalan daripada pelbagai subjek.",
+      "file": "audio/vo/tt/T2-03.mp3",
+      "seconds": 3,
+      "rateUsed": "+10%",
+      "start": 225
+    },
+    {
+      "at": 400,
+      "text": "Jawab betul, dapat XP dan emas, dan naik tahap!",
+      "file": "audio/vo/tt/T2-04.mp3",
+      "seconds": 3.17,
+      "rateUsed": "+10%",
+      "start": 400
+    },
+    {
+      "at": 610,
+      "text": "Setiap pengembaraan, ada ilmu baharu.",
+      "file": "audio/vo/tt/T2-05.mp3",
+      "seconds": 2.35,
+      "rateUsed": "+10%",
+      "start": 610
+    },
+    {
+      "at": 745,
+      "text": "Rasa diri cukup hebat? Cuba EDUVENTURE!",
+      "file": "audio/vo/tt/T2-06.mp3",
+      "seconds": 3.24,
+      "rateUsed": "+10%",
+      "start": 745
+    }
+  ],
+  "T3": [
+    {
+      "at": 8,
+      "text": "Pengembaraan lebih seronok bila bersama!",
+      "file": "audio/vo/tt/T3-01.mp3",
+      "seconds": 1.92,
+      "rateUsed": "+5%",
+      "start": 8
+    },
+    {
+      "at": 80,
+      "text": "Jumpa pemain lain di pulau yang sama, dan lambai kepada mereka.",
+      "file": "audio/vo/tt/T3-02.mp3",
+      "seconds": 3.58,
+      "rateUsed": "+5%",
+      "start": 80
+    },
+    {
+      "at": 235,
+      "text": "Tambah kawan dengan kod kawan, dan berbual.",
+      "file": "audio/vo/tt/T3-03.mp3",
+      "seconds": 2.59,
+      "rateUsed": "+5%",
+      "start": 235
+    },
+    {
+      "at": 400,
+      "text": "Bentuk parti, lawan bos bersama-sama, dan menang sebagai satu pasukan!",
+      "file": "audio/vo/tt/T3-04.mp3",
+      "seconds": 4.32,
+      "rateUsed": "+5%",
+      "start": 400
+    },
+    {
+      "at": 640,
+      "text": "Kawan anda sedang menunggu.",
+      "file": "audio/vo/tt/T3-05.mp3",
+      "seconds": 1.51,
+      "rateUsed": "+5%",
+      "start": 640
+    },
+    {
+      "at": 728,
+      "text": "Tag kawan anda, dan mulakan pengembaraan bersama!",
+      "file": "audio/vo/tt/T3-06.mp3",
+      "seconds": 2.76,
+      "rateUsed": "+5%",
+      "start": 728
+    }
+  ],
+  "T4": [
+    {
+      "at": 8,
+      "text": "Sedia untuk pengembaraan seterusnya?",
+      "file": "audio/vo/tt/T4-01.mp3",
+      "seconds": 1.97,
+      "rateUsed": "+5%",
+      "start": 8
+    },
+    {
+      "at": 125,
+      "text": "Teroka, belajar, dan naik tahap.",
+      "file": "audio/vo/tt/T4-02.mp3",
+      "seconds": 2.14,
+      "rateUsed": "+5%",
+      "start": 125
+    },
+    {
+      "at": 250,
+      "text": "Buka laman web kami, tekan Main percuma, dan terus main dalam pelayar. Tak perlu daftar.",
+      "file": "audio/vo/tt/T4-03.mp3",
+      "seconds": 6.24,
+      "rateUsed": "+5%",
+      "start": 250
+    },
+    {
+      "at": 470,
+      "text": "Atau muat turun aplikasi Android. Semuanya percuma!",
+      "file": "audio/vo/tt/T4-04.mp3",
+      "seconds": 4.01,
+      "rateUsed": "+5%",
+      "start": 470
+    },
+    {
+      "at": 700,
+      "text": "Layari laman web kami, dan main EDUVENTURE hari ini!",
+      "file": "audio/vo/tt/T4-05.mp3",
+      "seconds": 3.26,
+      "rateUsed": "+5%",
+      "start": 700
+    }
+  ]
+}

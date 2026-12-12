@@ -9,9 +9,11 @@ export const CAP_Y = 310
 
 /**
  * A recorded clip, muted, filling the frame, with a slow push-in. `from` is the second inside the recording to start
- * at; `focus` sets the zoom centre (0–1). Each clip is real footage from assets/recordings.
+ * at; `focus` sets the zoom centre (0–1). `lift` (px) raises the footage, so a dialog at the bottom of a portrait
+ * recording clears the social apps' caption area; a blurred copy fills the gap. Each clip is real footage from
+ * assets/recordings.
  */
-export function Clip({ src, from = 0, rate = 1, zoom = [1.02, 1.1], focus = [0.5, 0.5], whip = true, card }: { src: string; from?: number; rate?: number; zoom?: [number, number]; focus?: [number, number]; whip?: boolean; card?: { scale: number; y: number } }) {
+export function Clip({ src, from = 0, rate = 1, zoom = [1.02, 1.1], focus = [0.5, 0.5], whip = true, card, lift = 0 }: { src: string; from?: number; rate?: number; zoom?: [number, number]; focus?: [number, number]; whip?: boolean; card?: { scale: number; y: number }; lift?: number }) {
   const frame = useCurrentFrame()
   const { durationInFrames, fps } = useVideoConfig()
   const z = interpolate(frame, [0, durationInFrames], zoom)
@@ -46,7 +48,10 @@ export function Clip({ src, from = 0, rate = 1, zoom = [1.02, 1.1], focus = [0.5
   }
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: C.ink }}>
-      {video({ transform: `scale(${z + w * 0.12})`, transformOrigin: `${focus[0] * 100}% ${focus[1] * 100}%`, filter: `blur(${w * 10}px)` })}
+      {lift ? video({ transform: 'scale(1.3)', filter: 'blur(28px) brightness(0.55)' }) : null}
+      <AbsoluteFill style={{ transform: `translateY(${-lift}px)` }}>
+        {video({ transform: `scale(${z + w * 0.12})`, transformOrigin: `${focus[0] * 100}% ${focus[1] * 100}%`, filter: `blur(${w * 10}px)` })}
+      </AbsoluteFill>
     </AbsoluteFill>
   )
 }
