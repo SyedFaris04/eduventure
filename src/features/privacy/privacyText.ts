@@ -3,7 +3,7 @@
 
 /** Where privacy requests go. Empty until the owner chooses an address: the page then says so. */
 export const PRIVACY_CONTACT = ''
-export const UPDATED = '2026-12-09'
+export const UPDATED = '2026-12-12'
 
 export type Section = { title: string; items: string[] }
 export type PrivacyText = { title: string; intro: string; updated: string; contactPlanned: string; contact: string; sections: Section[] }
@@ -12,7 +12,7 @@ const en: PrivacyText = {
   title: 'Privacy',
   intro:
     'EDUVENTURE is a learning game made in Malaysia. This page says, in plain words, what the game keeps about you and why. It is for the beta and will be checked again before the public launch.',
-  updated: 'Last updated: 9 December 2026',
+  updated: 'Last updated: 12 December 2026',
   contactPlanned: 'An address for privacy requests is being set up before the public launch.',
   contact: 'Privacy requests: {{contact}}',
   sections: [
@@ -61,6 +61,7 @@ const en: PrivacyText = {
         'In a database run by Supabase in Tokyo, Japan. Everything travels encrypted (HTTPS).',
         'The game is served by GitHub Pages, and Code Academy loads its Python runner from jsDelivr. Like any website host, they see your IP address when files load; we send them nothing about you.',
         "When other players are near you, your hero's position and emotes pass through a Cloudflare server so you can see each other. They are not stored.",
+        'Signing up, logging in, starting as a guest or asking for a new password may run a quick Cloudflare Turnstile check that you are a person. Cloudflare sees your IP address and browser details for that check; we only learn whether it passed.',
         'Settings such as sound, camera, graphics and language are saved only on your device.',
       ],
     },
@@ -78,7 +79,7 @@ const ms: PrivacyText = {
   title: 'Privasi',
   intro:
     'EDUVENTURE ialah permainan pembelajaran buatan Malaysia. Halaman ini menerangkan dengan bahasa mudah apa yang disimpan oleh permainan tentang anda dan sebabnya. Ia untuk versi beta dan akan disemak semula sebelum pelancaran awam.',
-  updated: 'Kemas kini terakhir: 9 Disember 2026',
+  updated: 'Kemas kini terakhir: 12 Disember 2026',
   contactPlanned: 'Alamat untuk permintaan privasi sedang disediakan sebelum pelancaran awam.',
   contact: 'Permintaan privasi: {{contact}}',
   sections: [
@@ -127,6 +128,7 @@ const ms: PrivacyText = {
         'Dalam pangkalan data yang dikendalikan oleh Supabase di Tokyo, Jepun. Semua data dihantar secara tersulit (HTTPS).',
         'Permainan ini disediakan oleh GitHub Pages, dan Akademi Kod memuatkan pelaksana Python daripada jsDelivr. Seperti mana-mana hos laman web, mereka melihat alamat IP anda semasa fail dimuatkan; kami tidak menghantar apa-apa tentang anda kepada mereka.',
         'Apabila pemain lain berada berhampiran anda, kedudukan dan emosi wira anda melalui pelayan Cloudflare supaya anda boleh melihat satu sama lain. Ia tidak disimpan.',
+        'Mendaftar, log masuk, bermula sebagai tetamu atau meminta kata laluan baharu mungkin menjalankan semakan ringkas Cloudflare Turnstile bahawa anda manusia. Cloudflare melihat alamat IP dan butiran pelayar anda untuk semakan itu; kami hanya tahu sama ada ia lulus.',
         'Tetapan seperti bunyi, kamera, grafik dan bahasa disimpan hanya pada peranti anda.',
       ],
     },

@@ -163,6 +163,7 @@
       "invalid": "E-mel dan kata laluan tidak sepadan.",
       "notConfirmed": "Sila sahkan e-mel anda dahulu. Cari pautan dalam peti masuk anda.",
       "rateLimit": "Terlalu banyak cubaan. Sila tunggu seminit dan cuba lagi.",
+      "captcha": "Kami tidak dapat menyemak bahawa anda manusia. Semak sambungan anda dan cuba lagi.",
       "anonDisabled": "Main sebagai tetamu dimatikan pada pelayan. Pemilik: hidupkan log masuk tanpa nama dalam Supabase (Authentication → Sign In / Providers).",
       "generic": "Ada sesuatu yang tidak kena. Sila cuba lagi.",
       "emailNotAuthorized": "Kami belum dapat menghantar e-mel ke alamat itu. Pemilik: sediakan SMTP tersuai dalam Supabase (Authentication → Emails) supaya e-mel pendaftaran sampai kepada semua."

@@ -163,6 +163,7 @@
       "invalid": "L'e-mail et le mot de passe ne correspondent pas.",
       "notConfirmed": "Confirme d'abord ton e-mail. Cherche le lien dans ta boîte de réception.",
       "rateLimit": "Trop d'essais. Attends une minute et réessaie.",
+      "captcha": "Nous n'avons pas pu vérifier que tu es une personne. Vérifie ta connexion et réessaie.",
       "anonDisabled": "Le mode invité est désactivé sur le serveur. Propriétaire : active les connexions anonymes dans Supabase (Authentication → Sign In / Providers).",
       "generic": "Un problème est survenu. Réessaie.",
       "emailNotAuthorized": "Nous ne pouvons pas encore envoyer d'e-mail à cette adresse. Propriétaire : configure un SMTP personnalisé dans Supabase (Authentication → Emails) pour que les e-mails d'inscription arrivent à tous."

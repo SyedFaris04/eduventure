@@ -163,6 +163,7 @@
       "invalid": "邮箱和密码不匹配。",
       "notConfirmed": "请先确认邮箱，在收件箱中查找链接。",
       "rateLimit": "尝试次数过多，请等一分钟再试。",
+      "captcha": "无法确认你是真人。请检查网络连接后再试。",
       "anonDisabled": "服务器已关闭游客模式。管理员：请在 Supabase（Authentication → Sign In / Providers）中开启匿名登录。",
       "generic": "出了点问题，请重试。",
       "emailNotAuthorized": "暂时无法向该地址发送邮件。管理员：请在 Supabase（Authentication → Emails）中设置自定义 SMTP，让注册邮件能发给所有人。"

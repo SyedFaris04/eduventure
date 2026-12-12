@@ -1,14 +1,20 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthError } from '@supabase/supabase-js'
 import { ageBandFromBirthYear } from './ageBand'
 import { makeSignupSchema, loginSchema } from './schemas'
 
 const signInAnonymously = vi.fn()
+const signInWithPassword = vi.fn()
 vi.mock('../../services/supabase', () => ({
   isSupabaseConfigured: true,
-  supabase: { auth: { signInAnonymously: (...a: unknown[]) => signInAnonymously(...a) } },
+  supabase: {
+    auth: {
+      signInAnonymously: (...a: unknown[]) => signInAnonymously(...a),
+      signInWithPassword: (...a: unknown[]) => signInWithPassword(...a),
+    },
+  },
 }))
-const { startGuest, mapAuthError } = await import('./authActions')
+const { startGuest, logIn, mapAuthError } = await import('./authActions')
 
 const JUNE_2026 = new Date('2026-06-01T00:00:00Z')
 
@@ -92,6 +98,50 @@ describe('mapAuthError', () => {
     expect(mapAuthError(new AuthError('x', 400, 'email_not_confirmed')).key).toBe('auth.errors.notConfirmed')
     expect(mapAuthError(new AuthError('x', 429, 'over_email_send_rate_limit')).key).toBe('auth.errors.rateLimit')
     expect(mapAuthError(new AuthError('x', 400, 'email_address_not_authorized')).key).toBe('auth.errors.emailNotAuthorized')
+    expect(mapAuthError(new AuthError('x', 400, 'captcha_failed')).key).toBe('auth.errors.captcha')
     expect(mapAuthError(new Error('weird')).key).toBe('auth.errors.generic')
+  })
+})
+
+describe('sign-in with the CAPTCHA switched on', () => {
+  const fakeTurnstile = (onExecute: (o: Record<string, (...a: unknown[]) => void>) => void) => {
+    let opts: Record<string, (...a: unknown[]) => void> = {}
+    window.turnstile = {
+      render: (_el: HTMLElement, o: Record<string, unknown>) => {
+        opts = o as typeof opts
+        return 'w1'
+      },
+      execute: () => onExecute(opts),
+      remove: () => {},
+    }
+  }
+  beforeEach(() => {
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'site-key')
+    signInWithPassword.mockReset()
+    signInAnonymously.mockReset()
+  })
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    delete window.turnstile
+  })
+
+  it('logIn sends the captcha token', async () => {
+    fakeTurnstile((o) => o.callback('tok'))
+    signInWithPassword.mockResolvedValue({ data: {}, error: null })
+    await logIn('a@b.co', 'secret12')
+    expect(signInWithPassword).toHaveBeenCalledWith({ email: 'a@b.co', password: 'secret12', options: { captchaToken: 'tok' } })
+  })
+
+  it('a guest start sends the captcha token', async () => {
+    fakeTurnstile((o) => o.callback('tok'))
+    signInAnonymously.mockResolvedValue({ data: { session: {}, user: {} }, error: null })
+    await startGuest()
+    expect(signInAnonymously).toHaveBeenCalledWith({ options: { captchaToken: 'tok' } })
+  })
+
+  it('a failed check shows the captcha message and never calls the server', async () => {
+    fakeTurnstile((o) => o['error-callback']('600010'))
+    await expect(logIn('a@b.co', 'secret12')).rejects.toMatchObject({ key: 'auth.errors.captcha' })
+    expect(signInWithPassword).not.toHaveBeenCalled()
   })
 })

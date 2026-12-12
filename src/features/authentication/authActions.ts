@@ -2,6 +2,7 @@ import { isAuthError } from '@supabase/supabase-js'
 import { supabase } from '../../services/supabase'
 import { ageBandFromBirthYear } from './ageBand'
 import { appUrl } from '../../app/base'
+import { captchaToken as getCaptchaToken } from './captcha'
 
 /** Error carrying an i18n key so every screen can show the same plain-language message. */
 export class AuthMessageError extends Error {
@@ -23,6 +24,8 @@ export function mapAuthError(e: unknown): AuthMessageError {
         return new AuthMessageError('auth.errors.emailNotAuthorized')
       case 'weak_password':
         return new AuthMessageError('auth.validation.password')
+      case 'captcha_failed':
+        return new AuthMessageError('auth.errors.captcha')
       case 'over_request_rate_limit':
       case 'over_email_send_rate_limit':
         return new AuthMessageError('auth.errors.rateLimit')
@@ -39,34 +42,51 @@ function client() {
   return supabase
 }
 
+/** The bot check for the calls Supabase protects; undefined while the CAPTCHA is not set up. */
+async function captcha(): Promise<string | undefined> {
+  try {
+    return await getCaptchaToken()
+  } catch {
+    throw new AuthMessageError('auth.errors.captcha')
+  }
+}
+
 
 export async function startGuest(): Promise<void> {
+  const auth = client().auth
+  const captchaToken = await captcha()
   // Automated browsers (the Playwright tests) mark their guests, so counts of real players can leave them out (decision #84).
-  const { error } = await client().auth.signInAnonymously(navigator.webdriver ? { options: { data: { test: true } } } : undefined)
+  const data = navigator.webdriver ? { test: true } : undefined
+  const { error } = await auth.signInAnonymously(data || captchaToken ? { options: { data, captchaToken } } : undefined)
   if (error) throw mapAuthError(error)
 }
 
 export async function signUp(v: { birthYear: number; email: string; password: string }): Promise<void> {
   const under13 = ageBandFromBirthYear(v.birthYear) === 'under13'
-  const { error } = await client().auth.signUp({
+  const auth = client().auth
+  const captchaToken = await captcha()
+  const { error } = await auth.signUp({
     email: v.email,
     password: v.password,
     options: {
       // The database trigger reads these; for under-13s the account email is the guardian's.
       data: { birth_year: v.birthYear, ...(under13 ? { guardian_email: v.email } : {}) },
       emailRedirectTo: appUrl('/login?verified=1'),
+      captchaToken,
     },
   })
   if (error) throw mapAuthError(error)
 }
 
 export async function logIn(email: string, password: string): Promise<void> {
-  const { error } = await client().auth.signInWithPassword({ email, password })
+  const auth = client().auth
+  const { error } = await auth.signInWithPassword({ email, password, options: { captchaToken: await captcha() } })
   if (error) throw mapAuthError(error)
 }
 
 export async function requestPasswordReset(email: string): Promise<void> {
-  const { error } = await client().auth.resetPasswordForEmail(email, { redirectTo: appUrl('/update-password') })
+  const auth = client().auth
+  const { error } = await auth.resetPasswordForEmail(email, { redirectTo: appUrl('/update-password'), captchaToken: await captcha() })
   if (error) throw mapAuthError(error)
 }
 

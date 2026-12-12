@@ -163,6 +163,7 @@
       "invalid": "El correo y la contraseña no coinciden.",
       "notConfirmed": "Primero confirma tu correo. Busca el enlace en tu bandeja de entrada.",
       "rateLimit": "Demasiados intentos. Espera un minuto y vuelve a intentarlo.",
+      "captcha": "No pudimos comprobar que eres una persona. Revisa tu conexión y vuelve a intentarlo.",
       "anonDisabled": "El modo invitado está desactivado en el servidor. Propietario: activa los inicios de sesión anónimos en Supabase (Authentication → Sign In / Providers).",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
       "emailNotAuthorized": "Todavía no podemos enviar correos a esa dirección. Propietario: configura un SMTP propio en Supabase (Authentication → Emails) para que los correos lleguen a todos."
