@@ -1,0 +1,477 @@
+{
+  "_about": "TikTok videos 11–20 (Dec 2026): Malaysian Malay voice-over, also shown as the subtitles. 'at' is the frame (30 fps) where a line should start. 'file', 'seconds' and 'start' are filled in by: node source/voiceover/tts.mjs --edge --data=tt3.json",
+  "voice": "ms-MY-OsmanNeural",
+  "dir": "tt3",
+  "total": {
+    "T11": 960,
+    "T12": 990,
+    "T13": 960,
+    "T14": 960,
+    "T15": 960,
+    "T16": 990,
+    "T17": 1020,
+    "T18": 930,
+    "T19": 1020,
+    "T20": 1200
+  },
+  "T11": [
+    {
+      "at": 10,
+      "text": "Setiap pengembaraan hebat bermula dengan satu langkah.",
+      "file": "audio/vo/tt3/T11-01.mp3",
+      "seconds": 2.74,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 160,
+      "text": "Masuki dunia yang menanti untuk diteroka.",
+      "file": "audio/vo/tt3/T11-02.mp3",
+      "seconds": 2.3,
+      "rateUsed": "+5%",
+      "start": 160
+    },
+    {
+      "at": 340,
+      "text": "Temui cabaran, dan pelajari perkara baharu.",
+      "file": "audio/vo/tt3/T11-03.mp3",
+      "seconds": 2.59,
+      "rateUsed": "+5%",
+      "start": 340
+    },
+    {
+      "at": 515,
+      "text": "Bantu Tok Rowan, dan selesaikan misi pertama anda.",
+      "file": "audio/vo/tt3/T11-04.mp3",
+      "seconds": 3.24,
+      "rateUsed": "+5%",
+      "start": 515
+    },
+    {
+      "at": 615,
+      "text": "Cipta kisah anda sendiri.",
+      "file": "audio/vo/tt3/T11-05.mp3",
+      "seconds": 1.7,
+      "rateUsed": "+5%",
+      "start": 618
+    },
+    {
+      "at": 845,
+      "text": "Selamat datang ke EDUVENTURE.",
+      "file": "audio/vo/tt3/T11-06.mp3",
+      "seconds": 1.61,
+      "rateUsed": "+5%",
+      "start": 845
+    }
+  ],
+  "T12": [
+    {
+      "at": 10,
+      "text": "Ada pengembaraan yang lebih bermakna apabila dikongsi.",
+      "file": "audio/vo/tt3/T12-01.mp3",
+      "seconds": 3.05,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 165,
+      "text": "Jumpa pengembara lain, dan jadi kawan.",
+      "file": "audio/vo/tt3/T12-02.mp3",
+      "seconds": 2.47,
+      "rateUsed": "+5%",
+      "start": 165
+    },
+    {
+      "at": 370,
+      "text": "Bekerjasama, dan lihat apa yang boleh anda capai sebagai satu pasukan.",
+      "file": "audio/vo/tt3/T12-03.mp3",
+      "seconds": 4.37,
+      "rateUsed": "+5%",
+      "start": 370
+    },
+    {
+      "at": 640,
+      "text": "Kerana perjalanan terhebat, bukan tentang seorang sahaja.",
+      "file": "audio/vo/tt3/T12-04.mp3",
+      "seconds": 3.26,
+      "rateUsed": "+5%",
+      "start": 640
+    },
+    {
+      "at": 880,
+      "text": "Pengembaraan lebih seronok bersama!",
+      "file": "audio/vo/tt3/T12-05.mp3",
+      "seconds": 1.68,
+      "rateUsed": "+5%",
+      "start": 880
+    }
+  ],
+  "T13": [
+    {
+      "at": 8,
+      "text": "Ilmu itu kuasa.",
+      "file": "audio/vo/tt3/T13-01.mp3",
+      "seconds": 1.13,
+      "rateUsed": "+5%",
+      "start": 8
+    },
+    {
+      "at": 160,
+      "text": "Uji apa yang anda tahu, dan cabar kawan anda.",
+      "file": "audio/vo/tt3/T13-02.mp3",
+      "seconds": 3.19,
+      "rateUsed": "+5%",
+      "start": 160
+    },
+    {
+      "at": 380,
+      "text": "Jawapan betul yang pertama, menang pusingan!",
+      "file": "audio/vo/tt3/T13-03.mp3",
+      "seconds": 2.54,
+      "rateUsed": "+5%",
+      "start": 380
+    },
+    {
+      "at": 610,
+      "text": "Cabar diri anda, dan terus tingkatkan kemahiran.",
+      "file": "audio/vo/tt3/T13-04.mp3",
+      "seconds": 2.93,
+      "rateUsed": "+5%",
+      "start": 610
+    },
+    {
+      "at": 720,
+      "text": "Dalam EDUVENTURE, setiap cabaran ialah peluang untuk belajar.",
+      "file": "audio/vo/tt3/T13-05.mp3",
+      "seconds": 3.58,
+      "rateUsed": "+5%",
+      "start": 720
+    }
+  ],
+  "T14": [
+    {
+      "at": 10,
+      "text": "Pengembaraan anda patut terasa milik anda.",
+      "file": "audio/vo/tt3/T14-01.mp3",
+      "seconds": 2.38,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 160,
+      "text": "Cipta identiti anda.",
+      "file": "audio/vo/tt3/T14-02.mp3",
+      "seconds": 1.54,
+      "rateUsed": "+5%",
+      "start": 160
+    },
+    {
+      "at": 400,
+      "text": "Tonjolkan gaya anda sendiri.",
+      "file": "audio/vo/tt3/T14-03.mp3",
+      "seconds": 1.78,
+      "rateUsed": "+5%",
+      "start": 400
+    },
+    {
+      "at": 640,
+      "text": "Dan terokai dunia, di mana perjalanan anda unik untuk anda.",
+      "file": "audio/vo/tt3/T14-04.mp3",
+      "seconds": 3.77,
+      "rateUsed": "+5%",
+      "start": 640
+    },
+    {
+      "at": 850,
+      "text": "Siapakah anda akan jadi?",
+      "file": "audio/vo/tt3/T14-05.mp3",
+      "seconds": 1.68,
+      "rateUsed": "+5%",
+      "start": 850
+    }
+  ],
+  "T15": [
+    {
+      "at": 10,
+      "text": "Bagaimana jika setiap soalan boleh membawa anda lebih jauh?",
+      "file": "audio/vo/tt3/T15-01.mp3",
+      "seconds": 3.07,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 165,
+      "text": "Fikir baik-baik, dan pilih jawapan anda.",
+      "file": "audio/vo/tt3/T15-02.mp3",
+      "seconds": 2.62,
+      "rateUsed": "+5%",
+      "start": 165
+    },
+    {
+      "at": 340,
+      "text": "Selesaikan cabaran, dan raih ganjaran sambil anda maju.",
+      "file": "audio/vo/tt3/T15-03.mp3",
+      "seconds": 3.38,
+      "rateUsed": "+5%",
+      "start": 340
+    },
+    {
+      "at": 560,
+      "text": "Pelajari perkara baharu, dan terus mara.",
+      "file": "audio/vo/tt3/T15-04.mp3",
+      "seconds": 2.28,
+      "rateUsed": "+5%",
+      "start": 560
+    },
+    {
+      "at": 700,
+      "text": "Dalam EDUVENTURE, ilmu menjadi sebahagian daripada pengembaraan anda.",
+      "file": "audio/vo/tt3/T15-05.mp3",
+      "seconds": 4.06,
+      "rateUsed": "+5%",
+      "start": 700
+    }
+  ],
+  "T16": [
+    {
+      "at": 10,
+      "text": "Setiap dunia menyimpan sesuatu untuk ditemui.",
+      "file": "audio/vo/tt3/T16-01.mp3",
+      "seconds": 2.62,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 190,
+      "text": "Teroka tempat baharu, dan hadapi cabaran baharu.",
+      "file": "audio/vo/tt3/T16-02.mp3",
+      "seconds": 2.83,
+      "rateUsed": "+5%",
+      "start": 190
+    },
+    {
+      "at": 400,
+      "text": "Rasai dunia yang penuh kemungkinan,",
+      "file": "audio/vo/tt3/T16-03.mp3",
+      "seconds": 2.02,
+      "rateUsed": "+5%",
+      "start": 400
+    },
+    {
+      "at": 640,
+      "text": "di mana setiap perjalanan boleh membawa anda ke tempat yang tidak dijangka.",
+      "file": "audio/vo/tt3/T16-04.mp3",
+      "seconds": 4.01,
+      "rateUsed": "+5%",
+      "start": 640
+    }
+  ],
+  "T17": [
+    {
+      "at": 10,
+      "text": "Belajar ialah sebahagian penting dalam membesar.",
+      "file": "audio/vo/tt3/T17-01.mp3",
+      "seconds": 2.52,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 190,
+      "text": "Tapi ia tak semestinya dari buku teks sahaja.",
+      "file": "audio/vo/tt3/T17-02.mp3",
+      "seconds": 2.59,
+      "rateUsed": "+5%",
+      "start": 190
+    },
+    {
+      "at": 345,
+      "text": "Teroka pelbagai subjek, sambil bermain.",
+      "file": "audio/vo/tt3/T17-03.mp3",
+      "seconds": 2.35,
+      "rateUsed": "+5%",
+      "start": 345
+    },
+    {
+      "at": 610,
+      "text": "Temui cara baharu meneroka ilmu bersama EDUVENTURE,",
+      "file": "audio/vo/tt3/T17-04.mp3",
+      "seconds": 3,
+      "rateUsed": "+5%",
+      "start": 610
+    },
+    {
+      "at": 745,
+      "text": "di mana pendidikan bertemu keseronokan pengembaraan.",
+      "file": "audio/vo/tt3/T17-05.mp3",
+      "seconds": 2.88,
+      "rateUsed": "+5%",
+      "start": 745
+    }
+  ],
+  "T18": [
+    {
+      "at": 10,
+      "text": "Pencapaian besar bermula dengan langkah kecil.",
+      "file": "audio/vo/tt3/T18-01.mp3",
+      "seconds": 2.42,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 160,
+      "text": "Sahut satu cabaran hari ini.",
+      "file": "audio/vo/tt3/T18-02.mp3",
+      "seconds": 1.82,
+      "rateUsed": "+5%",
+      "start": 160
+    },
+    {
+      "at": 340,
+      "text": "Terokai sesuatu yang baharu, dan terus bina ilmu anda.",
+      "file": "audio/vo/tt3/T18-03.mp3",
+      "seconds": 3.34,
+      "rateUsed": "+5%",
+      "start": 340
+    },
+    {
+      "at": 560,
+      "text": "Setiap langkah kecil membawa perubahan.",
+      "file": "audio/vo/tt3/T18-04.mp3",
+      "seconds": 2.26,
+      "rateUsed": "+5%",
+      "start": 560
+    },
+    {
+      "at": 690,
+      "text": "Main ikut rentak anda sendiri.",
+      "file": "audio/vo/tt3/T18-05.mp3",
+      "seconds": 1.87,
+      "rateUsed": "+5%",
+      "start": 690
+    }
+  ],
+  "T19": [
+    {
+      "at": 10,
+      "text": "Komuniti yang hebat dibina oleh mereka yang belajar dan berkembang bersama.",
+      "file": "audio/vo/tt3/T19-01.mp3",
+      "seconds": 3.91,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 200,
+      "text": "Kenali pengembara lain.",
+      "file": "audio/vo/tt3/T19-02.mp3",
+      "seconds": 1.34,
+      "rateUsed": "+5%",
+      "start": 200
+    },
+    {
+      "at": 400,
+      "text": "Kongsi pengalaman, dan bantu-membantu.",
+      "file": "audio/vo/tt3/T19-03.mp3",
+      "seconds": 2.35,
+      "rateUsed": "+5%",
+      "start": 400
+    },
+    {
+      "at": 610,
+      "text": "Bermain dengan hormat, dan dengan selamat.",
+      "file": "audio/vo/tt3/T19-04.mp3",
+      "seconds": 2.14,
+      "rateUsed": "+5%",
+      "start": 610
+    },
+    {
+      "at": 760,
+      "text": "Jadilah sebahagian daripada komuniti EDUVENTURE.",
+      "file": "audio/vo/tt3/T19-05.mp3",
+      "seconds": 2.78,
+      "rateUsed": "+5%",
+      "start": 760
+    }
+  ],
+  "T20": [
+    {
+      "at": 10,
+      "text": "Bagaimana jika belajar lebih daripada sekadar pelajaran?",
+      "file": "audio/vo/tt3/T20-01.mp3",
+      "seconds": 2.98,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 100,
+      "text": "Bagaimana jika ia menjadi satu pengembaraan?",
+      "file": "audio/vo/tt3/T20-02.mp3",
+      "seconds": 2.57,
+      "rateUsed": "+5%",
+      "start": 105
+    },
+    {
+      "at": 175,
+      "text": "Teroka dunia yang hidup,",
+      "file": "audio/vo/tt3/T20-03.mp3",
+      "seconds": 1.25,
+      "rateUsed": "+5%",
+      "start": 188
+    },
+    {
+      "at": 345,
+      "text": "temui ilmu baharu,",
+      "file": "audio/vo/tt3/T20-04.mp3",
+      "seconds": 1.3,
+      "rateUsed": "+5%",
+      "start": 345
+    },
+    {
+      "at": 525,
+      "text": "bina perjalanan anda,",
+      "file": "audio/vo/tt3/T20-05.mp3",
+      "seconds": 1.44,
+      "rateUsed": "+5%",
+      "start": 525
+    },
+    {
+      "at": 700,
+      "text": "dan kongsi pengalaman yang tak dapat dilupakan.",
+      "file": "audio/vo/tt3/T20-06.mp3",
+      "seconds": 2.5,
+      "rateUsed": "+5%",
+      "start": 700
+    },
+    {
+      "at": 880,
+      "text": "Main di komputer, atau di telefon.",
+      "file": "audio/vo/tt3/T20-07.mp3",
+      "seconds": 2.38,
+      "rateUsed": "+5%",
+      "start": 880
+    },
+    {
+      "at": 975,
+      "text": "Inilah EDUVENTURE.",
+      "file": "audio/vo/tt3/T20-08.mp3",
+      "seconds": 1.3,
+      "rateUsed": "+5%",
+      "start": 975
+    },
+    {
+      "at": 1035,
+      "text": "Pengembaraan melangkaui bilik darjah.",
+      "file": "audio/vo/tt3/T20-09.mp3",
+      "seconds": 2.02,
+      "rateUsed": "+5%",
+      "start": 1035
+    },
+    {
+      "at": 1115,
+      "text": "Kisah anda bermula di sini.",
+      "file": "audio/vo/tt3/T20-10.mp3",
+      "seconds": 1.78,
+      "rateUsed": "+5%",
+      "start": 1115
+    }
+  ]
+}

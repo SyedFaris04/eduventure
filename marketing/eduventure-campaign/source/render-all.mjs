@@ -1,6 +1,6 @@
 // Renders the campaign videos with Remotion, copies each to every platform folder, then checks them with the FFmpeg
 // and FFprobe that ship with Remotion: size, frame rate, codecs, duration, true peak (clipping) and black frames.
-// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 … T10 ...] [--check]   (none: all; --check: only check existing exports)
+// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 … T20 ...] [--check]   (none: all; --check: only check existing exports)
 import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -31,6 +31,17 @@ const VIDEOS = {
   T8: { id: 'T8-Subjects', file: 'eduventure-tiktok-8-setiap-subjek', seconds: [25, 35] },
   T9: { id: 'T9-Progress', file: 'eduventure-tiktok-9-pemula-ke-legenda', seconds: [25, 35] },
   T10: { id: 'T10-Behind', file: 'eduventure-tiktok-10-di-sebalik-eduventure', seconds: [30, 40] },
+  // Videos 11–20 (the third brief), Malay voice-over, text and music; 25 to 40 s each (the brief's range)
+  T11: { id: 'T11-Quest', file: 'eduventure-tiktok-11-pengembaraan-bermula', seconds: [25, 40] },
+  T12: { id: 'T12-Together', file: 'eduventure-tiktok-12-lebih-kuat-bersama', seconds: [25, 40] },
+  T13: { id: 'T13-Duel', file: 'eduventure-tiktok-13-uji-ilmu-anda', seconds: [25, 40] },
+  T14: { id: 'T14-Identity', file: 'eduventure-tiktok-14-cipta-identiti-anda', seconds: [25, 40] },
+  T15: { id: 'T15-Rewards', file: 'eduventure-tiktok-15-ilmu-membawa-ganjaran', seconds: [25, 40] },
+  T16: { id: 'T16-Horizon', file: 'eduventure-tiktok-16-di-sebalik-ufuk', seconds: [25, 40] },
+  T17: { id: 'T17-Classroom', file: 'eduventure-tiktok-17-bilik-darjah-telah-berubah', seconds: [25, 40] },
+  T18: { id: 'T18-Daily', file: 'eduventure-tiktok-18-satu-misi-sehari', seconds: [25, 40] },
+  T19: { id: 'T19-Community', file: 'eduventure-tiktok-19-komuniti-pengembara', seconds: [25, 40] },
+  T20: { id: 'T20-Flagship', file: 'eduventure-tiktok-20-pengembaraan-melangkaui-bilik-darjah', seconds: [25, 40] },
 }
 const PLATFORMS = ['tiktok', 'instagram', 'youtube-shorts', 'threads']
 const args = process.argv.slice(2)

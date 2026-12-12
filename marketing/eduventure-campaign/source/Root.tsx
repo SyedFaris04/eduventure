@@ -4,6 +4,7 @@ import { MAIN_FRAMES, MainTrailer } from './compositions/MainTrailer'
 import { COMMUNITY_FRAMES, CommunityVideo, LEARNING_FRAMES, LearningVideo, RPG_FRAMES, RpgVideo } from './compositions/ShortVideos'
 import { FPS, H, W } from './styles/theme'
 import { T1_FRAMES, T2_FRAMES, T3_FRAMES, T4_FRAMES, T1Reveal, T2Learning, T3Friends, T4Start } from './compositions/TikTokSeries'
+import { T11_FRAMES, T12_FRAMES, T13_FRAMES, T14_FRAMES, T15_FRAMES, T16_FRAMES, T17_FRAMES, T18_FRAMES, T19_FRAMES, T20_FRAMES, T11Quest, T12Together, T13Duel, T14Identity, T15Rewards, T16Horizon, T17Classroom, T18Daily, T19Community, T20Flagship } from './compositions/TikTokSeries3'
 import { T5_FRAMES, T6_FRAMES, T7_FRAMES, T8_FRAMES, T9_FRAMES, T10_FRAMES, T5World, T6Island, T7Anywhere, T8Subjects, T9Progress, T10Behind } from './compositions/TikTokSeries2'
 
 // Wait for the game's fonts (Fredoka, Nunito) before any frame is captured.
@@ -39,6 +40,17 @@ export function Root() {
       <Composition id="T8-Subjects" component={T8Subjects} durationInFrames={T8_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T9-Progress" component={T9Progress} durationInFrames={T9_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T10-Behind" component={T10Behind} durationInFrames={T10_FRAMES} {...common} defaultProps={BM} />
+      {/* TikTok videos 11–20 (Dec 2026): Malay voice-over, subtitles, on-screen text and music. */}
+      <Composition id="T11-Quest" component={T11Quest} durationInFrames={T11_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T12-Together" component={T12Together} durationInFrames={T12_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T13-Duel" component={T13Duel} durationInFrames={T13_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T14-Identity" component={T14Identity} durationInFrames={T14_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T15-Rewards" component={T15Rewards} durationInFrames={T15_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T16-Horizon" component={T16Horizon} durationInFrames={T16_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T17-Classroom" component={T17Classroom} durationInFrames={T17_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T18-Daily" component={T18Daily} durationInFrames={T18_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T19-Community" component={T19Community} durationInFrames={T19_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T20-Flagship" component={T20Flagship} durationInFrames={T20_FRAMES} {...common} defaultProps={BM} />
     </>
   )
 }
