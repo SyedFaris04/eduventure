@@ -905,6 +905,12 @@ After the website redesign (decision #80), the owner chose the brand for the app
 - **Rewards:** 100 XP and 50 gold; **one class challenge reward per student per 7 days** across all classes, so making
   classes can't farm XP; a second finished challenge says when it can be claimed.
 - **`/admin` → Player numbers** counts class challenges started and their rewards claimed.
+- **Added 12 Dec (`cleanup-8`):**
+  - **A finished challenge that can't be claimed says why.** If the class was archived, or the student left it, the
+    card says "You're no longer in this class (or it has closed)" while the claim window is open.
+  - **Counting stays cheap as schools join.** A class challenge wakes the right-answer counting only for its own
+    class's members. The counting looks only at events running now or previewed, through an index on end dates,
+    instead of every event ever made.
 
 ## 98. The owner's numbers add events, learning gains and frame rates; live updates wait for players (2026-12-09)
 

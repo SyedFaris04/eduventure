@@ -2563,7 +2563,8 @@
       "helpers": "Jugadores que han ayudado: {{n}}",
       "mine": "Tus respuestas correctas: {{n}} (3 para compartir el premio)",
       "claimAfter": "Un premio de clase por semana: reclama este a partir del {{date}}",
-      "cappedOut": "Ya recibiste el premio de clase de esta semana."
+      "cappedOut": "Ya recibiste el premio de clase de esta semana.",
+      "leftClass": "Ya no estás en esta clase (o se ha cerrado), así que no puedes reclamar esta recompensa."
     }
   },
   "expedition": {

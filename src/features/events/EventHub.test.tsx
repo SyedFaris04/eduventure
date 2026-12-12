@@ -143,6 +143,16 @@ describe('EventHub', () => {
     expect(within(card).getByText('4 / 15')).toBeTruthy()
   })
 
+  it("a finished class challenge the player can't claim (class closed, or they left it) says why", async () => {
+    state.events = { live: [], upcoming: [], past: [classChallenge({ status: 'ended', complete: true, can_claim: false, left_class: true })] }
+    serve()
+    show()
+    const card = (await screen.findByRole('heading', { name: 'Class challenge · 5 Bestari' })).closest('article')!
+    expect(within(card).getByText('Finished')).toBeTruthy()
+    expect(within(card).queryByRole('button', { name: 'Claim reward' })).toBeNull()
+    expect(within(card).getByText(/no longer in this class/)).toBeTruthy()
+  })
+
   it("a class goal: the class's total, how many have helped, and the player's own share, with no names", async () => {
     state.events = {
       live: [classChallenge({ objectives: [{ idx: 1, kind: 'answer_subject', subject: 'science', topic: null, island: null, target: 20, progress: 7, shared: true, mine: 2, helpers: 4 }] })],

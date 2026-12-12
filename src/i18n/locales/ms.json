@@ -2563,7 +2563,8 @@
       "helpers": "Pemain yang telah membantu: {{n}}",
       "mine": "Jawapan betul kamu: {{n}} (3 untuk berkongsi ganjaran)",
       "claimAfter": "Satu ganjaran kelas seminggu: tuntut yang ini mulai {{date}}",
-      "cappedOut": "Kamu sudah mendapat ganjaran kelas minggu ini."
+      "cappedOut": "Kamu sudah mendapat ganjaran kelas minggu ini.",
+      "leftClass": "Kamu tidak lagi dalam kelas ini (atau kelas telah ditutup), jadi ganjaran ini tidak boleh dituntut."
     }
   },
   "expedition": {

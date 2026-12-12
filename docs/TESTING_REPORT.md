@@ -2,6 +2,38 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Clean-up of the Phase 8 leftovers: class challenges (12 December 2026)
+
+Run on 12 Dec 2026 on branch `cleanup-8`, against the live Supabase project, after migration
+`20261212100000_class_challenge_leftovers.sql` was pushed. The migration changes the code that counts every right
+answer for events, so every server and browser test touching events or answering was rerun, one file at a time.
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **898 passed**, 1 skipped, 176 files |
+| Type check and build | **OK** |
+| Published site (`build:pages`, `check:pages`) | **`pages ok`** |
+| Server tests touching events or answering (16 files) | **all passed**: achievements, analytics, battles, classChallenge, classes, difficulty, events, expedition (12 of 12, see below), focus, mastery, missions, parents, pet, returning, story, unlocks |
+| Browser tests: events, Lost Treasure, class challenge | **1, 3 and 2 passed** |
+| Security check | **`problems: 0`** |
+| Class challenges (`class-ok.sql`, with the new cases) | **`ok=t`** |
+| Analytics, team fight, events, expedition, focus, notebook, mission and party checks | **`ok=t`** each |
+| Festival start moved | **`moved=t`** |
+
+**New cases in `class-ok.sql`:**
+- a member's answers wake the counting; another class's challenge doesn't for a non-member;
+- a student who left, with a finished challenge, gets `left_class` on the card; a member doesn't.
+
+**New in `EventHub.test.tsx`:** a finished past class challenge with `left_class` shows "Finished", no Claim button,
+and the reason.
+
+**Reruns:**
+- **Expedition server test:** it failed twice in the batch. A test-only Lost Treasure, left running by this
+  afternoon's `expedition` browser test (its first try failed before cleaning up), was found before the test's own.
+  I ended that leftover, which only test accounts could see, and the test passed 12 of 12.
+- **`events-ok`:** the first run collided with the batch over the same newest test account (a battle already open).
+  Rerun after the batch: `ok=t`.
+
 ## Clean-up after Phase 10: the sign-in check's small issues (12 December 2026)
 
 Run on 12 Dec 2026 on branch `cleanup-10`. Only the sign-in check changed, on the app side, so the server tests and
