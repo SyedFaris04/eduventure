@@ -11,6 +11,8 @@ Changes players, parents, teachers or the owner can notice, newest first. The fu
 - **Behind the scenes:** right answers no longer make the server look through every event ever made, and another
   class's challenge no longer makes everyone's answers count for events. Nothing players see changes. This keeps
   answering quick as more schools join.
+- **Removing a teacher's account** in the Supabase dashboard no longer fails once a student has claimed a reward from
+  one of their class challenges. The challenge goes with the teacher; students keep the XP and gold they were paid.
 
 ## 12 December 2026: small fixes to the sign-in check
 

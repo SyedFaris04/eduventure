@@ -3,16 +3,16 @@ import { supabase } from '../../services/supabase'
 export type EventGoal = {
   idx: number
   kind: string
-  subject: string | null
-  topic: string | null
-  island: string | null
+  subject?: string | null
+  topic?: string | null
+  island?: string | null
   target: number
   /** A class goal (shared): the class's total; otherwise the player's own count. */
   progress: number
   shared?: boolean
   /** A class challenge: the player's own right answers towards it. */
   mine?: number
-  /** A class goal: how many classmates have helped (a count, never names). */
+  /** A class goal: how many players have helped (a count, never names). */
   helpers?: number
 }
 export type GameEvent = {

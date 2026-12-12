@@ -4,6 +4,26 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 12 Dec 2026: the last Phase 8 items fixed
+
+**1. What:** the two items left open by the session below, on branch `cleanup-8b` (the owner asked: "fix the
+remaining Phase 8 items too"). Migration `20261212110000_event_rewards_cascade.sql`, pushed to the live project.
+
+**2. Implemented** (decision #97, added 12 Dec):
+- **Deleting a teacher's account** in the Supabase dashboard now works after a student has claimed one of their
+  class challenge rewards. The claim records go with the challenge; the XP and gold paid stay. WORKING.
+- **Event goal type:** the subject, topic and island of a goal are marked optional, matching what the server sends
+  (it leaves empty ones out). No visible change. WORKING.
+
+**3. Tested and passed** (see [TESTING_REPORT.md](TESTING_REPORT.md)):
+- `class-ok.sql` failed first with the foreign-key error, then passed after the migration;
+- unit 898 passed and 1 skipped; build and `pages ok`;
+- server tests for class challenges, classes, events and analytics (22 tests);
+- the class challenge and events browser tests;
+- `problems: 0`; events, team fight, expedition and analytics checks `ok=t`.
+
+**4. Still open from Phase 8:** nothing.
+
 ## Session 12 Dec 2026: Phase 8 leftovers fixed (class challenges)
 
 **1. What:** the two Phase 8 leftovers, on branch `cleanup-8` (the owner asked: "fix the Phase 8 leftovers too").

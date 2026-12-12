@@ -194,5 +194,20 @@ begin
   end;
   perform set_config('request.jwt.claims', '', true);
 
+  -- Deleting a teacher's account (their class and its challenges go with it) still works once a student has claimed a
+  -- reward; the student keeps the XP and gold already paid.
+  if not exists (select 1 from public.event_rewards r join public.events e on e.id = r.event_id where e.class_id = v_class) then
+    v_fails := v_fails || 'no claimed class reward to test the teacher''s deletion with'::text;
+  end if;
+  select xp into v_xp from public.player_xp where user_id = u2;
+  begin
+    delete from auth.users where id = u1;
+    if exists (select 1 from public.events where class_id = v_class) then v_fails := v_fails || 'the class challenges outlived the teacher'::text; end if;
+    if (select xp from public.player_xp where user_id = u2) is distinct from v_xp then v_fails := v_fails || 'deleting the teacher changed a student''s XP'::text; end if;
+  exception when others then
+    get stacked diagnostics v_msg = message_text;
+    v_fails := v_fails || ('deleting a teacher after a claim: ' || v_msg);
+  end;
+
   raise exception 'class-ok: ok=% fails=% (rolled back)', cardinality(v_fails) = 0, v_fails;
 end $$;

@@ -911,6 +911,10 @@ After the website redesign (decision #80), the owner chose the brand for the app
   - **Counting stays cheap as schools join.** A class challenge wakes the right-answer counting only for its own
     class's members. The counting looks only at events running now or previewed, through an index on end dates,
     instead of every event ever made.
+- **Added 12 Dec (`cleanup-8b`):** **deleting a teacher's account works after a student has claimed.** Removing a
+  teacher (Supabase dashboard; the app has no account deletion) takes their classes and class challenges with it.
+  Once a student had claimed a reward, the claim record blocked that. Claim records now go with their event
+  (`event_rewards` → `events`, on delete cascade). The XP and gold already paid stay with the student.
 
 ## 98. The owner's numbers add events, learning gains and frame rates; live updates wait for players (2026-12-09)
 
