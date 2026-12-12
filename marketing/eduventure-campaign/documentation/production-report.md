@@ -234,3 +234,63 @@ The same files are in `exports\instagram`, `youtube-shorts` and `threads`.
   The day-5 pinned comment says so.
 - **No AI-generated images or video were used.** The cinematic shots are the game's own 3D islands.
 
+
+## 9. TikTok series 2: videos 5–10 (added 2026-12-12)
+The owner's second brief: six more 9:16 videos in Malaysian Malay, fantasy-RPG promo style, upbeat music and short
+captions, "real gameplay footage as the primary source", nothing invented. Posted on days 9, 11, 13, 15, 17 and 19.
+The plan, what each claim rests on and the shot-by-shot timings are in `storyboards/tiktok-series-2.md`; captions,
+pinned comments and hashtags are in `captions/tiktok-series-2.md`.
+
+**How it was made:**
+- **Footage:** recorded on 12 Dec 2026 from the game's Malay interface by `source/recording/tt-v5-world`,
+  `tt-v6-island`, `tt-v7-devices`, `tt-v8-subjects`, `tt-v9-progress` and `tt-v10-dev` (`.capture.ts`), sharing
+  helpers in `play.ts`. Clips from the first TikTok series (`tt-*`) are reused, and the first campaign's 21 Nov clips
+  (`game-*`, `lab-*`) appear only as the "before" in video 10. `TT_ONLY=<shot>` re-takes single shots (the rest of the
+  script still plays, unfilmed).
+- **Off camera, said plainly:** video 6's new player opened the 15 treasure chests, gathered materials through the
+  game's own harvest call and won three battles before filming, so the build fits one sitting. Video 5's weather
+  change is real, but the recording moved the page's clock to just before a change. Video 7's white circle marks the
+  finger, like a phone's "show taps" option.
+- **No voice-over** (the brief asks for music and captions), so the end cards carry no AI-voice note. No
+  AI-generated pictures or video.
+- **Compositions:** `source/compositions/TikTokSeries2.tsx` (`T5-World` … `T10-Behind`), with the monitor frame,
+  before/after wipe and magic-library intro in `source/components/TikTok2.tsx`. All words are in
+  `source/tiktok/copy.ts` (`TT2`).
+- **Rendering:** `node source/render-all.mjs T5 T6 T7 T8 T9 T10`.
+
+**Checks (2026-12-12, all passed):**
+
+| Video | Duration | Size | Loudness | True peak | Black frames |
+|---|---|---|---|---|---|
+| T5 Dunia yang hidup | 29.01 s | 27.4 MB | -15.6 LUFS | -2.5 dBTP | none |
+| T6 Bina pulau anda | 32.00 s | 32.3 MB | -18.8 LUFS | -2.1 dBTP | none |
+| T7 Main di mana-mana | 26.00 s | 14.7 MB | -16.0 LUFS | -1.5 dBTP | none |
+| T8 Setiap subjek | 31.02 s | 13.9 MB | -15.0 LUFS | -1.6 dBTP | none |
+| T9 Dari pemula ke legenda | 29.01 s | 21.4 MB | -17.9 LUFS | -2.0 dBTP | none |
+| T10 Di sebalik EDUVENTURE | 34.01 s | 20.1 MB | -16.5 LUFS | -2.7 dBTP | none |
+
+All six are 1080 × 1920, 30 fps, H.264 (yuv420p) with AAC audio, inside the brief's length for each video.
+Quarter-size previews were checked second by second for overlaps (headlines, tags, labels, game windows).
+
+**Exports:**
+```
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-5-dunia-yang-hidup.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-6-bina-pulau-anda.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-7-main-di-mana-mana.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-8-setiap-subjek.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-9-pemula-ke-legenda.mp4
+C:\dev\eduventure\marketing\eduventure-campaign\exports\tiktok\eduventure-tiktok-10-di-sebalik-eduventure.mp4
+```
+The same files are in `exports\instagram`, `youtube-shorts` and `threads`.
+
+**Limits:**
+- **Not listened to.** The mix was measured, not heard. Watch each video once with sound on before posting.
+- **Malay review.** The headlines, labels and captions need a native speaker's read before posting.
+- **English inside the game.** Most questions and the lessons' explanations are in English (the question bank is
+  written in English); the game's menus are in Malay. Video 8's Bahasa Melayu questions test Malay words, with English instructions.
+- **Two game bugs show on screen, small:** the battle card's subject chip shows the raw id `malay_language` for
+  Bahasa Melayu (only four subjects have a name in the locales), and the generic window's close button is labelled
+  "Close" in every language (screen readers only; not visible).
+- **Video 9's level-up** comes from the quest reward ("Naik tahap!" in the "Misi selesai!" window): in this run the
+  quest's 30 XP crossed level 2.
+- **No AI-generated images, video or voice**, so no AI label is needed.

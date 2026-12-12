@@ -17,25 +17,30 @@ export function T(key: string, vars: Record<string, string | number> = {}): stri
 export type GameState = { prompt: { kind: string; id?: string } | null; player: { x: number; y: number }; monsters: { kind: string; x: number; y: number }[] }
 export const state = (page: Page) => page.evaluate(() => (window as unknown as { __game: { getState: () => GameState } }).__game.getState())
 
-/** A new adult guest (born 2000) through onboarding and the creator, in Malay. Rolls a few looks, names the hero. */
-export async function newPlayerMs(page: Page, name: string, { looks = 3, year = '2000' } = {}) {
+/**
+ * A new adult guest (born 2000) through onboarding and the creator, in Malay. Rolls a few looks, names the hero.
+ * `pickSubjects` replaces the default Science pick (it may film the step); levels without grades skip that step.
+ */
+export async function newPlayerMs(page: Page, name: string, { looks = 3, year = '2000', level = 'lower_secondary', pickSubjects }: { looks?: number; year?: string; level?: string; pickSubjects?: () => Promise<void> } = {}) {
   const next = () => page.getByRole('button', { name: T('common.next'), exact: true }).click()
   await page.goto('/welcome')
   await page.evaluate(() => localStorage.setItem('eduventure.camera', JSON.stringify({ tilt: 40, distance: 15, fov: 30, yaw: 0 })))
   await page.getByRole('button', { name: new RegExp(T('welcome.start')) }).click()
   await page.getByLabel(T('auth.birthYear')).selectOption(year)
   await next()
-  await page.getByRole('button', { name: new RegExp(T('levels.lower_secondary.name')) }).click()
+  await page.getByRole('button', { name: new RegExp(T(`levels.${level}.name`).replace(/[/()]/g, '.')) }).click()
   await next()
   await page.getByPlaceholder(T('onboarding.searchCountry')).fill('Malaysia')
   await page.getByRole('listbox', { name: T('onboarding.steps.country') }).getByRole('option', { name: /Malaysia/ }).click()
   await next()
   await page.getByRole('button', { name: /International|Antarabangsa/ }).click()
   await next()
-  await page.getByRole('button', { name: T('onboarding.gradeSkip') }).click()
+  if (level === 'lower_secondary') {
+    await page.getByRole('button', { name: T('onboarding.gradeSkip') }).click()
+    await next()
+  }
   await next()
-  await next()
-  await page.getByRole('button', { name: /^(Science|Sains)$/ }).click()
+  await (pickSubjects ?? (() => page.getByRole('button', { name: /^(Science|Sains)$/ }).click()))()
   await next()
   await next()
   await page.getByRole('button', { name: T('onboarding.finish') }).click()

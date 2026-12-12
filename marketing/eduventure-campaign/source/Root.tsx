@@ -4,6 +4,7 @@ import { MAIN_FRAMES, MainTrailer } from './compositions/MainTrailer'
 import { COMMUNITY_FRAMES, CommunityVideo, LEARNING_FRAMES, LearningVideo, RPG_FRAMES, RpgVideo } from './compositions/ShortVideos'
 import { FPS, H, W } from './styles/theme'
 import { T1_FRAMES, T2_FRAMES, T3_FRAMES, T4_FRAMES, T1Reveal, T2Learning, T3Friends, T4Start } from './compositions/TikTokSeries'
+import { T5_FRAMES, T6_FRAMES, T7_FRAMES, T8_FRAMES, T9_FRAMES, T10_FRAMES, T5World, T6Island, T7Anywhere, T8Subjects, T9Progress, T10Behind } from './compositions/TikTokSeries2'
 
 // Wait for the game's fonts (Fredoka, Nunito) before any frame is captured.
 const fonts = delayRender('Loading fonts')
@@ -31,6 +32,13 @@ export function Root() {
       <Composition id="T2-Learning" component={T2Learning} durationInFrames={T2_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T3-Friends" component={T3Friends} durationInFrames={T3_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T4-Start" component={T4Start} durationInFrames={T4_FRAMES} {...common} defaultProps={BM} />
+      {/* TikTok videos 5–10 (Dec 2026): Malay on-screen text and music, no voice-over; days 9 to 19. */}
+      <Composition id="T5-World" component={T5World} durationInFrames={T5_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T6-Island" component={T6Island} durationInFrames={T6_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T7-Anywhere" component={T7Anywhere} durationInFrames={T7_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T8-Subjects" component={T8Subjects} durationInFrames={T8_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T9-Progress" component={T9Progress} durationInFrames={T9_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T10-Behind" component={T10Behind} durationInFrames={T10_FRAMES} {...common} defaultProps={BM} />
     </>
   )
 }
