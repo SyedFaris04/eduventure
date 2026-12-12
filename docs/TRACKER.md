@@ -4,6 +4,28 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 12 Dec 2026: the sign-in check's small issues fixed
+
+**1. What:** the three minor issues the Phase 10 review left for later, on branch `cleanup-10` (the owner asked: "fix
+the small issues left for later").
+
+**2. Implemented** (decision #99; the check is still switched off until launch):
+- **Language:** Cloudflare's box uses the game's language, not the browser's. All 7 game languages are on
+  Cloudflare's list. WORKING with Cloudflare's test key (Malay checked).
+- **Keyboard and screen readers:** while the box asks for a click, the page behind is inert. Focus moves to the box,
+  labelled "Quick check that you're a person" in 7 languages, and Tab stays inside it until it's done or cancelled.
+  WORKING with Cloudflare's test key.
+- **Message:** a check Supabase can't complete (no token, or Cloudflare unreachable, which come back as a server
+  error) shows the check message instead of "Something went wrong". WORKING in unit tests. NEEDS VERIFICATION with the
+  real keys on launch day.
+
+**3. Tested and passed** (see [TESTING_REPORT.md](TESTING_REPORT.md)): unit 897 passed and 1 skipped; build and
+`pages ok`; the first-run, offline and website browser tests; the keyboard and Malay check with Cloudflare's script.
+The server tests weren't rerun: nothing on the server changed.
+
+**4. Still left for later:** the Phase 8 leftovers: no reason shown for an archived class, and date filters on the
+counting.
+
 ## Session 12 Dec 2026: Phase 10 built (release preparation)
 
 **1. Current phase:** Phase 10 (public release preparation), on branch `phase10-release`. The owner chose "website

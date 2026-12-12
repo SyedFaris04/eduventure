@@ -159,6 +159,7 @@
     "checkEmailGuardian": "Enviamos un enlace a {{email}}. Un padre, madre o tutor debe abrirlo para confirmar la cuenta.",
     "under13Notice": "Los jugadores menores de 13 años necesitan a un padre, madre o tutor. Pídele que escriba su propio correo abajo y marque la casilla.",
     "guardianConsent": "Soy el padre, la madre o el tutor de este jugador y acepto que use Eduventure.",
+    "captchaTitle": "Comprobación rápida de que eres una persona",
     "captchaCancel": "Cancelar",
     "errors": {
       "invalid": "El correo y la contraseña no coinciden.",

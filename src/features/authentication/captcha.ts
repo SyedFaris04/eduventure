@@ -1,6 +1,7 @@
 // Cloudflare Turnstile for Supabase's bot protection (decision #99). Dormant until VITE_TURNSTILE_SITE_KEY is set.
 import i18n from 'i18next'
 import { buttonClasses } from '../../components/ui'
+import { LANGUAGES } from '../../i18n'
 
 const LOAD_LIMIT_MS = 15_000 // a stalled connection must not leave the sign-in button loading for minutes
 const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
@@ -55,6 +56,7 @@ export async function captchaToken(): Promise<string | undefined> {
   box.className = 'pointer-events-none fixed inset-0 z-[100] grid place-items-center'
   const panel = document.createElement('div')
   panel.className = 'pointer-events-auto flex flex-col items-center gap-2'
+  panel.tabIndex = -1
   const holder = document.createElement('div')
   panel.append(holder)
   box.append(panel)
@@ -69,24 +71,33 @@ export async function captchaToken(): Promise<string | undefined> {
       cancel.className = buttonClasses('secondary', 'md')
       cancel.textContent = i18n.t('auth.captchaCancel')
       cancel.onclick = () => fail('cancelled')
+      // Keyboard and screen readers too: the page behind goes inert and focus moves to the box, so the next Tab
+      // lands on Cloudflare's checkbox (its frame is out of our reach), then Cancel.
       const interactive = (on: boolean) => {
         box.classList.toggle('pointer-events-none', !on)
         box.classList.toggle('bg-black/40', on)
-        if (on) panel.append(cancel)
-        else cancel.remove()
+        document.getElementById('root')?.toggleAttribute('inert', on)
+        if (on) {
+          panel.setAttribute('role', 'dialog')
+          panel.setAttribute('aria-modal', 'true')
+          panel.setAttribute('aria-label', i18n.t('auth.captchaTitle'))
+          panel.append(cancel)
+          panel.focus()
+        } else {
+          for (const a of ['role', 'aria-modal', 'aria-label']) panel.removeAttribute(a)
+          cancel.remove()
+        }
       }
       id = turnstile.render(holder, {
         sitekey,
         execution: 'execute',
         appearance: 'interaction-only',
+        language: LANGUAGES.some((l) => l.code === i18n.language) ? i18n.language : 'auto', // the game's, not the browser's
         callback: resolve,
         'error-callback': fail,
         'timeout-callback': fail,
         'unsupported-callback': fail,
-        'before-interactive-callback': () => {
-          interactive(true)
-          holder.querySelector('iframe')?.focus()
-        },
+        'before-interactive-callback': () => interactive(true),
         'after-interactive-callback': () => interactive(false),
       })
       turnstile.execute(id ?? holder)
@@ -94,5 +105,6 @@ export async function captchaToken(): Promise<string | undefined> {
   } finally {
     if (id) turnstile.remove(id)
     box.remove()
+    document.getElementById('root')?.removeAttribute('inert')
   }
 }

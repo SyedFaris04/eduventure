@@ -159,6 +159,7 @@
     "checkEmailGuardian": "我们已向 {{email}} 发送了链接。需要家长或监护人打开它来确认账号。",
     "under13Notice": "13 岁以下的玩家需要家长或监护人。请让他们在下方填写自己的邮箱并勾选方框。",
     "guardianConsent": "我是这位玩家的家长或监护人，同意其使用 Eduventure。",
+    "captchaTitle": "快速确认你是真人",
     "captchaCancel": "取消",
     "errors": {
       "invalid": "邮箱和密码不匹配。",

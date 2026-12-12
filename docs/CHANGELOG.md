@@ -3,6 +3,15 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 12 December 2026: small fixes to the sign-in check
+
+### Fixed
+- **Sign-in check** (switched off until launch):
+  - Cloudflare's box now uses the language chosen in the game, not the browser's.
+  - With a keyboard or a screen reader, the box takes focus and the page behind can't be reached until it's done.
+  - If the check can't be completed, the message says so instead of "Something went wrong". That happens when
+    Cloudflare can't be reached, or on a page left open since before the check was switched on.
+
 ## 12 December 2026: Phase 10 (release preparation)
 
 ### Added

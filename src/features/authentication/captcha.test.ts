@@ -1,5 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, within } from '@testing-library/react'
+import i18n from 'i18next'
 import { captchaToken } from './captcha'
 
 type Opts = Record<string, unknown> & { [k: string]: unknown }
@@ -20,8 +21,13 @@ function fakeTurnstile(onExecute: (o: Opts) => void) {
 }
 
 describe('captchaToken', () => {
+  // The app starts i18n before any sign-in can happen.
+  beforeAll(() => i18n.init({ lng: 'en', resources: { en: { translation: { auth: { captchaTitle: 'Quick check', captchaCancel: 'Cancel' } } } } }))
   let before: number
+  let root: HTMLElement
   beforeEach(() => {
+    root = document.getElementById('root') ?? Object.assign(document.createElement('div'), { id: 'root' })
+    if (!root.isConnected) document.body.append(root)
     before = document.body.children.length
   })
   afterEach(() => {
@@ -97,5 +103,34 @@ describe('captchaToken', () => {
     expect(document.head.querySelector('script[src*="turnstile"]')).toBeNull()
     void captchaToken().catch(() => {})
     expect(document.head.querySelectorAll('script[src*="turnstile"]').length).toBe(1)
+  })
+
+  it('while the box asks for a click, the keyboard reaches only it: the page behind is inert and focus moves to the box', async () => {
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'site-key')
+    fakeTurnstile((o) => call(o, 'before-interactive-callback'))
+    const attempt = captchaToken()
+    const settled = expect(attempt).rejects.toThrow()
+    await vi.waitFor(() => expect(document.body.children.length).toBe(before + 1))
+    const overlay = document.body.lastElementChild as HTMLElement
+    expect(root.hasAttribute('inert')).toBe(true)
+    const dialog = within(overlay).getByRole('dialog')
+    expect(dialog.getAttribute('aria-modal')).toBe('true')
+    expect(dialog.getAttribute('aria-label')).toBe('Quick check')
+    expect(document.activeElement).toBe(dialog) // the next Tab lands on Cloudflare's checkbox, then Cancel
+    fireEvent.click(within(overlay).getByRole('button'))
+    await settled
+    expect(root.hasAttribute('inert')).toBe(false)
+  })
+
+  it("the box speaks the game's language, not the browser's", async () => {
+    vi.stubEnv('VITE_TURNSTILE_SITE_KEY', 'site-key')
+    await i18n.changeLanguage('ms')
+    const t = fakeTurnstile((o) => call(o, 'callback', 'tok'))
+    await captchaToken()
+    expect(t.render).toHaveBeenCalledWith(expect.any(HTMLElement), expect.objectContaining({ language: 'ms' }))
+    await i18n.changeLanguage('xx')
+    await captchaToken()
+    expect(t.render).toHaveBeenLastCalledWith(expect.any(HTMLElement), expect.objectContaining({ language: 'auto' }))
+    await i18n.changeLanguage('en')
   })
 })

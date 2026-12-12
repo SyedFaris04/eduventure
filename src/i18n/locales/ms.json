@@ -159,6 +159,7 @@
     "checkEmailGuardian": "Kami telah menghantar pautan ke {{email}}. Ibu bapa atau penjaga perlu membukanya untuk mengesahkan akaun.",
     "under13Notice": "Pemain bawah 13 tahun memerlukan ibu bapa atau penjaga. Minta mereka masukkan e-mel mereka sendiri di bawah dan tandakan kotak.",
     "guardianConsent": "Saya ibu bapa atau penjaga pemain ini, dan saya bersetuju dia menggunakan Eduventure.",
+    "captchaTitle": "Semakan ringkas bahawa anda manusia",
     "captchaCancel": "Batal",
     "errors": {
       "invalid": "E-mel dan kata laluan tidak sepadan.",

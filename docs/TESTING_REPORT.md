@@ -2,6 +2,33 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Clean-up after Phase 10: the sign-in check's small issues (12 December 2026)
+
+Run on 12 Dec 2026 on branch `cleanup-10`. Only the sign-in check changed, on the app side, so the server tests and
+the other browser tests weren't rerun.
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **897 passed**, 1 skipped, 176 files |
+| Type check and build | **OK** |
+| Published site (`build:pages`, `check:pages`) | **`pages ok`** |
+| Browser tests: first run (guest start, sign-in screens) | **5 passed** |
+| Browser tests, offline and website | **6 passed** |
+
+**New tests:**
+- **`captcha.test.ts`:**
+  - while the box asks for a click, the page behind is inert, focus is on the labelled box, and Cancel makes the page
+    usable again;
+  - the box uses the game's language, and `auto` for one Cloudflare doesn't list.
+- **`auth.test.ts`:** Supabase's "captcha verification process failed" (a 500) shows the check message.
+
+**Checked in a real browser** with Cloudflare's script and its test key that forces a click (740 × 360):
+- **Malay:** with the game in Malay and the browser in English, the box reads "Sahkan anda manusia", with the label
+  and Batal in Malay.
+- **Focus:** it starts on the box (labelled "Quick check that you're a person"). Tab moves through Cloudflare's
+  checkbox and links and never reaches the page behind.
+- **After Cancel:** the page behind is usable again.
+
 ## Phase 10: release preparation (12 December 2026)
 
 Every result below was run on 12 Dec 2026 on branch `phase10-release`, against the live Supabase project. The server

@@ -104,6 +104,8 @@ describe('mapAuthError', () => {
     expect(mapAuthError(new AuthError('x', 429, 'over_email_send_rate_limit')).key).toBe('auth.errors.rateLimit')
     expect(mapAuthError(new AuthError('x', 400, 'email_address_not_authorized')).key).toBe('auth.errors.emailNotAuthorized')
     expect(mapAuthError(new AuthError('x', 400, 'captcha_failed')).key).toBe('auth.errors.captcha')
+    // No token (a page from before the CAPTCHA) or Cloudflare unreachable: Supabase answers 500, not captcha_failed.
+    expect(mapAuthError(new AuthError('captcha verification process failed', 500, 'unexpected_failure')).key).toBe('auth.errors.captcha')
     expect(mapAuthError(new Error('weird')).key).toBe('auth.errors.generic')
   })
 })
