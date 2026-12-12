@@ -229,6 +229,13 @@ players online justify them; frame-rate work waits for the first readings from r
 
 **Do:** a full test pass, the release checklist, the changelog, and the store listing if wanted.
 
+**Status (12 Dec 2026):** built, for the website plus the APK download; there is no Google Play listing (owner's
+choice).
+- The CAPTCHA is ready to switch on (decision #99).
+- `RELEASE_CHECKLIST.md` has the launch-day steps and the real-phone steps for Phases 2–9.
+- The full test pass is recorded in TESTING_REPORT.
+- Launch itself is the owner's: part D of the checklist.
+
 ---
 
 ## Not planned for now

@@ -3,6 +3,22 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 12 December 2026: Phase 10 (release preparation)
+
+### Added
+- **Sign-in protection ready for launch** (decision #99). Starting as a guest, signing up, logging in and asking for
+  a new password can run a quick Cloudflare check that you're a person. Most players never see it. It stays switched
+  off until the owner turns it on on launch day.
+- **Release checklist:**
+  - a launch-day list, in order;
+  - real-phone steps for everything added since Phase 1;
+  - today's status of each launch item.
+
+### Changed
+- **Class challenges:** the line under a class goal now reads "Players who have helped: N". It used to read
+  "1 classmates have helped", which also counted you.
+- **Privacy page** (12 Dec): names the sign-in check.
+
 ## 9 December 2026: Phase 9 (the owner's numbers)
 
 ### Added

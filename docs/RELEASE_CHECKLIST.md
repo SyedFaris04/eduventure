@@ -1,7 +1,10 @@
 # Release checklist
 
 Written for the owner. Part A runs for every release (most of it on its own). Part B is the list before the public
-launch. Part C is the test on real phones, which only the owner can do.
+launch. Part C is the test on real phones, which only the owner can do. Part D is launch day, in order.
+
+The release is the website (`/eduventure/`, game at `/eduventure/play/`) and the APK download from GitHub Releases.
+There is no Google Play listing for now (owner's choice, 12 Dec 2026).
 
 ## A. Every release
 
@@ -23,19 +26,25 @@ over a few hours.
 
 ## B. Before the public launch
 
-| Item | Status (5 Dec 2026) |
+Owner items show ⏳ until the owner reports them done: the repository can't see the dashboards.
+
+| Item | Status (12 Dec 2026) |
 |---|---|
 | No unreviewed content served (draft switch off) | ✅ Done 5 Dec |
 | Test accounts marked, so real players can be counted | ✅ Done 5 Dec (decision #84) |
-| Player numbers in `/admin` | ✅ Done 5 Dec (decision #85) |
-| Privacy page matches what the game keeps | ✅ Updated 5 Dec; ⏳ a lawyer's check and a contact address (owner) |
+| Player numbers in `/admin` (with events, learning gains and frame rates) | ✅ Done 5 Dec and 9 Dec (decisions #85, #98) |
+| Privacy page matches what the game keeps | ✅ Updated 12 Dec (names the sign-in check); ⏳ a lawyer's check and a contact address (owner) |
 | Terms of use page | ✅ Done 5 Dec (decision #87); ⏳ a lawyer's check (owner) |
 | Friend messages really deleted after 30 days | ✅ Daily job since 5 Dec (decision #86) |
-| Security review | ✅ [SECURITY_REVIEW.md](SECURITY_REVIEW.md), `problems: 0` |
-| CAPTCHA on guest sign-up | ⏳ **At launch** (decision #88): turn on Turnstile and move the tests to a separate test project, together |
+| Security review | ✅ [SECURITY_REVIEW.md](SECURITY_REVIEW.md), `problems: 0` on 12 Dec |
+| Multiplayer room server deployed | ✅ Live on Cloudflare (owner deploys changes) |
+| CAPTCHA on sign-in | ✅ The app is ready (decision #99); ⏳ **at launch**: part D steps 1–5 |
+| Separate test project for the automated tests | ⏳ **At launch**, before the CAPTCHA (part D step 1) |
 | Custom SMTP for sign-up and reset emails | ⏳ Owner (Supabase → Authentication → Emails → SMTP) |
 | Backups checked and one restore tried | ⏳ Owner (Supabase → Database → Backups) |
 | Moderators named, with a response time for reports | ⏳ Owner |
+| Fractions Week (14–20 Dec) published | ⏳ Owner, by Monday 14 Dec (`/admin` → Events; it is a draft) |
+| Lost Treasure clues reviewed and published | ⏳ Owner, before 21 Dec. `lost_treasure_2026` itself stays a draft until then |
 | Real-phone test (part C) | ⏳ Owner |
 
 ## C. Real-phone test
@@ -69,3 +78,64 @@ each step, write ✅, ❌ or a short note. Anything ❌ becomes a bug to fix.
 **Afterwards**
 14. As admin, open `/admin`: the player numbers count your phones' accounts. A guest made on 5 Dec or later counts as
     a real player.
+
+**Added since Phase 1** (one phone is enough unless it says two)
+15. **Events:** open Events from Home (or the Journal). What's on now, coming up and past each show, or "No events
+    right now".
+16. **Festival** (only while one is on; check the dates in `/admin` → Events): Shop → Festival stall opens, and
+    Journal → Missions shows the festival missions.
+17. **Lost Treasure** (once published): Events → the expedition → Map. Follow a clue to its place and pick up the
+    fragment.
+18. **Party and team fight** (two phones): A invites B from Friends; B taps Accept. Both see Party (2). Start the team
+    boss fight: each phone has its own hearts, and a right answer on either hurts the boss.
+19. **Explorer's notebooks:** explore an island until "New notebook pages" shows; open the notebook and answer
+    questions to read on.
+20. **Class challenge** (a teacher account and a student account): on the Teacher page, set a class challenge. On the
+    student's phone, Events shows it with progress, and "Players who have helped" counts up.
+21. **Frame rates:** with a real account (made on or after 5 Dec, not by the tests), stay in the world for a minute on
+    each graphics level. The next day, `/admin` → Player numbers → Frame rates shows your phone's readings.
+22. **Phone sideways:** every screen you opened above fits with no page scrolling.
+
+## D. Launch day
+
+Do these in order. Steps 1–5 belong together (decision #88): the CAPTCHA would stop the automated tests, so they move
+first.
+
+1. **Test project.** Create a second Supabase project (free) and push the migrations to it:
+   `npx supabase link --project-ref <test-ref>`, then `npx supabase db push`, then link the live project again. Then
+   point the tests at it:
+   - **Server tests:** put the test project's `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in
+     `.env.test.local`. The server tests read that file after `.env.local`, so they move. Make the test admin account
+     there too.
+   - **Browser tests:** these start the dev server, which reads only `.env.local`, so they still reach the live
+     project. Ask Claude to switch them, which is a small change to `playwright.config.ts`.
+   - **The two-player test and `server/rooms/smoke.mjs`** sign in on the live project, so they fail once the CAPTCHA
+     is on. Run them before step 3, or point a test copy of the room server at the test project.
+
+   Run one server test and one browser test to see them pass on the test project.
+2. **Turnstile widget.** Cloudflare dashboard → Turnstile → Add widget:
+   - hostname `syedfaris04.github.io`;
+   - mode **Managed**.
+
+   This gives a **site key** (public) and a **secret key** (private). The APK opens the same site, so one widget
+   covers both.
+3. **Secret into Supabase.** On the live project: Authentication → Attack Protection → enable CAPTCHA protection,
+   provider **Turnstile**, and paste the **secret** key. From now on, sign-ins without a check fail.
+4. **Site key into the build.** GitHub → the repository → Settings → Secrets and variables → Actions → Variables →
+   `VITE_TURNSTILE_SITE_KEY` = the site key. Then re-run the latest Release workflow (or push), and wait for it to
+   finish. For local play against the live project, add the same line to `.env.local`.
+5. **Check it.**
+   - On the website in a private window: start as a guest, sign up, log in, and ask for a password reset.
+   - Do the same in the APK.
+   - Each works. If Cloudflare shows its box, it is centred and fits the phone sideways.
+   - If any of these fail, turn CAPTCHA protection off again in Supabase (step 3). Players can sign in at once
+     while you look.
+6. **Contact address.** Put the privacy-request address in `PRIVACY_CONTACT` (`src/features/privacy/privacyText.ts`)
+   and push it.
+7. **Emails.** Turn on custom SMTP (part B), then sign up with a fresh address to see the email arrive.
+8. **Share the links.** Website: https://syedfaris04.github.io/eduventure/. APK:
+   https://github.com/SyedFaris04/eduventure/releases/latest/download/eduventure.apk.
+9. **First days.** Each day, open `/admin`:
+   - Player numbers (real players, frame rates);
+   - the report queue;
+   - player feedback.
