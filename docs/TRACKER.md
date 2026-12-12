@@ -4,6 +4,59 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 12 Dec 2026: Phase 10 built (release preparation)
+
+**1. Current phase:** Phase 10 (public release preparation), on branch `phase10-release`. The owner chose "website
+plus APK, proceed": no Google Play for now. Design `docs/superpowers/specs/2026-12-12-release-prep-design.md`, plan
+`docs/superpowers/plans/2026-12-12-release-prep.md`.
+
+**2. Implemented this session** (decision #99):
+- **Sign-in protection ready to switch on:** a Cloudflare Turnstile check runs only when a sign-in needs a token, for
+  guest start, sign-up, log-in and the password reset email.
+  - It is invisible unless Cloudflare wants a click. Then the box shows centred, the page behind is blocked, and
+    Cancel ends the attempt.
+  - A script that hasn't loaded after 15 seconds ends the attempt.
+  - The APK keeps the check inside the app (`allowNavigation`).
+  - Off until the owner adds the site key: WORKING with Cloudflare's test keys. NEEDS VERIFICATION with the real keys
+    on launch day.
+- **Class challenges:** the helpers line reads "Players who have helped: N" in all 7 languages. It used to read "1
+  classmates have helped". WORKING.
+- **Privacy page** (12 Dec): names the sign-in check. WORKING.
+- **RELEASE_CHECKLIST:**
+  - part B: today's statuses;
+  - part C: real-phone steps for Phases 2–9;
+  - part D: the launch day in order, with the site key shipped and checked before the secret is switched on.
+- **Fixed after the whole-branch review:**
+  - the launch steps switched protection on before the site sent the check, which would have broken every sign-in;
+  - the advice to put the site key in `.env.local` would have broken local tests and sign-ins;
+  - the test-project step missed anonymous sign-ins, question publishing and the test accounts;
+  - the APK could have opened the check in Chrome;
+  - a check box left on screen let taps through to the page behind;
+  - a stalled script had no time limit.
+- **A flaky timing test** in the team fight (`coop.test.tsx`) now times from before the render.
+
+**3. Tested and passed** (see [TESTING_REPORT.md](TESTING_REPORT.md)):
+- unit 895 passed and 1 skipped, also with a site key set; build, and `pages ok`;
+- all 44 server test files (274 tests);
+- all 20 online browser test files (49 tests). `island` and `events` failed in the batch and passed on their own;
+  their two leftover test drafts were deleted;
+- two-player tests, 2 passed;
+- offline and website, 6 passed;
+- `problems: 0`;
+- every database check passes;
+- the Turnstile check in a real browser with Cloudflare's test keys, in English and Arabic, at 740 × 360.
+
+**4. Left for later** (noted by the review, not fixed):
+- if Cloudflare is down, or an old page sends no check, Supabase answers with an error shown as "Something went
+  wrong";
+- Cloudflare's box follows the browser's language, not the game's;
+- keyboard users may reach the box last (its frame may be out of reach for focus);
+- the Phase 8 leftovers: no reason shown for an archived class, and date filters on the counting.
+
+**5. The owner's next steps:**
+- publish Fractions Week by Monday 14 Dec, and the Lost Treasure clues before 21 Dec;
+- then launch day, RELEASE_CHECKLIST part D.
+
 ## Session 9 Dec 2026: Phase 9 built (the owner's numbers)
 
 **1. Current phase:** Phase 9 (analytics and optimisation), on branch `phase9-analytics`. Design
