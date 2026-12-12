@@ -2563,7 +2563,8 @@
       "helpers": "Joueurs qui ont aidé : {{n}}",
       "mine": "Tes bonnes réponses : {{n}} (3 pour partager la récompense)",
       "claimAfter": "Une récompense de classe par semaine : réclame celle-ci à partir du {{date}}",
-      "cappedOut": "Tu as déjà eu la récompense de classe de cette semaine."
+      "cappedOut": "Tu as déjà eu la récompense de classe de cette semaine.",
+      "leftClass": "Tu n'es plus dans cette classe (ou elle a été fermée), donc tu ne peux pas réclamer cette récompense."
     }
   },
   "expedition": {

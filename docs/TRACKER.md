@@ -4,6 +4,36 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 12 Dec 2026: Phase 8 leftovers fixed (class challenges)
+
+**1. What:** the two Phase 8 leftovers, on branch `cleanup-8` (the owner asked: "fix the Phase 8 leftovers too").
+Migration `20261212100000_class_challenge_leftovers.sql`, pushed to the live project.
+
+**2. Implemented** (decision #97, added 12 Dec):
+- **A reason on the card:** a finished class challenge the student can't claim, because the class was archived or
+  they left it, now says "You're no longer in this class (or it has closed), so this reward can't be claimed" (7
+  languages) while the claim window is open. WORKING.
+- **Cheaper counting:**
+  - a class challenge wakes the right-answer counting only for its own class's members (`events_on_for`);
+  - the counting looks only at events running now or previewed (`event_count`), through a new index on `ends_at`.
+
+  Before, every event ever made was searched, for every player, while any class had a challenge. WORKING; behaviour
+  otherwise unchanged.
+
+**3. Tested and passed** (see [TESTING_REPORT.md](TESTING_REPORT.md)):
+- unit 898 passed and 1 skipped; build and `pages ok`;
+- the 16 server test files touching events or answering;
+- the events, Lost Treasure and class challenge browser tests;
+- `problems: 0`;
+- every database check, with `class-ok` covering the two new cases.
+
+**4. Found on the way:** a test-only Lost Treasure left running by a browser test that failed earlier today made the
+expedition server test fail. I ended it, and the test then passed 12 of 12. Only test accounts could see it.
+
+**5. Still open from Phase 8** (not asked for): deleting a teacher's account in the Supabase dashboard fails once a
+student has claimed their challenge's reward (the app has no account deletion), and a harmless typing detail in the
+event goal type.
+
 ## Session 12 Dec 2026: the sign-in check's small issues fixed
 
 **1. What:** the three minor issues the Phase 10 review left for later, on branch `cleanup-10` (the owner asked: "fix

@@ -24,6 +24,8 @@ export type GameEvent = {
   claim_after?: string
   /** Finished, but this week's class reward is had and the claim window closes before the cap lifts. */
   capped_out?: boolean
+  /** A finished class challenge the player can't claim because the class was archived or they left it. */
+  left_class?: boolean
   festival_kind?: string
   name?: string
   description?: string

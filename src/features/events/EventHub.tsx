@@ -70,6 +70,7 @@ export function EventHub({ uid }: { uid?: string }) {
       )}
       {e.claim_after && !e.claimed && <p className="text-sm font-semibold text-wood-dark">{t('events.class.claimAfter', { date: dayLabel(e.claim_after, i18n.language) })}</p>}
       {e.capped_out && !e.claimed && <p className="text-sm font-semibold text-wood-dark">{t('events.class.cappedOut')}</p>}
+      {e.left_class && <p className="text-sm font-semibold text-wood-dark">{t('events.class.leftClass')}</p>}
       {e.claimed && <p className="font-display font-semibold text-grass-dark">{t('events.claimed')}</p>}
       {failed === e.id && <p role="alert" className="text-sm font-semibold text-danger">{t('events.claimFailed')}</p>}
     </>

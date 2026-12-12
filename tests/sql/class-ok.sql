@@ -57,6 +57,14 @@ begin
   if public.event_eligible(u2, (select e from public.events e where id = 'class_test_each')) then v_fails := v_fails || 'an archived class still counts'::text; end if;
   update public.classes set archived_at = null where id = v_class;
 
+  -- The counting wakes for a class challenge only in its own class, not for every player while any class has one.
+  if not public.events_on_for(u2) then v_fails := v_fails || 'a member''s answers don''t wake the counting'::text; end if;
+  if public.events_on_for(u4) <> (exists (select 1 from public.events e where e.kind = 'challenge' and public.event_status(e) = 'live')
+                                  or exists (select 1 from public.festival_previews p join public.events e on e.id = p.festival_id
+                                             where p.user_id = u4 and e.kind = 'challenge')) then
+    v_fails := v_fails || 'another class''s challenge wakes the counting for a non-member'::text;
+  end if;
+
   -- Counting: different right answers in the subject, each once; a repeat and a wrong one don't count.
   insert into public.question_attempts (user_id, question_id, correct, xp_awarded, gold_awarded)
     select u2, v_q[k], true, 0, 0 from generate_series(1, 5) k;
@@ -121,6 +129,14 @@ begin
   end;
   v_j := public.my_events('en');
   if exists (select 1 from jsonb_array_elements(v_j -> 'live') x where x ->> 'id' = 'class_test_each') then v_fails := v_fails || 'a student who left still sees the live challenge'::text; end if;
+  -- ...and a finished card says why it can't be claimed; a member's card doesn't.
+  v_j := public.event_for_player(u3, (select e from public.events e where id = 'class_test_each'), false);
+  if (v_j ->> 'complete')::boolean is not true or (v_j ->> 'left_class')::boolean is not true then
+    v_fails := v_fails || ('a student who left gets no reason: ' || v_j::text);
+  end if;
+  if (public.event_for_player(u2, (select e from public.events e where id = 'class_test_each'), false) ->> 'left_class')::boolean then
+    v_fails := v_fails || 'a member is told they left'::text;
+  end if;
   perform set_config('request.jwt.claims', json_build_object('sub', u2, 'role', 'authenticated')::text, true);
   v_j := public.my_events('en');
   if not exists (select 1 from jsonb_array_elements(v_j -> 'live') x where x ->> 'id' = 'class_test_each' and x ->> 'kind' = 'class') then

@@ -2563,7 +2563,8 @@
       "helpers": "Players who have helped: {{n}}",
       "mine": "Your right answers: {{n}} (3 to share the reward)",
       "claimAfter": "One class reward a week: claim this one from {{date}}",
-      "cappedOut": "You've had this week's class reward."
+      "cappedOut": "You've had this week's class reward.",
+      "leftClass": "You're no longer in this class (or it has closed), so this reward can't be claimed."
     }
   },
   "expedition": {

@@ -3,6 +3,15 @@
 Changes players, parents, teachers or the owner can notice, newest first. The full history of each session is in
 [TRACKER.md](TRACKER.md); the reasons are in [decisions.md](decisions.md).
 
+## 12 December 2026: class challenge fixes
+
+### Fixed
+- **Class challenges:** a student who finished a challenge but whose class was then closed, or who left the class,
+  used to see "Finished" with no Claim button and no reason. The card now says why the reward can't be claimed.
+- **Behind the scenes:** right answers no longer make the server look through every event ever made, and another
+  class's challenge no longer makes everyone's answers count for events. Nothing players see changes. This keeps
+  answering quick as more schools join.
+
 ## 12 December 2026: small fixes to the sign-in check
 
 ### Fixed
