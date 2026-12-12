@@ -2558,7 +2558,7 @@
     "class": {
       "title": "Class challenge · {{class}}",
       "classTotal": "Your class: {{n}} of {{target}}",
-      "helpers": "{{n}} classmates have helped",
+      "helpers": "Players who have helped: {{n}}",
       "mine": "Your right answers: {{n}} (3 to share the reward)",
       "claimAfter": "One class reward a week: claim this one from {{date}}",
       "cappedOut": "You've had this week's class reward."

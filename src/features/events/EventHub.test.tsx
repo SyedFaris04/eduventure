@@ -153,7 +153,7 @@ describe('EventHub', () => {
     show()
     const card = (await screen.findByRole('heading', { name: 'Class challenge · 5 Bestari' })).closest('article')!
     expect(within(card).getByText('Your class: 7 of 20')).toBeTruthy()
-    expect(within(card).getByText('4 classmates have helped')).toBeTruthy()
+    expect(within(card).getByText('Players who have helped: 4')).toBeTruthy()
     expect(within(card).getByText('Your right answers: 2 (3 to share the reward)')).toBeTruthy()
   })
 

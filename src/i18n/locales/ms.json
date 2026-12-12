@@ -2558,7 +2558,7 @@
     "class": {
       "title": "Cabaran kelas · {{class}}",
       "classTotal": "Kelas kamu: {{n}} daripada {{target}}",
-      "helpers": "{{n}} rakan sekelas telah membantu",
+      "helpers": "Pemain yang telah membantu: {{n}}",
       "mine": "Jawapan betul kamu: {{n}} (3 untuk berkongsi ganjaran)",
       "claimAfter": "Satu ganjaran kelas seminggu: tuntut yang ini mulai {{date}}",
       "cappedOut": "Kamu sudah mendapat ganjaran kelas minggu ini."

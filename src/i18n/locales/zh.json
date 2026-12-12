@@ -2558,7 +2558,7 @@
     "class": {
       "title": "班级挑战 · {{class}}",
       "classTotal": "你的班级：{{n}} / {{target}}",
-      "helpers": "已有{{n}}位同学出力",
+      "helpers": "已出力的玩家：{{n}}位",
       "mine": "你答对的题数：{{n}}（答对3题即可分享奖励）",
       "claimAfter": "每周只能领取一次班级奖励：这次可在{{date}}后领取",
       "cappedOut": "你已领取本周的班级奖励。"

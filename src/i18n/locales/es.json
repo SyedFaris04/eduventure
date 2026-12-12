@@ -2558,7 +2558,7 @@
     "class": {
       "title": "Reto de clase · {{class}}",
       "classTotal": "Tu clase: {{n}} de {{target}}",
-      "helpers": "{{n}} compañeros han ayudado",
+      "helpers": "Jugadores que han ayudado: {{n}}",
       "mine": "Tus respuestas correctas: {{n}} (3 para compartir el premio)",
       "claimAfter": "Un premio de clase por semana: reclama este a partir del {{date}}",
       "cappedOut": "Ya recibiste el premio de clase de esta semana."
