@@ -1,7 +1,6 @@
-import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { createClient } from '@supabase/supabase-js'
 import { glide, setCamera, walk } from './camera'
+import { approve, releaseChildren, signInAdmin } from './guardian'
 import { bank, enterWorldMs, newPlayerMs, T, type Opt } from './ms'
 import { battle, world } from './play'
 import { record, shot } from './recorder'
@@ -19,39 +18,8 @@ import { record, shot } from './recorder'
 
 const NAMES = ['Aina', 'Hafiz', 'Mei Ling', 'Arjun']
 
-const env: Record<string, string> = {}
-for (const f of ['.env.local', '.env.test.local']) {
-  for (const line of readFileSync(f, 'utf8').split(/\r?\n/)) {
-    const m = /^([A-Z_]+)=(.*)$/.exec(line.trim())
-    if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '')
-  }
-}
-const client = (token?: string) =>
-  createClient(env.VITE_SUPABASE_URL, env.VITE_SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    ...(token ? { global: { headers: { Authorization: `Bearer ${token}` } } } : {}),
-  })
-const admin = client()
-const children: string[] = []
-test.beforeAll(async () => {
-  const { error } = await admin.auth.signInWithPassword({ email: env.TEST_ADMIN_EMAIL, password: env.TEST_ADMIN_PASSWORD })
-  if (error) throw error
-})
-test.afterAll(async () => {
-  for (const id of children) await admin.rpc('remove_child', { p_child: id })
-})
-async function approve(page: Page) {
-  const { token, uid } = await page.evaluate(() => {
-    const k = Object.keys(localStorage).find((x) => x.startsWith('sb-') && x.endsWith('-auth-token'))!
-    const s = JSON.parse(localStorage.getItem(k)!) as { access_token: string; user: { id: string } }
-    return { token: s.access_token, uid: s.user.id }
-  })
-  const { data, error } = await client(token).rpc('request_guardian_code')
-  if (error) throw error
-  const ok = await admin.rpc('approve_child', { p_code: (data as { code: string }).code, p_confirm: true })
-  if (ok.error) throw ok.error
-  children.push(uid)
-}
+test.beforeAll(signInAdmin)
+test.afterAll(releaseChildren)
 
 /** Answers the duel's question (a choice or true/false, as duels ask), rightly or wrongly, from the question files. */
 async function duelAnswer(p: Page, right: boolean) {

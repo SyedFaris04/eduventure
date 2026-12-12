@@ -5,6 +5,7 @@ import { COMMUNITY_FRAMES, CommunityVideo, LEARNING_FRAMES, LearningVideo, RPG_F
 import { FPS, H, W } from './styles/theme'
 import { T1_FRAMES, T2_FRAMES, T3_FRAMES, T4_FRAMES, T1Reveal, T2Learning, T3Friends, T4Start } from './compositions/TikTokSeries'
 import { T11_FRAMES, T12_FRAMES, T13_FRAMES, T14_FRAMES, T15_FRAMES, T16_FRAMES, T17_FRAMES, T18_FRAMES, T19_FRAMES, T20_FRAMES, T11Quest, T12Together, T13Duel, T14Identity, T15Rewards, T16Horizon, T17Classroom, T18Daily, T19Community, T20Flagship } from './compositions/TikTokSeries3'
+import { T21_FRAMES, T22_FRAMES, T23_FRAMES, T24_FRAMES, T25_FRAMES, T26_FRAMES, T27_FRAMES, T28_FRAMES, T29_FRAMES, T30_FRAMES, T21Discover, T2230Seconds, T23Challenge, T24Day, T25MoreThan, T26Idea, T27TwoWays, T28Myth, T29FirstMinutes, T30Official } from './compositions/TikTokSeries4'
 import { T5_FRAMES, T6_FRAMES, T7_FRAMES, T8_FRAMES, T9_FRAMES, T10_FRAMES, T5World, T6Island, T7Anywhere, T8Subjects, T9Progress, T10Behind } from './compositions/TikTokSeries2'
 
 // Wait for the game's fonts (Fredoka, Nunito) before any frame is captured.
@@ -51,6 +52,16 @@ export function Root() {
       <Composition id="T18-Daily" component={T18Daily} durationInFrames={T18_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T19-Community" component={T19Community} durationInFrames={T19_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T20-Flagship" component={T20Flagship} durationInFrames={T20_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T21-Discover" component={T21Discover} durationInFrames={T21_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T22-30Seconds" component={T2230Seconds} durationInFrames={T22_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T23-Challenge" component={T23Challenge} durationInFrames={T23_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T24-Day" component={T24Day} durationInFrames={T24_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T25-MoreThan" component={T25MoreThan} durationInFrames={T25_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T26-Idea" component={T26Idea} durationInFrames={T26_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T27-TwoWays" component={T27TwoWays} durationInFrames={T27_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T28-Myth" component={T28Myth} durationInFrames={T28_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T29-FirstMinutes" component={T29FirstMinutes} durationInFrames={T29_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T30-Official" component={T30Official} durationInFrames={T30_FRAMES} {...common} defaultProps={BM} />
     </>
   )
 }
