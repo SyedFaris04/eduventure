@@ -4,6 +4,36 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 12 Dec 2026: six more Malay TikTok videos (5–10)
+
+**1. What:** the owner's second video brief ("Videos 5–10 … make all of this in malay"): six 9:16 videos in
+Malaysian Malay with music and short captions, built from real gameplay, on branch `tiktok-videos-2`. All in
+`marketing/eduventure-campaign/`; no game code changed.
+
+**2. Made:**
+- **The videos:** 5 a living world (weather, festivals), 6 building your island (gather, craft, build, upgrade),
+  7 play anywhere (computer, phone joystick, tap to move), 8 every subject (Malay, General Knowledge, Maths, Science,
+  English, Japanese, Mandarin, Arabic, Python), 9 beginner to legend (first quest, Leaf Crown, level-up,
+  achievements), 10 behind the world (21 Nov vs 12 Dec, then the feedback form). Exports in
+  `marketing/eduventure-campaign/exports/tiktok/eduventure-tiktok-5…10-*.mp4` (not in git). WORKING.
+- **Real footage only:** new recording scripts `source/recording/tt-v5…tt-v10-*.capture.ts` (shared helpers in
+  `play.ts`), recorded in Malay against the live project. The feedback form is filled in on camera but never sent.
+  Recording helpers now cope with monsters that wander off before a battle starts and can re-take single shots
+  (`TT_ONLY`).
+- **Docs:** storyboard, claim sources and shot timings (`storyboards/tiktok-series-2.md`), posting guide for days
+  9–19 (`captions/tiktok-series-2.md`), production report section 9.
+
+**3. Tested and passed:** each video renders at 1080 × 1920, 30 fps, H.264/AAC, 26–34 s (inside each video's
+brief), true peak ≤ −1.5 dBTP, no black frames (`render-all.mjs` checks); quarter-size previews checked second by
+second for overlaps; campaign type-check passes.
+
+**4. Not done:** nobody has listened to the videos or read the Malay as a native speaker. No voice-over (offered as a
+later addition).
+
+**5. Game bugs seen in the footage (not fixed):** the battle card's subject chip shows `malay_language` instead of
+"Bahasa Melayu" (the `battle.subject` names cover four subjects); the generic window's close button has the
+untranslated label "Close".
+
 ## Session 12 Dec 2026: four Malay TikTok videos
 
 **1. What:** the owner's TikTok brief ("make video for me to make people play my games and i want to post it on

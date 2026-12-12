@@ -91,7 +91,7 @@ export function VoiceLines({ lines }: { lines: VoiceLine[] }) {
 }
 
 /** The closing card: logo, tagline, call to action, the real website and its QR code, and any handles that are set. */
-export function EndCard({ props, lines, badge }: { props: CampaignProps; lines: [string, string]; badge: string }) {
+export function EndCard({ props, lines, badge, aiVoice = true }: { props: CampaignProps; lines: [string, string]; badge: string; aiVoice?: boolean }) {
   const frame = useCurrentFrame()
   const { fps } = useVideoConfig()
   const logo = spring({ frame: frame - 2, fps, config: { damping: 10, stiffness: 120 } })
@@ -135,7 +135,7 @@ export function EndCard({ props, lines, badge }: { props: CampaignProps; lines: 
       <div style={{ position: 'absolute', left: 0, width: W, top: 1350, textAlign: 'center', fontFamily: DISPLAY, fontWeight: 700, fontSize: 50, color: C.cream, WebkitTextStroke: `10px ${C.ink}`, paintOrder: 'stroke fill', opacity: qr }}>
         {props.website}
       </div>
-      {props.lang === 'ms' ? (
+      {props.lang === 'ms' && aiVoice ? (
         <div style={{ position: 'absolute', left: 0, width: W, top: 1488, textAlign: 'center', fontFamily: BODY, fontWeight: 700, fontSize: 24, color: C.cream, opacity: 0.85 * qr, textShadow: '0 2px 6px rgba(0,0,0,0.6)' }}>
           Suara latar dijana AI (Microsoft Azure)
         </div>

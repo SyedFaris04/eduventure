@@ -1,6 +1,6 @@
 // Renders the campaign videos with Remotion, copies each to every platform folder, then checks them with the FFmpeg
 // and FFprobe that ship with Remotion: size, frame rate, codecs, duration, true peak (clipping) and black frames.
-// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 T2 T3 T4 ...] [--check]   (none: all; --check: only check existing exports)
+// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 … T10 ...] [--check]   (none: all; --check: only check existing exports)
 import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -24,6 +24,13 @@ const VIDEOS = {
   T2: { id: 'T2-Learning', file: 'eduventure-tiktok-2-belajar-jadi-pengembaraan', seconds: [25, 30] },
   T3: { id: 'T3-Friends', file: 'eduventure-tiktok-3-main-bersama-kawan', seconds: [25, 30] },
   T4: { id: 'T4-Start', file: 'eduventure-tiktok-4-mulakan-sekarang', seconds: [25, 30] },
+  // Videos 5–10 (the second brief), Malay text and music; lengths from that brief
+  T5: { id: 'T5-World', file: 'eduventure-tiktok-5-dunia-yang-hidup', seconds: [20, 30] },
+  T6: { id: 'T6-Island', file: 'eduventure-tiktok-6-bina-pulau-anda', seconds: [25, 35] },
+  T7: { id: 'T7-Anywhere', file: 'eduventure-tiktok-7-main-di-mana-mana', seconds: [20, 30] },
+  T8: { id: 'T8-Subjects', file: 'eduventure-tiktok-8-setiap-subjek', seconds: [25, 35] },
+  T9: { id: 'T9-Progress', file: 'eduventure-tiktok-9-pemula-ke-legenda', seconds: [25, 35] },
+  T10: { id: 'T10-Behind', file: 'eduventure-tiktok-10-di-sebalik-eduventure', seconds: [30, 40] },
 }
 const PLATFORMS = ['tiktok', 'instagram', 'youtube-shorts', 'threads']
 const args = process.argv.slice(2)

@@ -10,6 +10,9 @@ export const RECORDINGS = fileURLToPath(new URL('../../assets/recordings/', impo
 mkdirSync(RECORDINGS, { recursive: true })
 
 export async function record(page: Page, name: string, fn: () => Promise<unknown>) {
+  // TT_ONLY=a,b re-takes just those shots: the others still play (to reach the same game state) but aren't filmed.
+  const only = process.env.TT_ONLY?.split(',')
+  if (only && !only.includes(name)) return void (await fn())
   const out = `${RECORDINGS}${name}.mp4`
   const ff = spawn(FFMPEG, [
     '-y', '-hide_banner', '-loglevel', 'error',

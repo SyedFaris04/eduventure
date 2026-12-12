@@ -48,7 +48,10 @@ type Game = { __game: { getState: () => { prompt: { kind: string; id?: string } 
 export async function tapGrid(page: Page, target: { x: number; y: number }) {
   const { pt, w, h } = await page.evaluate((p) => ({ pt: (window as unknown as World).__world.screenOf(p), w: innerWidth, h: innerHeight }), target)
   // Keep taps below the hero card and the minimap (both sit at the top in portrait) and above the bottom controls.
-  const boxes = await Promise.all([page.getByRole('region', { name: 'Your hero' }), page.getByRole('button', { name: 'Enlarge map' })].map((l) => l.boundingBox().catch(() => null)))
+  // English or Malay names (the TikTok recordings play in Malay); a short wait, as a missing one just isn't there.
+  const boxes = await Promise.all(
+    [page.getByRole('region', { name: /^(Your hero|Wira anda)$/ }), page.getByRole('button', { name: /^(Enlarge map|Besarkan peta)$/ })].map((l) => l.first().boundingBox({ timeout: 1000 }).catch(() => null)),
+  )
   const top = Math.max(160, ...boxes.map((b) => (b ? b.y + b.height + 24 : 0)))
   const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v))
   await page.mouse.click(clamp(pt.x, 70, w - 70), clamp(pt.y, top, h - 260))
