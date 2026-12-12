@@ -4,6 +4,28 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 12 Dec 2026: Malay voice-over for TikTok videos 5–10
+
+**1. What:** the owner asked "add the malay voice-over too" for videos 5–10, on branch `tiktok-voice-2`. All in
+`marketing/eduventure-campaign/`; no game code changed.
+
+**2. Made:**
+- **Voice-over:** 47 Malay lines in `source/voiceover/tt2.json`, read by the same Malaysian neural voice as videos
+  1–4 (Osman, through `tts.mjs --edge`), files in `assets/audio/vo/tt2/`. Each line is burnt in as a subtitle, and
+  the music dips under it. The end cards now carry "Suara latar dijana AI". WORKING (rendered and measured).
+- **Layout:** the small labels moved up to sit above the subtitles. Three labels the voice now says at the same
+  moment were dropped (CERAH → HUJAN, MISI PERTAMA, GANJARAN). Video 9's quest clip was raised so the subtitle
+  clears Tok Rowan's dialog, and its "Setiap cabaran…" line moved onto the win cutscene so no answer is covered.
+- **Docs:** the posting guide now asks for each platform's AI label (TikTok, Instagram, YouTube); storyboard and
+  production report section 9 updated.
+
+**3. Tested and passed:** all six re-rendered: 1080 × 1920, 30 fps, H.264/AAC, 26–34 s, true peak ≤ −1.5 dBTP,
+loudness −17 to −18 LUFS, no black frames (`render-all.mjs`). Half-size previews were checked at every voice line,
+and the voice was measured in the final mix. Campaign type-check, `npm run build` and `npm test` pass.
+
+**4. Not done:** nobody has listened to it or checked the Malay as a native speaker. The voice comes from Edge's
+free read-aloud service, as in videos 1–4; with an Azure key it can be regenerated through the paid service.
+
 ## Session 12 Dec 2026: six more Malay TikTok videos (5–10)
 
 **1. What:** the owner's second video brief ("Videos 5–10 … make all of this in malay"): six 9:16 videos in

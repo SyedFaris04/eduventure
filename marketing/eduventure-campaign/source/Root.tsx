@@ -32,7 +32,7 @@ export function Root() {
       <Composition id="T2-Learning" component={T2Learning} durationInFrames={T2_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T3-Friends" component={T3Friends} durationInFrames={T3_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T4-Start" component={T4Start} durationInFrames={T4_FRAMES} {...common} defaultProps={BM} />
-      {/* TikTok videos 5–10 (Dec 2026): Malay on-screen text and music, no voice-over; days 9 to 19. */}
+      {/* TikTok videos 5–10 (Dec 2026): Malay voice-over, subtitles, on-screen text and music; days 9 to 19. */}
       <Composition id="T5-World" component={T5World} durationInFrames={T5_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T6-Island" component={T6Island} durationInFrames={T6_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T7-Anywhere" component={T7Anywhere} durationInFrames={T7_FRAMES} {...common} defaultProps={BM} />

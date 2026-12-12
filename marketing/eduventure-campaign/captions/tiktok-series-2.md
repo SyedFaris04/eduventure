@@ -1,7 +1,8 @@
 # TikTok series 2: posting guide for videos 5–10 (December 2026)
 
 Six more videos, continuing one every other day after video 4. Each file works on TikTok, Instagram Reels and YouTube
-Shorts. These have music and Malay on-screen text, with no voice-over.
+Shorts. Like videos 1–4, each has a Malay voice-over (the same Microsoft neural voice, Osman), burnt-in Malay
+subtitles of what it says, music and Malay on-screen text.
 
 | Day | File (in `exports/tiktok/`) | Job |
 |---|---|---|
@@ -13,10 +14,14 @@ Shorts. These have music and Malay on-screen text, with no voice-over.
 | 19 | `eduventure-tiktok-10-di-sebalik-eduventure.mp4` | Behind the game, and a call for feedback |
 
 ## Before you post (each video)
-1. **Watch it once with sound on.** The levels were measured, not listened to.
-2. **Have a native Malay speaker read the on-screen text and these captions.** They haven't been reviewed by a person.
-3. **No AI label is needed for these six**: there is no AI voice, picture or video in them. The music is the same
-   licensed tracks as videos 1–4 (see `documentation/asset-credits.md`).
+1. **Watch it once with sound on.** The levels were measured, not listened to, so check the voice is clear over the
+   music and that the Malay sounds natural.
+2. **Have a native Malay speaker check the voice-over, the on-screen text and these captions.** None of it has been
+   reviewed by a person.
+3. **Turn on TikTok's "AI-generated content" label.** The voice-over is a Microsoft neural voice, not a person; the
+   end card also says "Suara latar dijana AI". (Instagram: "AI info" label; YouTube: "Altered or synthetic content".)
+   Everything else is real: the gameplay is recorded from the game, and the music is the same licensed tracks as
+   videos 1–4 (see `documentation/asset-credits.md`).
 4. **Website in your bio and a pinned comment**, as for videos 1–4; every end card shows the address and a QR code.
 5. **Check the website and the APK link still open** (both did on 12 Dec 2026).
 

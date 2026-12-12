@@ -1,21 +1,22 @@
 import type { ReactNode } from 'react'
 import { AbsoluteFill, Sequence } from 'remotion'
 import { Caption } from '../components/Caption'
-import { EndCard, Music, Sfx, type CampaignProps } from '../components/EndCard'
-import { LogoReveal, TopShade } from '../components/TikTok'
+import { EndCard, Music, Sfx, VoiceCtx, VoiceLines, type CampaignProps, type VoiceLine } from '../components/EndCard'
+import { LogoReveal, Subtitles, TopShade } from '../components/TikTok'
 import { BeforeAfter, MagicLibrary, MonitorFrame } from '../components/TikTok2'
 import { CARD, Chip, Clip, CoinBurst, Flash, PhoneFrame, Sparkles, Tag } from '../components/Visuals'
 import { C } from '../styles/theme'
 import { TT, TT2 } from '../tiktok/copy'
+import VO from '../voiceover/tt2.json'
 
-// TikTok videos 5–10 (Dec 2026, storyboards/tiktok-series-2.md): six Malay videos with music and on-screen text, no
-// voice-over. Every gameplay shot is a real recording (assets/recordings/tt-*, and the 21 Nov 2026 game-*/lab-*
+// TikTok videos 5–10 (Dec 2026, storyboards/tiktok-series-2.md): six Malay videos with music, on-screen text and a
+// Malay voice-over (source/voiceover/tt2.json) that doubles as the subtitles. Every gameplay shot is a real recording (assets/recordings/tt-*, and the 21 Nov 2026 game-*/lab-*
 // clips for the "before" in video 10); the only drawn-in pictures are the logo, labels, sparkles and video 8's
 // floating books.
 
 const HEAD_Y = 400
 const TAG_ROOM = 55
-const CHIP_Y = 1380 // labels sit low, above TikTok's caption area
+const CHIP_Y = 1265 // labels sit low, just above the subtitles (which sit above TikTok's caption area)
 type ClipProps = { src: string; from?: number; rate?: number; zoom?: [number, number]; focus?: [number, number]; whip?: boolean; lift?: number; card?: { scale: number; y: number } }
 
 function Cuts({ at, cuts }: { at: number; cuts: [number, ClipProps][] }) {
@@ -59,12 +60,19 @@ function Labels({ items, y = CHIP_Y }: { items: [number, number, string][]; y?: 
   )
 }
 
-function Frame({ music, from = 0, total, children }: { music: string; from?: number; total: number; children: ReactNode }) {
+/** The voice lines, their subtitles (hidden from `subsUntil`, the end card) and the music, which dips under the voice. */
+function Frame({ vo, music, from = 0, total, subsUntil, children }: { vo: VoiceLine[]; music: string; from?: number; total: number; subsUntil: number; children: ReactNode }) {
   return (
-    <AbsoluteFill style={{ backgroundColor: C.ink }}>
-      {children}
-      <Music src={music} from={from} total={total} volume={0.7} />
-    </AbsoluteFill>
+    <VoiceCtx.Provider value={vo}>
+      <AbsoluteFill style={{ backgroundColor: C.ink }}>
+        {children}
+        <Sequence durationInFrames={subsUntil}>
+          <Subtitles />
+        </Sequence>
+        <Music src={music} from={from} total={total} volume={0.6} lines={vo} />
+        <VoiceLines lines={vo} />
+      </AbsoluteFill>
+    </VoiceCtx.Provider>
   )
 }
 
@@ -72,7 +80,7 @@ function End({ at, props, lines }: { at: number; props: CampaignProps; lines: [s
   return (
     <Sequence from={at}>
       <Flash />
-      <EndCard props={props} lines={lines} badge={TT.badge} aiVoice={false} />
+      <EndCard props={props} lines={lines} badge={TT.badge} />
     </Sequence>
   )
 }
@@ -82,12 +90,11 @@ export const T5_FRAMES = 870
 export function T5World(props: CampaignProps) {
   const t = TT2.t5
   return (
-    <Frame music="fairy-adventure.ogg" from={40} total={T5_FRAMES}>
+    <Frame vo={VO.T5 as VoiceLine[]} music="fairy-adventure.ogg" from={40} total={T5_FRAMES} subsUntil={750}>
       <Cuts at={0} cuts={[[120, { src: 'tt-v5-aerial', from: 0.3, whip: false, zoom: [1, 1.05] }]]} />
       <Head from={0} len={120} text={t.hook} size={100} delay={10} />
       <Cuts at={120} cuts={[[180, { src: 'tt-v5-rain', from: 5, rate: 1.15 }]]} />
       <Head from={120} len={180} text={t.discover} tag={t.tagWeather} size={88} />
-      <Labels items={[[130, 170, t.sunToRain]]} />
       <Cuts
         at={300}
         cuts={[
@@ -140,7 +147,7 @@ export function T6Island(props: CampaignProps) {
   const t = TT2.t6
   const TOP = 300 // step labels sit over the HUD (where the top tag would go), clear of the bench window and the build panel
   return (
-    <Frame music="apple-cider.mp3" from={20} total={T6_FRAMES}>
+    <Frame vo={VO.T6 as VoiceLine[]} music="apple-cider.mp3" from={20} total={T6_FRAMES} subsUntil={840}>
       <Cuts at={0} cuts={[[90, { src: 'tt-v6-tour', from: 3.5, whip: false }]]} />
       <Head from={0} len={90} text={t.hook} size={98} delay={8} />
       <Cuts
@@ -182,7 +189,7 @@ export const T7_FRAMES = 780
 export function T7Anywhere(props: CampaignProps) {
   const t = TT2.t7
   return (
-    <Frame music="plains-stage.ogg" from={30} total={T7_FRAMES}>
+    <Frame vo={VO.T7 as VoiceLine[]} music="plains-stage.ogg" from={30} total={T7_FRAMES} subsUntil={660}>
       <Cuts at={0} cuts={[[90, { src: 'tt-lab-dropin', from: 1, whip: false }]]} />
       <Head from={0} len={90} text={t.hook} size={110} delay={8} />
       <Sequence from={90} durationInFrames={90}>
@@ -192,15 +199,15 @@ export function T7Anywhere(props: CampaignProps) {
         <MonitorFrame src="tt-v7-desktop-battle" from={2.5} rate={1.3} />
       </Sequence>
       <Head from={90} len={180} text={t.ways} size={96} />
-      <Labels items={[[90, 180, t.desktop]]} y={1420} />
+      <Labels items={[[90, 180, t.desktop]]} />
       <Sequence from={270} durationInFrames={165}>
         <PhoneFrame src="tt-v7-joystick" from={0.4} />
       </Sequence>
-      <Labels items={[[270, 165, t.stick]]} y={1420} />
+      <Labels items={[[270, 165, t.stick]]} />
       <Sequence from={435} durationInFrames={165}>
         <PhoneFrame src="tt-v7-tap" from={0.4} />
       </Sequence>
-      <Labels items={[[435, 165, t.tap]]} y={1420} />
+      <Labels items={[[435, 165, t.tap]]} />
       <Sequence from={270} durationInFrames={330}>
         <Tag text={TT.tagPhone} at="top" />
       </Sequence>
@@ -239,7 +246,7 @@ export function T8Subjects(props: CampaignProps) {
   const S = TT2.subjectLabels
   const LESSON = -700 // lessons fill the top third of the screen: lowered under the headline
   return (
-    <Frame music="fairy-adventure.ogg" from={80} total={T8_FRAMES}>
+    <Frame vo={VO.T8 as VoiceLine[]} music="fairy-adventure.ogg" from={80} total={T8_FRAMES} subsUntil={810}>
       <Sequence durationInFrames={120}>
         <MagicLibrary src="tt-library" from={1} />
       </Sequence>
@@ -298,13 +305,13 @@ export const T9_FRAMES = 870
 export function T9Progress(props: CampaignProps) {
   const t = TT2.t9
   return (
-    <Frame music="town-theme.mp3" from={15} total={T9_FRAMES}>
+    <Frame vo={VO.T9 as VoiceLine[]} music="town-theme.mp3" from={15} total={T9_FRAMES} subsUntil={750}>
       <Cuts at={0} cuts={[[90, { src: 'tt-creator', from: 1.5, rate: 1.3, whip: false }]]} />
       <Head from={0} len={90} text={t.hook} size={92} delay={8} />
       <Cuts
         at={90}
         cuts={[
-          [90, { src: 'tt-v9-quest', from: 1.2, lift: 380 }],
+          [90, { src: 'tt-v9-quest', from: 1.2, lift: 630 }], // Tok Rowan's dialog kept above the subtitles
           [60, { src: 'tt-v9-battle-1', from: 2, lift: -250 }], // the battle card grows upward: its question kept below the headline
           [45, { src: 'tt-v9-battle-1', from: 15.3, lift: -300 }], // the win cutscene, its "Menang!" below the headline
           [75, { src: 'tt-v9-report', from: 6, lift: 100 }], // "Misi selesai!": +30 XP, +20 gold, the Leaf Crown, "Naik tahap!"
@@ -317,9 +324,8 @@ export function T9Progress(props: CampaignProps) {
       <Sequence from={285} durationInFrames={330}>
         <Tag text={TT.tagReal} at="top" />
       </Sequence>
-      {/* Labels dodge the panels: above Tok Rowan's dialog, below the reward window. */}
-      <Labels y={1070} items={[[90, 90, t.steps[0]]]} />
-      <Labels items={[[240, 45, t.steps[1]], [285, 75, t.steps[2]], [360, 75, t.steps[3]], [525, 90, t.steps[4]]]} />
+      {/* The quest and the reward have no label: the voice says them. */}
+      <Labels items={[[240, 45, t.steps[0]], [360, 75, t.steps[1]], [525, 90, t.steps[2]]]} />
       <Sequence from={360} durationInFrames={75}>
         <Sparkles count={40} seed="lvl9" color="#fff3a0" />
       </Sequence>
@@ -348,7 +354,7 @@ export const T10_FRAMES = 1020
 export function T10Behind(props: CampaignProps) {
   const t = TT2.t10
   return (
-    <Frame music="town-theme.mp3" from={60} total={T10_FRAMES}>
+    <Frame vo={VO.T10 as VoiceLine[]} music="town-theme.mp3" from={60} total={T10_FRAMES} subsUntil={900}>
       <Cuts at={0} cuts={[[120, { src: 'lab-kampung', from: 0.5, whip: false, zoom: [1, 1.06] }]]} />
       <Head from={0} len={120} text={t.idea} size={92} delay={8} />
       <Labels items={[[20, 100, t.started]]} />
