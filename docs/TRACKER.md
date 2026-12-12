@@ -4,6 +4,34 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 13 Dec 2026: TikTok videos 21–30 (Malay, voice-over, one hero)
+
+**1. What:** the owner's fourth video brief ("Video prompts 21–30": ten 9:16 videos, 25–40 s, one character whose
+look never changes, nothing invented), in Malay with a Malay voice-over as asked, on branch `tiktok-series-4`. All
+in `marketing/eduventure-campaign/`; no game code changed.
+
+**2. Made:**
+- **Footage:** `source/recording/tt-v21-hero.capture.ts` follows one new test player, Sofea, from the loading screen,
+  sign-up and creator to Tok Rowan's first quest, then an ordinary session (two battles, the boat to her island, the
+  lumber camp's wood, her friend Danial waving), the camera pulling away, and the same hero on a computer and in a
+  phone-sized window. WORKING (one run, 31.8 min, passed). Filming helpers moved out of older scripts into
+  `guardian.ts`, `island.ts` and `touch.ts`.
+- **Videos:** `source/compositions/TikTokSeries4.tsx` (`T21-Discover` … `T30-Official`), new effects in
+  `source/components/TikTok4.tsx`, words in `TT4`, voice in `source/voiceover/tt4.json` and `assets/audio/vo/tt4/`.
+  WORKING (rendered and measured).
+- **Docs:** `storyboards/tiktok-series-4.md` (claims, footage honesty, timings), `captions/tiktok-series-4.md` (days
+  41–59, AI labels), production report section 11.
+
+**3. Tested and passed:** all ten rendered by `render-all.mjs`: 1080 × 1920, 30 fps, H.264/AAC, 30–40 s (video 22
+30.02 s, video 30 40.00 s), true peak ≤ −0.8 dBTP, loudness −17.1 to −19.1 LUFS, no black frames. Half-size previews
+checked at every voice line; the problems found were fixed and re-checked. Voice 3.0–12.6 dB above the gaps in the
+speech band. Campaign type-check, `npm run build` and `npm test` pass.
+
+**4. Not done / found:** nobody has listened to it or checked the Malay as a native speaker. Video 23's question
+(`lsec-sci-015`) is still "in review" (served because draft questions are on); approving it in `/admin` before
+posting is advised. The phone shots are a phone-sized browser window, not a physical phone. The name-tag tap bug from
+the last session is still open. Test accounts Sofea and Danial stay (guardian link removed).
+
 ## Session 12–13 Dec 2026: TikTok videos 11–20 (Malay, voice-over)
 
 **1. What:** the owner's third video brief (ten "professional gaming advertisement" videos, 25–40 s, real gameplay,
