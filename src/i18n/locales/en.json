@@ -159,6 +159,7 @@
     "checkEmailGuardian": "We sent a link to {{email}}. A parent or guardian needs to open it to confirm the account.",
     "under13Notice": "Players under 13 need a parent or guardian. Please ask them to enter their own email below and tick the box.",
     "guardianConsent": "I am this player's parent or guardian, and I agree to them using Eduventure.",
+    "captchaTitle": "Quick check that you're a person",
     "captchaCancel": "Cancel",
     "errors": {
       "invalid": "That email and password don't match.",

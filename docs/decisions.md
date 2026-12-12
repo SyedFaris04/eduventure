@@ -962,6 +962,10 @@ After the website redesign (decision #80), the owner chose the brand for the app
   in Supabase.
 - **While Cloudflare asks for a click:** the page behind is blocked, because a tap there could start a second sign-in
   under the first. A Cancel button ends the attempt. A script that hasn't loaded after 15 seconds ends it too.
+  For keyboards and screen readers, the page behind goes inert and focus moves to the box, labelled "Quick check that
+  you're a person". The next Tab reaches Cloudflare's checkbox. The box speaks the game's language, not the browser's.
+  A check Supabase can't complete (no token, or Cloudflare unreachable, which come back as a server error) shows the
+  check message too. (12 Dec, `cleanup-10`)
 - **The APK:** `server.allowNavigation` lists `challenges.cloudflare.com`. Capacitor sends any other host to the
   external browser, and an installed APK can't be fixed after launch.
 - **Not a widget on each form:** that would change four screens, add a 65 px box to tight phone layouts, and need a

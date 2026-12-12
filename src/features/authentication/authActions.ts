@@ -33,6 +33,8 @@ export function mapAuthError(e: unknown): AuthMessageError {
     if (e.status === 429) return new AuthMessageError('auth.errors.rateLimit')
     if (e.name === 'AuthRetryableFetchError' || e.status === 0) return new AuthMessageError('welcome.offline')
     if (/anonymous sign-ins are disabled/i.test(e.message)) return new AuthMessageError('auth.errors.anonDisabled')
+    // No token (a page from before the CAPTCHA) or Cloudflare unreachable: a 500, not captcha_failed.
+    if (/captcha/i.test(e.message)) return new AuthMessageError('auth.errors.captcha')
   }
   return new AuthMessageError('auth.errors.generic')
 }
