@@ -26,6 +26,7 @@ import { clearProps, preloadProps, Props } from './Props'
 import { WeatherFx } from './WeatherFx'
 import { ProductionBuildings, type PlotLook } from './ProductionBuildings'
 import { qualityLevel, sampleAutoQuality, useQuality } from './qualityStore'
+import { sampleFrameRate } from './frameRate'
 import { Water } from './Water'
 import { Decor } from './Decor'
 import { FestivalDecor } from './FestivalDecor'
@@ -302,6 +303,8 @@ function Game({ sim, reduced }: { sim: WorldSim; reduced: boolean }) {
 
     // Auto: down a level when frames stay slow, up to High once on a smooth laptop (qualityStore.ts).
     sampleAutoQuality(delta * 1000)
+    // One frame-rate reading per graphics level a visit, for the owner's numbers (frameRate.ts, decision #98).
+    sampleFrameRate(delta * 1000, qualityLevel(useQuality.getState()))
   })
 
   // A laptop pointer shows where the item would go (only while building, and only when the tile changes).

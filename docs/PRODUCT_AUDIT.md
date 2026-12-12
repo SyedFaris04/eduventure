@@ -499,6 +499,8 @@ How these rank is in [FEATURE_PRIORITY_MATRIX.md](FEATURE_PRIORITY_MATRIX.md), a
 - **Success:** teachers use the grid; quests are set on weak topics.
 
 ### A1. First-party, privacy-safe analytics
+**Built:** the minimal version 5 Dec 2026 (decision #85); event participation, learning gains and frame rates
+9 Dec 2026 (decision #98).
 - **What:**
   - count events in our own database (first battle, first quest, day 1 and day 7 return, questions per session,
     mastery gains, event and co-op participation), with no third-party SDK;

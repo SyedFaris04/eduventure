@@ -221,6 +221,10 @@ class's teacher, in the Event Hub for the class's members, one class reward a we
 - **R2,** live updates for chat and duels, if players online justify it;
 - frame-rate work on low-end phones, from the Phase 1 measurements.
 
+**Status (9 Dec 2026): built** (decision #98) as the owner's numbers: event participation, learning gains and frame
+rates from players' own devices in `/admin`. **Waiting:** real players. Live updates for chat and duels (R2) wait until
+players online justify them; frame-rate work waits for the first readings from real phones.
+
 ## Phase 10: public release preparation
 
 **Do:** a full test pass, the release checklist, the changelog, and the store listing if wanted.

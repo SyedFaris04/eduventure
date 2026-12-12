@@ -905,3 +905,32 @@ After the website redesign (decision #80), the owner chose the brand for the app
 - **Rewards:** 100 XP and 50 gold; **one class challenge reward per student per 7 days** across all classes, so making
   classes can't farm XP; a second finished challenge says when it can be claimed.
 - **`/admin` → Player numbers** counts class challenges started and their rewards claimed.
+
+## 98. The owner's numbers add events, learning gains and frame rates; live updates wait for players (2026-12-09)
+
+- **Why now:** Phase 9, before the public launch (Phase 10), so the first real players can be measured from day one.
+  On 9 Dec there were no real players (0 accounts since 5 Dec, test accounts left out) and no frame rates measured
+  on a real phone. The owner chose this over building live updates now ("proceed" to option A).
+- **Events:** `/admin` → Player numbers lists each published festival, challenge and Lost Treasure on during the
+  shown days (test-only events and class challenges left out), with who played during it, who took part (a goal
+  contribution, joining Lost Treasure, or progress on that festival's missions) and who finished (a reward claimed, or
+  a festival mission claimed). Counted on each call from tables the game already keeps.
+- **Learning gains:** a trigger on `topic_mastery` adds 1 to a day's total the first time a topic reaches Improving,
+  Confident or Mastered (`mastery_level`, which mirrors the app's `masteryLevel`; one list of cases checks both;
+  `peak_level` keeps each topic's highest level). Rises into Learning aren't gains, falls aren't counted, and a topic
+  that falls back and rises again isn't counted again, so a player hovering near 60% doesn't look like progress. It
+  counts from 9 Dec 2026, with nothing counted backwards.
+- **A SQL copy of the levels:** decision #89 declined SQL copies of the app's rules kept in step by a test; this one
+  is needed because the server counts the levels, and the shared case list is the test.
+- **Frame rates:** after 20 seconds in the world, the game averages 30 seconds of play and sends one reading per
+  graphics level a visit (`note_frame_rate`): web or Android app; phone, tablet or computer; the level; the frames a
+  second. The server keeps a count per day and band (under 20, 20–29, 30–44, 45 or more), at most 3 readings per
+  player per Malaysia day (the most one visit sends). A hidden tab, a locked phone or a battle over the world (a frame
+  over a second) isn't play and isn't counted.
+- **Who counts:** real players as in decisions #84 and #85; test readings and level-ups are dropped on arrival.
+- **Never stored:** a player id beside a level-up or a reading, the device's model, GPU, browser or screen size.
+  For the daily limit, each player has one row with the day and how many readings they sent; it is overwritten the
+  next day and never shown. The privacy page, in English and Malay, says the game counts how smoothly the 3D world
+  runs, by device kind, setting and web or Android app, as totals that never name anyone.
+- **Not built:** live updates for chat and duels (R2) wait until players online justify them, and need a room-server
+  deploy by the owner. Frame-rate improvements wait for readings from real phones.

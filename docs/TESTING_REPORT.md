@@ -2,6 +2,69 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## Phase 9: the owner's numbers (9 December 2026)
+
+Every result below was run on 9 Dec 2026 on branch `phase9-analytics`, against the live Supabase project. The server
+and online browser tests ran one file at a time.
+The batch was cut off once when a session ended; it was resumed on 12 Dec 2026, skipping the 11 files that had
+already passed. `pet` (server) and `lore` (browser) failed their first try and passed when run again 20 minutes later;
+the runner keeps no first-try output, so the cause isn't known (in earlier phases, the hourly guest sign-in limit).
+
+### Summary
+
+| Check | Result |
+|---|---|
+| Unit tests (`npm test`) | **885 passed**, 1 skipped, 175 files |
+| Type check and build (`npm run build`) | **OK** |
+| Published site (`npm run build:pages`, `npm run check:pages`) | **`pages ok`** |
+| Server tests (`tests/rls`, live project) | **44 of 44 files, 274 tests passed** (new: `analytics.test.ts`) |
+| Browser tests, online | **20 of 20 files, 49 tests passed** |
+| Two-player browser tests (`npm run test:e2e:mp`) | **2 passed** |
+| Browser tests, offline and website | **6 passed** |
+| Security check (`tests/sql/security-ok.sql`) | **`problems: 0`** |
+| The owner's numbers (`tests/sql/analytics-ok.sql`, new) | **`ok=t`** |
+| Class, team fight, event, expedition, focus, notebook, mission and party checks | **`ok=t`** each |
+| Festival start moved (`festival-moved.sql`) | **`moved=t`** |
+| Names and notes filter (`names-ok`, `text-ok`) | **`wrong: 0`** each |
+
+### New tests
+
+- **`tests/sql/analytics-ok.sql`** (rolled back; a test account plays a real player inside it):
+  - the six learning levels on the server match the app's (the same case list is read by
+    `src/features/learning/masteryCases.test.ts`);
+  - a first rise counts; the same level, a fall, a move into Learning, a rise again after a fall and a test player
+    don't; a two-level jump counts once, for the level reached;
+  - frame-rate readings: stored in their band (19, 25, 30, 45, and 999 clamped), 3 a day and the 4th dropped, a test
+    player's dropped, a bad value refused;
+  - the owner's report: an event begun 20 days ago and still on is listed with who played, took part and finished;
+    Lost Treasure and a festival count who took part; a festival counts a claimed mission as finished; a test-only
+    event is left out; the day's level-ups and the frame-rate row appear.
+- **`tests/rls/analytics.test.ts`** (4): a test player's reading is accepted but not counted; a bad reading is refused;
+  players can't read the totals tables; `admin_stats` has the three new parts.
+- **Unit:** the sampler (warm-up, one reading per setting, a setting change restarts it, long pauses left out, a
+  3-frames-a-second phone still read, phone, tablet or computer, a failed send never throws, what is sent); the three
+  `/admin` sections and their empty states; the privacy line.
+
+### Found while building, and fixed
+
+1. **Lost Treasure events are their own kind** (`expedition`), not challenges; the Events list counts them from
+   who joined.
+2. **Three of my own test slips:** a timing boundary one frame off, a lower-case match against the wording, and older
+   `/admin` tests that expected only one table on the page.
+
+### After the review fixes
+
+A fresh reviewer read the whole branch. Each fix below first had a test that failed, then passed:
+1. **Learning gains counted bounces:** a topic near 60% that fell back and rose again was a new "gain" each time. A
+   topic now counts the first time it reaches a level.
+2. **The frame-rate limit:** one reading per 5 minutes lost the reading for the setting Auto settled on, and allowed
+   288 a day. Now at most 3 a day per player.
+3. **The slowest phones went missing:** frames over 250 ms were treated as pauses, so a phone under about 4 frames a
+   second never sent a reading. A pause is now over 1 second, as for Auto quality.
+4. **The privacy line** now also says whether play is on the web or in the Android app.
+
+Five smaller review notes were left for later (listed in the tracker).
+
 ## Phase 8: class challenges (9 December 2026)
 
 Every result below was run on 9 Dec 2026 on branch `phase8-classes`, against the live Supabase project. The server

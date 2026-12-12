@@ -4,6 +4,48 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 9 Dec 2026: Phase 9 built (the owner's numbers)
+
+**1. Current phase:** Phase 9 (analytics and optimisation), on branch `phase9-analytics`. Design
+`docs/superpowers/specs/2026-12-09-analytics-design.md` and plan `docs/superpowers/plans/2026-12-09-analytics.md`,
+both approved by the owner (option A: numbers and real frame rates; live updates wait).
+
+**2. Implemented this session** (decision #98):
+- **`/admin` → Player numbers → Events:** each festival, challenge or Lost Treasure on in the shown days, with who
+  played during it, who took part and who finished. Test-only events and class challenges left out. WORKING.
+- **Learning gains:** topics that reached Improving, Confident or Mastered for the first time each day, and per
+  player who played. Counted by the server from 9 Dec 2026. WORKING.
+- **Frame rates:** the world sends one reading per graphics setting a visit (after 20 s, over 30 s of play), at most 3
+  per player a day; `/admin` shows them by web or Android app, phone, tablet or computer, and setting, in bands. WORKING.
+- **Real players only,** as totals that never name anyone; no device model, browser or screen size kept. The privacy
+  page says so, in English and Malay. WORKING.
+- **Fixed after the whole-branch review:**
+  - a topic bouncing around 60% was counted as a new gain each time it rose again;
+  - the 5-minute limit lost the reading for the level Auto settled on, and still allowed 288 a day;
+  - the slowest phones (under about 4 frames a second) would never have sent a reading;
+  - the privacy line didn't say web or Android app.
+- **No real players yet,** so every new section shows its empty state: NEEDS VERIFICATION once players arrive.
+- **Not built (by choice):** live updates for chat and duels wait until players online justify them; frame-rate
+  improvements wait for the first readings from real phones.
+
+**3. Tested and passed:** see [TESTING_REPORT.md](TESTING_REPORT.md):
+- unit 885 passed and 1 skipped (175 files);
+- build, and `pages ok`;
+- all 44 server test files (274 tests), with the new `analytics.test.ts`;
+- all 20 online browser test files (49 tests);
+- two-player tests, 2 passed;
+- offline and website, 6 passed;
+- `problems: 0`;
+- `analytics-ok.sql` and the class, team fight, event, expedition, focus, notebook, mission, party and festival checks
+  all pass; `names-ok` and `text-ok` report `wrong: 0`.
+
+**4. Left for later** (noted by the review, not fixed):
+- frames still count while a dialogue or settings panel pauses the world (it is still drawn);
+- a festival row added later without a publish time would run but be missing from Events;
+- the Events table has no Kind column, and shows the planned end for an event ended early;
+- a few database-check cases (an event ended early or before the shown days, a draft, a daily festival mission);
+- each player's daily-limit row is kept until the account is deleted (a clean-up line could clear old days).
+
 ## Session 9 Dec 2026: Phase 8 built (class challenges)
 
 **1. Current phase:** Phase 8 (classroom events), on branch `phase8-classes`. Design
