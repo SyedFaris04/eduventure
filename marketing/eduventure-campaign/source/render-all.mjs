@@ -24,7 +24,7 @@ const VIDEOS = {
   T2: { id: 'T2-Learning', file: 'eduventure-tiktok-2-belajar-jadi-pengembaraan', seconds: [25, 30] },
   T3: { id: 'T3-Friends', file: 'eduventure-tiktok-3-main-bersama-kawan', seconds: [25, 30] },
   T4: { id: 'T4-Start', file: 'eduventure-tiktok-4-mulakan-sekarang', seconds: [25, 30] },
-  // Videos 5–10 (the second brief), Malay text and music; lengths from that brief
+  // Videos 5–10 (the second brief), Malay voice-over, text and music; lengths from that brief
   T5: { id: 'T5-World', file: 'eduventure-tiktok-5-dunia-yang-hidup', seconds: [20, 30] },
   T6: { id: 'T6-Island', file: 'eduventure-tiktok-6-bina-pulau-anda', seconds: [25, 35] },
   T7: { id: 'T7-Anywhere', file: 'eduventure-tiktok-7-main-di-mana-mana', seconds: [20, 30] },

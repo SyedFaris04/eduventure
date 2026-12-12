@@ -53,7 +53,6 @@ export const TT2 = {
     welcome: 'SELAMAT DATANG KE *EDUVENTURE.*',
     tagWeather: 'CUACA SEBENAR DALAM PERMAINAN',
     tagFestival: 'HIASAN PERAYAAN DALAM PERMAINAN',
-    sunToRain: 'CERAH → HUJAN',
     weathers: ['KABUS', 'SALJI', 'PERCIKAN CAHAYA', 'KELOPAK BUNGA'],
     festivals: ['TAHUN BARU CINA', 'HARI RAYA', 'DEEPAVALI', 'MERDEKA'],
     end: ['DUNIA YANG HIDUP MENANTI ANDA', 'MAIN PERCUMA DI WEB & ANDROID'] as [string, string],
@@ -89,7 +88,7 @@ export const TT2 = {
     hook: 'SETIAP PERJALANAN *BERMULA DI SUATU TEMPAT.*',
     stronger: 'SETIAP CABARAN MENJADIKAN ANDA *LEBIH KUAT.*',
     story: 'KISAH ANDA. KEMAJUAN ANDA. *PENGEMBARAAN ANDA.*',
-    steps: ['MISI PERTAMA', 'MENANG', 'GANJARAN: MAHKOTA DAUN', 'NAIK TAHAP', 'PENCAPAIAN'],
+    steps: ['MENANG', 'NAIK TAHAP', 'PENCAPAIAN'],
     end: ['MULAKAN KISAH ANDA HARI INI', 'MAIN PERCUMA DI WEB & ANDROID'] as [string, string],
   },
   t10: {

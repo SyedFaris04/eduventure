@@ -1,0 +1,401 @@
+{
+  "_about": "TikTok videos 5–10 (Dec 2026): Malaysian Malay voice-over, also shown as the subtitles. 'at' is the frame (30 fps) where a line should start. 'file', 'seconds' and 'start' are filled in by: node source/voiceover/tts.mjs --edge --data=tt2.json",
+  "voice": "ms-MY-OsmanNeural",
+  "dir": "tt2",
+  "total": {
+    "T5": 870,
+    "T6": 960,
+    "T7": 780,
+    "T8": 930,
+    "T9": 870,
+    "T10": 1020
+  },
+  "T5": [
+    {
+      "at": 10,
+      "text": "Bayangkan sebuah dunia yang penuh kemungkinan.",
+      "file": "audio/vo/tt2/T5-01.mp3",
+      "seconds": 2.5,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 128,
+      "text": "Cuaca berubah, dari cerah kepada hujan.",
+      "file": "audio/vo/tt2/T5-02.mp3",
+      "seconds": 2.47,
+      "rateUsed": "+5%",
+      "start": 128
+    },
+    {
+      "at": 215,
+      "text": "Setiap sudut ada sesuatu untuk ditemui.",
+      "file": "audio/vo/tt2/T5-03.mp3",
+      "seconds": 2.35,
+      "rateUsed": "+5%",
+      "start": 215
+    },
+    {
+      "at": 305,
+      "text": "Kabus, salji, percikan cahaya, kelopak bunga.",
+      "file": "audio/vo/tt2/T5-04.mp3",
+      "seconds": 3.46,
+      "rateUsed": "+5%",
+      "start": 305
+    },
+    {
+      "at": 485,
+      "text": "Kampung pun dihias meriah, sempena setiap perayaan.",
+      "file": "audio/vo/tt2/T5-05.mp3",
+      "seconds": 3.14,
+      "rateUsed": "+5%",
+      "start": 485
+    },
+    {
+      "at": 612,
+      "text": "Teroka bersama kawan-kawan.",
+      "file": "audio/vo/tt2/T5-06.mp3",
+      "seconds": 1.54,
+      "rateUsed": "+5%",
+      "start": 612
+    },
+    {
+      "at": 676,
+      "text": "Selamat datang ke EDUVENTURE.",
+      "file": "audio/vo/tt2/T5-07.mp3",
+      "seconds": 1.61,
+      "rateUsed": "+5%",
+      "start": 676
+    },
+    {
+      "at": 760,
+      "text": "Main percuma, di web dan Android!",
+      "file": "audio/vo/tt2/T5-08.mp3",
+      "seconds": 2.33,
+      "rateUsed": "+5%",
+      "start": 760
+    }
+  ],
+  "T6": [
+    {
+      "at": 8,
+      "text": "Pulau anda. Pengembaraan anda.",
+      "file": "audio/vo/tt2/T6-01.mp3",
+      "seconds": 2.88,
+      "rateUsed": "+5%",
+      "start": 8
+    },
+    {
+      "at": 95,
+      "text": "Kumpul kayu dan batu, kemudian buat alatan.",
+      "file": "audio/vo/tt2/T6-02.mp3",
+      "seconds": 2.86,
+      "rateUsed": "+5%",
+      "start": 100
+    },
+    {
+      "at": 240,
+      "text": "Belayar ke pulau anda, dan bina rumah pertama.",
+      "file": "audio/vo/tt2/T6-03.mp3",
+      "seconds": 2.76,
+      "rateUsed": "+5%",
+      "start": 240
+    },
+    {
+      "at": 380,
+      "text": "Hias taman ikut citarasa anda.",
+      "file": "audio/vo/tt2/T6-04.mp3",
+      "seconds": 1.94,
+      "rateUsed": "+5%",
+      "start": 380
+    },
+    {
+      "at": 515,
+      "text": "Bina kem balak, dan naik tarafkannya!",
+      "file": "audio/vo/tt2/T6-05.mp3",
+      "seconds": 2.28,
+      "rateUsed": "+5%",
+      "start": 515
+    },
+    {
+      "at": 650,
+      "text": "Enam puluh lima barang untuk dibina.",
+      "file": "audio/vo/tt2/T6-06.mp3",
+      "seconds": 1.99,
+      "rateUsed": "+5%",
+      "start": 650
+    },
+    {
+      "at": 740,
+      "text": "Cipta sesuatu yang benar-benar milik anda.",
+      "file": "audio/vo/tt2/T6-07.mp3",
+      "seconds": 2.42,
+      "rateUsed": "+5%",
+      "start": 740
+    },
+    {
+      "at": 843,
+      "text": "Bina pulau impian anda. Main percuma!",
+      "file": "audio/vo/tt2/T6-08.mp3",
+      "seconds": 3.34,
+      "rateUsed": "+5%",
+      "start": 843
+    }
+  ],
+  "T7": [
+    {
+      "at": 8,
+      "text": "Satu pengembaraan, pelbagai cara untuk bermain.",
+      "file": "audio/vo/tt2/T7-01.mp3",
+      "seconds": 2.93,
+      "rateUsed": "+5%",
+      "start": 8
+    },
+    {
+      "at": 100,
+      "text": "Di komputer, gerak dengan papan kekunci.",
+      "file": "audio/vo/tt2/T7-02.mp3",
+      "seconds": 2.54,
+      "rateUsed": "+5%",
+      "start": 101
+    },
+    {
+      "at": 275,
+      "text": "Di telefon, guna kayu bedik di skrin.",
+      "file": "audio/vo/tt2/T7-03.mp3",
+      "seconds": 2.4,
+      "rateUsed": "+5%",
+      "start": 275
+    },
+    {
+      "at": 440,
+      "text": "Atau ketik sahaja ke mana anda mahu pergi.",
+      "file": "audio/vo/tt2/T7-04.mp3",
+      "seconds": 2.57,
+      "rateUsed": "+5%",
+      "start": 440
+    },
+    {
+      "at": 598,
+      "text": "Main di mana sahaja anda berada.",
+      "file": "audio/vo/tt2/T7-05.mp3",
+      "seconds": 2.02,
+      "rateUsed": "+5%",
+      "start": 598
+    },
+    {
+      "at": 668,
+      "text": "Percuma, tanpa iklan!",
+      "file": "audio/vo/tt2/T7-06.mp3",
+      "seconds": 1.46,
+      "rateUsed": "+5%",
+      "start": 668
+    }
+  ],
+  "T8": [
+    {
+      "at": 10,
+      "text": "Belajar tak semestinya membosankan.",
+      "file": "audio/vo/tt2/T8-01.mp3",
+      "seconds": 2.02,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 125,
+      "text": "Pilih subjek anda.",
+      "file": "audio/vo/tt2/T8-02.mp3",
+      "seconds": 1.15,
+      "rateUsed": "+5%",
+      "start": 125
+    },
+    {
+      "at": 200,
+      "text": "Kalahkan raksasa dengan menjawab soalan pelbagai subjek.",
+      "file": "audio/vo/tt2/T8-03.mp3",
+      "seconds": 2.74,
+      "rateUsed": "+5%",
+      "start": 200
+    },
+    {
+      "at": 330,
+      "text": "Matematik, sains, bahasa, dan banyak lagi.",
+      "file": "audio/vo/tt2/T8-04.mp3",
+      "seconds": 3.05,
+      "rateUsed": "+5%",
+      "start": 330
+    },
+    {
+      "at": 515,
+      "text": "Belajar bahasa Jepun, Mandarin dan Arab,",
+      "file": "audio/vo/tt2/T8-05.mp3",
+      "seconds": 2.45,
+      "rateUsed": "+5%",
+      "start": 515
+    },
+    {
+      "at": 690,
+      "text": "malah tulis kod Python yang sebenar!",
+      "file": "audio/vo/tt2/T8-06.mp3",
+      "seconds": 1.92,
+      "rateUsed": "+5%",
+      "start": 690
+    },
+    {
+      "at": 756,
+      "text": "Jadikan ilmu satu pengembaraan.",
+      "file": "audio/vo/tt2/T8-07.mp3",
+      "seconds": 1.94,
+      "rateUsed": "+5%",
+      "start": 756
+    },
+    {
+      "at": 820,
+      "text": "Cuba EDUVENTURE, percuma!",
+      "file": "audio/vo/tt2/T8-08.mp3",
+      "seconds": 1.8,
+      "rateUsed": "+5%",
+      "start": 820
+    }
+  ],
+  "T9": [
+    {
+      "at": 8,
+      "text": "Setiap legenda bermula sebagai pemula.",
+      "file": "audio/vo/tt2/T9-01.mp3",
+      "seconds": 2.16,
+      "rateUsed": "+5%",
+      "start": 8
+    },
+    {
+      "at": 95,
+      "text": "Terima misi pertama anda daripada Tok Rowan.",
+      "file": "audio/vo/tt2/T9-02.mp3",
+      "seconds": 2.5,
+      "rateUsed": "+5%",
+      "start": 95
+    },
+    {
+      "at": 240,
+      "text": "Setiap cabaran menjadikan anda lebih kuat.",
+      "file": "audio/vo/tt2/T9-03.mp3",
+      "seconds": 2.23,
+      "rateUsed": "+5%",
+      "start": 240
+    },
+    {
+      "at": 287,
+      "text": "Dapat XP, emas, dan Mahkota Daun!",
+      "file": "audio/vo/tt2/T9-04.mp3",
+      "seconds": 2.76,
+      "rateUsed": "+5%",
+      "start": 312
+    },
+    {
+      "at": 362,
+      "text": "Naik tahap!",
+      "file": "audio/vo/tt2/T9-05.mp3",
+      "seconds": 0.7,
+      "rateUsed": "+5%",
+      "start": 400
+    },
+    {
+      "at": 440,
+      "text": "Pakai ganjaran anda,",
+      "file": "audio/vo/tt2/T9-06.mp3",
+      "seconds": 1.34,
+      "rateUsed": "+5%",
+      "start": 440
+    },
+    {
+      "at": 528,
+      "text": "dan kumpul pencapaian.",
+      "file": "audio/vo/tt2/T9-07.mp3",
+      "seconds": 1.44,
+      "rateUsed": "+5%",
+      "start": 528
+    },
+    {
+      "at": 615,
+      "text": "Kisah anda, kemajuan anda, pengembaraan anda.",
+      "file": "audio/vo/tt2/T9-08.mp3",
+      "seconds": 3.29,
+      "rateUsed": "+5%",
+      "start": 615
+    },
+    {
+      "at": 758,
+      "text": "Mulakan kisah anda hari ini!",
+      "file": "audio/vo/tt2/T9-09.mp3",
+      "seconds": 1.9,
+      "rateUsed": "+5%",
+      "start": 758
+    }
+  ],
+  "T10": [
+    {
+      "at": 10,
+      "text": "Setiap dunia hebat bermula dengan satu idea.",
+      "file": "audio/vo/tt2/T10-01.mp3",
+      "seconds": 2.59,
+      "rateUsed": "+5%",
+      "start": 10
+    },
+    {
+      "at": 125,
+      "text": "Dibina dengan visi, sejak hari pertama.",
+      "file": "audio/vo/tt2/T10-02.mp3",
+      "seconds": 2.47,
+      "rateUsed": "+5%",
+      "start": 125
+    },
+    {
+      "at": 280,
+      "text": "Lihat bezanya. Dulu, dan kini.",
+      "file": "audio/vo/tt2/T10-03.mp3",
+      "seconds": 3.05,
+      "rateUsed": "+5%",
+      "start": 280
+    },
+    {
+      "at": 430,
+      "text": "Diperbaiki dalam setiap kemas kini.",
+      "file": "audio/vo/tt2/T10-04.mp3",
+      "seconds": 2.04,
+      "rateUsed": "+5%",
+      "start": 430
+    },
+    {
+      "at": 575,
+      "text": "Jadilah sebahagian daripada perjalanan ini.",
+      "file": "audio/vo/tt2/T10-05.mp3",
+      "seconds": 2.5,
+      "rateUsed": "+5%",
+      "start": 575
+    },
+    {
+      "at": 735,
+      "text": "Cuba EDUVENTURE, dan kongsi maklum balas anda.",
+      "file": "audio/vo/tt2/T10-06.mp3",
+      "seconds": 3.07,
+      "rateUsed": "+5%",
+      "start": 735
+    },
+    {
+      "at": 828,
+      "text": "Pendapat anda bantu kami bina dunia ini.",
+      "file": "audio/vo/tt2/T10-07.mp3",
+      "seconds": 2.5,
+      "rateUsed": "+5%",
+      "start": 833
+    },
+    {
+      "at": 908,
+      "text": "Laman utama, tekan Hantar maklum balas.",
+      "file": "audio/vo/tt2/T10-08.mp3",
+      "seconds": 2.59,
+      "rateUsed": "+5%",
+      "start": 913
+    }
+  ]
+}
