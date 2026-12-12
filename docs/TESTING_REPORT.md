@@ -2,6 +2,25 @@
 
 Written for the owner. Newest phase first. Nothing is listed as passing unless it ran.
 
+## The last Phase 8 items: deleting a teacher, event goal type (12 December 2026)
+
+Run on 12 Dec 2026 on branch `cleanup-8b`, against the live Supabase project, after migration
+`20261212110000_event_rewards_cascade.sql` was pushed.
+
+| Check | Result |
+|---|---|
+| Class challenges (`class-ok.sql`) with the new teacher-deletion case | **failed first** ("violates foreign key constraint event_rewards_event_id_fkey"), **`ok=t`** after the migration |
+| Unit tests (`npm test`) | **898 passed**, 1 skipped, 176 files |
+| Type check and build | **OK** |
+| Published site (`build:pages`, `check:pages`) | **`pages ok`** |
+| Server tests: analytics, classChallenge, classes, events | **4 files, 22 tests passed** |
+| Browser tests: class challenge, events | **3 passed** |
+| Security check | **`problems: 0`** |
+| Events, team fight, expedition, analytics checks | **`ok=t`** each |
+
+**New case in `class-ok.sql`:** after a student claims a class challenge reward, deleting the teacher removes the
+class's challenges and leaves the student's XP unchanged.
+
 ## Clean-up of the Phase 8 leftovers: class challenges (12 December 2026)
 
 Run on 12 Dec 2026 on branch `cleanup-8`, against the live Supabase project, after migration
