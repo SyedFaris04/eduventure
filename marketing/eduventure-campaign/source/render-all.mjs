@@ -1,6 +1,6 @@
 // Renders the campaign videos with Remotion, copies each to every platform folder, then checks them with the FFmpeg
 // and FFprobe that ship with Remotion: size, frame rate, codecs, duration, true peak (clipping) and black frames.
-// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 … T30 ...] [--check]   (none: all; --check: only check existing exports)
+// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 … T40 ...] [--check]   (none: all; --check: only check existing exports)
 import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -52,6 +52,16 @@ const VIDEOS = {
   T28: { id: 'T28-Myth', file: 'eduventure-tiktok-28-mitos-lawan-realiti', seconds: [30, 35] },
   T29: { id: 'T29-FirstMinutes', file: 'eduventure-tiktok-29-5-minit-pertama', seconds: [35, 40] },
   T30: { id: 'T30-Official', file: 'eduventure-tiktok-30-video-rasmi', seconds: [39.9, 40.1] },
+  T31: { id: 'T31-Choose', file: 'eduventure-tiktok-31-pilih-pengembaraan-anda', seconds: [35, 40] },
+  T32: { id: 'T32-FiveThings', file: 'eduventure-tiktok-32-5-perkara-untuk-pengembara-baharu', seconds: [40, 45] },
+  T33: { id: 'T33-Alive', file: 'eduventure-tiktok-33-dunia-yang-hidup', seconds: [30, 35] },
+  T34: { id: 'T34-Island', file: 'eduventure-tiktok-34-dari-pulau-kosong', seconds: [35, 40] },
+  T35: { id: 'T35-Subjects', file: 'eduventure-tiktok-35-subjek-paling-hebat', seconds: [35, 40] },
+  T36: { id: 'T36-Friends', file: 'eduventure-tiktok-36-bawa-kawan-anda', seconds: [35, 40] },
+  T37: { id: 'T37-Details', file: 'eduventure-tiktok-37-butiran-yang-terlepas', seconds: [35, 40] },
+  T38: { id: 'T38-Showdown', file: 'eduventure-tiktok-38-pertarungan-ilmu', seconds: [35, 45] },
+  T39: { id: 'T39-Community', file: 'eduventure-tiktok-39-jemputan-komuniti', seconds: [35, 40] },
+  T40: { id: 'T40-NewEra', file: 'eduventure-tiktok-40-era-baharu', seconds: [40, 45.1] },
 }
 const PLATFORMS = ['tiktok', 'instagram', 'youtube-shorts', 'threads']
 const args = process.argv.slice(2)
@@ -83,11 +93,13 @@ function check(key, v, file) {
   const audio = probe.streams.find((s) => s.codec_type === 'audio')
   const duration = Number(probe.format.duration)
   const [num, den] = video.r_frame_rate.split('/').map(Number)
-  // Loudness and true peak (EBU R128), and black frames (blackdetect), in one pass of the full ffmpeg.
-  const log = spawnSync(FULL_FFMPEG, ['-hide_banner', '-i', file, '-filter_complex', '[0:a]ebur128=peak=true[a];[0:v]blackdetect=d=0.1:pix_th=0.06[v]', '-map', '[a]', '-map', '[v]', '-f', 'null', '-'], { encoding: 'utf8' }).stderr
+  // Loudness and true peak (EBU R128), silences (music missing or run out) and black frames, in one pass of the full ffmpeg.
+  const log = spawnSync(FULL_FFMPEG, ['-hide_banner', '-i', file, '-filter_complex', '[0:a]silencedetect=n=-50dB:d=1,ebur128=peak=true[a];[0:v]blackdetect=d=0.1:pix_th=0.06[v]', '-map', '[a]', '-map', '[v]', '-f', 'null', '-'], { encoding: 'utf8' }).stderr
   const summary = log.slice(log.lastIndexOf('Summary:'))
   const loud = { input_i: Number(/I:\s+(-?[\d.]+) LUFS/.exec(summary)?.[1]), input_tp: Number(/Peak:\s+(-?[\d.]+) dBFS/.exec(summary)?.[1]) }
   const black = [...log.matchAll(/black_start:([\d.]+)/g)].map((m) => ({ t: Number(m[1]) }))
+  // The last 2 s may fade to silence; anywhere else a 1 s silence means no music under the gaps.
+  const silent = [...log.matchAll(/silence_start: ([\d.]+)/g)].map((m) => Number(m[1])).filter((t) => t < duration - 2)
   const checks = {
     'resolution 1080 × 1920': video.width === 1080 && video.height === 1920,
     'frame rate 30': num / den === 30,
@@ -97,9 +109,10 @@ function check(key, v, file) {
     [`duration ${v.seconds[0]}–${v.seconds[1]} s`]: duration >= v.seconds[0] && duration <= v.seconds[1],
     'no clipping (true peak ≤ −0.5 dBTP)': Number(loud.input_tp) <= -0.5,
     'no black frames': black.length === 0,
+    'no silence ≥ 1 s': silent.length === 0,
   }
   const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k)
-  const line = { video: key, file, duration: duration.toFixed(2), loudnessLUFS: loud.input_i, truePeak: loud.input_tp, black: black.map((b) => b.t), sizeMB: (Number(probe.format.size) / 1e6).toFixed(1), failed }
+  const line = { video: key, file, duration: duration.toFixed(2), loudnessLUFS: loud.input_i, truePeak: loud.input_tp, black: black.map((b) => b.t), silent, sizeMB: (Number(probe.format.size) / 1e6).toFixed(1), failed }
   console.log(failed.length ? `✗ ${v.id}: ${failed.join(', ')}` : `✓ ${v.id}: all checks pass`, JSON.stringify(line))
   return line
 }

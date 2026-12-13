@@ -4,6 +4,42 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 13 Dec 2026: TikTok videos 31–40 (Malay, voice-over, one hero Hana)
+
+**1. What:** the owner's fifth video brief ("Video generation prompts 31–40": ten 9:16 videos, 30–45 s, real
+footage only, one character design, an existing feature in place of any that isn't built), in Malay with a Malay
+voice-over as asked, on branch `tiktok-series-5`. All in `marketing/eduventure-campaign/`; no game code changed.
+
+**2. Made:**
+- **Footage:** `source/recording/tt-v31-hana.capture.ts` follows one test player, Hana: six battles with real
+  questions, her island built in order (pondok, lumber camp, 2 wood after 20 real minutes, the camp's upgrade,
+  decorations, the Guardian trophy), clear → rain at one spot, adding her friend Ravi by code, the co-op Guardian, a
+  friend duel (both screens), the Arena, her journal, the feedback form (not sent). WORKING (one run, 29.6 min,
+  passed; one shot, `tt-v35-battle-3`, failed and isn't used). The duel helper moved into `source/recording/duel.ts`.
+- **Videos:** `source/compositions/TikTokSeries5.tsx` (`T31-Choose` … `T40-NewEra`), effects in
+  `source/components/TikTok5.tsx`, words in `TT5`, voice in `source/voiceover/tt5.json` and `assets/audio/vo/tt5/`,
+  an original rain sound. WORKING (rendered and measured).
+- **Kept true to the brief:** video 35's fourth round is a bonus science question (general knowledge isn't offered
+  at Hana's level); friend codes are blurred; the camp's upgrade is shown by the game's own panel (6 → 8 wood an
+  hour); the kampung house didn't fit on the island, so it isn't shown; the duel is a friend duel and the Arena's
+  leaderboard is shown empty, as it is; video 39 says "open to everyone, free, still being built".
+- **Render check added:** `render-all.mjs` now fails a video with 1 s or more of silence before its last 2 s. It
+  caught videos 35 and 38, whose music started past or near the end of its 57.6 s track (38 had none); fixed and
+  rendered again.
+- **Docs:** `storyboards/tiktok-series-5.md`, `captions/tiktok-series-5.md` (days 61–79, AI labels), production
+  report section 12.
+
+**3. Tested and passed:** all ten rendered by `render-all.mjs`: 1080 × 1920, 30 fps, H.264/AAC, 33–45 s,
+true peak ≤ −1.1 dBTP, loudness −16.7 to −19.5 LUFS, no black frames, no silence. Half-size previews checked twice at every voice line; the problems found
+were fixed and re-checked. The music drops 10.5 dB under the voice; lines measure −4.8 to +9.7 dB (the lowest where the end card follows) against the gap after
+them in the speech band. Campaign type-check, `npm run build` and `npm test` (176 files, 898 passed, 1 skipped) pass.
+
+**4. Not done / found:** nobody has listened to it or checked the Malay as a native speaker. The five questions on
+screen (`lsec-math-050`, `lsec-sci-004`, `lsec-lang-002`, `lsec-sci-018`, `lsec-sci-031`) are still "in review"
+(served because draft questions are on): approve them in `/admin` before posting videos 35 and 37. The phone shot is
+a phone-sized browser window, not a physical phone. Test accounts Hana and Ravi stay (guardian link removed). Video
+27 (series 4) has no music in its last 5 s (other sound covers it); left as it is.
+
 ## Session 13 Dec 2026: TikTok videos 21–30 (Malay, voice-over, one hero)
 
 **1. What:** the owner's fourth video brief ("Video prompts 21–30": ten 9:16 videos, 25–40 s, one character whose
