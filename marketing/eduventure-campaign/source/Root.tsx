@@ -6,6 +6,7 @@ import { FPS, H, W } from './styles/theme'
 import { T1_FRAMES, T2_FRAMES, T3_FRAMES, T4_FRAMES, T1Reveal, T2Learning, T3Friends, T4Start } from './compositions/TikTokSeries'
 import { T11_FRAMES, T12_FRAMES, T13_FRAMES, T14_FRAMES, T15_FRAMES, T16_FRAMES, T17_FRAMES, T18_FRAMES, T19_FRAMES, T20_FRAMES, T11Quest, T12Together, T13Duel, T14Identity, T15Rewards, T16Horizon, T17Classroom, T18Daily, T19Community, T20Flagship } from './compositions/TikTokSeries3'
 import { T21_FRAMES, T22_FRAMES, T23_FRAMES, T24_FRAMES, T25_FRAMES, T26_FRAMES, T27_FRAMES, T28_FRAMES, T29_FRAMES, T30_FRAMES, T21Discover, T2230Seconds, T23Challenge, T24Day, T25MoreThan, T26Idea, T27TwoWays, T28Myth, T29FirstMinutes, T30Official } from './compositions/TikTokSeries4'
+import { T31_FRAMES, T32_FRAMES, T33_FRAMES, T34_FRAMES, T35_FRAMES, T36_FRAMES, T37_FRAMES, T38_FRAMES, T39_FRAMES, T40_FRAMES, T31Choose, T32FiveThings, T33Alive, T34Island, T35Subjects, T36Friends, T37Details, T38Showdown, T39Community, T40NewEra } from './compositions/TikTokSeries5'
 import { T5_FRAMES, T6_FRAMES, T7_FRAMES, T8_FRAMES, T9_FRAMES, T10_FRAMES, T5World, T6Island, T7Anywhere, T8Subjects, T9Progress, T10Behind } from './compositions/TikTokSeries2'
 
 // Wait for the game's fonts (Fredoka, Nunito) before any frame is captured.
@@ -62,6 +63,16 @@ export function Root() {
       <Composition id="T28-Myth" component={T28Myth} durationInFrames={T28_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T29-FirstMinutes" component={T29FirstMinutes} durationInFrames={T29_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T30-Official" component={T30Official} durationInFrames={T30_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T31-Choose" component={T31Choose} durationInFrames={T31_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T32-FiveThings" component={T32FiveThings} durationInFrames={T32_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T33-Alive" component={T33Alive} durationInFrames={T33_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T34-Island" component={T34Island} durationInFrames={T34_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T35-Subjects" component={T35Subjects} durationInFrames={T35_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T36-Friends" component={T36Friends} durationInFrames={T36_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T37-Details" component={T37Details} durationInFrames={T37_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T38-Showdown" component={T38Showdown} durationInFrames={T38_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T39-Community" component={T39Community} durationInFrames={T39_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T40-NewEra" component={T40NewEra} durationInFrames={T40_FRAMES} {...common} defaultProps={BM} />
     </>
   )
 }

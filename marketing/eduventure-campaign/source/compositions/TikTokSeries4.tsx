@@ -21,7 +21,7 @@ const vo = (k: keyof typeof VO) => VO[k] as unknown as VoiceLine[]
 const BATTLE = -250 // battle panels sit lower, under a headline
 
 /** A held frame of a recording (a pause, for the countdown), pushed in slowly. */
-function Hold({ clip, len, push = 0.05 }: { clip: ClipProps; len: number; push?: number }) {
+export function Hold({ clip, len, push = 0.05 }: { clip: ClipProps; len: number; push?: number }) {
   const frame = useCurrentFrame()
   const s = interpolate(frame, [0, len], [1, 1 + push], { extrapolateRight: 'clamp' })
   return (
