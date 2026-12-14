@@ -377,3 +377,103 @@ export const TT5 = {
     end: ['TEROKA. BELAJAR. MAIN.', 'PENGEMBARAAN ANDA BERMULA DI SINI'] as [string, string],
   },
 }
+
+// TikTok videos 41–50 (sixth brief, Dec 2026): one hero, Aisyah, in every new gameplay shot. Malay copy for the
+// brief's lines; labels name what is really on screen (the game's own Malay names). Video 48 marks each scene as in
+// the game now or planned; video 49's question is a real one from the bank, translated (the game shows it in English).
+export const TT6 = {
+  t41: {
+    what: 'BAGAIMANA JIKA BELAJAR ITU *SATU PENGEMBARAAN?*',
+    discover: 'SELAMAT DATANG KE *DUNIA BAHARU.*',
+    explore: 'TEROKA. TEMUI. *BELAJAR.*',
+    yours: 'PENGEMBARAAN ANDA, *ANDA YANG TENTUKAN.*',
+    tagline: 'BELAJAR *TANPA SEMPADAN.*',
+    labels: { village: 'KAMPUNG GREENHAVEN', elder: 'TOK ROWAN · MISI PERTAMA', sail: 'BELAYAR KE PULAU LAIN', maths: 'PERGUNUNGAN MATEMATIK', science: 'PULAU SAINS', language: 'KERAJAAN BAHASA', tech: 'BANDAR TEKNOLOGI' },
+    end: ['DUNIA SEDANG MENANTI ANDA', FREE] as [string, string],
+  },
+  t42: {
+    boring: 'SIAPA KATA BELAJAR *MEMBOSANKAN?*',
+    maths: '*MATEMATIK*',
+    science: '*SAINS*',
+    words: '*BAHASA & PENGETAHUAN*',
+    one: 'SUBJEK BERBEZA. *SATU PENGEMBARAAN.*',
+    labels: {
+      island: 'PERGUNUNGAN MATEMATIK',
+      scienceIsland: 'PULAU SAINS',
+      languageIsland: 'KERAJAAN BAHASA',
+    },
+    end: ['SETIAP HARI, ILMU BAHARU', FREE] as [string, string],
+  },
+  t43: {
+    enter: 'JOM MASUK *EDUVENTURE.*',
+    begins: 'DI SINILAH PERJALANAN ANDA *BERMULA.*',
+    explore: 'TEROKA *SEKELILING ANDA.*',
+    discover: 'TEMUI. BERINTERAKSI. *BELAJAR.*',
+    step: 'SETIAP PENGEMBARAAN BERMULA DENGAN *SATU LANGKAH.*',
+    labels: { site: 'LAMAN WEB → MAIN PERCUMA', tap: 'KETIK UNTUK MULA', setup: 'PILIH TAHAP · CIPTA WIRA', village: 'KAMPUNG GREENHAVEN', move: 'W A S D, ANAK PANAH ATAU KETIK', elder: 'TOK ROWAN · MISI PERTAMA' },
+    end: ['MULAKAN HARI INI', FREE] as [string, string],
+  },
+  t44: {
+    challenge: 'SETIAP PENGEMBARAAN *ADA CABARAN.*',
+    right: 'BOLEH ANDA *JAWAB DENGAN BETUL?*',
+    win: 'BETUL! *SERANGAN MENGENA.*',
+    grow: 'SETIAP SOALAN, *PELUANG UNTUK BERKEMBANG.*',
+    labels: { read: 'BACA SOALAN', reward: 'XP & EMAS · DARI PELAYAN', level: 'NAIK TAHAP!' },
+    end: ['JANGAN HANYA BERMAIN.', 'KEMBANGKAN ILMU ANDA.'] as [string, string],
+  },
+  t45: {
+    repeat: 'KADANG-KADANG, BELAJAR *TERASA BERULANG.*',
+    what: 'BAGAIMANA JIKA BELAJAR *SEPERTI PENGEMBARAAN?*',
+    play: 'BELAJAR *SAMBIL BERMAIN.*',
+    fun: 'BELAJAR BOLEH *MENYERONOKKAN.*',
+    labels: { walk: 'TEROKA DUNIA', battle: 'JAWAB SOALAN · LAWAN RAKSASA', elder: 'MISI DARI TOK ROWAN', boss: 'PENJAGA GREENHAVEN', level: 'NAIK TAHAP' },
+    end: ['CARA BAHARU UNTUK BELAJAR', FREE] as [string, string],
+  },
+  t46: {
+    different: 'SETIAP PENGEMBARA *BERBEZA.*',
+    journey: 'PILIH *PERJALANAN ANDA.*',
+    world: 'BINA *DUNIA ANDA.*',
+    story: 'PENGEMBARAAN ANDA, *KISAH ANDA.*',
+    labels: { hair: 'RAMBUT ATAU TUDUNG', outfit: 'PAKAIAN', gear: 'KELENGKAPAN', turn: 'PUSING · LIHAT DARI BELAKANG', free: 'SEMUANYA PERCUMA', island: 'PULAU SAYA', build: 'PONDOK & LALUAN BATU' },
+    end: ['PENGEMBARAAN ANDA, KISAH ANDA.', FREE] as [string, string],
+  },
+  t47: {
+    hook: 'MENCARI CARA BERBEZA *UNTUK BELAJAR?*',
+    reasons: ['01 — TEROKA DUNIA *INTERAKTIF.*', '02 — BELAJAR MELALUI *CABARAN.*', '03 — JADIKAN SETIAP PENGEMBARAAN *BERMAKNA.*'],
+    labels: { islands: '5 WILAYAH DIBUKA SEKARANG', battle: 'SOALAN DARIPADA SUBJEK ANDA', level: 'NAIK TAHAP · GANJARAN' },
+    end: ['CUBA EDUVENTURE HARI INI', FREE] as [string, string],
+  },
+  t48: {
+    what: 'BAGAIMANA JIKA PENDIDIKAN *PENUH KEMUNGKINAN?*',
+    together: 'DUNIA UNTUK DITEROKA *BERSAMA.*',
+    learn: 'BELAJAR BERSAMA. *BERKEMBANG BERSAMA.*',
+    subjects: 'SUBJEK BERBEZA. *KEMUNGKINAN TANPA HAD.*',
+    vision: 'APA YANG *SEDANG DIRANCANG.*',
+    tags: { real: '✓ ADA DALAM PERMAINAN SEKARANG', planned: 'DIRANCANG = "DIBUKA DALAM FASA …"' },
+    labels: { friends: 'MAIN BERSAMA KAWAN', open: '5 WILAYAH DIBUKA', planned: '7 WILAYAH LAGI DIRANCANG' },
+    end: ['PENGEMBARAAN BARU BERMULA', FREE] as [string, string],
+  },
+  t49: {
+    // lsec-sci-015 (in review), as Aisyah met it in the Guardian's science round; the game shows it in English, so the
+    // card is a translation and says so. Options in the game's order; the explanation follows the game's own.
+    clip: { src: 'tt-v49-quiz', held: 25.5, answered: 26.8 },
+    question: 'Yang manakah perubahan kimia?',
+    options: ['Ais mencair', 'Kertas terbakar', 'Gula larut dalam air', 'Kertas dipotong'],
+    answer: 1,
+    why: 'BAHAN BAHARU TERHASIL · SUKAR DIBALIKKAN',
+    can: 'BOLEHKAH ANDA *JAWAB DENGAN BETUL?*',
+    comment: 'BETUL TAK? *KOMEN DI BAWAH!*',
+    labels: { real: 'SOALAN SEBENAR DARI PERMAINAN · DITERJEMAH' },
+    end: ['BETUL TAK JAWAPAN ANDA?', 'KOMEN DI BAWAH!'] as [string, string],
+  },
+  t50: {
+    changing: 'DUNIA *SEDANG BERUBAH.*',
+    more: 'BELAJAR BUKAN HANYA *MEMBACA & MENGHAFAL.*',
+    experience: 'TEROKA. TEMUI. *ALAMI ILMU.*',
+    subjects: 'SATU *PENGEMBARAAN PENDIDIKAN.*',
+    mission: 'INTERAKTIF. MENARIK. *BERMAKNA.*',
+    tagline: 'BELAJAR *TANPA SEMPADAN.*',
+    labels: { maths: 'MATEMATIK · PERGUNUNGAN MATEMATIK', science: 'SAINS · PULAU SAINS', language: 'BAHASA · KERAJAAN BAHASA', tech: 'PENGATURCARAAN · BANDAR TEKNOLOGI' },
+    end: ['MULAKAN PENGEMBARAAN ANDA', FREE] as [string, string],
+  },
+}

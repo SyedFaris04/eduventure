@@ -60,7 +60,7 @@ export async function enterWorldMs(page: Page) {
 
 // The answers come from the question files, like the e2e tests (the app never ships them).
 export type Opt = { id: string; text: string }
-type Q = { prompt: string; type: string; subject: string; answer: unknown; options?: Opt[] | { left: Opt[]; right: Opt[] } }
+type Q = { id: string; prompt: string; type: string; subject: string; answer: unknown; options?: Opt[] | { left: Opt[]; right: Opt[] } }
 const dir = new URL('../../../../content/questions/', import.meta.url)
 export const bank = readdirSync(dir)
   .filter((f) => f.endsWith('.json'))
@@ -84,9 +84,13 @@ const choice = (page: Page, text: string) => dialog(page).locator('button:has(> 
 const tf = (page: Page, yes: boolean) => dialog(page).getByRole('button', { name: new RegExp(`${yes ? T('battle.true') : T('battle.false')}$`) })
 const submit = (page: Page) => dialog(page).getByRole('button', { name: T('battle.submit'), exact: true }).click()
 
+/** Every question answered right, with the wall-clock time it was read off the screen (for placing it in a clip). */
+export const seen: { id: string; subject: string; at: number }[] = []
+
 /** Answers the question on screen correctly, at a pace a viewer can follow; returns its subject. */
 export async function answerRight(page: Page) {
   const q = await shownQuestion(page)
+  seen.push({ id: q.id, subject: q.subject, at: Date.now() })
   const list = (q.options ?? []) as Opt[]
   if (q.type === 'mcq') await choice(page, list.find((o) => o.id === q.answer)!.text).click()
   else if (q.type === 'true_false') await tf(page, q.answer === 'true').click()

@@ -7,6 +7,7 @@ import { T1_FRAMES, T2_FRAMES, T3_FRAMES, T4_FRAMES, T1Reveal, T2Learning, T3Fri
 import { T11_FRAMES, T12_FRAMES, T13_FRAMES, T14_FRAMES, T15_FRAMES, T16_FRAMES, T17_FRAMES, T18_FRAMES, T19_FRAMES, T20_FRAMES, T11Quest, T12Together, T13Duel, T14Identity, T15Rewards, T16Horizon, T17Classroom, T18Daily, T19Community, T20Flagship } from './compositions/TikTokSeries3'
 import { T21_FRAMES, T22_FRAMES, T23_FRAMES, T24_FRAMES, T25_FRAMES, T26_FRAMES, T27_FRAMES, T28_FRAMES, T29_FRAMES, T30_FRAMES, T21Discover, T2230Seconds, T23Challenge, T24Day, T25MoreThan, T26Idea, T27TwoWays, T28Myth, T29FirstMinutes, T30Official } from './compositions/TikTokSeries4'
 import { T31_FRAMES, T32_FRAMES, T33_FRAMES, T34_FRAMES, T35_FRAMES, T36_FRAMES, T37_FRAMES, T38_FRAMES, T39_FRAMES, T40_FRAMES, T31Choose, T32FiveThings, T33Alive, T34Island, T35Subjects, T36Friends, T37Details, T38Showdown, T39Community, T40NewEra } from './compositions/TikTokSeries5'
+import { T41_FRAMES, T42_FRAMES, T43_FRAMES, T44_FRAMES, T45_FRAMES, T46_FRAMES, T47_FRAMES, T48_FRAMES, T49_FRAMES, T50_FRAMES, T41World, T42Subjects, T43Enter, T44LevelUp, T45PlayToLearn, T46Identity, T47ThreeReasons, T48Future, T49Quiz, T50BrandFilm } from './compositions/TikTokSeries6'
 import { T5_FRAMES, T6_FRAMES, T7_FRAMES, T8_FRAMES, T9_FRAMES, T10_FRAMES, T5World, T6Island, T7Anywhere, T8Subjects, T9Progress, T10Behind } from './compositions/TikTokSeries2'
 
 // Wait for the game's fonts (Fredoka, Nunito) before any frame is captured.
@@ -73,6 +74,16 @@ export function Root() {
       <Composition id="T38-Showdown" component={T38Showdown} durationInFrames={T38_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T39-Community" component={T39Community} durationInFrames={T39_FRAMES} {...common} defaultProps={BM} />
       <Composition id="T40-NewEra" component={T40NewEra} durationInFrames={T40_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T41-World" component={T41World} durationInFrames={T41_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T42-Subjects" component={T42Subjects} durationInFrames={T42_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T43-Enter" component={T43Enter} durationInFrames={T43_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T44-LevelUp" component={T44LevelUp} durationInFrames={T44_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T45-PlayToLearn" component={T45PlayToLearn} durationInFrames={T45_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T46-Identity" component={T46Identity} durationInFrames={T46_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T47-ThreeReasons" component={T47ThreeReasons} durationInFrames={T47_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T48-Future" component={T48Future} durationInFrames={T48_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T49-Quiz" component={T49Quiz} durationInFrames={T49_FRAMES} {...common} defaultProps={BM} />
+      <Composition id="T50-BrandFilm" component={T50BrandFilm} durationInFrames={T50_FRAMES} {...common} defaultProps={BM} />
     </>
   )
 }

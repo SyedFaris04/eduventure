@@ -44,7 +44,7 @@ export function SubjectBoard({ subjects, every = 14, start = 24 }: { subjects: s
 }
 
 /** A dark arena title over footage: the words land and glow, two beams of light rise behind them. */
-export function ShowdownTitle({ top, bottom, y = 820 }: { top: string; bottom: string; y?: number }) {
+export function ShowdownTitle({ top, bottom, y = 820, scale = 1 }: { top: string; bottom: string; y?: number; scale?: number }) {
   const frame = useCurrentFrame()
   const inA = spring({ frame: frame - 6, fps: 30, config: { damping: 12, stiffness: 140 } })
   const inB = spring({ frame: frame - 16, fps: 30, config: { damping: 12, stiffness: 140 } })
@@ -60,8 +60,8 @@ export function ShowdownTitle({ top, bottom, y = 820 }: { top: string; bottom: s
         <div key={i} style={{ position: 'absolute', left: i ? W - 80 : 80, top: y - 140, width: 6, height: 420, background: `linear-gradient(${C.gold}, transparent)`, opacity: interpolate(frame, [8, 24], [0, 0.8], clamp), transform: `rotate(${i ? 18 : -18}deg) translateY(${interpolate(frame, [8, 50], [200, -60], clamp)}px)`, boxShadow: `0 0 30px ${C.gold}` }} />
       ))}
       <div style={{ position: 'absolute', left: 0, right: 0, top: y - 150, display: 'grid', justifyItems: 'center', gap: 10 }}>
-        {word(top, inA, 132, C.cream)}
-        {word(bottom, inB, 190, C.gold)}
+        {word(top, inA, 132 * scale, C.cream)}
+        {word(bottom, inB, 190 * scale, C.gold)}
       </div>
     </AbsoluteFill>
   )
