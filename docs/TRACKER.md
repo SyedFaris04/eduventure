@@ -4,6 +4,41 @@ Updated at the end of every development session (owner's standing instruction, 2
 Planned work is never listed as implemented. Statuses use the audit's words: WORKING, PARTIALLY WORKING,
 NOT IMPLEMENTED, BROKEN, NEEDS VERIFICATION.
 
+## Session 13–14 Dec 2026: TikTok videos 41–50 (Malay, voice-over, one hero Aisyah)
+
+**1. What:** the owner's sixth video brief ("EDUVENTURE AI Video Prompts 41–50": ten 9:16 videos, 30–60 s, real
+footage only, no fake screens, testimonials or statistics, future features labelled), in Malay with a Malay
+voice-over as asked, on branch `tiktok-series-6`. All in `marketing/eduventure-campaign/`; no game code changed.
+
+**2. Made:**
+- **Footage:** `source/recording/tt-v41-aisyah.capture.ts` follows one new test player, Aisyah, from the live
+  website's "Main percuma" button and loading screen through sign-up and the creator to Tok Rowan, three battles
+  and a level-up, the Greenhaven Guardian alone (four rounds), the four subject islands and her island. WORKING
+  (first run 16.0 min passed, but the Guardian fight stalled the encoder and the creator's preview was off-screen;
+  those two shots were filmed again with the machine idle and the creator zoomed to 70%, 16.3 min, passed). The
+  recording now draws a pointer and logs every question answered on camera (`tt-v41-questions.json`).
+- **Videos:** `source/compositions/TikTokSeries6.tsx` (`T41-World` … `T50-BrandFilm`), a quiz card and subject
+  symbols in `source/components/TikTok6.tsx`, words in `TT6`, voice in `source/voiceover/tt6.json` and
+  `assets/audio/vo/tt6/`. WORKING (rendered and measured).
+- **Kept true to the brief:** no AI pictures or people (the drawn study desk stands in for a student); video 43
+  uses the live website's real button; video 48 tags every stretch "in the game now" or planned, the planned part
+  being the seven regions the game itself marks "Dibuka dalam Fasa N"; video 49's question is a real one
+  (`lsec-sci-015`), shown as a labelled translation with the game's own answer and reason.
+- **Docs:** `storyboards/tiktok-series-6.md`, `captions/tiktok-series-6.md` (days 81–99, AI labels), production
+  report section 13.
+
+**3. Tested and passed:** all ten rendered by `render-all.mjs`: 1080 × 1920, 30 fps, H.264/AAC, 30–60 s,
+true peak ≤ −1.0 dBTP, loudness −16.8 to −19.0 LUFS, no black frames, no silence. Half-size previews checked twice
+at every voice line and stills of the final files once more; the problems found were fixed and re-checked (the last,
+two labels over battle options in video 48, re-rendered). Every voice line is 5.6 to 21.9 dB above the music under it
+in the speech band. Campaign type-check, `npm run build` and `npm test` (176 files, 898 passed, 1 skipped, run idle) pass.
+
+**4. Not done / found:** nobody has listened to it or checked the Malay as a native speaker. The questions on screen
+are still "in review" (served because draft questions are on): approve `lsec-sci-015` in `/admin` before posting
+video 49. Video 48's playing-together footage is series 5's Hana and Ravi. Test accounts "Aisyah" (two) stay.
+`npm test` run during the render had three timeouts (BuildPanel, WorldSettings, MissionsPanel); all pass when the
+machine is idle (see 3).
+
 ## Session 13 Dec 2026: TikTok videos 31–40 (Malay, voice-over, one hero Hana)
 
 **1. What:** the owner's fifth video brief ("Video generation prompts 31–40": ten 9:16 videos, 30–45 s, real

@@ -1,6 +1,6 @@
 // Renders the campaign videos with Remotion, copies each to every platform folder, then checks them with the FFmpeg
 // and FFprobe that ship with Remotion: size, frame rate, codecs, duration, true peak (clipping) and black frames.
-// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 … T40 ...] [--check]   (none: all; --check: only check existing exports)
+// Usage: node source/render-all.mjs [A B C D A-BM B-BM C-BM D-BM T1 … T50 ...] [--check]   (none: all; --check: only check existing exports)
 import { execFileSync, spawnSync } from 'node:child_process'
 import { copyFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -62,6 +62,16 @@ const VIDEOS = {
   T38: { id: 'T38-Showdown', file: 'eduventure-tiktok-38-pertarungan-ilmu', seconds: [35, 45] },
   T39: { id: 'T39-Community', file: 'eduventure-tiktok-39-jemputan-komuniti', seconds: [35, 40] },
   T40: { id: 'T40-NewEra', file: 'eduventure-tiktok-40-era-baharu', seconds: [40, 45.1] },
+  T41: { id: 'T41-World', file: 'eduventure-tiktok-41-dunia-sedang-menanti', seconds: [44, 46] },
+  T42: { id: 'T42-Subjects', file: 'eduventure-tiktok-42-satu-permainan-pelbagai-subjek', seconds: [39, 41] },
+  T43: { id: 'T43-Enter', file: 'eduventure-tiktok-43-masuk-eduventure', seconds: [49, 51] },
+  T44: { id: 'T44-LevelUp', file: 'eduventure-tiktok-44-tingkatkan-ilmu-anda', seconds: [34, 36] },
+  T45: { id: 'T45-PlayToLearn', file: 'eduventure-tiktok-45-belajar-sambil-bermain', seconds: [39, 41] },
+  T46: { id: 'T46-Identity', file: 'eduventure-tiktok-46-bina-pengembaraan-anda', seconds: [39, 41] },
+  T47: { id: 'T47-ThreeReasons', file: 'eduventure-tiktok-47-3-sebab-mencuba-eduventure', seconds: [34, 36] },
+  T48: { id: 'T48-Future', file: 'eduventure-tiktok-48-masa-depan-eduventure', seconds: [49, 51] },
+  T49: { id: 'T49-Quiz', file: 'eduventure-tiktok-49-boleh-anda-jawab-soalan-ini', seconds: [29, 31] },
+  T50: { id: 'T50-BrandFilm', file: 'eduventure-tiktok-50-filem-rasmi-jenama', seconds: [59, 61] },
 }
 const PLATFORMS = ['tiktok', 'instagram', 'youtube-shorts', 'threads']
 const args = process.argv.slice(2)

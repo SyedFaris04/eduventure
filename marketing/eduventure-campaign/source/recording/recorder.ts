@@ -8,6 +8,8 @@ import type { Page } from '@playwright/test'
 const FFMPEG = fileURLToPath(new URL('../../node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe', import.meta.url))
 export const RECORDINGS = fileURLToPath(new URL('../../assets/recordings/', import.meta.url))
 mkdirSync(RECORDINGS, { recursive: true })
+/** When each shot's first frame was asked for (wall clock), so a log can place events inside the clip. */
+export const started: Record<string, number> = {}
 
 export async function record(page: Page, name: string, fn: () => Promise<unknown>) {
   // TT_ONLY=a,b re-takes just those shots: the others still play (to reach the same game state) but aren't filmed.
@@ -32,6 +34,7 @@ export async function record(page: Page, name: string, fn: () => Promise<unknown
     void cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => undefined)
   })
   await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 1920 })
+  started[name] = Date.now()
   try {
     await fn()
   } finally {
